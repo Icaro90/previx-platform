@@ -5,9 +5,10 @@ Este projeto usa o Codex como executor dos papéis Noventa. O Codex inicia seus 
 ## Antes de executar
 
 1. O Planner entende o pedido, define critérios de aceite e divide o trabalho em tarefas.
-2. Identifique dependências e arquivos que cada tarefa pode alterar.
-3. Inicie em paralelo apenas tarefas independentes. Use arquivos sem sobreposição ou worktrees para escritores paralelos.
-4. Sempre inicie o Designer após a análise/decomposição do Planner e antes de qualquer Builder. O Designer avalia questões de UX/fluxo, arquitetura, contrato/API, segurança, compatibilidade e riscos. Se não houver trabalho de design necessário, registra essa conclusão e sua justificativa. O Planner incorpora ou resolve achados e só então libera Builders.
+2. Para cada pedido que altere o repositório, crie uma branch exclusiva `feature/<assunto-curto>` a partir da `main` atualizada antes de editar. Isso também vale para correções, documentação e débito técnico. Não misture pedidos independentes na mesma branch.
+3. Identifique dependências e arquivos que cada tarefa pode alterar.
+4. Inicie em paralelo apenas tarefas independentes. Use arquivos sem sobreposição ou worktrees para escritores paralelos.
+5. Sempre inicie o Designer após a análise/decomposição do Planner e antes de qualquer Builder. O Designer avalia questões de UX/fluxo, arquitetura, contrato/API, segurança, compatibilidade e riscos. Se não houver trabalho de design necessário, registra essa conclusão e sua justificativa. O Planner incorpora ou resolve achados e só então libera Builders.
 
 ## Gate obrigatório de revisão do Builder
 
@@ -19,6 +20,14 @@ Para cada tarefa de Builder, inclusive quando houver vários Builders em paralel
 4. Só marque a tarefa Builder como `completed` após aprovação do Fixer. Não encerre a execução enquanto alguma entrega Builder não tiver essa aprovação.
 
 A CLI Noventa registra esse fluxo, mas não inicia o Fixer automaticamente. O Codex deve iniciá-lo sempre que cada Builder concluir.
+
+## Conclusão, resumo e PR
+
+Depois que a implementação e as revisões obrigatórias forem aprovadas, o Planner coordena o commit e o push da branch e abre um PR sempre para `main`. Essa é a conclusão padrão para toda alteração de repositório; não peça confirmação novamente para abrir o PR. Se push ou criação do PR falhar, mantenha a execução bloqueada e informe o erro concreto.
+
+Todo commit usa Conventional Commits 1.0.0: `<type>(<scope>): <description>`, com escopo opcional. Escolha um tipo preciso (`feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` ou `style`), mantenha o commit focado e sinalize breaking changes com `!` no cabeçalho ou `BREAKING CHANGE: <descrição>` no rodapé. Referência: https://www.conventionalcommits.org/en/v1.0.0/.
+
+O resumo final do Planner informa o que foi feito, os resultados de build/testes/revisões que foram realmente observados, a branch, o commit, o link do PR e riscos ou bloqueios restantes. Não faça merge sem pedido explícito do usuário.
 
 ## Dúvidas e discordâncias
 
