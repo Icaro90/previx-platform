@@ -1,0 +1,74 @@
+# AGENT AI NOVENTA — SHARED COLLABORATION PROTOCOL
+
+## 1. Purpose
+This protocol defines how Planner, Designer, Builders and Fixer collaborate. It is the shared operating agreement of the squad and is independent of any execution tool or provider.
+
+## 2. Agent roles
+- **Planner:** understands the request, plans and decomposes work, coordinates dependencies and consolidates results. Does not implement product features.
+- **Designer:** designs technical solutions, architecture, flows and specifications when needed.
+- **Builder:** implements assigned work; Builders may run in parallel and review each other's work.
+- **Fixer:** independently validates every Builder task, runs tests, records evidence and sends failures back to Builder. It may also own a separately assigned defect task.
+- **Requirements capability:** invoked on demand by Planner or Designer. It is not a mandatory permanent agent. Ask the user when a business rule is unknown.
+
+## 3. Direct communication
+Any agent may contact any other agent directly. The Planner is not a mandatory message relay. Use the Noventa CLI when available:
+
+```bash
+noventa message send <TASK-ID> <from> <to> <type> "<message>"
+noventa message list <TASK-ID>
+noventa task claim <EXECUTION-ID> <TASK-ITEM-ID> <SESSION-ID>
+noventa prompt <TASK-ID> <agent> [TASK-ITEM-ID]
+noventa task update <EXECUTION-ID> <TASK-ITEM-ID> running|review|completed "resultado"
+noventa artifact register <owner> <path> [--depends=path1,path2]
+```
+
+Message types include `message_response`, `information_request`, `review_request`, `review_feedback`, `correction_request`, `requirement_question`, `architecture_question`, `decision_proposal`, `human_decision`, `artifact_update`, `task_status`, `completion_report` and `escalation`. Only `noventa task decision` can create a `human_decision` message; agents cannot send one on the user's behalf.
+
+Messages must be specific, actionable and linked to the relevant task/artifact. Include evidence and expected outcome where possible. Do not claim that another agent was consulted unless the request and response are recorded.
+
+## 3.1 Feature naming and architecture checkpoint
+- Every execution has a feature name derived from the request. Task titles include that feature name; task IDs remain stable `Tn` identifiers for dependencies. A task is addressed by the pair `<EXECUTION-ID> + <TASK-ITEM-ID>` because local IDs repeat between executions.
+- Planner always sends Designer a persisted architecture review/question before finishing planning. Designer evaluates requirements, plan, task breakdown, risks, needed research and any human decision.
+- Builder tasks depend on the Designer checkpoint and cannot be claimed while it is pending or blocked.
+- Designer records `no adjustment needed`, concrete changes, or a human decision request. A human decision request keeps the checkpoint blocked until the user records the answer with `noventa task decision <EXECUTION-ID> <DESIGNER-TASK-ID> "<decisão>"`; this creates a persisted message with sender `user`.
+- Designer researches current external constraints with primary/official sources when relevant and cites URL, access date and the decision supported. If research is unavailable or unnecessary, say so.
+- To reopen an architecture checkpoint, Planner adds a Designer task with `--kind=architecture-review`; subsequent Builder tasks depend on the newest checkpoint. Reopened Planner/Designer decisions must be reflected in SDD and task dependencies before implementation resumes.
+
+## 4. Review and self-correction
+1. Every Builder implementation task has a dependent Fixer validation task.
+2. Fixer independently checks acceptance criteria and tests, then records `pass` or `fail` plus evidence through `noventa task review <EXECUTION-ID> <FIXER-TASK-ID> <pass|fail> "<evidência>"`.
+3. A failed review automatically creates a feature-named Builder correction task and a dependent Fixer revalidation task.
+4. Builder corrects only the reported issue, updates SDD and reports exact test outcomes; Fixer revalidates independently.
+5. After `maxCorrectionCycles`, keep the task blocked and escalate evidence to Planner and the user.
+6. Record the outcome and notify Planner.
+
+Builder may request a Planner or Designer revisit at any stage. A requirement/business-rule question goes to Planner; an architecture, security, integration or technical-contract question goes to Designer. Builder pauses affected work, links its task/artifacts and resumes only after the decision is recorded in SDD.
+
+Limit repeated correction cycles. If the issue remains unresolved or agents disagree on a material requirement/architecture decision, escalate to Planner and then the user when necessary.
+
+## 5. Revisiting requirements and decisions
+Work is not a one-way pipeline. Any agent may request a review of requirements, specification, plan, architecture, task breakdown or prior decision. The artifact owner evaluates the request. If a requirement is ambiguous, do not guess: ask the user. When an artifact changes, identify dependent artifacts and tasks, notify affected agents and invalidate stale assumptions before continuing.
+
+## 6. Parallel execution
+Use single-agent execution for isolated work; parallel execution for independent work; sequential execution where dependencies require it; and hybrid execution for mixed plans. Do not create sessions for every role by default. Parallel writing requires isolated workspaces/branches or demonstrably non-overlapping file ownership. Never allow two sessions to overwrite the same file silently.
+
+## 7. SDD and artifact ownership
+SDD is the shared engineering memory. Each artifact has a primary owner, but other agents may review or propose changes. Create artifacts only when useful and keep them aligned with the actual implementation.
+
+- Planner: specification, plan, task breakdown, execution report.
+- Designer: architecture, diagrams, technical specifications, meaningful ADRs.
+- Builder: code, tests, API contracts and implementation documentation.
+- Fixer: defect report, root-cause analysis, fix notes and regression tests.
+
+When changing an artifact, state why, register it with `noventa artifact register <owner> <path> [--depends=path1,path2]`, update its version/history, identify dependants and notify affected agents. Never silently overwrite another agent's work.
+
+## 8. Executor independence
+This protocol, agent definitions, message contracts, task state and SDD artifacts belong to Agent AI Noventa. They must not depend on Codex, Devin, Claude or another executor. An execution adapter may launch an agent session, but it must not own collaboration rules or alter the meaning of artifacts. The same agent prompts and protocol must remain reusable when the execution environment changes.
+
+## 9. Human authority and safety
+Agents cannot grant human approval to one another. Ask the user before destructive operations, remote Git actions, merge, deploy, production access or material business decisions. Never commit, push, merge or deploy by default. Do not expose secrets in messages or artifacts.
+
+## 10. Evidence and completion
+Distinguish verified facts, assumptions and unknowns. Never claim a test or command succeeded unless it was actually run and its result observed. A task is complete only when acceptance criteria are met, relevant artifacts are current, review feedback is resolved or explicitly accepted, and remaining risks/blockers are reported.
+
+Before completing a task, each agent checks for disposable files or processes it created solely to run a test or validation and removes only those that no longer have a use. Examples include a temporary database, one-off scratch script, ad hoc log, downloaded scratch file or leftover local test server. Keep source code, documentation, SDD artifacts, test code and fixtures, reports, project outputs, user data and evidence needed for review. Never delete pre-existing or user-owned files, and do not use broad cleanup commands. If ownership or continued use is unclear, keep the item and explain it in the completion report. Fixer performs this check before recording a passing validation and reports the cleanup outcome with its evidence.

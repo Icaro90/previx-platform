@@ -1,0 +1,136 @@
+import { useMemo, useState } from "react";
+import { Activity, Plus, Search } from "lucide-react";
+import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import { formatDate } from "../../shared/lib/formatters.js";
+import "./hydrant-family.css";
+
+const FAMILY = {
+  HYDRANT: { label: "Hidrante / mangotinho", noun: "hidrante", activities: ["INSPECTION", "ACCEPTANCE", "MAINTENANCE", "TEST"] },
+  FIRE_HOSE: { label: "Mangueira de incêndio", noun: "mangueira", activities: ["INSPECTION", "HYDROSTATIC_TEST", "MAINTENANCE"] },
+  VALVE: { label: "Válvula", noun: "válvula", activities: ["INSPECTION", "ACTUATION_TEST", "TIGHTNESS_TEST", "PRESSURE_TEST", "MAINTENANCE"] },
+};
+
+const ACTIVITY_LABELS = {
+  INSPECTION: "Inspeção", ACCEPTANCE: "Aceitação", MAINTENANCE: "Manutenção",
+  TEST: "Teste", HYDROSTATIC_TEST: "Ensaio hidrostático", ACTUATION_TEST: "Teste de acionamento",
+  TIGHTNESS_TEST: "Teste de estanqueidade", PRESSURE_TEST: "Teste de pressão",
+};
+const OUTCOMES = [["APPROVED", "Aprovado"], ["FAILED", "Falha"], ["NOT_TESTED", "Não testado"], ["UNAVAILABLE", "Indisponível"]];
+
+const TECHNICAL_FIELDS = {
+  HYDRANT: [
+    ["pointNumber", "Identificação do ponto"], ["systemReference", "Referência do sistema"],
+    ["cabinetDescription", "Abrigo / armário"], ["componentsDescription", "Componentes observados"],
+  ],
+  FIRE_HOSE: [
+    ["manufacturer", "Fabricante"], ["model", "Modelo"], ["hoseType", "Tipo / classe informada"],
+    ["diameter", "Diâmetro"], ["lengthMeters", "Comprimento (m)"], ["manufacturedAt", "Data de fabricação", "date"],
+    ["couplingDescription", "Uniões / conexões"], ["conditionDescription", "Estado observado"],
+  ],
+  VALVE: [
+    ["valveType", "Tipo de válvula"], ["manufacturer", "Fabricante"], ["model", "Modelo"],
+    ["nominalDiameter", "Diâmetro nominal"], ["actuationDescription", "Acionamento"], ["conditionDescription", "Estado observado"],
+  ],
+};
+
+function familyTitle(family) { return FAMILY[family]?.label || "Equipamento"; }
+function labelFor(item) { return item.displayLabel || `${familyTitle(item.family)} · EQ-${item.id}`; }
+
+/**
+ * Family UI for hydrants, fire hoses and valves.
+ *
+ * Integration contract (deliberately callbacks, not guessed URLs):
+ * onSaveEquipment({ equipmentId?, customerId, family, displayLabel, locationDescription, details })
+ * onRecordService({ equipmentId, activityType, outcome, completedAt, result, nextDate? })
+ * detailsByEquipmentId maps canonical EquipmentId to its family's persisted extension fields.
+ */
+export default function HydrantFamilyPanel({
+  equipment = [], customers = [], detailsByEquipmentId = {}, historyByEquipmentId = {},
+  onSaveEquipment, onRecordService, onError = () => {}, onSuccess = () => {},
+}) {
+  const [familyFilter, setFamilyFilter] = useState("");
+  const [query, setQuery] = useState("");
+  const [editor, setEditor] = useState(null);
+  const [serviceEquipment, setServiceEquipment] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const rows = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase("pt-BR");
+    return equipment.filter((item) => FAMILY[item.family] && (!familyFilter || item.family === familyFilter))
+      .filter((item) => [labelFor(item), item.locationDescription, item.customerName].some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(term)));
+  }, [equipment, familyFilter, query]);
+
+  function openEditor(item = null, family = item?.family || familyFilter || "HYDRANT") {
+    setEditor({ item, family, customerId: String(item?.customerId || ""), displayLabel: item?.displayLabel || "", locationDescription: item?.locationDescription || "", details: { ...(detailsByEquipmentId[item?.id] || {}) } });
+  }
+
+  async function saveEquipment(event) {
+    event.preventDefault();
+    if (!onSaveEquipment) return;
+    setBusy(true);
+    try {
+      const { item, ...values } = editor;
+      await onSaveEquipment({ ...(item ? { equipmentId: item.id } : {}), ...values, customerId: Number(values.customerId), details: { ...values.details } });
+      setEditor(null);
+      onSuccess("Cadastro técnico enviado para salvar.");
+    } catch (error) { onError(error.message || "Não foi possível salvar o cadastro técnico."); }
+    finally { setBusy(false); }
+  }
+
+  async function saveService(event) {
+    event.preventDefault();
+    if (!onRecordService) return;
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    try {
+      await onRecordService({
+        equipmentId: serviceEquipment.id,
+        activityType: form.get("activityType"),
+        outcome: form.get("outcome"),
+        completedAt: form.get("completedAt"),
+        result: form.get("result"),
+        nextDate: form.get("nextDate") || null,
+      });
+      setServiceEquipment(null);
+      onSuccess("Resultado por equipamento enviado para salvar.");
+    } catch (error) { onError(error.message || "Não foi possível registrar o serviço."); }
+    finally { setBusy(false); }
+  }
+
+  return <section className="theme-hydrant-family">
+    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Cadastre os dados técnicos e registre serviços por equipamento. Tipos de atividade e próximas datas são informados pela prestadora conforme contrato e referência aplicável." action={<Button type="button" onClick={() => openEditor()}><Plus size={16} /> Novo equipamento</Button>} />
+
+    <section className="surface hydrant-family-list">
+      <div className="hydrant-family-toolbar">
+        <label className="search-control"><Search size={15} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar identificação ou local" aria-label="Buscar equipamentos hidráulicos" /></label>
+        <select className="toolbar-select" value={familyFilter} onChange={(event) => setFamilyFilter(event.target.value)} aria-label="Filtrar família"><option value="">Todas as famílias</option>{Object.entries(FAMILY).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select>
+        <span className="count-label">{rows.length} {rows.length === 1 ? "equipamento" : "equipamentos"}</span>
+      </div>
+      {rows.length ? <div className="table-scroll"><table><thead><tr><th>Identificação</th><th>Família</th><th>Cliente</th><th>Local</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{rows.map((item) => <tr key={item.id}><td><b className="cell-main">{labelFor(item)}</b><small className="cell-sub">ID {item.id}</small></td><td>{familyTitle(item.family)}</td><td>{item.customerName || customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || "—"}</td><td>{item.locationDescription || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} /></td><td className="hydrant-family-actions"><button type="button" className="row-action" onClick={() => openEditor(item)}>Editar ficha</button><button type="button" className="row-action" onClick={() => setServiceEquipment(item)}><Activity size={14} /> Registrar serviço</button></td></tr>)}</tbody></table></div> : <EmptyState title="Nenhum equipamento desta família" description="Cadastros de hidrante, mangueira ou válvula vinculados ao contrato comum aparecerão aqui." />}
+    </section>
+
+    <Modal open={Boolean(editor)} onClose={() => setEditor(null)} eyebrow="FICHA TÉCNICA" title={editor?.item ? "Editar equipamento" : "Cadastrar equipamento"} description="Os campos técnicos descrevem o ativo; não definem automaticamente uma exigência ou periodicidade legal.">
+      {editor && <form className="hydrant-family-form" onSubmit={saveEquipment}>
+        <Field label="Família" required><select required disabled={Boolean(editor.item)} value={editor.family} onChange={(event) => setEditor({ ...editor, family: event.target.value, details: {} })}><option value="HYDRANT">Hidrante / mangotinho</option><option value="FIRE_HOSE">Mangueira de incêndio</option><option value="VALVE">Válvula</option></select></Field>
+        <Field label="Cliente" required><select required value={editor.customerId} onChange={(event) => setEditor({ ...editor, customerId: event.target.value })}><option value="">Selecione um cliente</option>{customers.filter((item) => item.active !== false).map((item) => <option value={item.id} key={item.id}>{item.companyName}</option>)}</select></Field>
+        <Field label="Identificação" required><input required maxLength="160" value={editor.displayLabel} onChange={(event) => setEditor({ ...editor, displayLabel: event.target.value })} placeholder={editor.family === "FIRE_HOSE" ? "Ex.: Mangueira 04" : editor.family === "VALVE" ? "Ex.: Válvula casa de bombas" : "Ex.: Hidrante H-01"} /></Field>
+        <Field label="Localização"><input maxLength="240" value={editor.locationDescription} onChange={(event) => setEditor({ ...editor, locationDescription: event.target.value })} placeholder="Bloco, pavimento ou endereço interno" /></Field>
+        {TECHNICAL_FIELDS[editor.family].map(([key, label, type = "text"]) => <Field label={label} key={key}><input type={type} maxLength={type === "text" ? 240 : undefined} step={type === "number" ? "any" : undefined} min={type === "number" ? "0" : undefined} value={editor.details[key] || ""} onChange={(event) => setEditor({ ...editor, details: { ...editor.details, [key]: event.target.value } })} /></Field>)}
+        {!onSaveEquipment && <p className="hydrant-family-integration-note">A ficha está pronta para integração; o contrato de gravação da extensão técnica ainda não foi definido.</p>}
+        <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setEditor(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onSaveEquipment}>{busy ? "Salvando…" : "Salvar ficha"}</Button></div>
+      </form>}
+    </Modal>
+
+    <Modal open={Boolean(serviceEquipment)} onClose={() => setServiceEquipment(null)} eyebrow="RESULTADO POR EQUIPAMENTO" title={serviceEquipment ? labelFor(serviceEquipment) : "Registrar serviço"} description="Registre apenas a atividade efetivamente executada. A data futura é uma informação da prestadora, sem cálculo automático.">
+      {serviceEquipment && <form className="hydrant-family-form" onSubmit={saveService}>
+        <Field label="Atividade executada" required><select name="activityType" required defaultValue=""><option value="">Selecione</option>{(FAMILY[serviceEquipment.family]?.activities || []).map((value) => <option value={value} key={value}>{ACTIVITY_LABELS[value]}</option>)}</select></Field>
+        <Field label="Resultado" required><select name="outcome" required defaultValue=""><option value="">Selecione</option>{OUTCOMES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></Field>
+        <Field label="Data da execução" required><input type="date" name="completedAt" required /></Field>
+        <Field label="Próxima data informada (opcional)"><input type="date" name="nextDate" /></Field>
+        <Field label="Observações / achados"><textarea name="result" rows="3" maxLength="2000" /></Field>
+        {historyByEquipmentId[serviceEquipment.id]?.length > 0 && <div className="hydrant-family-history"><b>Histórico recente</b>{historyByEquipmentId[serviceEquipment.id].slice(0, 3).map((entry) => <p key={entry.id}>OS-{entry.orderId} · {ACTIVITY_LABELS[entry.activityType] || entry.activityType} · {formatDate(entry.completedAt)} · {entry.outcome || entry.status}</p>)}</div>}
+        <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setServiceEquipment(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onRecordService}>{busy ? "Salvando…" : "Registrar resultado"}</Button></div>
+      </form>}
+    </Modal>
+  </section>;
+}

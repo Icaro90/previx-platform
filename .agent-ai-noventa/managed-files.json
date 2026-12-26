@@ -1,0 +1,10 @@
+{
+  "config.json": "55f658f47d9ad9074ead1a97da44cbed8d5db0e2a4c3e4c521c4884f40754116",
+  "AGENT_AI_NOVENTA_PROTOCOL.md": "d673c61ab60da156515e22c3165c53ecabe657e700e416c84673042b4ff7ec3e",
+  "sdd/SDD_GUIDE.md": "d9985a940e52de35024b3c5cca884f9a0ba02fbb9b918c765e7a62af83ae7c2d",
+  "context/project-context.md": "d1f46ef5a1e878b604eecf928f09e51f0ecc47618dc1df9902cba108bcef34dc",
+  "agents/planner.md": "e0768cab19a88ec2205d3cad386fba4f8d6aeea8d6ec63c06d6408e7d93e231b",
+  "agents/designer.md": "bd77e103a5a59b3af0c9d9a6bf0e574222c1eef0b89beabc0afdf0dc9ec58c5f",
+  "agents/builder.md": "b9f9396f178e91c87696622a2507606687cdbd0f86014f79660a88ef596696ce",
+  "agents/fixer.md": "3cd5f6cc9085cc7d00e7bb3c6e091220adb486c5dfcd29e64377bfd21d61b1f2"
+}

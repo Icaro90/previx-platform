@@ -1,0 +1,44 @@
+import { useMemo, useState } from "react";
+import { Building2, Pencil, Plus, Search, UserCheck, UserX } from "lucide-react";
+import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import CustomerModal from "./CustomerModal.jsx";
+import { formatCnpj, formatPhone } from "../../shared/forms/contactFields.js";
+import { filterCustomersByStatus, isActiveCustomer } from "../../shared/customers/customerStatus.js";
+import { api } from "../../shared/api/client.js";
+import "./customers.css";
+
+export default function Customers({ data, isAdmin = false, onSaved, onError, onSuccess }) {
+  const [editingCustomer, setEditingCustomer] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const rows = useMemo(() => filterCustomersByStatus(data.customers, statusFilter).filter((item) => [item.companyName, item.contactName, item.document, item.email].some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")))), [data.customers, query, statusFilter]);
+
+  function openCreate() {
+    if (!isAdmin) return;
+    setEditingCustomer(null);
+    setModalOpen(true);
+  }
+
+  async function changeStatus(customer) {
+    const nextActive = !isActiveCustomer(customer);
+    if (!nextActive && !window.confirm(`Desabilitar ${customer.companyName}? O histórico continuará disponível, mas novas vendas, extintores e ordens não poderão ser vinculados a este cliente.`)) return;
+    try {
+      await api(`/api/customers/${customer.id}/status`, { method: "PATCH", body: JSON.stringify({ active: nextActive }) });
+      onSuccess(nextActive ? "Cliente reativado." : "Cliente desabilitado.");
+      await onSaved();
+    } catch (error) { onError(error.message); }
+  }
+
+  return <section className="theme-customers">
+    <PageHeading eyebrow="CARTEIRA COMERCIAL" title="Clientes" description="Empresas e contatos atendidos pela sua operação." action={isAdmin ? <Button onClick={openCreate}><Plus size={16} /> Novo cliente</Button> : null} />
+    <section className="surface data-surface">
+      <div className="list-toolbar"><label className="search-control"><Search size={15} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar empresa ou contato" aria-label="Buscar clientes" /></label><select className="toolbar-select" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar clientes por status"><option value="ALL">Todos</option><option value="ACTIVE">Ativos</option><option value="INACTIVE">Inativos</option></select><span className="count-label">{rows.length} {rows.length === 1 ? "cliente" : "clientes"}</span></div>
+      {data.customers.length ? <div className="table-scroll"><table><thead><tr><th>Empresa</th><th>Contato</th><th>Telefone</th><th>E-mail</th><th>Endereço / unidade</th><th>Status</th><th>Ações</th></tr></thead><tbody>{rows.map((item) => {
+        const active = isActiveCustomer(item);
+        return <tr key={item.id} className={active ? "" : "customer-inactive-row"}><td><b className="cell-main">{item.companyName}</b>{item.document && <small className="cell-sub">{formatCnpj(item.document)}</small>}</td><td>{item.contactName || "—"}</td><td>{item.phone ? formatPhone(item.phone) : "—"}</td><td>{item.email || "—"}</td><td>{item.address || "—"}</td><td><StatusBadge status={active ? "ACTIVE" : "INACTIVE"} label={active ? "Ativo" : "Inativo"} /></td><td><div className="customer-row-actions"><button className="row-action" type="button" onClick={() => { setEditingCustomer(item); setModalOpen(true); }} aria-label={`Editar ${item.companyName}`}><Pencil size={14} /> Editar</button><button className="row-action" type="button" onClick={() => changeStatus(item)} aria-label={`${active ? "Desabilitar" : "Reativar"} ${item.companyName}`}>{active ? <><UserX size={14} /> Desabilitar</> : <><UserCheck size={14} /> Reativar</>}</button></div></td></tr>;
+      })}</tbody></table>{!rows.length && <div className="no-results">Nenhum cliente corresponde aos filtros.</div>}</div> : <EmptyState icon={Building2} title="Nenhum cliente cadastrado" description="Cadastre uma empresa para começar a organizar sua carteira." action={isAdmin ? <Button onClick={openCreate}>Cadastrar primeiro cliente</Button> : null} />}
+    </section>
+    <CustomerModal open={modalOpen} customer={editingCustomer} isAdmin={isAdmin} onClose={() => setModalOpen(false)} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
+  </section>;
+}

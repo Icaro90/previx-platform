@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "maxParallelSessions": 4,
+  "maxCorrectionCycles": 3,
+  "maxCommunicationDepth": 5,
+  "maxMessagesPerAgent": 10,
+  "requireIsolatedWorkspacesForParallelWrites": true
+}
