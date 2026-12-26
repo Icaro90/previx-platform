@@ -25,15 +25,13 @@ public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        if (!HttpMethod.POST.matches(request.getMethod())) return true;
-        String path = request.getServletPath();
-        return !LOGIN_PATH.equals(path) && !PASSWORD_RESET_REQUESTS_PATH.equals(path);
+        return !isLimitedRequest(request);
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        String path = request.getServletPath();
+        String path = requestPath(request);
         boolean loginRequest = LOGIN_PATH.equals(path);
         String endpoint = loginRequest ? "login" : "password-reset";
         int limit = loginRequest ? settings.loginRequests() : settings.passwordResetRequests();
@@ -47,5 +45,28 @@ public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
             return;
         }
         filterChain.doFilter(request, response);
+    }
+
+    static boolean isLimitedRequest(HttpServletRequest request) {
+        if (!HttpMethod.POST.matches(request.getMethod())) return false;
+        String path = requestPath(request);
+        return LOGIN_PATH.equals(path) || PASSWORD_RESET_REQUESTS_PATH.equals(path);
+    }
+
+    static String requestPath(HttpServletRequest request) {
+        String servletPath = request.getServletPath();
+        if (servletPath != null && !servletPath.isEmpty()) return servletPath;
+
+        String requestUri = request.getRequestURI();
+        String contextPath = request.getContextPath();
+        if (requestUri == null || requestUri.isEmpty() || contextPath == null) return null;
+        if (!contextPath.isEmpty()) {
+            if (!requestUri.startsWith(contextPath)) return null;
+            int boundary = contextPath.length();
+            if (requestUri.length() > boundary && requestUri.charAt(boundary) != '/') return null;
+        }
+
+        String path = requestUri.substring(contextPath.length());
+        return path.startsWith("/") ? path : null;
     }
 }
