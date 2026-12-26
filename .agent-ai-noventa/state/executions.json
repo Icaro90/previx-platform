@@ -348,5 +348,20 @@
     ],
     "createdAt": "2026-12-26T21:11:43.758Z",
     "updatedAt": "2026-12-26T21:15:34.623Z"
+  },
+  {
+    "id": "TASK-22638400",
+    "request": "Isolamento de dados por empresa",
+    "featureName": "Isolamento de dados por empresa",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "createdAt": "2026-12-26T21:24:28.932Z",
+    "updatedAt": "2026-12-26T21:32:27.669Z"
   }
 ]

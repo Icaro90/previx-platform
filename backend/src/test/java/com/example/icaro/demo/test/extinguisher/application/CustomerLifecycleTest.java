@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import com.example.icaro.demo.test.extinguisher.application.port.out.CustomerStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ExtinguisherStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.SaleStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
@@ -29,7 +30,8 @@ class CustomerLifecycleTest {
         extinguishers = mock(ExtinguisherStore.class);
         serviceOrders = mock(ServiceOrderStore.class);
         sales = mock(SaleStore.class);
-        service = new MvpApplicationService(customers, extinguishers, serviceOrders, sales);
+        service = new MvpApplicationService(customers, extinguishers, serviceOrders, sales,
+                null, null, List.of(), () -> TenantScopePort.TenantScope.admin("admin"));
         when(customers.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(extinguishers.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(serviceOrders.save(any())).thenAnswer(invocation -> invocation.getArgument(0));

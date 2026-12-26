@@ -8,4 +8,5 @@ public interface ExtinguisherJpaRepository extends JpaRepository<ExtinguisherJpa
     List<ExtinguisherJpaEntity> findByCustomer_IdOrderBySerialNumberAsc(Long customerId);
     List<ExtinguisherJpaEntity> findAllByOrderBySerialNumberAsc();
     boolean existsByCustomer_Id(Long customerId);
+    long countByCustomer_Id(Long customerId);
 }

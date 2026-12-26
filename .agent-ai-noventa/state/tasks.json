@@ -2438,5 +2438,84 @@
     "claimedBy": "SESSION-T4-2805340E",
     "result": "APROVADO: npm test --prefix .agent-ai-noventa/cli compilou e passou 16/16. Upgrade repetido sem instalações ou mudanças, preservou protocolo, Planner, config, contexto e AGENTS. Claim T4 com T3 em review passou após correção. Sem arquivos ou processos descartáveis da validação.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-22638400",
+    "featureName": "Isolamento de dados por empresa",
+    "kind": "planning",
+    "title": "Planejar: Isolamento de dados por empresa",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T21:24:28.932Z",
+    "updatedAt": "2026-12-26T21:24:46.953Z",
+    "claimedBy": "SESSION-T1-30BD5227",
+    "result": "Integrar isolamento do rascunho tenant-data-isolation com vínculo USER por Customer, ADMIN global, sem vínculo sem dados. Impedir acessos cruzados e vazamento em troca de sessão."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-22638400",
+    "featureName": "Isolamento de dados por empresa",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Isolamento de dados por empresa",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T21:24:28.932Z",
+    "updatedAt": "2026-12-26T21:25:19.719Z",
+    "claimedBy": "SESSION-T2-5822CA39",
+    "result": "Aprovado. Escopo autenticado por porta, ADMIN global, USER restrito ao vínculo confirmado, sem vínculo negar por padrão. Filtrar consultas, históricos e painel, validar todos os IDs e vínculos em mutações. Invalidar respostas, erros e 401 antigos por sessão, limpar UI ao trocar. Validar dois clientes e ADMIN."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-22638400",
+    "title": "Isolamento de dados por empresa — Implementar TASK-22638400",
+    "description": "Integrar isolamento do rascunho tenant-data-isolation com vínculo USER por Customer, ADMIN global, sem vínculo sem dados. Impedir acessos cruzados e vazamento em troca de sessão.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Isolamento de dados por empresa",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend",
+      "frontend/src/app"
+    ],
+    "createdAt": "2026-12-26T21:24:45.534Z",
+    "updatedAt": "2026-12-26T21:32:27.647Z",
+    "claimedBy": "SESSION-T3-9AD3820C",
+    "result": "Rascunho integrado, escopo explícito, respostas 404 equivalentes, vínculos e históricos revalidados em transferências, UI desmontada e resposta antiga descartada por versão. Aguardando validação independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-22638400",
+    "title": "Validar implementação: Isolamento de dados por empresa — Implementar TASK-22638400",
+    "description": "Testar e validar independentemente a tarefa T3 (Isolamento de dados por empresa — Implementar TASK-22638400) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-22638400 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Isolamento de dados por empresa",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend",
+      "frontend/src/app"
+    ],
+    "createdAt": "2026-12-26T21:24:45.554Z",
+    "updatedAt": "2026-12-26T21:32:27.647Z",
+    "claimedBy": "SESSION-T4-1E318922",
+    "result": "APROVADO: XML Gradle da execução Planner conferido: 26 suítes, 86 testes, 0 falhas, erros ou ignorados. npm test frontend 13/13. Simulação de troca de sessão com respostas antigas 200 e 401 descartadas. Revistos acessos por vínculo, rotas 404, grupos, painel, histórico e ADMIN. git diff --check limpo. Sem resíduos de validação.",
+    "reviewVerdict": "pass"
   }
 ]
