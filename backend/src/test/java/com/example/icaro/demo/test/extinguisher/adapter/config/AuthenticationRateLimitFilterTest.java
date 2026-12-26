@@ -41,6 +41,19 @@ class AuthenticationRateLimitFilterTest {
         assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(request));
     }
 
+    @Test
+    void matchesExactPublicCredentialCompletionPosts() {
+        MockHttpServletRequest firstAccess = request("POST", "/api/auth/first-access/complete", "");
+        MockHttpServletRequest passwordReset = request("POST", "/api/auth/password-reset/complete", "");
+        MockHttpServletRequest firstAccessNearPrefix = request("POST", "/api/auth/first-access/complete-extra", "");
+        MockHttpServletRequest passwordResetGet = request("GET", "/api/auth/password-reset/complete", "");
+
+        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(firstAccess));
+        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(passwordReset));
+        assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(firstAccessNearPrefix));
+        assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(passwordResetGet));
+    }
+
     private MockHttpServletRequest request(String method, String requestUri, String contextPath) {
         MockHttpServletRequest request = new MockHttpServletRequest(method, requestUri);
         request.setContextPath(contextPath);
