@@ -1973,7 +1973,7 @@
     "assignedTo": "builder",
     "kind": "implementation",
     "featureName": "Segurança da aplicação",
-    "status": "running",
+    "status": "review",
     "dependsOn": [
       "T2"
     ],
@@ -1987,8 +1987,9 @@
       "backend/src/main/resources/application.properties"
     ],
     "createdAt": "2026-12-26T16:20:13.317Z",
-    "updatedAt": "2026-12-26T16:21:50.452Z",
-    "claimedBy": "SESSION-T3-0BB1D731"
+    "updatedAt": "2026-12-26T16:29:22.475Z",
+    "claimedBy": "SESSION-T3-0BB1D731",
+    "result": "T3 implemented local bounded fixed-window limiter for login/reset, settings, 429/Retry-After, integration test and unit tests. Java/compileTestJava/Vite passed; isolated unit XML 6/6 passed. Full target including MockMvc integration emitted Windows attach-pipe error, no XML; process interrupted. Report records exact commands; Fixer T4 must independently review/retry HTTP integration; no full pass claim."
   },
   {
     "id": "T4",
@@ -2000,7 +2001,7 @@
     "featureName": "Segurança da aplicação",
     "reviewOfTaskId": "T3",
     "correctionCycle": 0,
-    "status": "pending",
+    "status": "running",
     "dependsOn": [
       "T3"
     ],
@@ -2014,7 +2015,8 @@
       "backend/src/main/resources/application.properties"
     ],
     "createdAt": "2026-12-26T16:20:13.328Z",
-    "updatedAt": "2026-12-26T16:20:13.328Z"
+    "updatedAt": "2026-12-26T16:33:20.301Z",
+    "result": "Fixer independently reviewed T3; 6 unit tests passed. Isolated MockMvc run still emits Windows attach-pipe error and no XML after bounded wait; HTTP acceptance remains evidence-blocked, so no pass/fail verdict."
   },
   {
     "id": "T5",
@@ -2067,5 +2069,297 @@
     ],
     "createdAt": "2026-12-26T16:21:44.121Z",
     "updatedAt": "2026-12-26T16:21:44.121Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-3174F06E",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "ready",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T16:34:18.943Z",
+    "updatedAt": "2026-12-26T16:34:18.943Z"
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-3174F06E",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:34:18.943Z",
+    "updatedAt": "2026-12-26T16:34:18.943Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-CF2ABB17",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T16:34:50.028Z",
+    "updatedAt": "2026-12-26T16:36:34.138Z",
+    "claimedBy": "SESSION-T1-1DA77196",
+    "result": "Confirmed likely Bean Validation cascade gap in ServiceOrderRequest.items and unbounded collection/map cardinality by inspection; handler has expected error mappings but unknown failure response not proven. SDD separates facts/hypotheses, tests first, keeps Builder files disjoint. Designer asked to review proposed bounds and unexpected-error behavior; no Builder released."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-CF2ABB17",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:34:50.028Z",
+    "updatedAt": "2026-12-26T16:38:43.607Z",
+    "claimedBy": "SESSION-T2-A60072DE",
+    "result": "Designer review approved with adjustments: nested @Valid cascade; bounds 500 OS items, 500 group IDs, 32 details keys; DECIMAL(19,2); no general body cap without measurement; test unexpected error response and only add generic handler if leak proven. No product decision required. See designer-review.md."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-CF2ABB17",
+    "title": "Segurança da aplicação: validar DTOs e respostas de erro",
+    "description": "Confirmar/corrigir validação de ServiceOrderRequest.items com cascade @Valid e @NotNull/size; limites aprovados: 500 OS items, 500 equipmentGroup IDs, 32 equipment details keys. Alinhar BigDecimal a DECIMAL(19,2). Testar limite/excesso, nested invalid item rejeitado antes do use case, valid payloads, mass assignment, errors for unknown exceptions; preserve current expected errors. Só adicionar generic 500 handler se MockMvc provar leak de stack/SQL/secret/class/PII; não registrar payload/token. Sem general body cap e sem mexer em security/JWT/rate limit/domain/frontend. Dedicated tests and report; Fixer independente.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtos.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiExceptionHandler.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtosValidationTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiInputValidationSecurityTests.java"
+    ],
+    "createdAt": "2026-12-26T16:39:14.102Z",
+    "updatedAt": "2026-12-26T16:45:52.385Z",
+    "claimedBy": "SESSION-T3-10EC1330",
+    "result": "DTO bounds and nested validation implemented; ApiDtosValidationTest BUILD SUCCESSFUL (4 test methods); compile and Vite pass; MockMvc execution blocked by Windows Java attach pipe without XML; no 500 leak reproduced, handler unchanged."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-CF2ABB17",
+    "title": "Validar implementação: Segurança da aplicação: validar DTOs e respostas de erro",
+    "description": "Testar e validar independentemente a tarefa T3 (Segurança da aplicação: validar DTOs e respostas de erro) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-CF2ABB17 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "running",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtos.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiExceptionHandler.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtosValidationTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiInputValidationSecurityTests.java"
+    ],
+    "createdAt": "2026-12-26T16:39:14.110Z",
+    "updatedAt": "2026-12-26T16:50:01.063Z",
+    "result": "Fixer reexecutou DTO: 4/4 XML pass; MockMvc compilou mas :test bloqueou no pipe javatool do worker Windows sem XML. Parecer parcial/evidence-blocked, sem veredito pass/fail."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-AA1FDA84",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T16:51:32.365Z",
+    "updatedAt": "2026-12-26T16:53:47.808Z",
+    "result": "Findings P2 confirmados em código e spec/plan/tasks documentados; designers gate antes de Builder."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-AA1FDA84",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:51:32.365Z",
+    "updatedAt": "2026-12-26T16:53:48.021Z",
+    "result": "Checkpoint global TASK-F3AA7F14/designer-review.md aprovado; esta execução reabre gate estreito T3 para H2/SBOM/logs conforme protocolo."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-AA1FDA84",
+    "title": "Segurança da aplicação: revisar P2 H2/SBOM/logs",
+    "description": "Cross-reference TASK-F3AA7F14 designer review. Confirm narrow P2 scope and whether H2 console should be disabled by default with explicit dev profile, preserving current app startup; confirm reproducible Gradle CycloneDX and npm sbom package-lock-only commands/versions, and log/PII criteria. Reply approved/no adjustment or minimum adjustment in designer-review.md. No Builder until completed.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:53:28.229Z",
+    "updatedAt": "2026-12-26T16:56:29.549Z",
+    "result": "Designer review registered. Scope approved after Planner makes minimal SDD adjustments: disable H2 console by default; bind local backend scripts and Vite proxy to 127.0.0.1; keep admin/123 only in local scripts; add CycloneDX Gradle/npm SBOM commands and no logging expansion. No Builder until SDD/task ownership is amended."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-AA1FDA84",
+    "title": "Segurança da aplicação: reduzir exposição local e gerar SBOMs",
+    "description": "Após Designer T3 aprovado, implementar apenas configuração H2 autorizada e comandos reprodutíveis de SBOM CycloneDX para Gradle + npm lockfile; preservar JWT e dados. Conferir application.properties/AuthSettings, não adicionar credential logging, manter outputs em build ignorado. Citar exact commands and outputs in builder report. Não tocar SecurityConfiguration salvo se Designer ajustar escopo.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/resources/application.properties",
+      "backend/build.gradle",
+      "frontend/package.json"
+    ],
+    "createdAt": "2026-12-26T16:54:29.751Z",
+    "updatedAt": "2026-12-26T17:12:06.696Z",
+    "result": "Fixer T5 passed scoped H2/SBOM criteria. Independent Gradle/npm SBOM, compileJava/compileTestJava and RateLimitSettingsTest passed; DemoTestApplicationTests.contextLoads failed with XML due test-only rate-limit config missing outside T4. No full-suite pass claimed."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-AA1FDA84",
+    "title": "Validar implementação: Segurança da aplicação: reduzir exposição local e gerar SBOMs",
+    "description": "Testar e validar independentemente a tarefa T4 (Segurança da aplicação: reduzir exposição local e gerar SBOMs) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-AA1FDA84 T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "backend/src/main/resources/application.properties",
+      "backend/build.gradle",
+      "frontend/package.json"
+    ],
+    "createdAt": "2026-12-26T16:54:29.765Z",
+    "updatedAt": "2026-12-26T17:11:26.430Z",
+    "result": "APROVADO: T4 scoped PASS: H2 disabled; Gradle CycloneDX 3.6.1 task passed and existing output validated (CycloneDX 1.6, 133 components, 339479 bytes, SHA matches Builder); npm SBOM rerun passed (CycloneDX 1.5, 116 components, 118101 bytes), output from lockfile though timestamp/UUID make hashes vary; compileJava/compileTestJava and RateLimitSettingsTest passed. DemoTestApplicationTests.contextLoads failed with XML due missing rate-limit properties in test resources, outside T4 ownership; no full suite pass claimed. Details t5-fixer-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-AA1FDA84",
+    "title": "Segurança da aplicação: loopback no startup local",
+    "description": "Após Designer T3 aprovado, alterar apenas run.ps1, run.sh, frontend/vite.config.js e README.md: backend startup server.address=127.0.0.1, Vite proxy target 127.0.0.1:8080; preservar admin/123 apenas para scripts locais e documentar que não serve para implantação. Verificar UI->API e sem outros changes. Não tocar application.properties, Gradle, package.json ou auth.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "run.ps1",
+      "run.sh",
+      "frontend/vite.config.js",
+      "README.md"
+    ],
+    "createdAt": "2026-12-26T16:58:06.118Z",
+    "updatedAt": "2026-12-26T17:03:45.796Z",
+    "result": "T7 passed; loopback configuration, Vite proxy and local-only credential notice verified. Bash syntax and live E2E unverified as recorded."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-AA1FDA84",
+    "title": "Validar implementação: Segurança da aplicação: loopback no startup local",
+    "description": "Testar e validar independentemente a tarefa T6 (Segurança da aplicação: loopback no startup local) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-AA1FDA84 T6 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "run.ps1",
+      "run.sh",
+      "frontend/vite.config.js",
+      "README.md"
+    ],
+    "createdAt": "2026-12-26T16:58:06.131Z",
+    "updatedAt": "2026-12-26T17:03:39.632Z",
+    "result": "APROVADO: run.ps1 PowerShell parser zero errors; official Spring Boot binding maps SERVER_ADDRESS to server.address; Vite proxy target and relative /api client match; README local-only credential notice; independent npm run build passed (Vite 7.3.8, 1612 modules). Bash syntax and live E2E unverified and explicitly documented as limitations.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-1EEA81E9",
+    "title": "Segurança da aplicação: completar configuração de rate limit nos testes",
+    "description": "Corrigir somente o fixture \backend/src/test/resources/application.properties para definir valores válidos/aprovados de app.security.rate-limit.* (maximum-entries=10000, login-requests=10, login-window=60s, password-reset-requests=5, password-reset-window=600s), pois DemoTestApplicationTests.contextLoads falha com maximum-entries binding igual a zero. Não alterar produção, limiter, endpoints nem critérios; preservar a trilha T3/T4. Depois de escrita, executar testes de contexto quando o cache Gradle estiver livre e registrar evidencia. Fixer T8 independente.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/test/resources/application.properties"
+    ],
+    "createdAt": "2026-12-26T17:12:24.152Z",
+    "updatedAt": "2026-12-26T17:16:45.360Z",
+    "result": "Added only the test rate-limit properties approved in T2. compileTestJava, Vite build and focused RateLimitSettingsTest passed; DemoTestApplicationTests hit the Windows worker attach-pipe error and produced no new XML. Independent T8 Fixer required; no test/full-suite pass claimed."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-1EEA81E9",
+    "title": "Validar implementação: Segurança da aplicação: completar configuração de rate limit nos testes",
+    "description": "Testar e validar independentemente a tarefa T7 (Segurança da aplicação: completar configuração de rate limit nos testes) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1EEA81E9 T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T7",
+    "correctionCycle": 0,
+    "status": "running",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "backend/src/test/resources/application.properties"
+    ],
+    "createdAt": "2026-12-26T17:12:24.162Z",
+    "updatedAt": "2026-12-26T17:21:27.145Z",
+    "result": "Fixer T8 closed its session with evidence-blocked/no verdict: contextLoads rerun with --rerun-tasks and max-workers=1 hit Windows attach-pipe with no XML; RateLimitSettingsTest passed. T7 remains review."
   }
 ]

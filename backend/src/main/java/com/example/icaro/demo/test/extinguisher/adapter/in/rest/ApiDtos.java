@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Digits;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -39,7 +41,7 @@ public final class ApiDtos {
     public record ExtinguisherRequest(
             @NotBlank @Size(max = 100) String serialNumber,
             @NotBlank @Size(max = 100) String equipmentType,
-            @NotNull @Positive BigDecimal capacityKg,
+            @NotNull @Positive @Digits(integer = 17, fraction = 2) BigDecimal capacityKg,
             @Size(max = 120) String manufacturer,
             @NotNull Long customerId,
             @Size(max = 180) String location,
@@ -50,7 +52,7 @@ public final class ApiDtos {
             @NotNull Long customerId,
             Long extinguisherId,
             @Pattern(regexp = "INSPECTION|MAINTENANCE|RECHARGE") String type,
-            List<ServiceOrderItemRequest> items,
+            @Size(max = 500) List<@Valid ServiceOrderItemRequest> items,
             LocalDate scheduledDate,
             @Size(max = 120) String technician,
             @Size(max = 2000) String notes) {
@@ -78,22 +80,22 @@ public final class ApiDtos {
             @NotNull Long customerId,
             @NotBlank @Size(max = 120) String name,
             @NotBlank @Pattern(regexp = "[A-Za-z0-9_-]{2,40}") String kind,
-            List<@NotNull @Positive Long> equipmentIds) {}
+            @Size(max = 500) List<@NotNull @Positive Long> equipmentIds) {}
 
-    public record EquipmentGroupMembersRequest(List<@NotNull @Positive Long> equipmentIds) {}
+    public record EquipmentGroupMembersRequest(@Size(max = 500) List<@NotNull @Positive Long> equipmentIds) {}
 
     public record EquipmentRequest(
             @NotNull Long customerId,
             @NotNull com.example.icaro.demo.test.extinguisher.domain.EquipmentFamily family,
             @NotBlank @Size(max = 180) String displayLabel,
             @Size(max = 180) String locationDescription,
-            @NotNull Map<String, Object> details) {}
+            @NotNull @Size(max = 32) Map<String, Object> details) {}
 
     public record SaleRequest(
             @NotNull Long customerId,
             @NotBlank @Size(max = 100) String equipmentType,
             @NotNull @Min(1) Integer quantity,
-            @NotNull @DecimalMin("0.00") BigDecimal unitPrice,
+            @NotNull @DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal unitPrice,
             @NotNull LocalDate saleDate,
             @Size(max = 1000) String notes) {}
 }

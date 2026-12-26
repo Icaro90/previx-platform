@@ -28,9 +28,10 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
-@EnableConfigurationProperties(AuthSettings.class)
+@EnableConfigurationProperties({AuthSettings.class, RateLimitSettings.class})
 public class SecurityConfiguration {
     @Bean
     PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
@@ -52,7 +53,8 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, LocalRequestRateLimiter rateLimiter,
+                                            RateLimitSettings rateLimitSettings) throws Exception {
         JwtGrantedAuthoritiesConverter authorities = new JwtGrantedAuthoritiesConverter();
         authorities.setAuthoritiesClaimName("role");
         authorities.setAuthorityPrefix("ROLE_");
@@ -61,6 +63,8 @@ public class SecurityConfiguration {
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(new AuthenticationRateLimitFilter(rateLimiter, rateLimitSettings),
+                        UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete",
                                 "/api/auth/password-reset/complete", "/api/auth/password-reset-requests").permitAll()
@@ -80,6 +84,11 @@ public class SecurityConfiguration {
 
     @Bean
     Clock systemClock() { return Clock.systemUTC(); }
+
+    @Bean
+    LocalRequestRateLimiter localRequestRateLimiter(RateLimitSettings settings, Clock clock) {
+        return new LocalRequestRateLimiter(settings, clock);
+    }
 
     @Bean
     AccountAccessUseCases accountAccessUseCases(AccountAccessStore store, OneTimeTokenPort tokens,

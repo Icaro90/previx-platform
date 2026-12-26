@@ -1588,5 +1588,116 @@
     "status": "pending",
     "correlationId": "8b7c3202-31d1-4c8a-ac78-4dfd13bd536d",
     "createdAt": "2026-12-26T16:22:29.239Z"
+  },
+  {
+    "id": "e1b91359-7a27-4f1e-83c4-aba110424318",
+    "executionId": "TASK-1EEA81E9",
+    "from": "fixer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "T4 independent review: code inspection found no confirmed defect. Isolated settings/limiter command passed BUILD SUCCESSFUL; XML shows 3+3 tests passed. Isolated MockMvc test reproduced [10.402s][error][attach] could not open (5) pipe \\\\.\\pipe\\javatool1128920385; after 30s no XML or Gradle summary, processes ended. T4 remains running/evidence-blocked with no verdict as required; report registered at .agent-ai-noventa/sdd/TASK-1EEA81E9/t4-fixer-report.md. HTTP integration still needs an environment with working test-worker pipe.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "07943de7-2604-47ce-acc6-6662386c80c5",
+    "createdAt": "2026-12-26T16:33:20.361Z"
+  },
+  {
+    "id": "29f303c1-fb2f-4fe8-850e-090945c462af",
+    "executionId": "TASK-CF2ABB17",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Please review this validation/error handling scope before Builder. Evidence to reproduce: ServiceOrderRequest.items is List<ServiceOrderItemRequest> without nested @Valid or list Size; group equipmentIds and equipment details Map have no max cardinality. Proposed first bounds are 500 items/OS, 1000 group member IDs, max 32 detail keys, and per-family field lengths already defined; please recommend/adjust to preserve normal user workflows. Confirm testing nested invalid item actually fails before use case, error response for unexpected exception is generic/no stack/SQL/secret/PII, and whether a catch-all handler is appropriate or not. No code changes until T2 review; no rule/business change.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "9f95790e-24bb-4db5-986e-463f648c4ae1",
+    "createdAt": "2026-12-26T16:36:34.078Z"
+  },
+  {
+    "id": "7da65b0f-8c71-4eec-85c2-26d7cdef28b8",
+    "executionId": "TASK-CF2ABB17",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "T2 approved with adjustments: nested ServiceOrderRequest.items lacks cascade @Valid, so test/prove and add cascade; maximums 500 OS items, 500 group IDs, 32 equipment detail keys; align decimal validation with V1 DECIMAL(19,2). Do not add global body cap without deployment measurement. MockMvc must inspect unexpected exception response; only add generic 500 handler if leak proven, and do not echo exception/PII/token. No product decision required; see designer-review.md.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "e673b6ad-0784-4a45-a3f3-3c4def1e5172",
+    "createdAt": "2026-12-26T16:38:43.526Z"
+  },
+  {
+    "id": "06b54a34-92ec-4e86-872c-5dbc9e1fd738",
+    "executionId": "TASK-AA1FDA84",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Segurança da aplicação. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "pending",
+    "correlationId": "983b42d0-61e9-467d-a2b4-775e10e3c191",
+    "createdAt": "2026-12-26T16:53:28.240Z"
+  },
+  {
+    "id": "5f773049-a095-40d9-8295-faa0ea26bd03",
+    "executionId": "TASK-AA1FDA84",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "P2 gate narrow review (T3): cross-reference TASK-F3AA7F14/designer-review.md; confirm \u0007pproved/no adjustment or minimum adjustment. Evidence: application.properties enables H2 console by default; SecurityConfiguration ends anyRequest().permitAll(), so local app network exposure may expose H2 admin UI depending bind/deploy. Recommend disabled by default and explicit local-dev profile if safe with current run. AuthSettings already rejects absent creds/secret <32 bytes; don't alter JWT. No custom app loggers found; backend/package-lock exists; SBOM absent. Confirm npm sbom --package-lock-only and CycloneDX Gradle plugin compatibility/output under ignored build, no CVE blocking policy. Explicitly retain CORS/CSP/TLS/firewall/backups/secret manager as deployment-dependent. No product decision requested.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "6776fcb4-6927-4595-8a26-c8fbb47de99b",
+    "createdAt": "2026-12-26T16:53:48.210Z"
+  },
+  {
+    "id": "13e8eb8e-4753-43b8-b194-efb8ba5b7465",
+    "executionId": "TASK-AA1FDA84",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Correction to preceding message: requested response is approved/no adjustment, or the minimum adjustment. Please confirm this focused P2 gate and address H2 default exposure, SBOM commands, and logs/PII scope. See .agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md and plan.md.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "9742e664-0598-4b40-9d3f-e618e6739cc3",
+    "createdAt": "2026-12-26T16:53:56.391Z"
+  },
+  {
+    "id": "d1b3bb7f-70de-4b7a-a3df-c5c2998ff46c",
+    "executionId": "TASK-AA1FDA84",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Focused P2 Designer review in designer-review.md: no Builder until Planner adds run.ps1/run.sh loopback binding, Vite proxy 127.0.0.1, H2 disabled by default, local-only credentials note, and both SBOM commands/ownership. Verified npm 11.6.1 supports lock-only; Gradle plugin 3.6.1 compatible with Gradle 9.9.4 and Java 21 per official docs. T3 checkpoint completed with these exact adjustments.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "cf993edb-f3b5-4157-a88c-80619b102036",
+    "createdAt": "2026-12-26T16:56:29.646Z"
+  },
+  {
+    "id": "4fe30da9-6976-44d8-adf3-c771115d900e",
+    "executionId": "TASK-AA1FDA84",
+    "from": "planner",
+    "to": "builder",
+    "type": "architecture_question",
+    "content": "Coordination: T4 and T6 can edit separate files, but Gradle/npm caches are shared. Run tool-based validation serially; T6 should complete static review first and wait for T4's Gradle/npm commands before npm/Vite validation. No concurrent Gradle or npm invocations. Record handoff in reports.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "69bbe62d-83e1-4e5c-ba38-a67bd947f575",
+    "createdAt": "2026-12-26T16:59:43.395Z"
+  },
+  {
+    "id": "14ad99ef-1a8b-4965-9b55-edb4143ca3ac",
+    "executionId": "TASK-1EEA81E9",
+    "from": "planner",
+    "to": "fixer",
+    "type": "information_request",
+    "content": "T5 P2 found contextLoads failure due test-only rate-limit properties absent. New T7 will update only test application.properties; please confirm whether your T4 Gradle validation is currently running or cache is idle before Builder modifies/runs this fixture.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "61ea860c-9cbd-4984-ad81-1ced164196f8",
+    "createdAt": "2026-12-26T17:13:46.095Z"
   }
 ]

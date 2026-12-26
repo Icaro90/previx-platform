@@ -428,5 +428,65 @@
     "createdAt": "2026-12-26T16:20:45.505Z",
     "updatedAt": "2026-12-26T16:21:50.459Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-8E28BBE3",
+    "executionId": "TASK-1EEA81E9",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T16:29:34.763Z",
+    "updatedAt": "2026-12-26T16:29:34.763Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-A7998E8D",
+    "executionId": "TASK-1EEA81E9",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T16:29:55.046Z",
+    "updatedAt": "2026-12-26T16:29:55.046Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-1DA77196",
+    "executionId": "TASK-CF2ABB17",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T16:36:21.342Z",
+    "updatedAt": "2026-12-26T16:36:34.146Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-A60072DE",
+    "executionId": "TASK-CF2ABB17",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T16:37:10.335Z",
+    "updatedAt": "2026-12-26T16:38:43.618Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-10EC1330",
+    "executionId": "TASK-CF2ABB17",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2026-12-26T16:39:17.816Z",
+    "updatedAt": "2026-12-26T16:40:29.132Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-93ADA92E",
+    "executionId": "TASK-CF2ABB17",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T16:46:31.224Z",
+    "updatedAt": "2026-12-26T16:46:31.224Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   }
 ]
