@@ -29,7 +29,7 @@ class EquipmentSchemaMigrationTest {
 
         migration(source).migrate();
 
-        assertEquals("5", jdbc.queryForObject("SELECT MAX(\"version\") FROM \"flyway_schema_history\" WHERE \"success\" = TRUE", String.class));
+        assertEquals("6", jdbc.queryForObject("SELECT MAX(\"version\") FROM \"flyway_schema_history\" WHERE \"success\" = TRUE", String.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM customers", Integer.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM equipment", Integer.class));
         assertTrue(tableExists(jdbc, "SERVICE_ORDER_ITEMS"));
@@ -49,6 +49,7 @@ class EquipmentSchemaMigrationTest {
         new ResourceDatabasePopulator(new ClassPathResource("db/migration/V1__legacy_schema.sql")).execute(source);
         jdbc.update("INSERT INTO customers(id,company_name,active) VALUES (1,'Cliente legado',TRUE)");
         jdbc.update("INSERT INTO extinguishers(id,serial_number,equipment_type,capacity_kg,customer_id,status) VALUES (9,'EXT-9','ABC',6,1,'ACTIVE')");
+        jdbc.update("INSERT INTO sales(id,customer_id,product_type,quantity,unit_price,sold_at) VALUES (7,1,'ABC',2,12.50,DATE '2024-01-02')");
         jdbc.update("INSERT INTO service_orders(id,customer_id,extinguisher_id,type,status,created_at,result) VALUES (4,1,9,'MAINTENANCE','COMPLETED',CURRENT_TIMESTAMP,'Revisado')");
         SafeFlywayMigrationStrategy strategy = strategy(jdbc, "jdbc:h2:mem:legacy", temporaryDirectory);
         strategy.migrate(migration(source));
@@ -57,7 +58,14 @@ class EquipmentSchemaMigrationTest {
         assertEquals("EXT-9", jdbc.queryForObject("SELECT serial_number FROM extinguishers WHERE id=9", String.class));
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE id=9 AND family='EXTINGUISHER'", Integer.class));
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM service_order_items WHERE service_order_id=4 AND equipment_id=9 AND result='Revisado'", Integer.class));
-        assertEquals("5", jdbc.queryForObject("SELECT \"version\" FROM \"flyway_schema_history\" WHERE \"success\"=TRUE ORDER BY \"installed_rank\" DESC LIMIT 1", String.class));
+        assertEquals("ABC", jdbc.queryForObject("SELECT equipment_type FROM sales WHERE id=7", String.class));
+        assertEquals("2024-01-02", jdbc.queryForObject("SELECT CAST(sale_date AS VARCHAR) FROM sales WHERE id=7", String.class));
+        assertEquals(null, jdbc.queryForObject("SELECT notes FROM sales WHERE id=7", String.class));
+        assertEquals("6", jdbc.queryForObject("SELECT \"version\" FROM \"flyway_schema_history\" WHERE \"success\"=TRUE ORDER BY \"installed_rank\" DESC LIMIT 1", String.class));
+
+        jdbc.update("INSERT INTO sales(customer_id,equipment_type,quantity,unit_price,sale_date,notes) " +
+                "VALUES (1,'Hidrante',3,25.00,DATE '2025-03-04','Venda migrada')");
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM sales WHERE equipment_type='Hidrante' AND sale_date=DATE '2025-03-04' AND notes='Venda migrada'", Integer.class));
 
         jdbc.update("INSERT INTO equipment(customer_id, family, status, display_label) VALUES (1, 'HYDRANT', 'ACTIVE', 'Novo equipamento')");
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE id=9 AND display_label='EXT-9'", Integer.class));

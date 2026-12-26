@@ -108,6 +108,28 @@ class ApiAuthorizationMatrixTests {
     }
 
     @Test
+    void salesRoutesRemainAvailableAndPersistSalesForAuthenticatedUser() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        long customerId = createCustomer(adminToken, "Sales-" + UUID.randomUUID().toString().substring(0, 8));
+        String userToken = createUserToken();
+
+        MvcResult created = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"equipmentType\":\"Hidrante\",\"quantity\":3," +
+                                "\"unitPrice\":25.00,\"saleDate\":\"2025-03-04\",\"notes\":\"Teste\"}"
+                                .formatted(customerId)), userToken))
+                .andReturn();
+        assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
+        assertTrue(created.getResponse().getContentAsString().contains("\"equipmentType\":\"Hidrante\""));
+
+        MvcResult userSales = mockMvc.perform(withToken(get("/api/sales"), userToken)).andReturn();
+        assertEquals(200, userSales.getResponse().getStatus(), userSales.getResponse().getContentAsString());
+        assertTrue(userSales.getResponse().getContentAsString().contains("\"notes\":\"Teste\""));
+        MvcResult adminSales = mockMvc.perform(withToken(get("/api/sales"), adminToken)).andReturn();
+        assertEquals(200, adminSales.getResponse().getStatus(), adminSales.getResponse().getContentAsString());
+        assertTrue(adminSales.getResponse().getContentAsString().contains("\"equipmentType\":\"Hidrante\""));
+    }
+
+    @Test
     void crossCustomerEquipmentAssociationsAreRejectedWithoutCreatingServiceOrder() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
         long customerA = createCustomer(adminToken, "A-" + UUID.randomUUID().toString().substring(0, 8));
