@@ -48,6 +48,7 @@ jobs:
           --tests 'com.example.icaro.demo.test.DemoTestApplicationTests'
           --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiDtosValidationTest'
           --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiInputValidationSecurityTests'
+          --tests 'com.example.icaro.demo.test.extinguisher.adapter.out.persistence.EquipmentSchemaMigrationTest'
 
       - name: Summarize focused test results
         if: always()
