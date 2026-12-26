@@ -72,6 +72,8 @@ For every repository-changing request — including features, fixes, documentati
 
 After implementation and required reviews are complete, commit and push the branch, then open a pull request with `main` as its base. This is the default completion path and does not require another confirmation from the user. The Planner coordinates the lifecycle and includes the branch, commit and PR link in the completion summary. Do not merge unless the user explicitly asks. If the branch cannot be pushed or the PR cannot be opened, keep the execution blocked and report the concrete reason.
 
+Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for every commit, with the format `<type>(<scope>): <description>`; scope is optional. Select a type that describes the change, such as `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `style`. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE: <description>` footer. Keep commits focused and descriptions specific.
+
 ## 10. Evidence and completion
 Distinguish verified facts, assumptions and unknowns. Never claim a test or command succeeded unless it was actually run and its result observed. A task is complete only when acceptance criteria are met, relevant artifacts are current, review feedback is resolved or explicitly accepted, the PR targeting `main` is open, and remaining risks/blockers are reported.
 

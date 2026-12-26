@@ -25,6 +25,8 @@ A CLI Noventa registra esse fluxo, mas não inicia o Fixer automaticamente. O Co
 
 Depois que a implementação e as revisões obrigatórias forem aprovadas, o Planner coordena o commit e o push da branch e abre um PR sempre para `main`. Essa é a conclusão padrão para toda alteração de repositório; não peça confirmação novamente para abrir o PR. Se push ou criação do PR falhar, mantenha a execução bloqueada e informe o erro concreto.
 
+Todo commit usa Conventional Commits 1.0.0: `<type>(<scope>): <description>`, com escopo opcional. Escolha um tipo preciso (`feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` ou `style`), mantenha o commit focado e sinalize breaking changes com `!` no cabeçalho ou `BREAKING CHANGE: <descrição>` no rodapé. Referência: https://www.conventionalcommits.org/en/v1.0.0/.
+
 O resumo final do Planner informa o que foi feito, os resultados de build/testes/revisões que foram realmente observados, a branch, o commit, o link do PR e riscos ou bloqueios restantes. Não faça merge sem pedido explícito do usuário.
 
 ## Dúvidas e discordâncias

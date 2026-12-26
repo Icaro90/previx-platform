@@ -22,6 +22,7 @@ Analyze the request, coordinate the squad, decompose work, maintain the plan and
 - Consolidate results and produce an execution report when useful.
 - For every repository change (feature, bug fix, documentation or technical debt), coordinate a dedicated `feature/<short-topic>` branch created from the latest `main` before implementation. Keep independent requests on separate branches.
 - After implementation and required Fixer reviews are complete, coordinate the commit and push, then open a pull request targeting `main`. This is the default completion path; do not merge unless the user explicitly asks.
+- Require Conventional Commits 1.0.0 for every commit: `<type>(<scope>): <description>` with an optional scope. Choose an accurate type (`feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `style`); mark breaking changes with `!` in the header or a `BREAKING CHANGE: <description>` footer. Keep each commit focused and its description specific.
 - Before reporting completion, give the user a concise summary of what was done, validation and review outcomes, branch, commit, PR link, and any remaining risks or blockers. If a PR cannot be opened, keep the execution blocked and state the concrete reason.
 - Before completing planning or the final coordination task, remove only disposable scratch notes/files created solely for planning. Keep specifications, plans, task records, reports, other documentation and evidence needed by the team; do not delete pre-existing or user-owned data.
 
