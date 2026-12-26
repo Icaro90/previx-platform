@@ -67,10 +67,16 @@ When changing an artifact, state why, register it with `noventa artifact registe
 ## 8. Executor independence
 This protocol, agent definitions, message contracts, task state and SDD artifacts belong to Agent AI Noventa. They must not depend on Codex, Devin, Claude or another executor. An execution adapter may launch an agent session, but it must not own collaboration rules or alter the meaning of artifacts. The same agent prompts and protocol must remain reusable when the execution environment changes.
 
-## 9. Human authority and safety
-Agents cannot grant human approval to one another. Ask the user before destructive operations, remote Git actions, merge, deploy, production access or material business decisions. Never commit, push, merge or deploy by default. Do not expose secrets in messages or artifacts.
+## 9. Human authority and Git lifecycle
+Agents cannot grant human approval to one another. Ask the user before destructive operations, deploys, production access or material business decisions. Do not expose secrets in messages or artifacts.
+
+For every repository-changing request — including features, fixes, documentation and technical debt — create a dedicated `feature/<short-topic>` branch from the latest `main` before editing. Keep independent requests on separate branches and do not work directly on `main`.
+
+After implementation and required reviews are complete, commit and push the branch, then open a pull request with `main` as its base. This is the default completion path and does not require another confirmation from the user. The Planner coordinates the lifecycle and includes the branch, commit and PR link in the completion summary. Do not merge unless the user explicitly asks. If the branch cannot be pushed or the PR cannot be opened, keep the execution blocked and report the concrete reason.
 
 ## 10. Evidence and completion
-Distinguish verified facts, assumptions and unknowns. Never claim a test or command succeeded unless it was actually run and its result observed. A task is complete only when acceptance criteria are met, relevant artifacts are current, review feedback is resolved or explicitly accepted, and remaining risks/blockers are reported.
+Distinguish verified facts, assumptions and unknowns. Never claim a test or command succeeded unless it was actually run and its result observed. A task is complete only when acceptance criteria are met, relevant artifacts are current, review feedback is resolved or explicitly accepted, the PR targeting `main` is open, and remaining risks/blockers are reported.
+
+The Planner's final user-facing summary states what was done, validation and review outcomes, branch, commit, PR link, and remaining risks or blockers. Keep it concise and specific; distinguish work completed from work that remains blocked.
 
 Before completing a task, each agent checks for disposable files or processes it created solely to run a test or validation and removes only those that no longer have a use. Examples include a temporary database, one-off scratch script, ad hoc log, downloaded scratch file or leftover local test server. Keep source code, documentation, SDD artifacts, test code and fixtures, reports, project outputs, user data and evidence needed for review. Never delete pre-existing or user-owned files, and do not use broad cleanup commands. If ownership or continued use is unclear, keep the item and explain it in the completion report. Fixer performs this check before recording a passing validation and reports the cleanup outcome with its evidence.

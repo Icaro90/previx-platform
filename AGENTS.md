@@ -18,3 +18,6 @@ O projeto mantém backend em `backend/` (Java 21, Spring Boot 4.2.1, Gradle e ar
 - No backend, mantenha domínio independente de Spring/JPA, casos de uso e portas na aplicação, REST em adaptadores de entrada e JPA em adaptadores de saída.
 - No frontend, organize módulos React por tema de negócio (dashboard, customers, extinguishers, service-orders e sales); mantenha API e componentes compartilhados em módulos comuns.
 - O Noventa CLI mantém estado e gera prompts, mas não inicia sessões Codex. O Codex é o executor nesta configuração e inicia os subagents pela sessão atual, sem token/API key do Codex.
+- Para toda alteração no repositório — feature, correção, documentação ou débito técnico — crie uma branch exclusiva `feature/<assunto-curto>` a partir de `main` antes de editar. Não misture pedidos independentes na mesma branch.
+- Depois da implementação e das revisões necessárias, faça commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; não faça merge sem pedido explícito do usuário.
+- Ao concluir, o Planner entrega ao usuário um resumo do que foi feito, validações e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se não for possível abrir o PR, mantenha a execução bloqueada e informe o motivo concreto.

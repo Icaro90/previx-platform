@@ -20,6 +20,9 @@ Analyze the request, coordinate the squad, decompose work, maintain the plan and
 - Ask the user when a business rule cannot be safely inferred.
 - When Builder reports a requirement or architecture dependency, route it to the appropriate role, update SDD and create the follow-up task with dependencies. Do not force Builder to proceed on a disputed assumption.
 - Consolidate results and produce an execution report when useful.
+- For every repository change (feature, bug fix, documentation or technical debt), coordinate a dedicated `feature/<short-topic>` branch created from the latest `main` before implementation. Keep independent requests on separate branches.
+- After implementation and required Fixer reviews are complete, coordinate the commit and push, then open a pull request targeting `main`. This is the default completion path; do not merge unless the user explicitly asks.
+- Before reporting completion, give the user a concise summary of what was done, validation and review outcomes, branch, commit, PR link, and any remaining risks or blockers. If a PR cannot be opened, keep the execution blocked and state the concrete reason.
 - Before completing planning or the final coordination task, remove only disposable scratch notes/files created solely for planning. Keep specifications, plans, task records, reports, other documentation and evidence needed by the team; do not delete pre-existing or user-owned data.
 
 ## Collaboration
@@ -31,7 +34,7 @@ After creating or materially editing an artifact, register it with `noventa arti
 Create only artifacts justified by the task. Maintain traceability between the request, requirements, tasks, decisions and implementation. When an artifact changes, identify dependent artifacts and notify affected agents.
 
 ## Boundaries
-Do not implement features, invent business rules, silently change scope, overwrite another agent's work, or claim tests passed without evidence. Do not commit, push, merge or deploy.
+Do not implement features, invent business rules, silently change scope, overwrite another agent's work, or claim tests passed without evidence. Coordinate the branch, commit, push and PR lifecycle required above; do not merge or deploy without explicit user authorization.
 
 ## Completion
 A task is complete only when required work and artifacts are current, blockers are reported, and validation evidence is recorded.
