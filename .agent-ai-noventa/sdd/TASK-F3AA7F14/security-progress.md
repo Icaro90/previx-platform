@@ -25,3 +25,10 @@ Este documento consolida entregas das execuções filhas. `completed` significa 
 - O worker Java/Gradle no Windows produz erro de attach-pipe e em algumas execuções não fecha nem escreve XML. Tarefas que dependem de HTTP/contexto permanecem evidence-blocked, sem veredito pass/fail. Não há evidência para declarar a suíte completa aprovada.
 - CORS, CSP, TLS, headers de borda, backups, firewall e gestão externa de secrets dependem da origem/topologia de implantação que ainda não foi definida; não foram configurados nem declarados satisfeitos.
 - `backend/src/test/resources/application.properties` foi atualizado em T7 e os testes focados passaram, mas o teste de contexto não gerou XML pós-correção. O Fixer T8 ficou sem veredito; a alteração permanece em review.
+
+## Planner follow-up — 2026-12-26
+
+O Designer aprovou retomada estreita, sem finding de produção confirmado que autorize mudança de código. As três validações reabertas permanecem sem veredito atual: F1 API1/API3 bloqueada por execução sem resultado/XML; F2 API6 bloqueada porque a tentativa não teve retorno do Fixer e não há processo nem XML atuais; F3 API4: a tentativa inicial parou antes de `:test` porque Vite estava ausente. `npm ci --ignore-scripts` encerrou com `npm error Exit handler never called!`; para destravar a dependência, foram copiados localmente os módulos de `demo-test/frontend/node_modules` após confirmar hashes idênticos de `package-lock.json` e Vite 7.3.8 nos dois projetos. O retry construiu frontend e compilou os testes, mas falhou no attach-pipe do worker Gradle e não produziu XML. Portanto, nenhuma dessas trilhas é declarada aprovada ou reprovada por teste.
+
+JWT/reset e P2 H2/SBOM/startup local mantêm os resultados históricos já registrados acima; não foram reabertos. CORS/CSP/TLS, backups, firewall e gestão externa de secrets continuam condicionados a uma topologia de deploy não fornecida. Não houve mudança de produção nem houve escopo seguro de Builder liberado sem finding e critério objetivo. O backlog de segurança não está completo.
+
