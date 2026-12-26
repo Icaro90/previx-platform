@@ -30,3 +30,22 @@ test("human decisions keep a user identity and cannot be replied to as an agent"
     await assert.rejects(() => hub.reply(decision.id, "Entendido."), /não respondidas como mensagem de agente/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test("a pending human question is answered by the user and remains correlated with its source", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-human-question-"));
+  try {
+    const hub = new CommunicationHub(new JsonStore<AgentMessage[]>(join(dir, "messages.json"), []));
+    const question = await hub.send({ executionId: "TASK-3", taskId: "T2", from: "designer", to: "user", type: "human_question", content: "Deve ser síncrono ou assíncrono?" });
+    await assert.rejects(() => hub.reply(question.id, "Síncrono."), /task decision/);
+    const answer = await hub.answerHumanQuestion(question.id, "Síncrono.");
+    const items = await hub.list("TASK-3");
+    assert.equal(items[0]?.status, "answered");
+    assert.equal(items[0]?.response, "Síncrono.");
+    assert.equal(answer.from, "user");
+    assert.equal(answer.to, "designer");
+    assert.equal(answer.type, "human_decision");
+    assert.equal(answer.responseTo, question.id);
+    assert.equal(answer.correlationId, question.correlationId);
+    await assert.rejects(() => hub.answerHumanQuestion(question.id, "Síncrono."), /não é uma pergunta humana pendente/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

@@ -2361,5 +2361,82 @@
     "createdAt": "2026-12-26T17:12:24.162Z",
     "updatedAt": "2026-12-26T17:21:27.145Z",
     "result": "Fixer T8 closed its session with evidence-blocked/no verdict: contextLoads rerun with --rerun-tasks and max-workers=1 hit Windows attach-pipe with no XML; RateLimitSettingsTest passed. T7 remains review."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-07ED49F8",
+    "featureName": "Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "kind": "planning",
+    "title": "Planejar: Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T21:11:43.758Z",
+    "updatedAt": "2026-12-26T21:11:53.792Z",
+    "result": "Pacote oficial e upgrade preservando histórico. Validar build e testes."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-07ED49F8",
+    "featureName": "Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T21:11:43.758Z",
+    "updatedAt": "2026-12-26T21:12:18.673Z",
+    "result": "Aprovado com ajuste de caminhos e preservação de customizações conforme feedback."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-07ED49F8",
+    "title": "Atualização do Noventa para 00159a8 preservando histórico, contexto e… — Sincronizar CLI e arquivos gerenciados",
+    "description": "Copiar pacote 00159a8, compilar e executar upgrade preservando personalizações e dados.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      ".agent-ai-noventa/cli",
+      ".agent-ai-noventa/agents"
+    ],
+    "createdAt": "2026-12-26T21:11:48.913Z",
+    "updatedAt": "2026-12-26T21:15:34.604Z",
+    "result": "Build e upgrade concluídos. CLI resolve templates e preserva config e contexto. Protocolo e Planner reconciliados com regras locais. T3 migrada para sessão explícita.",
+    "claimedBy": "SESSION-T3-CE1CF3DA"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-07ED49F8",
+    "title": "Validar implementação: Atualização do Noventa para 00159a8 preservando histórico, contexto e… — Sincronizar CLI e arquivos gerenciados",
+    "description": "Testar e validar independentemente a tarefa T3 (Atualização do Noventa para 00159a8 preservando histórico, contexto e… — Sincronizar CLI e arquivos gerenciados) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-07ED49F8 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      ".agent-ai-noventa/cli",
+      ".agent-ai-noventa/agents"
+    ],
+    "createdAt": "2026-12-26T21:11:48.928Z",
+    "updatedAt": "2026-12-26T21:15:34.604Z",
+    "claimedBy": "SESSION-T4-2805340E",
+    "result": "APROVADO: npm test --prefix .agent-ai-noventa/cli compilou e passou 16/16. Upgrade repetido sem instalações ou mudanças, preservou protocolo, Planner, config, contexto e AGENTS. Claim T4 com T3 em review passou após correção. Sem arquivos ou processos descartáveis da validação.",
+    "reviewVerdict": "pass"
   }
 ]

@@ -19,20 +19,26 @@ noventa message list <TASK-ID>
 noventa task claim <EXECUTION-ID> <TASK-ITEM-ID> <SESSION-ID>
 noventa prompt <TASK-ID> <agent> [TASK-ITEM-ID]
 noventa task update <EXECUTION-ID> <TASK-ITEM-ID> running|review|completed "resultado"
+noventa task ask <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<pergunta, opções, impactos e recomendação>"
+noventa task decision <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<decisão humana>"
 noventa artifact register <owner> <path> [--depends=path1,path2]
 ```
 
-Message types include `message_response`, `information_request`, `review_request`, `review_feedback`, `correction_request`, `requirement_question`, `architecture_question`, `decision_proposal`, `human_decision`, `artifact_update`, `task_status`, `completion_report` and `escalation`. Only `noventa task decision` can create a `human_decision` message; agents cannot send one on the user's behalf.
+Message types include `message_response`, `information_request`, `review_request`, `review_feedback`, `correction_request`, `requirement_question`, `architecture_question`, `decision_proposal`, `human_question`, `human_decision`, `artifact_update`, `task_status`, `completion_report` and `escalation`. Only `noventa task ask` can create a `human_question`, and only `noventa task decision` can create a `human_decision`; agents cannot send a decision on the user's behalf.
 
-Messages must be specific, actionable and linked to the relevant task/artifact. Include evidence and expected outcome where possible. Do not claim that another agent was consulted unless the request and response are recorded.
+Planner owns business-rule, scope, priority and acceptance questions. Designer owns architecture, security, integration and technical-contract questions. Builder and Fixer route uncertainty to the responsible role and pause affected work; Planner or Designer decides whether the user must resolve it.
 
 Every agent must contact the responsible task or artifact owner directly when it has a question, finds an ambiguity, contests an assumption or disagrees with a requirement, design or implementation. Pause only the affected work until the owner responds or revises the artifact. Record the question, evidence, response and decision in the Noventa message log. If agents cannot resolve the issue, escalate to Planner; ask the user when a product decision is unclear or material. Never proceed silently on a disputed assumption.
+
+Messages must be specific, actionable and linked to the relevant task/artifact. Include evidence and expected outcome where possible. Do not claim that another agent was consulted unless the request and response are recorded.
 
 ## 3.1 Feature naming and architecture checkpoint
 - Every execution has a concise feature name summarizing the request's topic (normally 2–6 words); omit conversational framing, reasons, and handoff instructions. Task titles include that short feature name; task IDs remain stable `Tn` identifiers for dependencies. The execution folder/ID is technical and does not replace its display name. A task is addressed by the pair `<EXECUTION-ID> + <TASK-ITEM-ID>` because local IDs repeat between executions.
 - Planner always sends Designer a persisted architecture review/question before finishing planning. Designer evaluates requirements, plan, task breakdown, risks, needed research and any human decision.
 - Builder tasks depend on the Designer checkpoint and cannot be claimed while it is pending or blocked.
-- Designer records `no adjustment needed`, concrete changes, or a human decision request. A human decision request keeps the checkpoint blocked until the user records the answer with `noventa task decision <EXECUTION-ID> <DESIGNER-TASK-ID> "<decisão>"`; this creates a persisted message with sender `user`.
+- Designer records `no adjustment needed`, concrete changes, or a human decision request. The architecture checkpoint does not imply that a question is always needed. Ask the user only for a material choice that cannot be resolved from requirements, repository evidence or relevant research and whose options have meaningfully different consequences.
+- Planner or Designer asks the user with `noventa task ask <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<pergunta, opções, impactos e recomendação>"`. This persists a `human_question`, blocks the asking task and makes the question visible in `noventa status`, `noventa show` and `noventa resume`. Without an actual human decision need, the role documents its rationale and completes normally.
+- The user records an answer with `noventa task decision <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<decisão>"`; this resolves the pending question, creates a persisted message with sender `user`, and releases dependencies.
 - Designer researches current external constraints with primary/official sources when relevant and cites URL, access date and the decision supported. If research is unavailable or unnecessary, say so.
 - To reopen an architecture checkpoint, Planner adds a Designer task with `--kind=architecture-review`; subsequent Builder tasks depend on the newest checkpoint. Reopened Planner/Designer decisions must be reflected in SDD and task dependencies before implementation resumes.
 
@@ -70,14 +76,16 @@ This protocol, agent definitions, message contracts, task state and SDD artifact
 ## 9. Human authority and Git lifecycle
 Agents cannot grant human approval to one another. Ask the user before destructive operations, deploys, production access or material business decisions. Do not expose secrets in messages or artifacts.
 
+Recording a human decision must require direct confirmation in an interactive terminal and must show the exact execution, blocked task and decision before recording it. Treat this as an operational confirmation only: when agents and the user run under the same local OS account, the CLI cannot cryptographically prove which actor invoked the command. Do not claim stronger actor authentication than the environment provides.
+
 For every repository-changing request — including features, fixes, documentation and technical debt — create a dedicated `feature/<short-topic>` branch from the latest `main` before editing. Keep independent requests on separate branches and do not work directly on `main`.
 
 After implementation and required reviews are complete, commit and push the branch, then open a pull request with `main` as its base. This is the default completion path and does not require another confirmation from the user. The Planner coordinates the lifecycle and includes the branch, commit and PR link in the completion summary. Do not merge unless the user explicitly asks. If the branch cannot be pushed or the PR cannot be opened, keep the execution blocked and report the concrete reason.
 
-Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for every commit, with the format `<type>(<scope>): <description>`; scope is optional. Select a type that describes the change, such as `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `style`. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE: <description>` footer. Keep commits focused and descriptions specific.
+Use Conventional Commits 1.0.0 for every commit, with the format `<type>(<scope>): <description>`; scope is optional. Choose a type that describes the change, such as `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `style`. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE: <description>` footer. Keep commits focused and descriptions specific. Reference: https://www.conventionalcommits.org/en/v1.0.0/.
 
 ## 10. Evidence and completion
-Distinguish verified facts, assumptions and unknowns. Never claim a test or command succeeded unless it was actually run and its result observed. A task is complete only when acceptance criteria are met, relevant artifacts are current, review feedback is resolved or explicitly accepted, the PR targeting `main` is open, and remaining risks/blockers are reported.
+Distinguish verified facts, assumptions and unknowns. Never claim a test or command succeeded unless it was actually run and its result observed. A task is complete only when acceptance criteria are met, relevant artifacts are current, review feedback is resolved or explicitly accepted, a PR targeting `main` has been opened, and remaining risks/blockers are reported. If the user explicitly requested a merge, completion also requires that the merge succeeded and its result is recorded.
 
 The Planner's final user-facing summary states what was done, validation and review outcomes, branch, commit, PR link, and remaining risks or blockers. Keep it concise and specific; distinguish work completed from work that remains blocked.
 
