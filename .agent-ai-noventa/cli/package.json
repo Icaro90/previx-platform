@@ -1,0 +1,24 @@
+{
+  "name": "agent-ai-noventa",
+  "version": "1.0.0",
+  "description": "Provider-independent collaborative multi-agent software engineering squad",
+  "type": "module",
+  "bin": { "noventa": "./dist/cli/index.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test dist/**/*.test.js",
+    "dev": "tsx src/cli/index.ts"
+  },
+  "engines": { "node": ">=20.11" },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "files": ["dist", "agents", "config", "docs", "templates", "AGENTS.md"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } }
+}

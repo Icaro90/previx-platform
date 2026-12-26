@@ -1,0 +1,482 @@
+package com.example.icaro.demo.test.extinguisher.application;
+
+import static com.example.icaro.demo.test.extinguisher.application.dto.MvpData.*;
+import static com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases.*;
+import com.example.icaro.demo.test.extinguisher.domain.*;
+import static com.example.icaro.demo.test.extinguisher.domain.CustomerContact.*;
+
+import com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases;
+import com.example.icaro.demo.test.extinguisher.application.port.out.CustomerStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.EquipmentGroupStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.EquipmentFamilyExtensionPort;
+import com.example.icaro.demo.test.extinguisher.application.port.out.EquipmentStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.ExtinguisherStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.SaleStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+/** Coordinates domain rules through output ports. This class has no Spring/JPA dependency. */
+public final class MvpApplicationService implements MvpUseCases {
+    private static final int DUE_SOON_DAYS = 30;
+
+    private final CustomerStore customers;
+    private final ExtinguisherStore extinguishers;
+    private final ServiceOrderStore serviceOrders;
+    private final SaleStore sales;
+    private final EquipmentStore equipmentStore;
+    private final EquipmentGroupStore equipmentGroupStore;
+    private final Map<EquipmentFamily, EquipmentFamilyExtensionPort> familyExtensions;
+
+    public MvpApplicationService(CustomerStore customers, ExtinguisherStore extinguishers,
+                                 ServiceOrderStore serviceOrders, SaleStore sales) {
+        this(customers, extinguishers, serviceOrders, sales, null, null, List.of());
+    }
+
+    public MvpApplicationService(CustomerStore customers, ExtinguisherStore extinguishers,
+                                 ServiceOrderStore serviceOrders, SaleStore sales,
+                                 EquipmentStore equipmentStore, EquipmentGroupStore equipmentGroupStore) {
+        this(customers, extinguishers, serviceOrders, sales, equipmentStore, equipmentGroupStore, List.of());
+    }
+
+    public MvpApplicationService(CustomerStore customers, ExtinguisherStore extinguishers,
+                                 ServiceOrderStore serviceOrders, SaleStore sales,
+                                 EquipmentStore equipmentStore, EquipmentGroupStore equipmentGroupStore,
+                                 List<EquipmentFamilyExtensionPort> familyExtensions) {
+        this.customers = customers;
+        this.extinguishers = extinguishers;
+        this.serviceOrders = serviceOrders;
+        this.sales = sales;
+        this.equipmentStore = equipmentStore;
+        this.equipmentGroupStore = equipmentGroupStore;
+        this.familyExtensions = familyExtensions == null ? Map.of() : familyExtensions.stream()
+                .collect(Collectors.toUnmodifiableMap(EquipmentFamilyExtensionPort::family, Function.identity()));
+    }
+
+    @Override
+    public List<CustomerView> customers() {
+        return customers.findAll().stream().sorted(Comparator.comparing(Customer::companyName, String.CASE_INSENSITIVE_ORDER))
+                .map(this::customerView).toList();
+    }
+
+    @Override
+    public CustomerView createCustomer(CustomerInput input) {
+        return customerView(customers.save(new Customer(null, input.companyName().trim(), cnpj(input.document()),
+                clean(input.contactName()), phone(input.phone()), email(input.email()), clean(input.address()), true)));
+    }
+
+    @Override
+    public CustomerView updateCustomer(long id, CustomerInput input) {
+        Customer current = requireCustomer(id);
+        return customerView(customers.save(new Customer(current.id(), input.companyName().trim(), cnpj(input.document()),
+                clean(input.contactName()), phone(input.phone()), email(input.email()), clean(input.address()), current.active())));
+    }
+
+    @Override
+    public CustomerView setCustomerActive(long id, boolean active) {
+        Customer current = requireCustomer(id);
+        return customerView(customers.save(current.withActive(active)));
+    }
+
+    @Override
+    public void deleteCustomer(long id) {
+        requireCustomer(id);
+        boolean hasEquipment = equipmentStore != null && !equipmentStore.findAll(id, null, null).isEmpty();
+        boolean hasEquipmentGroups = equipmentGroupStore != null && !equipmentGroupStore.findByCustomerId(id).isEmpty();
+        if (customers.hasExtinguishers(id) || hasEquipment || hasEquipmentGroups || sales.existsByCustomerId(id)) {
+            throw new BusinessConflictException("Este cliente possui equipamentos, grupos ou vendas vinculados e não pode ser excluído.");
+        }
+        customers.deleteById(id);
+    }
+
+    @Override
+    public List<ExtinguisherView> extinguishers(Long customerId) {
+        List<Extinguisher> result = customerId == null ? extinguishers.findAll() : extinguishers.findByCustomerId(customerId);
+        return result.stream().map(this::extinguisherView).toList();
+    }
+
+    @Override
+    public ExtinguisherView createExtinguisher(ExtinguisherInput input) {
+        Customer customer = requireActiveCustomer(input.customerId());
+        Extinguisher extinguisher = new Extinguisher(null, input.serialNumber().trim(), input.equipmentType().trim(),
+                input.capacityKg(), clean(input.manufacturer()), customer, clean(input.location()), ExtinguisherStatus.ACTIVE,
+                null, input.nextInspectionDate(), input.nextRechargeDate());
+        return extinguisherView(extinguishers.save(extinguisher));
+    }
+
+    @Override
+    public ExtinguisherView updateExtinguisher(long id, ExtinguisherInput input) {
+        Extinguisher current = requireExtinguisher(id);
+        Customer customer = requireCustomer(input.customerId());
+        if (!customer.active() && !customer.id().equals(current.customer().id())) {
+            throw new BusinessConflictException("Não é possível vincular um extintor a um cliente inativo.");
+        }
+        Extinguisher updated = new Extinguisher(current.id(), input.serialNumber().trim(), input.equipmentType().trim(),
+                input.capacityKg(), clean(input.manufacturer()), customer, clean(input.location()),
+                current.status(), current.lastInspectionDate(), input.nextInspectionDate(), input.nextRechargeDate());
+        return extinguisherView(extinguishers.save(updated));
+    }
+
+    @Override
+    public List<ServiceOrderView> serviceOrders() {
+        return serviceOrders.findAll().stream().map(this::serviceOrderView).toList();
+    }
+
+    @Override
+    public ServiceOrderView createServiceOrder(ServiceOrderInput input) {
+        Customer customer = requireActiveCustomer(input.customerId());
+        List<ServiceOrderItem> items = new ArrayList<>();
+        Extinguisher legacyExtinguisher = null;
+        if (input.items() != null && !input.items().isEmpty()) {
+            List<Long> requestedIds = input.items().stream().map(ServiceOrderItemInput::equipmentId).toList();
+            if (requestedIds.stream().anyMatch(Objects::isNull) || new HashSet<>(requestedIds).size() != requestedIds.size()) {
+                throw new InvalidOperationException("A lista deve conter equipamentos válidos e sem repetição.");
+            }
+            List<EquipmentId> equipmentIds = requestedIds.stream().map(EquipmentId::new).toList();
+            Map<Long, Equipment> byId = equipmentStore.findByIds(equipmentIds).stream()
+                    .collect(Collectors.toMap(item -> item.id().value(), Function.identity()));
+            if (byId.size() != requestedIds.size()) throw new NotFoundException("Um ou mais equipamentos não foram encontrados.");
+            for (ServiceOrderItemInput itemInput : input.items()) {
+                Equipment equipment = byId.get(itemInput.equipmentId());
+                if (!equipment.customer().id().equals(customer.id())) {
+                    throw new InvalidOperationException("Todos os equipamentos devem pertencer ao cliente informado.");
+                }
+                if (equipment.family() == EquipmentFamily.EXTINGUISHER) {
+                    serviceTypeForExtinguisher(itemInput.activityType());
+                    Extinguisher extinguisher = requireExtinguisher(equipment.id().value());
+                    Extinguisher inService = extinguishers.save(extinguisher.beginService());
+                    equipment = new Equipment(equipment.id(), inService.customer(), equipment.family(), inService.location(),
+                            EquipmentStatus.fromExtinguisherStatus(inService.status()), inService.serialNumber());
+                    if (input.items().size() == 1) legacyExtinguisher = inService;
+                }
+                items.add(new ServiceOrderItem(null, equipment, itemInput.activityType(), ServiceOrderStatus.OPEN, null, null));
+            }
+        } else {
+            if (input.extinguisherId() == null || input.type() == null) {
+                throw new InvalidOperationException("Informe ao menos um equipamento e o tipo de atividade.");
+            }
+            legacyExtinguisher = requireExtinguisher(input.extinguisherId());
+            if (!legacyExtinguisher.customer().id().equals(customer.id())) {
+                throw new InvalidOperationException("O extintor selecionado não pertence ao cliente informado.");
+            }
+            legacyExtinguisher = extinguishers.save(legacyExtinguisher.beginService());
+            Equipment equipment = new Equipment(new EquipmentId(legacyExtinguisher.id()), legacyExtinguisher.customer(),
+                    EquipmentFamily.EXTINGUISHER, legacyExtinguisher.location(),
+                    EquipmentStatus.fromExtinguisherStatus(legacyExtinguisher.status()), legacyExtinguisher.serialNumber());
+            items.add(new ServiceOrderItem(null, equipment, input.type(), ServiceOrderStatus.OPEN, null, null));
+        }
+        ServiceType legacyType = legacyExtinguisher != null && items.size() == 1
+                ? serviceTypeForExtinguisher(items.get(0).activityType()) : null;
+        ServiceOrder order = new ServiceOrder(null, customer, legacyExtinguisher, legacyType, ServiceOrderStatus.OPEN,
+                input.scheduledDate(), clean(input.technician()), clean(input.notes()), null, null, null, items);
+        return serviceOrderView(serviceOrders.save(order));
+    }
+
+    @Override
+    public ServiceOrderView completeServiceOrder(long id, CompleteServiceOrderInput input) {
+        ServiceOrder current = serviceOrders.findById(id)
+                .orElseThrow(() -> new NotFoundException("Ordem de serviço não encontrada."));
+        if (current.items().size() > 1) {
+            throw new BusinessConflictException("Conclua cada equipamento pela ação individual do item da ordem de serviço.");
+        }
+        LocalDate completedAt = input.completedAt() == null ? LocalDate.now() : input.completedAt();
+        ServiceOrder completed = current.complete(input.result().trim(), itemOutcome(input.outcome()), completedAt,
+                input.nextDate());
+        Extinguisher updatedExtinguisher = recordExtinguisherItem(current.items().get(0), completedAt,
+                input.nextInspectionDate(), input.nextRechargeDate());
+        return serviceOrderView(serviceOrders.save(new ServiceOrder(completed.id(), completed.customer(),
+                updatedExtinguisher, completed.type(), completed.status(), completed.scheduledDate(), completed.technician(),
+                completed.notes(), completed.result(), completed.createdAt(), completed.completedAt(), completed.items())));
+    }
+
+    @Override
+    public ServiceOrderView completeServiceOrderItem(long id, long itemId, CompleteServiceOrderInput input) {
+        ServiceOrder current = serviceOrders.findById(id)
+                .orElseThrow(() -> new NotFoundException("Ordem de serviço não encontrada."));
+        LocalDate completedAt = input.completedAt() == null ? LocalDate.now() : input.completedAt();
+        ServiceOrderItem target = current.items().stream().filter(item -> Objects.equals(item.id(), itemId))
+                .findFirst().orElseThrow(() -> new NotFoundException("Item da ordem de serviço não encontrado."));
+        if (input.outcome() == null || input.outcome().isBlank()) {
+            throw new InvalidOperationException("Informe o resultado do teste ou serviço para este item.");
+        }
+        ServiceOrder completed = current.completeItem(itemId, input.result(), itemOutcome(input.outcome()),
+                completedAt, input.nextDate());
+        Extinguisher updatedExtinguisher = recordExtinguisherItem(target, completedAt,
+                input.nextInspectionDate(), input.nextRechargeDate());
+        return serviceOrderView(serviceOrders.save(new ServiceOrder(completed.id(), completed.customer(),
+                updatedExtinguisher == null ? completed.extinguisher() : updatedExtinguisher,
+                completed.type(), completed.status(), completed.scheduledDate(), completed.technician(), completed.notes(),
+                completed.result(), completed.createdAt(), completed.completedAt(), completed.items())));
+    }
+
+    @Override
+    public List<EquipmentView> equipment(Long customerId, EquipmentFamily family, EquipmentStatus status) {
+        requireEquipmentPorts();
+        return equipmentStore.findAll(customerId, family, status).stream().map(item -> equipmentView(item, true)).toList();
+    }
+
+    @Override
+    public EquipmentView equipment(long id) {
+        requireEquipmentPorts();
+        return equipmentStore.findById(new EquipmentId(id)).map(item -> equipmentView(item, true))
+                .orElseThrow(() -> new NotFoundException("Equipamento não encontrado."));
+    }
+
+    @Override
+    public EquipmentView createEquipment(EquipmentInput input) {
+        requireEquipmentPorts();
+        if (input.family() == null) throw new InvalidOperationException("Informe a família do equipamento.");
+        EquipmentFamilyExtensionPort extension = requireFamilyExtension(input.family());
+        Customer customer = requireActiveCustomer(input.customerId());
+        Equipment created = equipmentStore.save(new Equipment(null, customer, input.family(), input.locationDescription(),
+                EquipmentStatus.ACTIVE, input.displayLabel()));
+        extension.saveDetails(created.id(), normalizedDetails(input.details()));
+        return equipmentView(created, true);
+    }
+
+    @Override
+    public EquipmentView updateEquipment(long id, EquipmentInput input) {
+        requireEquipmentPorts();
+        Equipment current = equipmentStore.findById(new EquipmentId(id))
+                .orElseThrow(() -> new NotFoundException("Equipamento não encontrado."));
+        if (input.family() != current.family()) {
+            throw new InvalidOperationException("A família do equipamento não pode ser alterada após o cadastro.");
+        }
+        EquipmentFamilyExtensionPort extension = requireFamilyExtension(current.family());
+        Customer customer = requireCustomer(input.customerId());
+        if (!customer.active() && !customer.id().equals(current.customer().id())) {
+            throw new InvalidOperationException("Não é possível vincular o equipamento a um cliente inativo.");
+        }
+        Equipment updated = equipmentStore.save(new Equipment(current.id(), customer, current.family(),
+                input.locationDescription(), current.status(), input.displayLabel()));
+        extension.saveDetails(updated.id(), normalizedDetails(input.details()));
+        return equipmentView(updated, true);
+    }
+
+    @Override
+    public List<EquipmentGroupView> equipmentGroups(long customerId) {
+        requireEquipmentPorts();
+        requireCustomer(customerId);
+        return equipmentGroupStore.findByCustomerId(customerId).stream().map(this::equipmentGroupView).toList();
+    }
+
+    @Override
+    public EquipmentGroupView createEquipmentGroup(EquipmentGroupInput input) {
+        requireEquipmentPorts();
+        Customer customer = requireCustomer(input.customerId());
+        if (input.equipmentIds() != null && !input.equipmentIds().isEmpty()) {
+            validateGroupMembers(customer.id(), null, input.kind(), input.equipmentIds());
+        }
+        EquipmentGroup group = new EquipmentGroup(null, customer, input.name(), input.kind(), toEquipmentIds(input.equipmentIds()));
+        return equipmentGroupView(equipmentGroupStore.save(group));
+    }
+
+    @Override
+    public EquipmentGroupView replaceEquipmentGroupMembers(long groupId, List<Long> equipmentIds) {
+        requireEquipmentPorts();
+        EquipmentGroup current = equipmentGroupStore.findById(groupId)
+                .orElseThrow(() -> new NotFoundException("Grupo de equipamentos não encontrado."));
+        List<Long> members = equipmentIds == null ? List.of() : equipmentIds;
+        validateGroupMembers(current.customer().id(), current.id(), current.kind(), members);
+        return equipmentGroupView(equipmentGroupStore.save(current.withMembers(toEquipmentIds(members))));
+    }
+
+    @Override
+    public List<ServiceOrderView> history(long extinguisherId) {
+        requireExtinguisher(extinguisherId);
+        return serviceOrders.findCompletedByExtinguisherId(extinguisherId).stream().map(this::serviceOrderView).toList();
+    }
+
+    @Override
+    public List<SaleView> sales() {
+        return sales.findAll().stream().map(this::saleView).toList();
+    }
+
+    @Override
+    public SaleView createSale(SaleInput input) {
+        return saleView(sales.save(new Sale(null, requireActiveCustomer(input.customerId()), input.equipmentType().trim(),
+                input.quantity(), input.unitPrice(), input.saleDate(), clean(input.notes()))));
+    }
+
+    @Override
+    public DashboardView dashboard() {
+        LocalDate today = LocalDate.now();
+        LocalDate dueSoonLimit = today.plusDays(DUE_SOON_DAYS);
+        List<Extinguisher> active = extinguishers.findAll().stream()
+                .filter(item -> item.status() != ExtinguisherStatus.RETIRED).toList();
+        List<DueItemView> dueItems = new ArrayList<>();
+        long overdue = 0;
+        long dueSoon = 0;
+        for (Extinguisher item : active) {
+            LocalDate inspection = item.nextInspectionDate();
+            LocalDate recharge = item.nextRechargeDate();
+            boolean isOverdue = before(inspection, today) || before(recharge, today);
+            boolean isDueSoon = inRange(inspection, today, dueSoonLimit) || inRange(recharge, today, dueSoonLimit);
+            if (isOverdue) overdue++;
+            else if (isDueSoon) dueSoon++;
+            addDueItem(dueItems, item, inspection, today, dueSoonLimit, "INSPECTION");
+            addDueItem(dueItems, item, recharge, today, dueSoonLimit, "RECHARGE");
+        }
+        dueItems.sort(Comparator.comparing(DueItemView::dueDate));
+        List<RecentOrderView> recentOrders = serviceOrders.findAll().stream().limit(8)
+                .map(item -> new RecentOrderView(item.id(), item.customer().companyName(),
+                        item.items().isEmpty() ? null : item.items().get(0).equipment().displayLabel(),
+                        item.type() == null ? (item.items().size() > 1 ? "MULTIPLE" : null) : item.type().name(),
+                        item.status().name(), item.createdAt())).toList();
+        long activeCustomerCount = customers.findAll().stream().filter(Customer::active).count();
+        return new DashboardView(activeCustomerCount, extinguishers.count(),
+                serviceOrders.countByStatus(ServiceOrderStatus.OPEN), overdue, dueSoon,
+                dueItems.stream().limit(12).toList(), recentOrders);
+    }
+
+    private Customer requireCustomer(long id) {
+        return customers.findById(id).orElseThrow(() -> new NotFoundException("Cliente não encontrado."));
+    }
+
+    private Customer requireActiveCustomer(long id) {
+        Customer customer = requireCustomer(id);
+        if (!customer.active()) {
+            throw new BusinessConflictException("Não é possível iniciar uma nova operação para um cliente inativo.");
+        }
+        return customer;
+    }
+
+    private Extinguisher requireExtinguisher(long id) {
+        return extinguishers.findById(id).orElseThrow(() -> new NotFoundException("Extintor não encontrado."));
+    }
+
+    private Extinguisher recordExtinguisherItem(ServiceOrderItem item, LocalDate completedAt,
+                                                LocalDate nextInspectionDate, LocalDate nextRechargeDate) {
+        if (item.equipment().family() != EquipmentFamily.EXTINGUISHER) return null;
+        Extinguisher current = requireExtinguisher(item.equipment().id().value());
+        return extinguishers.save(current.recordService(serviceTypeForExtinguisher(item.activityType()), completedAt,
+                nextInspectionDate, nextRechargeDate));
+    }
+
+    private ServiceType serviceTypeForExtinguisher(String activityType) {
+        try {
+            return ServiceType.valueOf(activityType);
+        } catch (RuntimeException exception) {
+            throw new InvalidOperationException("Atividade não reconhecida para extintor.");
+        }
+    }
+
+    private ServiceItemOutcome itemOutcome(String outcome) {
+        if (outcome == null || outcome.isBlank()) return null;
+        try {
+            return ServiceItemOutcome.valueOf(outcome);
+        } catch (RuntimeException exception) {
+            throw new InvalidOperationException("Resultado de item inválido.");
+        }
+    }
+
+    private void validateGroupMembers(long customerId, Long currentGroupId, String kind, List<Long> ids) {
+        if (kind == null || kind.isBlank()) throw new InvalidOperationException("Informe o tipo do grupo.");
+        if (ids == null) return;
+        if (new HashSet<>(ids).size() != ids.size()) {
+            throw new InvalidOperationException("Um equipamento não pode aparecer mais de uma vez no mesmo grupo.");
+        }
+        List<Equipment> members = equipmentStore.findByIds(toEquipmentIds(ids));
+        if (members.size() != ids.size()) throw new NotFoundException("Um ou mais equipamentos não foram encontrados.");
+        if (members.stream().anyMatch(item -> !item.customer().id().equals(customerId))) {
+            throw new InvalidOperationException("Todos os equipamentos do grupo devem pertencer ao mesmo cliente.");
+        }
+        Set<Long> requested = Set.copyOf(ids);
+        boolean alreadyGrouped = equipmentGroupStore.findByCustomerId(customerId).stream()
+                .filter(group -> !Objects.equals(group.id(), currentGroupId))
+                .filter(group -> group.kind().equalsIgnoreCase(kind.trim()))
+                .flatMap(group -> group.equipmentIds().stream())
+                .anyMatch(itemId -> requested.contains(itemId.value()));
+        if (alreadyGrouped) {
+            throw new BusinessConflictException("Um equipamento já pertence a outro grupo deste tipo para o cliente.");
+        }
+    }
+
+    private List<EquipmentId> toEquipmentIds(List<Long> ids) {
+        return ids == null ? List.of() : ids.stream().map(EquipmentId::new).toList();
+    }
+
+    private void requireEquipmentPorts() {
+        if (equipmentStore == null || equipmentGroupStore == null) {
+            throw new IllegalStateException("As portas de equipamento não foram configuradas.");
+        }
+    }
+
+    private CustomerView customerView(Customer customer) {
+        return new CustomerView(customer.id(), customer.companyName(), customer.document(), customer.contactName(),
+                customer.phone(), customer.email(), customer.address(), customer.active());
+    }
+
+    private ExtinguisherView extinguisherView(Extinguisher item) {
+        return new ExtinguisherView(item.id(), item.serialNumber(), item.equipmentType(), item.capacityKg(),
+                item.manufacturer(), item.customer().id(), item.customer().companyName(), item.location(), item.status().name(),
+                item.lastInspectionDate(), item.nextInspectionDate(), item.nextRechargeDate());
+    }
+
+    private EquipmentView equipmentView(Equipment item) { return equipmentView(item, false); }
+
+    private EquipmentView equipmentView(Equipment item, boolean includeDetails) {
+        return new EquipmentView(item.id().value(), item.customer().id(), item.customer().companyName(),
+                item.family().name(), item.locationDescription(), item.status().name(), item.displayLabel(),
+                includeDetails ? familyExtensions.containsKey(item.family())
+                        ? familyExtensions.get(item.family()).findDetails(item.id()).orElse(Map.of()) : Map.of()
+                        : null);
+    }
+
+    private EquipmentFamilyExtensionPort requireFamilyExtension(EquipmentFamily family) {
+        EquipmentFamilyExtensionPort extension = familyExtensions.get(family);
+        if (extension == null) throw new InvalidOperationException("A extensão técnica desta família ainda não está disponível.");
+        return extension;
+    }
+
+    private Map<String, Object> normalizedDetails(Map<String, Object> details) {
+        return details == null ? Map.of() : Collections.unmodifiableMap(new java.util.LinkedHashMap<>(details));
+    }
+
+    private EquipmentGroupView equipmentGroupView(EquipmentGroup group) {
+        return new EquipmentGroupView(group.id(), group.customer().id(), group.name(), group.kind(),
+                group.equipmentIds().stream().map(EquipmentId::value).toList());
+    }
+
+    private ServiceOrderView serviceOrderView(ServiceOrder order) {
+        List<ServiceOrderItemView> items = order.items().stream().map(item -> new ServiceOrderItemView(item.id(),
+                item.equipment().id().value(), item.equipment().family().name(), item.equipment().displayLabel(),
+                item.activityType(), item.status().name(), item.result(),
+                item.outcome() == null ? null : item.outcome().name(), item.completedAt(), item.nextDate())).toList();
+        return new ServiceOrderView(order.id(), order.customer().id(), order.customer().companyName(),
+                order.extinguisher() == null ? null : order.extinguisher().id(),
+                order.extinguisher() == null ? null : order.extinguisher().serialNumber(),
+                order.type() == null ? (items.size() == 1 ? items.get(0).activityType() : null) : order.type().name(),
+                order.status().name(), order.scheduledDate(), order.technician(), order.notes(), order.result(),
+                order.createdAt(), order.completedAt(), items);
+    }
+
+    private SaleView saleView(Sale sale) {
+        return new SaleView(sale.id(), sale.customer().id(), sale.customer().companyName(), sale.equipmentType(),
+                sale.quantity(), sale.unitPrice(), sale.saleDate(), sale.notes());
+    }
+
+    private void addDueItem(List<DueItemView> result, Extinguisher extinguisher, LocalDate date, LocalDate today,
+                            LocalDate limit, String dueType) {
+        if (date != null && !date.isBefore(today) && !date.isAfter(limit)) {
+            result.add(new DueItemView(extinguisher.id(), extinguisher.serialNumber(),
+                    extinguisher.customer().companyName(), date, dueType));
+        }
+    }
+
+    private boolean before(LocalDate date, LocalDate boundary) { return date != null && date.isBefore(boundary); }
+    private boolean inRange(LocalDate date, LocalDate start, LocalDate end) {
+        return date != null && !date.isBefore(start) && !date.isAfter(end);
+    }
+    private String clean(String value) { return value == null || value.isBlank() ? null : value.trim(); }
+}

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "SESSION-T1-D2B40F3F",
+    "executionId": "TASK-4233C92A",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:24:47.974Z",
+    "updatedAt": "2026-12-26T07:24:52.963Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-1F273DFB",
+    "executionId": "TASK-7FBE3B95",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:32:29.393Z",
+    "updatedAt": "2026-12-26T07:35:31.630Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-43A4A159",
+    "executionId": "TASK-7FBE3B95",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:40:02.812Z",
+    "updatedAt": "2026-12-26T07:40:40.974Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-C6E81D10",
+    "executionId": "TASK-7FBE3B95",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:41:09.649Z",
+    "updatedAt": "2026-12-26T07:45:02.087Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-BAEC39E5",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:42:20.295Z",
+    "updatedAt": "2026-12-26T07:45:34.948Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-8BD12064",
+    "executionId": "TASK-7FBE3B95",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T07:42:47.765Z",
+    "updatedAt": "2026-12-26T07:42:47.765Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-59BCCBE4",
+    "executionId": "TASK-7FBE3B95",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T07:44:28.000Z",
+    "updatedAt": "2026-12-26T07:44:28.000Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-D06B533E",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:45:35.398Z",
+    "updatedAt": "2026-12-26T07:49:47.014Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T6-42FB6C3E",
+    "executionId": "TASK-7FBE3B95",
+    "taskId": "T6",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-26T07:46:27.622Z",
+    "updatedAt": "2026-12-26T07:46:33.420Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-248F69CF",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2026-12-26T07:51:46.710Z",
+    "updatedAt": "2026-12-26T07:54:30.603Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T5-8907A4C3",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T5",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T07:51:46.842Z",
+    "updatedAt": "2026-12-26T08:20:09.365Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T6-5E853AEC",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T6",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T08:16:39.563Z",
+    "updatedAt": "2026-12-26T08:16:39.563Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-97AD98EE",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T10:12:17.090Z",
+    "updatedAt": "2026-12-26T10:12:17.090Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T7-E0A86684",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T10:23:31.979Z",
+    "updatedAt": "2026-12-26T14:23:38.814Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T5-1BE3CC7C",
+    "executionId": "TASK-66287EFA",
+    "taskId": "T5",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T10:23:34.296Z",
+    "updatedAt": "2026-12-26T10:24:55.144Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T8-93DB2B57",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T8",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:21:42.577Z",
+    "updatedAt": "2026-12-26T14:21:42.577Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T7-B531C906",
+    "executionId": "TASK-66287EFA",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:23:54.400Z",
+    "updatedAt": "2026-12-26T14:23:54.400Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T12-1E63BD90",
+    "executionId": "TASK-23DEDB0E",
+    "taskId": "T12",
+    "agent": "builder",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:23:54.514Z",
+    "updatedAt": "2026-12-26T14:23:54.514Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T10-EB5D2FF0",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T10",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:25:53.200Z",
+    "updatedAt": "2026-12-26T14:25:53.200Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T11-B1AFF1E4",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T11",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T14:27:20.210Z",
+    "updatedAt": "2026-12-26T14:38:07.843Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T7-C54D29DF",
+    "executionId": "TASK-66287EFA",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:40:02.421Z",
+    "updatedAt": "2026-12-26T14:40:02.421Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T12-78C6D9A0",
+    "executionId": "TASK-23DEDB0E",
+    "taskId": "T12",
+    "agent": "builder",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:43:14.957Z",
+    "updatedAt": "2026-12-26T14:43:14.957Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T15-67BAAC16",
+    "executionId": "TASK-D9E0945D",
+    "taskId": "T15",
+    "agent": "builder",
+    "status": "prepared",
+    "createdAt": "2026-12-26T14:51:33.574Z",
+    "updatedAt": "2026-12-26T14:51:33.574Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T13-AAA9BA2C",
+    "executionId": "TASK-23DEDB0E",
+    "taskId": "T13",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T15:10:05.236Z",
+    "updatedAt": "2026-12-26T15:10:05.236Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-F26C621D",
+    "executionId": "TASK-F3AA7F14",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:21:39.268Z",
+    "updatedAt": "2026-12-26T15:23:28.841Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-B5484EFD",
+    "executionId": "TASK-F3AA7F14",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "prepared",
+    "createdAt": "2026-12-26T15:23:19.460Z",
+    "updatedAt": "2026-12-26T15:23:19.460Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-F8D80AF4",
+    "executionId": "TASK-F3AA7F14",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:24:12.177Z",
+    "updatedAt": "2026-12-26T15:25:10.466Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-B4AD7A3B",
+    "executionId": "TASK-BA3427C3",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:35:33.338Z",
+    "updatedAt": "2026-12-26T15:36:32.523Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-B2D55075",
+    "executionId": "TASK-BA3427C3",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:37:15.474Z",
+    "updatedAt": "2026-12-26T15:37:21.129Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-E54A0DA6",
+    "executionId": "TASK-BA3427C3",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2026-12-26T15:37:40.460Z",
+    "updatedAt": "2026-12-26T15:37:58.467Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-0ECE1474",
+    "executionId": "TASK-BA3427C3",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T15:45:22.454Z",
+    "updatedAt": "2026-12-26T15:45:22.454Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T5-04249E8D",
+    "executionId": "TASK-BA3427C3",
+    "taskId": "T5",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2026-12-26T15:49:11.620Z",
+    "updatedAt": "2026-12-26T15:49:17.669Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T6-A291EBA5",
+    "executionId": "TASK-BA3427C3",
+    "taskId": "T6",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T15:51:01.171Z",
+    "updatedAt": "2026-12-26T15:51:01.171Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-C8EBC31F",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:54:45.346Z",
+    "updatedAt": "2026-12-26T15:54:55.997Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-CB5CC288",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:55:37.041Z",
+    "updatedAt": "2026-12-26T15:55:47.091Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-9DF73991",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T15:56:20.636Z",
+    "updatedAt": "2026-12-26T16:06:36.925Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T4-B4FB9D30",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T16:01:10.442Z",
+    "updatedAt": "2026-12-26T16:01:10.442Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T5-554A8C95",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T5",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T16:08:34.194Z",
+    "updatedAt": "2026-12-26T16:08:47.178Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T6-AFB23D11",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T6",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T16:09:14.932Z",
+    "updatedAt": "2026-12-26T16:13:02.528Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T7-927BE88A",
+    "executionId": "TASK-F0B39B26",
+    "taskId": "T7",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-26T16:11:49.292Z",
+    "updatedAt": "2026-12-26T16:11:49.292Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T1-1D6DEBA0",
+    "executionId": "TASK-1EEA81E9",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-26T16:16:51.642Z",
+    "updatedAt": "2026-12-26T16:17:03.544Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T2-ACA89D48",
+    "executionId": "TASK-1EEA81E9",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-26T16:17:39.819Z",
+    "updatedAt": "2026-12-26T16:18:32.058Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-0BB1D731",
+    "executionId": "TASK-1EEA81E9",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2026-12-26T16:20:45.505Z",
+    "updatedAt": "2026-12-26T16:21:50.459Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "maxParallelSessions": 4,
+  "maxCorrectionCycles": 3,
+  "maxCommunicationDepth": 5,
+  "maxMessagesPerAgent": 10,
+  "requireIsolatedWorkspacesForParallelWrites": true,
+  "execution": {
+    "mode": "manual-handoff",
+    "provider": null,
+    "note": "No AI executor is connected in v1.0.0. Codex Desktop and Devin CLI adapters are future work."
+  }
+}

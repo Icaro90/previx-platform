@@ -1,0 +1,2071 @@
+[
+  {
+    "id": "T1",
+    "executionId": "TASK-5A201312",
+    "title": "Definir escopo e coordenar o MVP full-stack",
+    "description": "Consolidar requisitos B2B, critérios de aceite, contrato frontend/backend e coordenar implementação paralela.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T02:04:33.821Z",
+    "updatedAt": "2026-12-26T04:57:40.405Z",
+    "result": "Planner concluiu análise e coordenação do MVP original."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-5A201312",
+    "title": "Implementar API e persistência",
+    "description": "Implementar entidades, casos de uso, portas e adaptadores REST/JPA conforme o contrato API; backend em arquitetura hexagonal.",
+    "assignedTo": "builder",
+    "status": "review",
+    "dependsOn": [],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher"
+    ],
+    "createdAt": "2026-12-26T02:09:10.931Z",
+    "updatedAt": "2026-12-26T04:57:40.535Z",
+    "result": "Builder terminou; aguardando revisão Fixer independente. Execução original segue ativa."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-5A201312",
+    "title": "Implementar painel web",
+    "description": "Implementar frontend React + Vite em módulos separados por tema, consumindo o contrato API compartilhado.",
+    "assignedTo": "builder",
+    "status": "review",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/themes"
+    ],
+    "createdAt": "2026-12-26T02:09:17.551Z",
+    "updatedAt": "2026-12-26T02:40:01.988Z",
+    "result": "Builder terminou; aguardando revisão independente obrigatória do Fixer"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-5A201312",
+    "title": "Definir arquitetura e contrato frontend/backend",
+    "description": "Propor arquitetura Spring full-stack, fluxo operacional e contrato REST compartilhado; concluir recomendação documentada para coordenação.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md",
+      ".agent-ai-noventa/sdd/TASK-5A201312/architecture.md"
+    ],
+    "createdAt": "2026-12-26T02:09:47.391Z",
+    "updatedAt": "2026-12-26T02:32:07.168Z",
+    "result": "Arquitetura e contrato documentados"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-5A201312",
+    "title": "Validar e revisar o MVP",
+    "description": "Revisar os fluxos e contrato frontend/backend, executar testes e validações disponíveis, identificar bugs e melhorias de prioridade alta, corrigir problemas encontrados e registrar evidências.",
+    "assignedTo": "fixer",
+    "status": "running",
+    "dependsOn": [],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher",
+      "backend/src/test",
+      "frontend/src",
+      "backend/src/main/resources/application.properties"
+    ],
+    "createdAt": "2026-12-26T02:37:51.178Z",
+    "updatedAt": "2026-12-26T02:48:03.186Z",
+    "result": "Correção H2 AUTO_SERVER em andamento; repetir suíte Gradle e build Vite"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-ED92F9B2",
+    "title": "Analisar e planejar solicitação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor o trabalho em tarefas independentes.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T03:12:32.667Z",
+    "updatedAt": "2026-12-26T03:12:32.667Z"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-ED92F9B2",
+    "title": "Implementar autenticação JWT no backend",
+    "description": "Implementar login configurado, BCrypt, emissão/validação JWT, proteção das APIs e testes do backend conforme auth-api-contract.md. Trabalhar em backend/ e manter em review ao terminar.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/java",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T03:13:48.748Z",
+    "updatedAt": "2026-12-26T03:30:05.49Z",
+    "result": "Revisão Fixer aprovada: configuração JWT/BCrypt e AuthHttpSecurityTests cobrem login válido/inválido, API sem Bearer, Bearer inválido e Bearer válido. Suíte completa passou conforme execução Builder/coordenador; relatório registra limitação do retry offline local."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-ED92F9B2",
+    "title": "Integrar login e sessão JWT no frontend",
+    "description": "Implementar tema auth, sessão em memória, bearer no cliente API, logout e tratamento 401 conforme auth-api-contract.md. Trabalhar em frontend/src e manter em review ao terminar.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T03:13:48.901Z",
+    "updatedAt": "2026-12-26T03:18:43.749Z",
+    "result": "Revisão Fixer aprovada: login, token em memória, bearer, logout e 401 revisados; npm run build passou. Evidências em .agent-ai-noventa/sdd/TASK-ED92F9B2/fix-report.md."
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-ED92F9B2",
+    "title": "Validar integrações JWT",
+    "description": "Revisar separadamente T2 e T3, rodar build/testes relevantes, corrigir achados via comunicação direta ao responsável e aprovar cada entrega apenas após revalidação.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T7",
+      "T8"
+    ],
+    "files": [
+      "backend/src",
+      "test",
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T03:13:49.06Z",
+    "updatedAt": "2026-12-26T03:30:05.614Z",
+    "result": "Revisão independente de T7 e T8 concluída; ambas aprovadas com evidências registradas em fix-report.md."
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-AC5B5A3F",
+    "title": "Analisar e planejar solicitação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor o trabalho em tarefas independentes.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T03:32:25.461Z",
+    "updatedAt": "2026-12-26T03:52:10.91Z",
+    "result": "Escopo invite-only, papéis e decisão do usuário registrados; Designer e Builders concluíram."
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-AC5B5A3F",
+    "title": "Projetar cadastro e contrato de autenticação",
+    "description": "Revisar fluxo signup/login, UX, segurança e migração de usuário único env para usuários persistidos; documentar contrato, levantar decisões de produto diretamente ao Planner/usuário; não alterar código.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T10"
+    ],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md",
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/plan.md",
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/auth-api-contract.md"
+    ],
+    "createdAt": "2026-12-26T03:33:06.037Z",
+    "updatedAt": "2026-12-26T03:36:57.661Z",
+    "result": "Designer fechou UX/contrato invite-only, bootstrap ADMIN e USER convidado; ausência de email documentada"
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-AC5B5A3F",
+    "title": "Implementar convite, usuários e autorização no backend",
+    "description": "Implementar persistência de users/invites, ADMIN bootstrap, convites one-use e expirantes, aceite, login com role e autorização mínima no backend hexagonal conforme auth-api-contract.md. Não tocar frontend; comunicar dúvidas ao Planner e terminar em review.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T11"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/java",
+      "backend/src/test",
+      "backend/src/main/resources"
+    ],
+    "createdAt": "2026-12-26T03:36:57.803Z",
+    "updatedAt": "2026-12-26T03:51:50.53Z",
+    "result": "Revisão Fixer aprovada: contrato, hash/expiração/one-use, bootstrap/roles, segurança e AuthHttpSecurityTests revisados; BUILD SUCCESSFUL após correção CGLIB conforme execução do coordenador. Evidência backend-fix-report.md."
+  },
+  {
+    "id": "T13",
+    "executionId": "TASK-AC5B5A3F",
+    "title": "Implementar fluxo de convite no frontend",
+    "description": "Adicionar Tenho um convite/aceite e área admin para gerar/copy código; consumir auth-api-contract.md, não tocar backend, comunicar dúvidas ao Planner e terminar em review.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T11"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T03:36:57.964Z",
+    "updatedAt": "2026-12-26T03:43:01.129Z",
+    "result": "Revisão Fixer aprovada após corrigir validação de senha 12–72 sem truncamento silencioso; contrato convite/admin revisado e npm run build passou. Evidência em fix-report.md."
+  },
+  {
+    "id": "T14",
+    "executionId": "TASK-AC5B5A3F",
+    "title": "Revisar backend e frontend de convites",
+    "description": "Revisar T12 e T13 separadamente após cada builder chegar em review; conferir segurança, contrato e builds, pedir correções e revalidar; somente aprovar cada tarefa após evidência.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T12",
+      "T13"
+    ],
+    "files": [
+      "backend/src",
+      "frontend/src",
+      "backend/build.gradle"
+    ],
+    "createdAt": "2026-12-26T03:36:58.132Z",
+    "updatedAt": "2026-12-26T03:51:50.654Z",
+    "result": "Revisão independente de T12 e T13 concluída; ambas aprovadas com evidências nos relatórios Fixer."
+  },
+  {
+    "id": "T15",
+    "executionId": "TASK-2FE917E4",
+    "title": "Analisar e planejar solicitação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor o trabalho em tarefas independentes.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T04:35:57.986Z",
+    "updatedAt": "2026-12-26T04:39:43.1Z",
+    "result": "Inventário fechado: Customer.document/CNPJ, phone e email; campos opcionais, escopo Brasil/pt-BR"
+  },
+  {
+    "id": "T16",
+    "executionId": "TASK-2FE917E4",
+    "title": "Revisar contrato de campos de contato",
+    "description": "Inventariar telefone, email e CNPJ; recomendar valor canônico no banco, máscara/validação front, validação backend e teste de formatos BR/pt-BR.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T15"
+    ],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md",
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/plan.md",
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/field-contract.md"
+    ],
+    "createdAt": "2026-12-26T04:38:14.016Z",
+    "updatedAt": "2026-12-26T04:39:42.947Z",
+    "result": "Designer revisou inventário/contrato; valores canônicos e CNPJ alfanumérico documentados"
+  },
+  {
+    "id": "T17",
+    "executionId": "TASK-2FE917E4",
+    "title": "Aplicar máscaras e validação no frontend",
+    "description": "Implementar máscara progressiva e display CNPJ numérico/alfanumérico, telefone BR, validação de email e canonicalização no submit; testes; escopo somente frontend/.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T16"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T04:39:43.249Z",
+    "updatedAt": "2026-12-26T04:48:04.721Z",
+    "result": "Revisão Fixer aprovada; npm test 4/4 e npm run build passaram. Evidência frontend-fix-report.md."
+  },
+  {
+    "id": "T18",
+    "executionId": "TASK-2FE917E4",
+    "title": "Validar e normalizar campos no backend",
+    "description": "Normalizar/validar CNPJ, telefone BR e email no backend/domain boundary e persistir/retornar valores canônicos; preservar opcionais; testes API/casos uso, CNPJ alfanumérico com vetores confiáveis; escopo somente backend/.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T16"
+    ],
+    "files": [
+      "backend/src"
+    ],
+    "createdAt": "2026-12-26T04:39:43.42Z",
+    "updatedAt": "2026-12-26T04:48:04.568Z",
+    "result": "Revisão Fixer aprovada: validação/canonicalização CNPJ, telefone e email, testes e Gradle BUILD SUCCESSFUL em cache isolada. Evidência fix-report.md."
+  },
+  {
+    "id": "T19",
+    "executionId": "TASK-2FE917E4",
+    "title": "Revisar máscaras e validação",
+    "description": "Revisar T17 e T18 separadamente assim que cada Builder chegar review, executar testes/build, comunicar findings e revalidar correções antes de aprovar cada tarefa.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T17",
+      "T18"
+    ],
+    "files": [
+      "frontend/src",
+      "backend/src"
+    ],
+    "createdAt": "2026-12-26T04:39:43.582Z",
+    "updatedAt": "2026-12-26T04:48:04.875Z",
+    "result": "Revisões independentes T17 e T18 concluídas e aprovadas, com evidências separadas."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-DA2D9DAD",
+    "title": "Analisar e planejar solicitação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor o trabalho em tarefas independentes.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T04:55:49.051Z",
+    "updatedAt": "2026-12-26T04:58:15Z",
+    "result": "Fluxo atual mapeado e requisitos de edição/inativação confirmados; Designer checkpoint concluído."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-DA2D9DAD",
+    "title": "Revisar UX e contrato de edição/desabilitação de cliente",
+    "description": "Avaliar UX e contrato após regras do usuário: editar via PUT, estado inativo e visível com filtro, reativação, bloqueio de novas vendas/extintores/OS; impactos em histórico, arquitetura hexagonal e migração; comunicar finding/discordância direto ao Planner antes de implementação.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md"
+    ],
+    "createdAt": "2026-12-26T04:56:31.959Z",
+    "updatedAt": "2026-12-26T05:01:30Z",
+    "result": "Checkpoint sem blocker; contrato e nuances documentados em design-review.md."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-DA2D9DAD",
+    "title": "Implementar estado e regras de cliente ativo/inativo no backend",
+    "description": "Implementar contrato em design-review.md. active boolean com existentes/new = true; PATCH /customers/{id}/status; PUT preserva estado; bloquear novos vínculos inativos em venda/extintor/OS, permitir concluir OS já aberta e editar extintor mantendo cliente atual inativo (rejeitar reatribuição); dashboard conta ativos; preservar histórico e testar migração H2.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src"
+    ],
+    "createdAt": "2026-12-26T04:57:27.871Z",
+    "updatedAt": "2026-12-26T05:39:00Z",
+    "result": "Fixer aprovou após finding corrigido; teste H2 legado + Hibernate update/PATCH passou em revalidação independente. Evidência backend-fix-report.md."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-DA2D9DAD",
+    "title": "Implementar edição, estado e filtro de clientes no frontend",
+    "description": "Implementar contrato em design-review.md; editar via modal reutilizado/PUT preservando estado, ações desabilitar/reativar via PATCH, confirmação, indicador e filtro Todos/Ativos/Inativos; seletores de novos fluxos mostram clientes ativos. Escopo frontend/; testar.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T04:57:28.007Z",
+    "updatedAt": "2026-12-26T05:08:00Z",
+    "result": "Fixer aprovou T4: npm test 6/6 e npm run build passou (1602 módulos); evidência frontend-fix-report.md."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-DA2D9DAD",
+    "title": "Revisar independentemente o Builder backend",
+    "description": "Quando T3 chegar a review, validar contrato, regras, testes e Gradle; pedir correções e revalidar antes de aprovação. Não revisar frontend como substituto.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src"
+    ],
+    "createdAt": "2026-12-26T04:57:28.143Z",
+    "updatedAt": "2026-12-26T05:39:00Z",
+    "result": "Revisão independente aprovada após correção; teste focado passou. Repetição da suíte inteira pós-correção travou no worker/JDK attach; limitação documentada."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-DA2D9DAD",
+    "title": "Revisar independentemente o Builder frontend",
+    "description": "Quando T4 chegar a review, validar UX/contrato, testes e build; pedir correções e revalidar antes de aprovação. Não revisar backend como substituto.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T04:57:28.292Z",
+    "updatedAt": "2026-12-26T05:08:00Z",
+    "result": "Revisão independente T4 aprovada sem findings; testes/build executados pelo Fixer e relatório separado registrado."
+  },
+  {
+    "id": "T20",
+    "executionId": "TASK-40049C00",
+    "title": "Analisar e planejar solicitação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor o trabalho em tarefas independentes.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T05:59:05.935Z",
+    "updatedAt": "2026-12-26T06:04:18.855Z",
+    "result": "Planner discovery e decomposição concluídas; decisões do usuário registradas em spec/plan."
+  },
+  {
+    "id": "T21",
+    "executionId": "TASK-40049C00",
+    "title": "Avaliar primeiro acesso, reset de senha, identidade de cliente e migração",
+    "description": "Mapear UX, arquitetura hexagonal, segurança, entrega de reset sem SMTP, vínculo cliente/usuário, convivência com ADMIN inicial e remoção do código de convite para login. Registrar riscos e perguntas de produto; comunicar dúvidas ao Planner.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T20"
+    ],
+    "files": [
+      "backend/src",
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T06:00:32.392Z",
+    "updatedAt": "2026-12-26T06:04:18.995Z",
+    "result": "Designer concluiu checkpoint v3: associação interna a Customer, token admin manual, solicitação persistida e fila ADMIN; sem blocker de design."
+  },
+  {
+    "id": "T22",
+    "executionId": "TASK-40049C00",
+    "title": "Implementar onboarding e reset de senha no backend",
+    "description": "Após checkpoint Designer, associar UserAccount interno ao Customer com username único; introduzir tokens de first access e password reset de uso único, hash persistido, expiração e consumo; adicionar solicitação genérica e fila ADMIN; substituir convite/login por endpoints adequados; preservar ADMIN atual e testar.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T21"
+    ],
+    "files": [
+      "backend/src"
+    ],
+    "createdAt": "2026-12-26T06:04:19.142Z",
+    "updatedAt": "2026-12-26T06:47:55.381Z",
+    "result": "T24 Fixer aprovou sem findings; targeted service/controller tests passaram. AuthHttpSecurity integration attach limitation documentada em backend-fix-report."
+  },
+  {
+    "id": "T23",
+    "executionId": "TASK-40049C00",
+    "title": "Implementar fluxos React de primeiro acesso e reset",
+    "description": "Após contrato backend, incluir username no cadastro de Customer, botão Primeiro acesso, solicitação e consumo de reset/first-access na tela de login e administração manual de fila/tokens; remover UI de aceite por código. Escopo frontend.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T21"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T06:04:19.304Z",
+    "updatedAt": "2026-12-26T06:27:27.023Z",
+    "result": "T27 Fixer aprovou UI integrada T23/T26, 11/11 testes e build."
+  },
+  {
+    "id": "T24",
+    "executionId": "TASK-40049C00",
+    "title": "Revisar independentemente Builder backend",
+    "description": "Quando backend Builder chegar a review, validar auth tokens, linkage, expiração/single-use, privacidade, testes e Gradle; reportar findings e revalidar.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T22"
+    ],
+    "files": [
+      "backend/src"
+    ],
+    "createdAt": "2026-12-26T06:04:19.466Z",
+    "updatedAt": "2026-12-26T06:47:55.452Z",
+    "result": "Revisão independente T22 aprovada; guard/source review e targeted tests passed; JDK attach integration limitation report registrada."
+  },
+  {
+    "id": "T25",
+    "executionId": "TASK-40049C00",
+    "title": "Revisar independentemente Builder frontend",
+    "description": "Quando frontend Builder chegar a review, validar fluxo UI e contrato API, remover código de login, testes e build; reportar findings e revalidar.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T23"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T06:04:19.622Z",
+    "updatedAt": "2026-12-26T06:27:27.09Z",
+    "result": "Finding F-25-1 corrigido por T26 e T27 revalidou sem findings."
+  },
+  {
+    "id": "T26",
+    "executionId": "TASK-40049C00",
+    "title": "Corrigir finding F-25-1 no frontend de clientes",
+    "description": "Corrigir quick-create no Dashboard para respeitar ADMIN: passar role ao CustomerModal, exigir username no cadastro rápido do ADMIN, ocultar criação para USER; confirmar reset completion API contract. Revalidar frontend tests/build; não modificar backend.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T23"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T06:21:53.229Z",
+    "updatedAt": "2026-12-26T06:27:27.151Z",
+    "result": "Correction F-25-1 aprovada pelo T27; testes/build passaram."
+  },
+  {
+    "id": "T27",
+    "executionId": "TASK-40049C00",
+    "title": "Revalidar frontend T23 após correção T26",
+    "description": "Revisar T23 + T26 como entrega integrada; confirmar dashboard admin-only/username required, fluxos auth e API contract; rerun tests/build; relatar e revalidar até aprovar.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T23",
+      "T26"
+    ],
+    "files": [
+      "frontend/src"
+    ],
+    "createdAt": "2026-12-26T06:25:09.123Z",
+    "updatedAt": "2026-12-26T06:27:27.225Z",
+    "result": "Revisão independente T23/T26 aprovada, npm 11/11, build passou, sem findings."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-CBB5FE4C",
+    "title": "Analisar e planejar solicitação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor o trabalho em tarefas independentes.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T06:53:46.106Z",
+    "updatedAt": "2026-12-26T06:55:19.865Z",
+    "result": "Discovery concluído, spec/plan registrados; Designer checkpoint iniciado antes dos Builders."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-CBB5FE4C",
+    "title": "Checar estrutura alvo",
+    "description": "Revisar limites hexagonais, módulos React/shared, imports, testes e build; registrar design-review.md. Checkpoint obrigatório antes dos Builders.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-CBB5FE4C/design-review.md"
+    ],
+    "createdAt": "2026-12-26T06:54:41.016Z",
+    "updatedAt": "2026-12-26T06:56:14.991Z",
+    "result": "Designer checkpoint concluído; sem blocker. Design review registrada; backend domain types separados em arquivos no mesmo package; frontend App em src/app e formatters em shared/lib; frentes independentes."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-CBB5FE4C",
+    "title": "Reorganizar estrutura backend",
+    "description": "Aplicar estrutura aprovada pelo Designer exclusivamente em backend/: normalizar pacotes/caminhos sem quebrar limites hexagonais; atualizar tests e Gradle imports/discovery se necessário. Manter sem mudança funcional. Ao concluir, deixar em review com comandos/evidência.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend"
+    ],
+    "createdAt": "2026-12-26T06:55:41.134Z",
+    "updatedAt": "2026-12-26T07:02:04.231Z",
+    "result": "Fixer aprovou sem findings; `gradlew test --no-daemon` passou (BUILD SUCCESSFUL), compilação do domínio e fronteiras hexagonais verificadas. Evidência backend-fix-report.md."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-CBB5FE4C",
+    "title": "Reorganizar estrutura frontend",
+    "description": "Aplicar estrutura aprovada pelo Designer exclusivamente em frontend/: agrupar código por tema e shared, preservar API/fluxos; ajustar imports/test/build config se necessário. Manter sem mudança funcional. Ao concluir, deixar em review com comandos/evidência.",
+    "assignedTo": "builder",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend"
+    ],
+    "createdAt": "2026-12-26T06:55:41.217Z",
+    "updatedAt": "2026-12-26T07:01:22.664Z",
+    "result": "T6 Fixer aprovou sem findings; npm test 13/13 e npm run build passaram. Evidência frontend-fix-report.md."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-CBB5FE4C",
+    "title": "Revisar entrega backend",
+    "description": "Revisar T3 independentemente: estrutura hexagonal, imports, config/build/testes backend. Solicitar correção se encontrar problema e revalidar; só depois aprovar.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend"
+    ],
+    "createdAt": "2026-12-26T06:55:41.303Z",
+    "updatedAt": "2026-12-26T07:02:04.231Z",
+    "result": "Revisão independente aprovada sem findings; javac domain passou; gradlew test passou após autorização do ambiente. Evidência backend-fix-report.md."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-CBB5FE4C",
+    "title": "Revisar entrega frontend",
+    "description": "Revisar T4 independentemente: organização de temas/shared, imports, contrato e npm test/build. Solicitar correção se encontrar problema e revalidar; só depois aprovar.",
+    "assignedTo": "fixer",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend"
+    ],
+    "createdAt": "2026-12-26T06:55:41.381Z",
+    "updatedAt": "2026-12-26T07:01:22.664Z",
+    "result": "T4 revisão independente aprovada sem findings; npm test 13/13 e npm run build (1604 módulos) passaram. Evidência frontend-fix-report.md."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-4233C92A",
+    "featureName": "Analisar novas features para o sistema Brasa de gestão de extintores…",
+    "kind": "planning",
+    "title": "Planejar: Analisar novas features para o sistema Brasa de gestão de extintores…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T07:21:48.543Z",
+    "updatedAt": "2026-12-26T07:24:52.95Z",
+    "claimedBy": "SESSION-T1-D2B40F3F",
+    "result": "Discovery concluído; SDD contém spec, plano, tarefas e relatório com capacidades existentes, oportunidades priorizadas, fontes e limites. Designer T2 respondeu via mensagem persistida; nenhuma implementação."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-4233C92A",
+    "featureName": "Analisar novas features para o sistema Brasa de gestão de extintores…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Analisar novas features para o sistema Brasa de gestão de extintores…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:21:48.543Z",
+    "updatedAt": "2026-12-26T07:23:47.836Z",
+    "result": "Recomendações registradas via resposta ao pedido Planner; sem decisão humana necessária na análise. Relatórios/evidências e regras de prazo configuráveis; consultar Portaria vigente antes de implementação, ABNT não verificada."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-7FBE3B95",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "kind": "planning",
+    "title": "Planejar: Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T07:31:49.818Z",
+    "updatedAt": "2026-12-26T07:35:31.616Z",
+    "claimedBy": "SESSION-T1-1F273DFB",
+    "result": "Roadmap, sequência, riscos e corte inicial Previx documentados em spec.md/plan.md/tasks.md; aguardando Designer antes de Builder."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-7FBE3B95",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:31:49.818Z",
+    "updatedAt": "2026-12-26T07:40:40.961Z",
+    "claimedBy": "SESSION-T2-43A4A159",
+    "result": "No adjustment needed para marca Previx. Manter issuer brasa e dados; atualizar superfícies visíveis/metadados. Famílias aguardam contrato comum. Parecer registrado em design-review.md."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-7FBE3B95",
+    "title": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar… — Previx: atualizar marca em todas as superfícies visíveis",
+    "description": "Atualizar marca visível em sidebar, login, título/metadados, documentação e exports customer-facing existentes se encontrados; não alterar identifiers internos/dados. Implementar apenas após checkpoint Designer; deixar em review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/index.html",
+      "README.md"
+    ],
+    "createdAt": "2026-12-26T07:33:52.599Z",
+    "updatedAt": "2026-12-26T07:45:02.074Z",
+    "claimedBy": "SESSION-T3-C6E81D10",
+    "result": "Marca Previx aprovada pelo Fixer T4. Build frontend passou; issuer técnico e dados preservados."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-7FBE3B95",
+    "title": "Validar implementação: Roadmap sequencial Previx: renomear a marca em todas as telas; criar… — Previx: atualizar marca em todas as superfícies visíveis",
+    "description": "Testar e validar independentemente a tarefa T3 (Roadmap sequencial Previx: renomear a marca em todas as telas; criar… — Previx: atualizar marca em todas as superfícies visíveis) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-7FBE3B95 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/index.html",
+      "README.md"
+    ],
+    "createdAt": "2026-12-26T07:33:52.614Z",
+    "updatedAt": "2026-12-26T07:45:01.841Z",
+    "result": "APROVADO: PASS independente: superfícies revisadas em sidebar/login/index.html/run scripts/README; busca encontrou apenas issuer técnico brasa; npm run build exit 0; sem arquivos temporários, dist preservado. Evidência em fix-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-7FBE3B95",
+    "title": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar… — Previx: revisar rebranding",
+    "description": "Validar independentemente cobertura de todas as superfícies, compatibilidade de issuer e ausência de alterações de dados; executar build/testes pertinentes, registrar evidência/cleanup e passar ou solicitar correção.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src",
+      "backend/src",
+      "README.md"
+    ],
+    "createdAt": "2026-12-26T07:33:52.732Z",
+    "updatedAt": "2026-12-26T07:34:35.36Z",
+    "result": "Tarefa duplicada criada por engano; T4 é o review obrigatório automático da T3."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-66287EFA",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "kind": "planning",
+    "title": "Planejar: Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "ready",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T07:35:51.608Z",
+    "updatedAt": "2026-12-26T07:35:51.608Z"
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-66287EFA",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:35:51.608Z",
+    "updatedAt": "2026-12-26T10:22:27.744Z",
+    "result": "Family UI can consume approved shared contract; backend family integration remains blocked. Existing Fixer report identifies family selector edit bug to correct."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-23DEDB0E",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "kind": "planning",
+    "title": "Planejar: Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T07:36:16.139Z",
+    "updatedAt": "2026-12-26T07:38:16.116Z",
+    "result": "Discovery e SDD concluídos. Documentado estado atual extinguisher-specific, fontes oficiais estaduais e dependência explícita do contrato comum. Designers solicitado; Builders mantidos bloqueados."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-23DEDB0E",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "cancelled",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:36:16.139Z",
+    "updatedAt": "2026-12-26T15:13:23.298Z",
+    "result": "Superseded by completed family Designer T3 and approved common contract D9 T2."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Checkpoint Designer — Alarmas e iluminação",
+    "description": "Revisar fronteiras dos módulos, campos, eventos, UX e dependência do contrato compartilhado de equipamentos/OS. Registrar decisão, sources e se Builders seguem bloqueados.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:36:39.779Z",
+    "updatedAt": "2026-12-26T07:39:25.022Z",
+    "result": "Designer avaliou arquitetura e UX; contrato comum de equipamento/OS ainda é bloqueio explícito. Parecer registrado em design-review.md; Builders T4/T6 não liberados."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Alarmas Previx: equipamentos e histórico",
+    "description": "Implementar somente após Designer e contrato comum de equipamento/OS. Propriedade: módulos próprios alarm/; não alterar API, serviço, domínio ou entidade compartilhada de OS/extintores.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/firealarm",
+      "frontend/src/themes/fire-alarms"
+    ],
+    "createdAt": "2026-12-26T07:37:29.245Z",
+    "updatedAt": "2026-12-26T15:13:23.417Z",
+    "result": "Superseded by scoped backend Builder T12 and Fixer T13."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Validar implementação: Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Alarmas Previx: equipamentos e histórico",
+    "description": "Testar e validar independentemente a tarefa T4 (Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Alarmas Previx: equipamentos e histórico) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-23DEDB0E T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "cancelled",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/firealarm",
+      "frontend/src/themes/fire-alarms"
+    ],
+    "createdAt": "2026-12-26T07:37:29.257Z",
+    "updatedAt": "2026-12-26T15:13:23.534Z",
+    "result": "Superseded by scoped backend Builder T12 and Fixer T13."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Iluminação de emergência Previx: equipamentos e histórico",
+    "description": "Implementar somente após Designer e contrato comum de equipamento/OS. Propriedade: módulos próprios emergency-lighting/; não alterar API, serviço, domínio ou entidade compartilhada de OS/extintores. Incluir teste/estado funcional, bateria, manutenção e proveniência configurável.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/emergencylighting",
+      "frontend/src/themes/emergency-lighting"
+    ],
+    "createdAt": "2026-12-26T07:37:34.984Z",
+    "updatedAt": "2026-12-26T15:13:23.647Z",
+    "result": "Superseded by scoped backend Builder T12 and Fixer T13."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Validar implementação: Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Iluminação de emergência Previx: equipamentos e histórico",
+    "description": "Testar e validar independentemente a tarefa T6 (Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Iluminação de emergência Previx: equipamentos e histórico) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-23DEDB0E T6 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 0,
+    "status": "cancelled",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/emergencylighting",
+      "frontend/src/themes/emergency-lighting"
+    ],
+    "createdAt": "2026-12-26T07:37:34.998Z",
+    "updatedAt": "2026-12-26T15:13:23.763Z",
+    "result": "Superseded by scoped backend Builder T12 and Fixer T13."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Fixer — validar alarmas",
+    "description": "Revisar independentemente critérios funcionais, API, persistência, arquitetura hexagonal, testes/build e preservação dos extintores após T4. Registrar pass/fail com evidência; Builder permanece review até aprovação.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:37:42.022Z",
+    "updatedAt": "2026-12-26T15:13:23.881Z",
+    "result": "Superseded by scoped backend Builder T12 and Fixer T13."
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Fixer — validar iluminação de emergência",
+    "description": "Revisar independentemente critérios funcionais, API, persistência, arquitetura hexagonal, testes/build e preservação dos extintores após T6. Registrar pass/fail com evidência; Builder permanece review até aprovação.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:37:42.794Z",
+    "updatedAt": "2026-12-26T15:13:24.005Z",
+    "result": "Superseded by scoped backend Builder T12 and Fixer T13."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-D9E0945D",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "kind": "planning",
+    "title": "Planejar: Previx base model: shared equipment registry and service-order contra…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T07:42:11.333Z",
+    "updatedAt": "2026-12-26T07:45:34.931Z",
+    "claimedBy": "SESSION-T1-BAEC39E5",
+    "result": "Análise de modelo atual e questões de arquitetura documentadas em spec.md/plan.md/tasks.md; Designer checkpoint registrado."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-D9E0945D",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Previx base model: shared equipment registry and service-order contra…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:42:11.333Z",
+    "updatedAt": "2026-12-26T07:49:47Z",
+    "claimedBy": "SESSION-T2-D06B533E",
+    "result": "Designer aprovou a arquitetura da base comum: EquipmentId canônico, extensões 1:1 por família, grupos opcionais sem hierarquia, ServiceOrderItem com resultado por equipamento e compatibilidade REST/migração aditiva. Sem decisão humana necessária para o núcleo. Builder de núcleo pode iniciar; Builders backend de família dependem da porta compartilhada implementada e revisada. Parecer em architecture.md."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-7FBE3B95",
+    "title": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar… — Previx: coordenar dependências dos próximos workstreams",
+    "description": "Manter a sequência e status das execuções de modelo comum/OS e famílias; resolver dependências com os Planners, abrir próxima execução após o review gate, e não liberar Builders de categorias antes do contrato comum aprovado.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "status": "running",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T07:46:27.506Z",
+    "updatedAt": "2026-12-26T07:46:33.407Z",
+    "claimedBy": "SESSION-T6-42FB6C3E",
+    "result": "Coordenação de dependências e workstreams continua; feature da marca já revisada."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Previx: implementar modelo comum e OS multi-item no backend",
+    "description": "Implementar EquipmentId/Equipment comum, extensões de família para extintor legado sem quebra, EquipmentGroup opcional, ServiceOrderItem e histórico/resultado individual, portas REST/JPA e migração H2 versionada aditiva conforme architecture.md. Preservar IDs/dados e DTOs/rotas legadas para OS de extintor. Não adicionar família hidrante/alarme/iluminação nem defaults regulatórios. Deixar em review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher",
+      "backend/src/main/resources",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T07:51:35.618Z",
+    "updatedAt": "2026-12-26T08:33:36.701Z",
+    "claimedBy": "SESSION-T3-248F69CF",
+    "result": "Backend implementado; compileJava e teste focado da migração passaram; relatório T3 registrado. Revisão independente pendente; full suite ficou sem terminar no ambiente e está documentado."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Previx: implementar modelo comum e OS multi-item no backend",
+    "description": "Testar e validar independentemente a tarefa T3 (Previx base model: shared equipment registry and service-order contra… — Previx: implementar modelo comum e OS multi-item no backend) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher",
+      "backend/src/main/resources",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T07:51:35.632Z",
+    "updatedAt": "2026-12-26T10:21:24.147Z",
+    "result": "REPROVADO — correção 1/3 solicitada: Revisão independente: compileJava passou e EquipmentSchemaMigrationTest passou usando a distribuição Gradle local; a suíte completa parou em :test depois de attach-pipe warning e foi interrompida sem resultado. FAIL por desvio de migração: architecture.md exige schema versionado sem ddl-auto=update e backup H2 com validações pré/pós, mas aplicação ainda usa ddl-auto=update e EquipmentSchemaMigration ApplicationRunner sem backup/pre/post checks. Também há inconsistencia de activityType: DTO permite 1 caractere enquanto ServiceOrderItem exige no mínimo 2, gerando exceção não validada. Solicitei correção ao Builder e confirmação ao Designer. T3 fica em review/correção até revalidação.",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Previx: implementar interface do catálogo e OS multi-item",
+    "description": "Implementar telas React base do Equipment e OS multi-item contra DTOs de architecture.md, preservando fluxo atual de extintores. Incluir seleção e resultado por item, agrupamento opcional onde aplicável e sem regras legais hardcoded. Não implementar forms técnicos de novas famílias. Ownership somente frontend/src/app/App.jsx, frontend/src/shared/api, frontend/src/themes/equipment e frontend/src/themes/service-orders. Deixar em review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/shared/api",
+      "frontend/src/themes/equipment",
+      "frontend/src/themes/service-orders"
+    ],
+    "createdAt": "2026-12-26T07:51:35.754Z",
+    "updatedAt": "2026-12-26T08:20:09.35Z",
+    "claimedBy": "SESSION-T5-8907A4C3",
+    "result": "UI de Equipamentos e OS multi-item aprovada pelo Fixer T6; npm run build e npm test passaram (13/13)."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Previx: implementar interface do catálogo e OS multi-item",
+    "description": "Testar e validar independentemente a tarefa T5 (Previx base model: shared equipment registry and service-order contra… — Previx: implementar interface do catálogo e OS multi-item) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T5 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T5",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/shared/api",
+      "frontend/src/themes/equipment",
+      "frontend/src/themes/service-orders"
+    ],
+    "createdAt": "2026-12-26T07:51:35.767Z",
+    "updatedAt": "2026-12-26T08:19:49.18Z",
+    "result": "APROVADO: Revisão independente aprovada após correção da timeline. npm run build e npm test passaram novamente; 1606 módulos e 13/13 testes. Evidência em .agent-ai-noventa/sdd/TASK-D9E0945D/fixer-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Previx base model: shared equipment registry and service-order contra…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: Revisão independente: compileJava passou e EquipmentSchemaMigrationTest passou usando a distribuição Gradle local; a suíte completa parou em :test depois de attach-pipe warning e foi interrompida sem resultado. FAIL por desvio de migração: architecture.md exige schema versionado sem ddl-auto=update e backup H2 com validações pré/pós, mas aplicação ainda usa ddl-auto=update e EquipmentSchemaMigration ApplicationRunner sem backup/pre/post checks. Também há inconsistencia de activityType: DTO permite 1 caractere enquanto ServiceOrderItem exige no mínimo 2, gerando exceção não validada. Solicitei correção ao Builder e confirmação ao Designer. T3 fica em review/correção até revalidação.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher",
+      "backend/src/main/resources",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T10:21:24.166Z",
+    "updatedAt": "2026-12-26T14:23:38.799Z",
+    "claimedBy": "SESSION-T7-E0A86684",
+    "result": "Migração Flyway aprovada em T8; compilação e cinco cenários passaram."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T7 (Previx base model: shared equipment registry and service-order contra… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher",
+      "backend/src/main/resources",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T10:21:24.177Z",
+    "updatedAt": "2026-12-26T14:22:06.157Z",
+    "result": "APROVADO: Revisão Fixer independente: comando .\\\\gradlew.bat --gradle-user-home ..\\\\.gradle-validation compileJava compileTestJava test --tests com.example.icaro.demo.test.extinguisher.adapter.out.persistence.EquipmentSchemaMigrationTest concluiu BUILD SUCCESSFUL. Reexecução independente com --rerun-tasks também BUILD SUCCESSFUL (6 tasks executed), incluindo compileJava/compileTestJava, build Vite e os 5 cenários focados EquipmentSchemaMigrationTest. Inspecionei SafeFlywayMigrationStrategy, V1/V2 e testes: schema legado reconhecido é baselined, V2 faz backfill por IDs e evita duplicação; schema desconhecido falha antes do histórico; backup H2 de arquivo ocorre antes do baseline e falha fechando startup; segunda inicialização não substitui backup. Aprovação T7. Nenhum arquivo temporário criado pelo Fixer.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-66287EFA",
+    "title": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Previx hidrantes/mangueiras/válvulas: implementar UI isolada",
+    "description": "Implementar os formulários e visualizações da família nos temas frontend próprios contra o contrato comum. Ownership: new frontend/src/themes/hydrants-hoses-valves/** only; não editar App.jsx, shared, service-orders nem backend. Preservar detalhes da família ao editar; não permitir alterar família de item existente. Builder deixa em review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/hydrants-hoses-valves"
+    ],
+    "createdAt": "2026-12-26T10:21:53.729Z",
+    "updatedAt": "2026-12-26T10:24:55.371Z",
+    "result": "T4 failed on family selector mutation; T5 correction fixed it; T6 pass. UI module itself still not integrated; not full family feature completion."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-66287EFA",
+    "title": "Validar implementação: Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Previx hidrantes/mangueiras/válvulas: implementar UI isolada",
+    "description": "Testar e validar independentemente a tarefa T3 (Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Previx hidrantes/mangueiras/válvulas: implementar UI isolada) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-66287EFA T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/hydrants-hoses-valves"
+    ],
+    "createdAt": "2026-12-26T10:21:53.742Z",
+    "updatedAt": "2026-12-26T10:22:28.216Z",
+    "result": "REPROVADO — correção 1/3 solicitada: HydrantFamilyPanel.jsx lets editing change family and clears details while retaining same equipmentId; disable family selector for existing equipment. Evidence: fixer-ui-review.md. UI not integrated; backend routes pending.",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Previx alarmes/iluminação: implementar UI isolada",
+    "description": "Implementar UI React das famílias alarme e iluminação em temas próprios contra DTO comum, sem backend nem integração de navegação. Ownership: frontend/src/themes/fire-alarms/** e frontend/src/themes/emergency-lighting/**; não editar App.jsx, shared, service-orders ou backend. Não incluir calendários legais nem anexos sem contrato. Deixar em review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/fire-alarms",
+      "frontend/src/themes/emergency-lighting"
+    ],
+    "createdAt": "2026-12-26T10:21:53.857Z",
+    "updatedAt": "2026-12-26T10:22:48.363Z",
+    "result": "UI isolada aprovada pelo Fixer T11; integração e API de família seguem pendentes."
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Validar implementação: Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Previx alarmes/iluminação: implementar UI isolada",
+    "description": "Testar e validar independentemente a tarefa T10 (Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Previx alarmes/iluminação: implementar UI isolada) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-23DEDB0E T10 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "reviewOfTaskId": "T10",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T10"
+    ],
+    "files": [
+      "frontend/src/themes/fire-alarms",
+      "frontend/src/themes/emergency-lighting"
+    ],
+    "createdAt": "2026-12-26T10:21:53.872Z",
+    "updatedAt": "2026-12-26T10:22:48.12Z",
+    "result": "APROVADO: PASS para escopo isolado de UI: build + npm test 13/13; esbuild isolado dos módulos passou; sem agenda/legal defaults. Report ui-fixer-review.md declara explicitamente pendências de integração e CRUD de extensão; não marcar feature completa.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-66287EFA",
+    "title": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: HydrantFamilyPanel.jsx lets editing change family and clears details while retaining same equipmentId; disable family selector for existing equipment. Evidence: fixer-ui-review.md. UI not integrated; backend routes pending.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/hydrants-hoses-valves"
+    ],
+    "createdAt": "2026-12-26T10:22:28.235Z",
+    "updatedAt": "2026-12-26T10:24:55.13Z",
+    "claimedBy": "SESSION-T5-1BE3CC7C",
+    "result": "Fixed family selector to immutable on edit; T6 approved; isolated UI still awaits integration/backend."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-66287EFA",
+    "title": "Validar implementação: Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T5 (Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-66287EFA T5 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "frontend/src/themes/hydrants-hoses-valves"
+    ],
+    "createdAt": "2026-12-26T10:22:28.246Z",
+    "updatedAt": "2026-12-26T10:24:54.864Z",
+    "result": "APROVADO: Family immutable in persisted-item edit; create path remains enabled. npm run build pass, npm test 13/13, Vite transform HydrantFamilyPanel pass. No disposable files; dist preserved. Report fixer-ui-revalidation.md. UI remains unintegrated.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Previx: integrar páginas de famílias à navegação e endpoints",
+    "description": "Integrar os módulos UI já entregues (hydrants, fire alarms, emergency lighting) ao App/nav e conectar seus formulários aos DTOs em TASK-23DEDB0E/family-api-design.md. Ownership: frontend/src/app/App.jsx, frontend/src/shared/api e only wiring; não editar módulos família nem backend. APIs de família ainda pendentes, então UI pode ser wired to API paths but feature is not complete until backends pass; deixar em review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "status": "review",
+    "dependsOn": [
+      "T5",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/shared/api"
+    ],
+    "createdAt": "2026-12-26T14:19:51.131Z",
+    "updatedAt": "2026-12-26T14:23:39.16Z",
+    "result": "UI/navigation integration submitted; build and 13 tests pass; awaiting independent T10 Fixer."
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Previx: integrar páginas de famílias à navegação e endpoints",
+    "description": "Testar e validar independentemente a tarefa T9 (Previx base model: shared equipment registry and service-order contra… — Previx: integrar páginas de famílias à navegação e endpoints) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T9 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T9",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T9"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/shared/api"
+    ],
+    "createdAt": "2026-12-26T14:19:51.148Z",
+    "updatedAt": "2026-12-26T14:26:17.652Z",
+    "result": "REPROVADO — correção 1/3 solicitada: npm test: 13/13 e npm build: aprovado. Falha: UI não consome details do GET /api/equipment/{id} nem mapeia details aninhado; família de alarmes/iluminação lê campos no topo e hidrantes espera item.details da listagem, que é common-only. Campo de anexos permanece visível apesar do contrato excluir armazenamento; precisa explicar suporte indisponível antes do envio ou remover input. Evidências em t10-fixer-report.md.",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-66287EFA",
+    "title": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Previx hidrantes/mangueiras/válvulas: implementar CRUD de extensões e registros",
+    "description": "Implementar CRUD tipado das extensões para hidrantes/mangueiras/válvulas conforme TASK-23DEDB0E/family-api-design.md. Ownership somente pacotes backend próprios equipment/hydrants|hoses|valves e testes; não tocar EquipmentRegistry, ServiceOrder comum, migration V1/V2 ou controllers compartilhados. Depende do T7/T8 core D9 aprovado e deixa sua entrega em review para Fixer próprio.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hoses",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/valves",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T14:20:21.095Z",
+    "updatedAt": "2026-12-26T15:01:11.481Z",
+    "result": "T7 family adapter/migration complete; 4 focused tests + compile/Vite pass; awaiting T8 Fixer."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-66287EFA",
+    "title": "Validar implementação: Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Previx hidrantes/mangueiras/válvulas: implementar CRUD de extensões e registros",
+    "description": "Testar e validar independentemente a tarefa T7 (Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa… — Previx hidrantes/mangueiras/válvulas: implementar CRUD de extensões e registros) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-66287EFA T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "reviewOfTaskId": "T7",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hoses",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/valves",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T14:20:21.107Z",
+    "updatedAt": "2026-12-26T15:04:58.82Z",
+    "result": "APROVADO: Revisão independente aprovada: 4 testes focados e compilação/build Vite passaram; adaptadores tipados, V3 1:1 e sem colisão com V4 inspecionados. Teste de migração informou UP-TO-DATE e não foi contado como nova execução; full-suite/ciclo Spring segue com T16. Relatório: .agent-ai-noventa/sdd/TASK-66287EFA/t8-family-api-fixer-review.md",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Previx alarmes/iluminação: implementar CRUD de extensões e registros",
+    "description": "Implementar CRUD tipado de detector/sensor/central e iluminação conforme family-api-design.md. Ownership somente backend packages próprios equipment/firealarm e equipment/emergencylighting e testes; não tocar EquipmentRegistry, ServiceOrder comum, migration V1/V2 ou controllers compartilhados. Depende do D9 T8 aprovado e deixa em review para Fixer próprio.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/firealarm",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/emergencylighting",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T14:20:21.331Z",
+    "updatedAt": "2026-12-26T15:10:32.723Z",
+    "result": "T13 Fixer aprovado: implementação family alarm/lighting aprovada após revisão independente; 4 focused tests, compile and Vite passaram. Report t13-alarm-light-fixer-review.md."
+  },
+  {
+    "id": "T13",
+    "executionId": "TASK-23DEDB0E",
+    "title": "Validar implementação: Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Previx alarmes/iluminação: implementar CRUD de extensões e registros",
+    "description": "Testar e validar independentemente a tarefa T12 (Alarmas de incêndio e iluminação de emergência para Previx: modelar e… — Previx alarmes/iluminação: implementar CRUD de extensões e registros) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-23DEDB0E T12 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "reviewOfTaskId": "T12",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T12"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/firealarm",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/emergencylighting",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T14:20:21.346Z",
+    "updatedAt": "2026-12-26T15:10:16.632Z",
+    "result": "APROVADO: Revisão independente aprovada: contrato/DTO, registro dos family ports, tabelas/FKs V4 isoladas de V3, quatro testes focados passaram; compileJava/compileTestJava e build Vite passaram usando ..\\\\.gradle-validation. Evidências em t13-alarm-light-fixer-review.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Previx base model: shared equipment registry and service-order contra…\" com base nos achados do Fixer.\n\nTarefa Builder original: T9\nAchados/evidências: npm test: 13/13 e npm build: aprovado. Falha: UI não consome details do GET /api/equipment/{id} nem mapeia details aninhado; família de alarmes/iluminação lê campos no topo e hidrantes espera item.details da listagem, que é common-only. Campo de anexos permanece visível apesar do contrato excluir armazenamento; precisa explicar suporte indisponível antes do envio ou remover input. Evidências em t10-fixer-report.md.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T9",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T10",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/shared/api"
+    ],
+    "createdAt": "2026-12-26T14:26:17.672Z",
+    "updatedAt": "2026-12-26T14:38:07.828Z",
+    "claimedBy": "SESSION-T11-B1AFF1E4",
+    "result": "Aprovado pelo Fixer T12 após testes 13/13, build e revisão independente do contrato details/navegação/anexos."
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T11 (Previx base model: shared equipment registry and service-order contra… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T11 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T9",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T11"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/shared/api"
+    ],
+    "createdAt": "2026-12-26T14:26:17.685Z",
+    "updatedAt": "2026-12-26T14:38:01.976Z",
+    "result": "APROVADO: Revisão independente passou: npm test -- --run 13/13; npm run build passou (1.612 módulos); App busca GET de detalhe e preserva details aninhado, telas de família leem item.details, controles de anexos removidos e navegação para as três rotas confirmada. Persistência/API CRUD de famílias continua no escopo de Builders separados; sem arquivos temporários criados. Evidência em .agent-ai-noventa/sdd/TASK-D9E0945D/t12-fixer-report.md",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T13",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Previx core: adicionar dispatch de extensões técnicas por família",
+    "description": "Adicionar EquipmentFamilyExtensionPort(s), DTO discriminado details, e dispatch no POST/PUT /api/equipment com GET detail returning nested details, integration hook para adapters família e migração/versioning compatível. Ownership só core backend domain/application/REST shared paths + migration. Não implementa fields específicos de família. Famílias só começam após Fixer desta tarefa.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/domain",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-26T14:26:49.278Z",
+    "updatedAt": "2026-12-26T15:13:22.934Z",
+    "result": "T14 independent Fixer passed; dispatch/details contract and targeted tests verified."
+  },
+  {
+    "id": "T14",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Previx core: adicionar dispatch de extensões técnicas por família",
+    "description": "Testar e validar independentemente a tarefa T13 (Previx base model: shared equipment registry and service-order contra… — Previx core: adicionar dispatch de extensões técnicas por família) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T13 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T13",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T13"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/domain",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-26T14:26:49.292Z",
+    "updatedAt": "2026-12-26T14:42:29.93Z",
+    "result": "APROVADO: Revisão independente T13 aprovada. Recompilei main/test e rodei EquipmentFamilyExtensionTest e EquipmentApiContractTest com --rerun-tasks; BUILD SUCCESSFUL, Vite 1.612 módulos. Rotas genéricas delegam details aninhado e preservam família imutável; endpoints extintores legados e migrações sem alteração T13. Limite documentado: adapters de família ainda pendentes.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T15",
+    "executionId": "TASK-D9E0945D",
+    "title": "Previx base model: shared equipment registry and service-order contra… — Previx core: remover ciclo de inicialização Flyway e atualizar testes de migração",
+    "description": "Corrigir SafeFlywayMigrationStrategy para injetar DataSource e criar JdbcTemplate local/direct JDBC, eliminando ciclo com Flyway initializer. Atualizar EquipmentSchemaMigrationTest para verificar core V1/V2 sem assumir latest version se V3/V4 family migrations coexistirem, ou testar isolamento V2. Ownership core migration/bootstrap + tests only; não editar adapters família. Rodar compile/test e deixar review para Fixer.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "status": "completed",
+    "dependsOn": [
+      "T14",
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/persistence/SafeFlywayMigrationStrategy.java",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T14:51:29.173Z",
+    "updatedAt": "2026-12-26T15:13:23.179Z",
+    "result": "T16 independent Fixer passed 5 migration tests and context startup; full suite limitation recorded."
+  },
+  {
+    "id": "T16",
+    "executionId": "TASK-D9E0945D",
+    "title": "Validar implementação: Previx base model: shared equipment registry and service-order contra… — Previx core: remover ciclo de inicialização Flyway e atualizar testes de migração",
+    "description": "Testar e validar independentemente a tarefa T15 (Previx base model: shared equipment registry and service-order contra… — Previx core: remover ciclo de inicialização Flyway e atualizar testes de migração) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D9E0945D T15 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "reviewOfTaskId": "T15",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T15"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/persistence/SafeFlywayMigrationStrategy.java",
+      "backend/src/test"
+    ],
+    "createdAt": "2026-12-26T14:51:29.188Z",
+    "updatedAt": "2026-12-26T15:12:40.962Z",
+    "result": "APROVADO: PASS: SafeFlywayMigrationStrategy uses DataSource and locally constructs JdbcTemplate, removing constructor bean cycle. The repeated focused EquipmentSchemaMigrationTest passed 5/5 with compileJava, compileTestJava and Vite build. Diagnostic DemoTestApplicationTests logs confirm Spring context startup, JPA initialization, and Flyway V1-V4 completion; no assertion failures observed. Full suite/context test result is unavailable because local Windows javatool attach pipe fails after startup and prevents Gradle worker result XML; this is documented as environment/tooling limitation, not full-suite green. Report: .agent-ai-noventa/sdd/TASK-D9E0945D/t16-fixer-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-F3AA7F14",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T15:21:09.531Z",
+    "updatedAt": "2026-12-26T15:23:28.826Z",
+    "claimedBy": "SESSION-T1-F26C621D",
+    "result": "Threat model e backlog inicial P0/P1/P2 registrados em spec.md e plan.md; inclui escopo, ameaças, acceptance criteria, ownership candidato, limitações e fontes oficiais. Designer checkpoint T2 solicitado via architecture_question; nenhuma implementação liberada."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-F3AA7F14",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T15:21:09.531Z",
+    "updatedAt": "2026-12-26T15:25:10.444Z",
+    "claimedBy": "SESSION-T2-F8D80AF4",
+    "result": "Checkpoint Designer aprovado com ajustes registrados em designer-review.md: priorizar inventário/testes API1/API3, depois JWT/reset, rate limit, validação, browser config e controles condicionais de deploy. Evidência do código separada de hipóteses; sem decisão humana necessária para discovery. Sem implementação."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-BA3427C3",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T15:33:33.814Z",
+    "updatedAt": "2026-12-26T15:36:32.508Z",
+    "claimedBy": "SESSION-T1-B4AD7A3B",
+    "result": "Inventário e SDD concluídos; autorização API P0 está restrita a confirmar a matriz atual, associações e DTO allowlists, com política single-prestadora preservada. Designer checkpoint preexistente TASK-F3AA7F14/designer-review.md referenciado; pergunta curta de cross-reference enviada para persistir cobertura neste execution."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-BA3427C3",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T15:33:33.814Z",
+    "updatedAt": "2026-12-26T15:37:21.107Z",
+    "claimedBy": "SESSION-T2-B2D55075",
+    "result": "Approved / no adjustment: Designer confirms prior TASK-F3AA7F14 review covers this P0 scope. Matrix and tests for object/property auth and associations are approved; preserve single-provider permissions, no new ADMIN-only rules or tenancy. See designer-review.md and resolved message."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-BA3427C3",
+    "title": "Segurança da aplicação: mapear autorização API1/API3 e corrigir falha confirmada",
+    "description": "Implementar matriz HTTP method/endpoint × anonymous/USER/ADMIN e testes para clientes, extintores/equipamentos/grupos, OS, vendas, dashboard e usuários/reset. Verificar autorização por objeto e propriedade, vínculos cliente/equipamento em OS/grupo, DTO allowlist e chaves de details. Corrigir produção só quando teste comprovar falha contra regra existente; preservar single-prestadora e permissões operacionais atuais. Se for necessária política ADMIN nova, parar e escalar ao Planner. Registrar relatório com endpoints, evidência e comandos/testes.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthHttpSecurityTests.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiAuthorizationMatrixTests.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtos.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application/MvpApplicationService.java"
+    ],
+    "createdAt": "2026-12-26T15:35:45.801Z",
+    "updatedAt": "2026-12-26T15:45:18.127Z",
+    "claimedBy": "SESSION-T3-E54A0DA6",
+    "result": "T3 entrega testes de matriz/associação/DTO allowlist, sem alteração de produção e sem vulnerabilidade confirmada. Vite build + compileTestJava passaram; targeted :test não retornou devido erro attach pipe do worker Windows, interrupção documentada em t3-builder-report.md. Aguarda Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-BA3427C3",
+    "title": "Validar implementação: Segurança da aplicação: mapear autorização API1/API3 e corrigir falha confirmada",
+    "description": "Testar e validar independentemente a tarefa T3 (Segurança da aplicação: mapear autorização API1/API3 e corrigir falha confirmada) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-BA3427C3 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthHttpSecurityTests.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiAuthorizationMatrixTests.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtos.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application/MvpApplicationService.java"
+    ],
+    "createdAt": "2026-12-26T15:35:45.815Z",
+    "updatedAt": "2026-12-26T15:48:37.246Z",
+    "result": "REPROVADO — correção 1/3 solicitada: Independent Fixer verified concrete test fixture issue: property test deactivates customer before seven equipment detail requests; MvpApplicationService.createEquipment requires active customer before family details validation, so each returns 409 before unknown key validation. Move details allowlist tests to a separate active customer and rerun. Focused compileTestJava/Vite passed, but test task did not return due Windows attach pipe; no test pass claimed.",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-BA3427C3",
+    "title": "Segurança da aplicação — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Segurança da aplicação\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: Independent Fixer verified concrete test fixture issue: property test deactivates customer before seven equipment detail requests; MvpApplicationService.createEquipment requires active customer before family details validation, so each returns 409 before unknown key validation. Move details allowlist tests to a separate active customer and rerun. Focused compileTestJava/Vite passed, but test task did not return due Windows attach pipe; no test pass claimed.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "review",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthHttpSecurityTests.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiAuthorizationMatrixTests.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtos.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application/MvpApplicationService.java"
+    ],
+    "createdAt": "2026-12-26T15:48:37.267Z",
+    "updatedAt": "2026-12-26T15:50:56.475Z",
+    "claimedBy": "SESSION-T5-04249E8D",
+    "result": "Corrigido fixture: testes de allowlist agora usam cliente ativo, e teste de active spoof mantém cliente inativo. Sem alterações de produção. compileTestJava e Vite passaram; :test volta a parar no erro de pipe attach do worker Windows sem XML/resultados; limitação documentada em t5-builder-correction-report.md."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-BA3427C3",
+    "title": "Validar implementação: Segurança da aplicação — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T5 (Segurança da aplicação — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-BA3427C3 T5 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "running",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthHttpSecurityTests.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiAuthorizationMatrixTests.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtos.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application/MvpApplicationService.java"
+    ],
+    "createdAt": "2026-12-26T15:48:37.282Z",
+    "updatedAt": "2026-12-26T15:51:54.925Z",
+    "result": "T6 independent Fixer revalidation of T5 active-customer fixture correction; run/inspect focused coverage and record whether worker returns test results."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-F0B39B26",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T15:53:49.055Z",
+    "updatedAt": "2026-12-26T15:54:55.981Z",
+    "claimedBy": "SESSION-T1-C8EBC31F",
+    "result": "Baseline JWT/settings/reset revisado. Planejei testes por arquivos isolados, sem overlap com P0 e sem mudança de token; cross-reference de Designer solicitado."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-F0B39B26",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T15:53:49.055Z",
+    "updatedAt": "2026-12-26T15:55:47.075Z",
+    "claimedBy": "SESSION-T2-CB5CC288",
+    "result": "Approved / no adjustment. Existing security Designer review covers the JWT/reset test scope and disjoint ownership; report registered in designer-review.md. T3 tests-only work is unblocked; production token changes require another architecture review."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-F0B39B26",
+    "title": "Segurança da aplicação: testar ciclo JWT, reset e primeiro acesso",
+    "description": "Adicionar/fortalecer testes unitários isolados para AuthSettings, emissão/verificação JWT HS256 e reset/primeiro acesso. Cobrir issuer=brasa, subject/role/iat/exp, assinatura inválida/expiração, segredo/lifetime inválidos, token hash/one-time/expiry/purpose/reissue, senha inválida sem consumo e mensagens genéricas. Preservar contrato JWT/login; somente corrigir produção se finding reproduzido e seguir Designer. Não tocar SecurityConfiguration.java, AuthHttpSecurityTests.java ou ApiAuthorizationMatrixTests.java (P0). Registrar evidência e comandos.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthSettingsTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/JwtAccessTokenAdapterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/OneTimeTokenAdapterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/auth/AccountAccessApplicationServiceTest.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/JwtAccessTokenAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/OneTimeTokenAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthSettings.java"
+    ],
+    "createdAt": "2026-12-26T15:56:15.384Z",
+    "updatedAt": "2026-12-26T16:06:36.915Z",
+    "claimedBy": "SESSION-T3-9DF73991",
+    "result": "T4 Fixer approved: 19 focused tests / 6 classes passed on independent --rerun-tasks; no production changes."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-F0B39B26",
+    "title": "Validar implementação: Segurança da aplicação: testar ciclo JWT, reset e primeiro acesso",
+    "description": "Testar e validar independentemente a tarefa T3 (Segurança da aplicação: testar ciclo JWT, reset e primeiro acesso) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-F0B39B26 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthSettingsTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/JwtAccessTokenAdapterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/OneTimeTokenAdapterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/auth/AccountAccessApplicationServiceTest.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/JwtAccessTokenAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/OneTimeTokenAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthSettings.java"
+    ],
+    "createdAt": "2026-12-26T15:56:15.406Z",
+    "updatedAt": "2026-12-26T16:05:17.552Z",
+    "result": "APROVADO: Fixer reexecutou com --rerun-tasks, BUILD SUCCESSFUL, seis classes/19 testes 0 failures/errors; compileJava, compileTestJava e Vite passaram. Testes e contrato JWT/reset verificados; sem código de produção alterado. Issuer validator condicional ficou separado na T5 Designer.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-F0B39B26",
+    "title": "Segurança da aplicação: avaliar validação do issuer brasa no decoder JWT",
+    "description": "Narrow decision: current issuer is \brasa, tokens are HS256, and application decoder pins HS256 but does not configure issuer validation. Assess conditional risk (accepted wrong-issuer JWT would still need the same HMAC key), backward compatibility for existing valid tokens, and whether adding JwtValidators.createDefaultWithIssuer(\\",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:01:19.447Z",
+    "updatedAt": "2026-12-26T16:08:47.168Z",
+    "claimedBy": "SESSION-T5-554A8C95",
+    "result": "Approved explicit JwtIssuerValidator for existing textual iss=brasa as conditional defense in depth. Add real decoder/filter-chain test rejecting wrong issuer and compatibility test accepting legacy issuer; preserve HS256/claims/login. No production change in this review. See t5-designer-issuer-review.md."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-F0B39B26",
+    "title": "Segurança da aplicação: validar issuer brasa no decoder JWT",
+    "description": "Implementar a decisão Designer T5: configurar o NimbusJwtDecoder para validar issuer textual \brasa com validators de timestamp padrão; criar teste que usa JwtDecoder da aplicação (não decoder sintético) para confirmar que JWT HS256 assinado e legado com iss=brasa é aceito e JWT com outro iss e assinatura correta é rejeitado. Preservar HS256, claims, chave, subject/role, payload/response login. Sem refresh/cookie/MFA. Ownership: SecurityConfiguration.java e novo JwtIssuerValidationTest.java em package config. Não tocar P0 API matrix tests; teste unitário isolado para evitar Spring worker hang se possível. Registrar comandos e resultados; Fixer independente.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/JwtIssuerValidationTest.java"
+    ],
+    "createdAt": "2026-12-26T16:09:11.969Z",
+    "updatedAt": "2026-12-26T16:13:02.520Z",
+    "claimedBy": "SESSION-T6-AFB23D11",
+    "result": "Explicit issuer brasa validation implemented; T7 approved 2/2 tests and build. Tokens with existing issuer remain valid; correctly signed wrong issuer rejected."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-F0B39B26",
+    "title": "Validar implementação: Segurança da aplicação: validar issuer brasa no decoder JWT",
+    "description": "Testar e validar independentemente a tarefa T6 (Segurança da aplicação: validar issuer brasa no decoder JWT) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-F0B39B26 T6 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/JwtIssuerValidationTest.java"
+    ],
+    "createdAt": "2026-12-26T16:09:11.982Z",
+    "updatedAt": "2026-12-26T16:12:56.133Z",
+    "result": "APROVADO: Independently reran --rerun-tasks; BUILD SUCCESSFUL, JwtIssuerValidationTest 2/2 XML no skips/failures/errors; compileJava/compileTestJava/Vite passed. Actual SecurityConfiguration decoder accepts correctly signed legacy iss=brasa and rejects correctly signed other issuer; no contract changes.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-1EEA81E9",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T16:14:23.460Z",
+    "updatedAt": "2026-12-26T16:17:03.537Z",
+    "claimedBy": "SESSION-T1-1D6DEBA0",
+    "result": "P1 API6 SDD records public login/reset request surfaces, proposed per-IP local fixed-window limits, bounded state, 429/Retry-After, no account lockout, and test criteria. Designer architecture question persisted; no Builder released."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-1EEA81E9",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:14:23.460Z",
+    "updatedAt": "2026-12-26T16:18:32.049Z",
+    "claimedBy": "SESSION-T2-ACA89D48",
+    "result": "Approved with adjustments in designer-review.md: peer IP only, 10 login/60s, 5 reset/600s, 10k bounded state, 429+Retry-After, count all requests, no account lockout; endpoints login + public reset only. Defaults are configurable; NAT/restart/distributed limits documented. No user decision needed."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-582430EA",
+    "featureName": "Segurança da aplicação",
+    "kind": "planning",
+    "title": "Planejar: Segurança da aplicação",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "ready",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-26T16:14:47.336Z",
+    "updatedAt": "2026-12-26T16:14:47.336Z"
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-582430EA",
+    "featureName": "Segurança da aplicação",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Segurança da aplicação",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-26T16:14:47.336Z",
+    "updatedAt": "2026-12-26T16:14:47.336Z"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-1EEA81E9",
+    "title": "Segurança da aplicação: limitar login e pedidos públicos de reset",
+    "description": "Implementar limiter local por peer getRemoteAddr para POST /api/auth/login (10 requests/60s) e POST /api/auth/password-reset-requests (5/600s) com 429 e Retry-After. Configuração positiva/bounded; fixed window; max 10,000 keys, expiry/eviction. Count all requests; no username in keys/responses; preserve generic reset response under quota and no account lockout. Ignore untrusted X-Forwarded-For. Include deterministic tests for quota/window reset/IP separation/XFF ignored/capacity and HTTP behavior. Document NAT/restart/distributed/eviction tradeoffs. Do not rate limit one-time completions/admin token issuance. Owner files: new settings, limiter/filter, dedicated tests, and SecurityConfiguration integration only as needed. No P0 test files. Run targeted tests and record exact results.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "running",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/RateLimitSettings.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/LocalRequestRateLimiter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthenticationRateLimitFilter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/LocalRequestRateLimiterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthenticationRateLimitIntegrationTest.java",
+      "backend/src/main/resources/application.properties"
+    ],
+    "createdAt": "2026-12-26T16:20:13.317Z",
+    "updatedAt": "2026-12-26T16:21:50.452Z",
+    "claimedBy": "SESSION-T3-0BB1D731"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-1EEA81E9",
+    "title": "Validar implementação: Segurança da aplicação: limitar login e pedidos públicos de reset",
+    "description": "Testar e validar independentemente a tarefa T3 (Segurança da aplicação: limitar login e pedidos públicos de reset) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1EEA81E9 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/RateLimitSettings.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/LocalRequestRateLimiter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthenticationRateLimitFilter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/LocalRequestRateLimiterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthenticationRateLimitIntegrationTest.java",
+      "backend/src/main/resources/application.properties"
+    ],
+    "createdAt": "2026-12-26T16:20:13.328Z",
+    "updatedAt": "2026-12-26T16:20:13.328Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-1EEA81E9",
+    "title": "Segurança da aplicação: limitar login e pedidos de reset localmente",
+    "description": "Implementar rate limiting bounded por peer getRemoteAddr para somente POST /api/auth/login (10/60s default) e POST /api/auth/password-reset-requests (5/600s), todos os requests contam. Configurar limites/janelas/max entries com validação positiva e bounded, guardar no máximo 10,000 chaves locais e expirar/evict old windows. Under quota preservar login/reset genérico; over quota 429 + numeric Retry-After sem username/account info. Não confiar X-Forwarded-For, não bloquear conta, não introduzir serviço externo. Criar testes determinísticos de exato limite, janela expiry, IPs distintos, XFF ignored, map cap/eviction, reset response. Registrar limitações NAT/restart/churn/distribuído. Fixer obrigatório.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Segurança da aplicação",
+    "status": "ready",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/RateLimitSettings.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/security/LocalSourceRateLimiter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/security/AuthenticationRateLimitFilter.java",
+      "backend/src/main/resources/application.properties",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/security/LocalSourceRateLimiterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/security/AuthenticationRateLimitFilterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthenticationRateLimitHttpTests.java"
+    ],
+    "createdAt": "2026-12-26T16:21:44.113Z",
+    "updatedAt": "2026-12-26T16:21:44.113Z"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-1EEA81E9",
+    "title": "Validar implementação: Segurança da aplicação: limitar login e pedidos de reset localmente",
+    "description": "Testar e validar independentemente a tarefa T5 (Segurança da aplicação: limitar login e pedidos de reset localmente) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1EEA81E9 T5 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Segurança da aplicação",
+    "reviewOfTaskId": "T5",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/SecurityConfiguration.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/RateLimitSettings.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/security/LocalSourceRateLimiter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/security/AuthenticationRateLimitFilter.java",
+      "backend/src/main/resources/application.properties",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/security/LocalSourceRateLimiterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/security/AuthenticationRateLimitFilterTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/AuthenticationRateLimitHttpTests.java"
+    ],
+    "createdAt": "2026-12-26T16:21:44.121Z",
+    "updatedAt": "2026-12-26T16:21:44.121Z"
+  }
+]

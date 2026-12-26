@@ -1,0 +1,203 @@
+[
+  {
+    "id": "TASK-5A201312",
+    "request": "MVP full-stack para empresas que comercializam, inspecionam, fazem manutenção e recarga de extintores. Inclui clientes empresariais, equipamentos, vendas básicas, ordens de serviço, histórico e painel de vencimentos; foco na empresa prestadora, não nos proprietários. Entrega inclui API REST e interface web no Spring. Hipótese: uma empresa prestadora por instalação; não inventar regras ABNT/INMETRO.",
+    "status": "active",
+    "mode": "parallel",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "createdAt": "2026-12-26T02:04:33.821Z",
+    "updatedAt": "2026-12-26T06:54:41.107Z"
+  },
+  {
+    "id": "TASK-ED92F9B2",
+    "request": "Implementar autenticação JWT no backend Spring e frontend React: login por usuário configurado, proteção das rotas /api, token bearer, logout e sessão no frontend; preservar arquitetura hexagonal e registrar decisões e validação.",
+    "status": "completed",
+    "mode": "parallel",
+    "taskIds": [
+      "T6",
+      "T7",
+      "T8",
+      "T9"
+    ],
+    "createdAt": "2026-12-26T03:12:32.667Z",
+    "updatedAt": "2026-12-26T03:30:05.625Z"
+  },
+  {
+    "id": "TASK-AC5B5A3F",
+    "request": "Adicionar cadastro de usuário disponível na tela de login, permitindo criar credencial e depois entrar no app Brasa. Revisar fluxo e contrato, migrar de usuário único via environment para usuários persistidos com autenticação segura; manter MVP single prestadora até decisão de produto, e não adicionar recovery/RBAC sem requisito.",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14"
+    ],
+    "createdAt": "2026-12-26T03:32:25.461Z",
+    "updatedAt": "2026-12-26T03:52:10.921Z"
+  },
+  {
+    "id": "TASK-2FE917E4",
+    "request": "Adicionar validação e máscara no frontend para telefone, e-mail e CNPJ dos clientes e demais campos pertinentes. Inventariar campos existentes, definir normalização/armazenamento canônico versus string formatada, responsabilidades frontend/backend e cobertura de testes; não inventar regras de produto.",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19"
+    ],
+    "createdAt": "2026-12-26T04:35:57.986Z",
+    "updatedAt": "2026-12-26T04:48:04.887Z"
+  },
+  {
+    "id": "TASK-DA2D9DAD",
+    "request": "Clientes: adicionar ações de editar e desabilitar na carteira de clientes. Editar pode usar API PUT existente. Regra de desabilitação deve ser definida antes do Builder: efeito sobre novos vínculos e reativação pendentes.",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "createdAt": "2026-12-26T04:55:49.051Z",
+    "updatedAt": "2026-12-26T05:39:00.000Z"
+  },
+  {
+    "id": "TASK-40049C00",
+    "request": "Adicionar primeiro acesso de usuário com senha, redefinição de senha e login definido ao cadastrar clientes; remover código de login",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T24",
+      "T25",
+      "T26",
+      "T27"
+    ],
+    "createdAt": "2026-12-26T05:59:05.935Z",
+    "updatedAt": "2026-12-26T06:47:55.459Z"
+  },
+  {
+    "id": "TASK-CBB5FE4C",
+    "request": "Débito técnico: reorganizar estrutura de diretórios backend/ (preservar arquitetura hexagonal, dependências domínio/aplicação/adapters) e frontend/ (módulos por tema e compartilhados), manter comportamento/contratos. Escopo incremental e simples; Planner deve registrar spec/plan/tasks, obter Designer checkpoint antes de Builders, executar backend/frontend em paralelo em áreas próprias, Fixer independente por entrega.",
+    "status": "completed",
+    "mode": "parallel",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "createdAt": "2026-12-26T06:53:46.106Z",
+    "updatedAt": "2026-12-26T07:02:47.784Z"
+  },
+  {
+    "id": "TASK-4233C92A",
+    "request": "Analisar novas features para o sistema Brasa de gestão de extintores com pesquisa em fontes oficiais e comparação de produtos do setor; registrar recomendações no SDD sem implementação.",
+    "featureName": "Analisar novas features para o sistema Brasa de gestão de extintores…",
+    "status": "completed",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-26T07:21:48.543Z",
+    "updatedAt": "2026-12-26T07:24:52.959Z"
+  },
+  {
+    "id": "TASK-7FBE3B95",
+    "request": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar controle do ciclo de vida de hidrantes, mangueiras, válvulas, alarmes (detectores, sensores, centrais) e iluminação de emergência; converter recomendações anteriores em features separadas. Entregar uma feature por vez, cada Builder revisado por Fixer, iniciar a próxima após aprovação.",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "createdAt": "2026-12-26T07:31:49.818Z",
+    "updatedAt": "2026-12-26T07:46:33.416Z"
+  },
+  {
+    "id": "TASK-66287EFA",
+    "request": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas para prestadoras de serviços, com cadastro individual, inventário/localização, inspeções, ensaio hidrostático quando aplicável, histórico, vencimentos e ordens de serviço; requisitos configuráveis por jurisdição e sem checklist/regra universal presumida. Não sobrescrever registros de extintores.",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
+    "status": "blocked",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ],
+    "createdAt": "2026-12-26T07:35:51.608Z",
+    "updatedAt": "2026-12-26T14:20:21.221Z"
+  },
+  {
+    "id": "TASK-23DEDB0E",
+    "request": "Alarmas de incêndio e iluminação de emergência para Previx: modelar equipamentos, testes, funcionamento, baterias e manutenção, com parâmetros documentados e fontes regulatórias; preservar extintores e aguardar contrato comum de equipamentos/OS antes de implementação compartilhada.",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
+    "status": "blocked",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11"
+    ],
+    "createdAt": "2026-12-26T07:36:16.139Z",
+    "updatedAt": "2026-12-26T10:22:48.372Z"
+  },
+  {
+    "id": "TASK-D9E0945D",
+    "request": "Previx base model: shared equipment registry and service-order contract for extinguishers, hydrants, hoses, valves, fire alarms, and emergency lighting; optional system grouping, per-item events/history, additive migration, preserve existing users and data. Design only before implementation; no jurisdiction-specific schedule defaults until chosen.",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10"
+    ],
+    "createdAt": "2026-12-26T07:42:11.333Z",
+    "updatedAt": "2026-12-26T14:19:51.155Z"
+  }
+]
