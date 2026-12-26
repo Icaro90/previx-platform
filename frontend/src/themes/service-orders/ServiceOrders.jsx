@@ -4,6 +4,7 @@ import { formatDate } from "../../shared/lib/formatters.js";
 import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
+import OrderReceipt from "./OrderReceipt.jsx";
 import "./service-orders.css";
 
 const completed = (item) => String(item.status).toUpperCase() === "COMPLETED";
@@ -61,7 +62,12 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
   });
 
   return <section className="theme-service-orders">
-    <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={<Button onClick={() => setOpen(true)}><Plus size={16} /> Nova ordem</Button>} />
+    <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={
+      <div className="order-heading-actions">
+        <OrderReceipt orders={data.orders} />
+        <Button onClick={() => setOpen(true)}><Plus size={16} /> Nova ordem</Button>
+      </div>
+    } />
     <section className="surface data-surface">
       <div className="list-toolbar">
         <label className="search-control"><Search size={15} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar OS, cliente ou equipamento" aria-label="Buscar ordens" /></label>
