@@ -52,4 +52,6 @@ public class ExtinguisherJpaAdapter implements ExtinguisherStore {
     }
     @Override @Transactional(readOnly = true)
     public long count() { return extinguishers.count(); }
+    @Override @Transactional(readOnly = true)
+    public long countByCustomerId(long customerId) { return extinguishers.countByCustomer_Id(customerId); }
 }

@@ -1747,5 +1747,29 @@
     "status": "pending",
     "correlationId": "a7370f16-ea17-4307-bb10-9b0b9280b236",
     "createdAt": "2026-12-26T21:15:14.291Z"
+  },
+  {
+    "id": "6534e2db-7f67-4065-9e7f-6b8ef6241b47",
+    "executionId": "TASK-22638400",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Integrar isolamento do rascunho tenant-data-isolation com vínculo USER por Customer, ADMIN global, sem vínculo sem dados. Impedir acessos cruzados e vazamento em troca de sessão. Avalie riscos e decisões.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "9dafadd1-8b3d-4857-8f1e-878000a07bd0",
+    "createdAt": "2026-12-26T21:24:46.262Z"
+  },
+  {
+    "id": "40dc53a9-b2ed-4a6b-9126-a429447d80de",
+    "executionId": "TASK-22638400",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Aprovado. Escopo autenticado por porta, ADMIN global, USER restrito ao vínculo confirmado, sem vínculo negar por padrão. Filtrar consultas, históricos e painel, validar todos os IDs e vínculos em mutações. Invalidar respostas, erros e 401 antigos por sessão, limpar UI ao trocar. Validar dois clientes e ADMIN. Sem pesquisa externa ou decisão adicional.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "e45fb4d4-23b5-41cc-815f-cb0641991040",
+    "createdAt": "2026-12-26T21:25:18.991Z"
   }
 ]

@@ -8,6 +8,13 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserAccountJpaRepository extends JpaRepository<UserAccountJpaEntity, Long> {
+    @org.springframework.data.jpa.repository.Query("select c.id as customerId from UserAccountJpaEntity u left join u.customer c where u.usernameNormalized = :username")
+    Optional<TenantScopeProjection> findTenantScopeByUsernameNormalized(@org.springframework.data.repository.query.Param("username") String username);
+
+    interface TenantScopeProjection {
+        Long getCustomerId();
+    }
+
     Optional<UserAccountJpaEntity> findByUsernameNormalized(String normalizedUsername);
     boolean existsByUsernameNormalized(String normalizedUsername);
     boolean existsByCustomer_Id(long customerId);

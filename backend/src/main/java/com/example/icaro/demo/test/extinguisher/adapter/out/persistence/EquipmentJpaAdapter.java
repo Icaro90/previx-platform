@@ -27,11 +27,7 @@ public class EquipmentJpaAdapter implements EquipmentStore {
     @Override
     @Transactional(readOnly = true)
     public List<Equipment> findAll(Long customerId, EquipmentFamily family, EquipmentStatus status) {
-        return equipment.findAllByOrderByIdAsc().stream()
-                .filter(item -> customerId == null || item.getCustomer().getId().equals(customerId))
-                .filter(item -> family == null || item.getFamily() == family)
-                .filter(item -> status == null || item.getStatus() == status)
-                .map(JpaMapper::equipment).toList();
+        return equipment.findScoped(customerId, family, status).stream().map(JpaMapper::equipment).toList();
     }
 
     @Override

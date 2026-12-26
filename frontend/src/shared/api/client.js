@@ -1,12 +1,15 @@
 let accessToken = null;
+let sessionVersion = 0;
 let unauthorizedHandler = () => {};
 
 export function configureSession(token, onUnauthorized) {
+  sessionVersion++;
   accessToken = token || null;
   unauthorizedHandler = onUnauthorized || (() => {});
 }
 
 export async function api(path, options = {}) {
+  const version = sessionVersion;
   const response = await fetch(path, {
     ...options,
     headers: {
@@ -17,6 +20,7 @@ export async function api(path, options = {}) {
   });
 
   const text = await response.text();
+  if (version !== sessionVersion) throw new DOMException("Sessão encerrada.", "AbortError");
   let payload = null;
   if (text) {
     try { payload = JSON.parse(text); } catch { payload = text; }

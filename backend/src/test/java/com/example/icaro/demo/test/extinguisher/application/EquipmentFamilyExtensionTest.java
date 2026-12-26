@@ -1,5 +1,7 @@
 package com.example.icaro.demo.test.extinguisher.application;
 
+import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -73,7 +75,8 @@ class EquipmentFamilyExtensionTest {
         return new MvpApplicationService(customers, proxy(ExtinguisherStore.class, (method, args) -> defaultValue(method.getReturnType())),
                 proxy(ServiceOrderStore.class, (method, args) -> defaultValue(method.getReturnType())),
                 proxy(SaleStore.class, (method, args) -> defaultValue(method.getReturnType())), equipment,
-                proxy(EquipmentGroupStore.class, (method, args) -> defaultValue(method.getReturnType())), familyExtensions);
+                proxy(EquipmentGroupStore.class, (method, args) -> defaultValue(method.getReturnType())), familyExtensions,
+                () -> TenantScopePort.TenantScope.admin("admin"));
     }
 
     @SuppressWarnings("unchecked")

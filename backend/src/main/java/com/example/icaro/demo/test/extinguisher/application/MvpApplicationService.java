@@ -13,6 +13,7 @@ import com.example.icaro.demo.test.extinguisher.application.port.out.EquipmentSt
 import com.example.icaro.demo.test.extinguisher.application.port.out.ExtinguisherStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.SaleStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,36 +37,30 @@ public final class MvpApplicationService implements MvpUseCases {
     private final SaleStore sales;
     private final EquipmentStore equipmentStore;
     private final EquipmentGroupStore equipmentGroupStore;
+    private final TenantScopePort tenantScope;
     private final Map<EquipmentFamily, EquipmentFamilyExtensionPort> familyExtensions;
-
-    public MvpApplicationService(CustomerStore customers, ExtinguisherStore extinguishers,
-                                 ServiceOrderStore serviceOrders, SaleStore sales) {
-        this(customers, extinguishers, serviceOrders, sales, null, null, List.of());
-    }
-
-    public MvpApplicationService(CustomerStore customers, ExtinguisherStore extinguishers,
-                                 ServiceOrderStore serviceOrders, SaleStore sales,
-                                 EquipmentStore equipmentStore, EquipmentGroupStore equipmentGroupStore) {
-        this(customers, extinguishers, serviceOrders, sales, equipmentStore, equipmentGroupStore, List.of());
-    }
 
     public MvpApplicationService(CustomerStore customers, ExtinguisherStore extinguishers,
                                  ServiceOrderStore serviceOrders, SaleStore sales,
                                  EquipmentStore equipmentStore, EquipmentGroupStore equipmentGroupStore,
-                                 List<EquipmentFamilyExtensionPort> familyExtensions) {
+                                 List<EquipmentFamilyExtensionPort> familyExtensions, TenantScopePort tenantScope) {
         this.customers = customers;
         this.extinguishers = extinguishers;
         this.serviceOrders = serviceOrders;
         this.sales = sales;
         this.equipmentStore = equipmentStore;
         this.equipmentGroupStore = equipmentGroupStore;
+        this.tenantScope = Objects.requireNonNull(tenantScope);
         this.familyExtensions = familyExtensions == null ? Map.of() : familyExtensions.stream()
                 .collect(Collectors.toUnmodifiableMap(EquipmentFamilyExtensionPort::family, Function.identity()));
     }
 
     @Override
     public List<CustomerView> customers() {
-        return customers.findAll().stream().sorted(Comparator.comparing(Customer::companyName, String.CASE_INSENSITIVE_ORDER))
+        var current = scope();
+        List<Customer> visible = current.admin() ? customers.findAll()
+                : current.customerId() == null ? List.of() : List.of(requireCustomer(current.customerId()));
+        return visible.stream().sorted(Comparator.comparing(Customer::companyName, String.CASE_INSENSITIVE_ORDER))
                 .map(this::customerView).toList();
     }
 
@@ -101,7 +96,10 @@ public final class MvpApplicationService implements MvpUseCases {
 
     @Override
     public List<ExtinguisherView> extinguishers(Long customerId) {
-        List<Extinguisher> result = customerId == null ? extinguishers.findAll() : extinguishers.findByCustomerId(customerId);
+        Long scopedCustomerId = customerFilter(customerId);
+        if (scopedCustomerId == null && !scope().admin()) return List.of();
+        List<Extinguisher> result = scopedCustomerId == null ? extinguishers.findAll()
+                : extinguishers.findByCustomerId(scopedCustomerId);
         return result.stream().map(this::extinguisherView).toList();
     }
 
@@ -129,7 +127,7 @@ public final class MvpApplicationService implements MvpUseCases {
 
     @Override
     public List<ServiceOrderView> serviceOrders() {
-        return serviceOrders.findAll().stream().map(this::serviceOrderView).toList();
+        return visibleOrders().stream().map(this::serviceOrderView).toList();
     }
 
     @Override
@@ -146,11 +144,11 @@ public final class MvpApplicationService implements MvpUseCases {
             Map<Long, Equipment> byId = equipmentStore.findByIds(equipmentIds).stream()
                     .collect(Collectors.toMap(item -> item.id().value(), Function.identity()));
             if (byId.size() != requestedIds.size()) throw new NotFoundException("Um ou mais equipamentos não foram encontrados.");
+            if (byId.values().stream().anyMatch(item -> !item.customer().id().equals(customer.id()))) {
+                throw new NotFoundException("Um ou mais equipamentos não foram encontrados.");
+            }
             for (ServiceOrderItemInput itemInput : input.items()) {
                 Equipment equipment = byId.get(itemInput.equipmentId());
-                if (!equipment.customer().id().equals(customer.id())) {
-                    throw new InvalidOperationException("Todos os equipamentos devem pertencer ao cliente informado.");
-                }
                 if (equipment.family() == EquipmentFamily.EXTINGUISHER) {
                     serviceTypeForExtinguisher(itemInput.activityType());
                     Extinguisher extinguisher = requireExtinguisher(equipment.id().value());
@@ -167,7 +165,7 @@ public final class MvpApplicationService implements MvpUseCases {
             }
             legacyExtinguisher = requireExtinguisher(input.extinguisherId());
             if (!legacyExtinguisher.customer().id().equals(customer.id())) {
-                throw new InvalidOperationException("O extintor selecionado não pertence ao cliente informado.");
+                throw new NotFoundException("Extintor não encontrado.");
             }
             legacyExtinguisher = extinguishers.save(legacyExtinguisher.beginService());
             Equipment equipment = new Equipment(new EquipmentId(legacyExtinguisher.id()), legacyExtinguisher.customer(),
@@ -185,6 +183,7 @@ public final class MvpApplicationService implements MvpUseCases {
     @Override
     public ServiceOrderView completeServiceOrder(long id, CompleteServiceOrderInput input) {
         ServiceOrder current = serviceOrders.findById(id)
+                .map(this::requireOrderAccess)
                 .orElseThrow(() -> new NotFoundException("Ordem de serviço não encontrada."));
         if (current.items().size() > 1) {
             throw new BusinessConflictException("Conclua cada equipamento pela ação individual do item da ordem de serviço.");
@@ -202,6 +201,7 @@ public final class MvpApplicationService implements MvpUseCases {
     @Override
     public ServiceOrderView completeServiceOrderItem(long id, long itemId, CompleteServiceOrderInput input) {
         ServiceOrder current = serviceOrders.findById(id)
+                .map(this::requireOrderAccess)
                 .orElseThrow(() -> new NotFoundException("Ordem de serviço não encontrada."));
         LocalDate completedAt = input.completedAt() == null ? LocalDate.now() : input.completedAt();
         ServiceOrderItem target = current.items().stream().filter(item -> Objects.equals(item.id(), itemId))
@@ -222,13 +222,15 @@ public final class MvpApplicationService implements MvpUseCases {
     @Override
     public List<EquipmentView> equipment(Long customerId, EquipmentFamily family, EquipmentStatus status) {
         requireEquipmentPorts();
-        return equipmentStore.findAll(customerId, family, status).stream().map(item -> equipmentView(item, true)).toList();
+        Long scopedCustomerId = customerFilter(customerId);
+        if (!scope().admin() && scopedCustomerId == null) return List.of();
+        return equipmentStore.findAll(scopedCustomerId, family, status).stream().map(item -> equipmentView(item, true)).toList();
     }
 
     @Override
     public EquipmentView equipment(long id) {
         requireEquipmentPorts();
-        return equipmentStore.findById(new EquipmentId(id)).map(item -> equipmentView(item, true))
+        return equipmentStore.findById(new EquipmentId(id)).map(this::requireEquipmentAccess).map(item -> equipmentView(item, true))
                 .orElseThrow(() -> new NotFoundException("Equipamento não encontrado."));
     }
 
@@ -248,6 +250,7 @@ public final class MvpApplicationService implements MvpUseCases {
     public EquipmentView updateEquipment(long id, EquipmentInput input) {
         requireEquipmentPorts();
         Equipment current = equipmentStore.findById(new EquipmentId(id))
+                .map(this::requireEquipmentAccess)
                 .orElseThrow(() -> new NotFoundException("Equipamento não encontrado."));
         if (input.family() != current.family()) {
             throw new InvalidOperationException("A família do equipamento não pode ser alterada após o cadastro.");
@@ -266,8 +269,8 @@ public final class MvpApplicationService implements MvpUseCases {
     @Override
     public List<EquipmentGroupView> equipmentGroups(long customerId) {
         requireEquipmentPorts();
-        requireCustomer(customerId);
-        return equipmentGroupStore.findByCustomerId(customerId).stream().map(this::equipmentGroupView).toList();
+        Customer customer = requireCustomer(customerId);
+        return equipmentGroupStore.findByCustomerId(customer.id()).stream().map(this::equipmentGroupView).toList();
     }
 
     @Override
@@ -285,6 +288,7 @@ public final class MvpApplicationService implements MvpUseCases {
     public EquipmentGroupView replaceEquipmentGroupMembers(long groupId, List<Long> equipmentIds) {
         requireEquipmentPorts();
         EquipmentGroup current = equipmentGroupStore.findById(groupId)
+                .map(this::requireGroupAccess)
                 .orElseThrow(() -> new NotFoundException("Grupo de equipamentos não encontrado."));
         List<Long> members = equipmentIds == null ? List.of() : equipmentIds;
         validateGroupMembers(current.customer().id(), current.id(), current.kind(), members);
@@ -294,12 +298,17 @@ public final class MvpApplicationService implements MvpUseCases {
     @Override
     public List<ServiceOrderView> history(long extinguisherId) {
         requireExtinguisher(extinguisherId);
-        return serviceOrders.findCompletedByExtinguisherId(extinguisherId).stream().map(this::serviceOrderView).toList();
+        var current = scope();
+        return serviceOrders.findCompletedByExtinguisherId(extinguisherId).stream()
+                .filter(order -> canAccessOrder(current, order)).map(this::serviceOrderView).toList();
     }
 
     @Override
     public List<SaleView> sales() {
-        return sales.findAll().stream().map(this::saleView).toList();
+        var current = scope();
+        List<Sale> visible = current.admin() ? sales.findAll()
+                : current.customerId() == null ? List.of() : sales.findByCustomerId(current.customerId());
+        return visible.stream().map(this::saleView).toList();
     }
 
     @Override
@@ -310,9 +319,13 @@ public final class MvpApplicationService implements MvpUseCases {
 
     @Override
     public DashboardView dashboard() {
+        TenantScopePort.TenantScope currentScope = scope();
+        Long customerId = currentScope.customerId();
         LocalDate today = LocalDate.now();
         LocalDate dueSoonLimit = today.plusDays(DUE_SOON_DAYS);
-        List<Extinguisher> active = extinguishers.findAll().stream()
+        List<Extinguisher> tenantExtinguishers = currentScope.admin() ? extinguishers.findAll()
+                : customerId == null ? List.of() : extinguishers.findByCustomerId(customerId);
+        List<Extinguisher> active = tenantExtinguishers.stream()
                 .filter(item -> item.status() != ExtinguisherStatus.RETIRED).toList();
         List<DueItemView> dueItems = new ArrayList<>();
         long overdue = 0;
@@ -328,19 +341,26 @@ public final class MvpApplicationService implements MvpUseCases {
             addDueItem(dueItems, item, recharge, today, dueSoonLimit, "RECHARGE");
         }
         dueItems.sort(Comparator.comparing(DueItemView::dueDate));
-        List<RecentOrderView> recentOrders = serviceOrders.findAll().stream().limit(8)
+        List<ServiceOrder> orders = visibleOrders();
+        List<RecentOrderView> recentOrders = orders.stream().limit(8)
                 .map(item -> new RecentOrderView(item.id(), item.customer().companyName(),
                         item.items().isEmpty() ? null : item.items().get(0).equipment().displayLabel(),
                         item.type() == null ? (item.items().size() > 1 ? "MULTIPLE" : null) : item.type().name(),
                         item.status().name(), item.createdAt())).toList();
-        long activeCustomerCount = customers.findAll().stream().filter(Customer::active).count();
-        return new DashboardView(activeCustomerCount, extinguishers.count(),
-                serviceOrders.countByStatus(ServiceOrderStatus.OPEN), overdue, dueSoon,
+        long activeCustomerCount = currentScope.admin() ? customers.findAll().stream().filter(Customer::active).count()
+                : customerId == null ? 0 : (requireCustomer(customerId).active() ? 1 : 0);
+        long extinguisherCount = currentScope.admin() ? extinguishers.count()
+                : customerId == null ? 0 : extinguishers.countByCustomerId(customerId);
+        long openOrders = currentScope.admin() ? serviceOrders.countByStatus(ServiceOrderStatus.OPEN)
+                : orders.stream().filter(order -> order.status() == ServiceOrderStatus.OPEN).count();
+        return new DashboardView(activeCustomerCount, extinguisherCount, openOrders, overdue, dueSoon,
                 dueItems.stream().limit(12).toList(), recentOrders);
     }
 
     private Customer requireCustomer(long id) {
-        return customers.findById(id).orElseThrow(() -> new NotFoundException("Cliente não encontrado."));
+        Customer customer = customers.findById(id).orElseThrow(() -> new NotFoundException("Cliente não encontrado."));
+        ensureCustomerAccess(customer, "Cliente não encontrado.");
+        return customer;
     }
 
     private Customer requireActiveCustomer(long id) {
@@ -352,7 +372,62 @@ public final class MvpApplicationService implements MvpUseCases {
     }
 
     private Extinguisher requireExtinguisher(long id) {
-        return extinguishers.findById(id).orElseThrow(() -> new NotFoundException("Extintor não encontrado."));
+        Extinguisher extinguisher = extinguishers.findById(id)
+                .orElseThrow(() -> new NotFoundException("Extintor não encontrado."));
+        ensureCustomerAccess(extinguisher.customer(), "Extintor não encontrado.");
+        return extinguisher;
+    }
+
+    private TenantScopePort.TenantScope scope() { return tenantScope.currentScope(); }
+
+    private Long customerFilter(Long requestedCustomerId) {
+        TenantScopePort.TenantScope current = scope();
+        if (current.admin()) return requestedCustomerId;
+        if (current.customerId() == null) {
+            if (requestedCustomerId != null) throw new NotFoundException("Cliente não encontrado.");
+            return null;
+        }
+        if (requestedCustomerId != null && !requestedCustomerId.equals(current.customerId())) {
+            throw new NotFoundException("Cliente não encontrado.");
+        }
+        return current.customerId();
+    }
+
+    private void ensureCustomerAccess(Customer customer, String message) {
+        TenantScopePort.TenantScope current = scope();
+        if (!current.admin() && (current.customerId() == null || !current.customerId().equals(customer.id()))) {
+            throw new NotFoundException(message);
+        }
+    }
+
+    private Equipment requireEquipmentAccess(Equipment equipment) {
+        ensureCustomerAccess(equipment.customer(), "Equipamento não encontrado.");
+        return equipment;
+    }
+
+    private EquipmentGroup requireGroupAccess(EquipmentGroup group) {
+        ensureCustomerAccess(group.customer(), "Grupo de equipamentos não encontrado.");
+        return group;
+    }
+
+    private ServiceOrder requireOrderAccess(ServiceOrder order) {
+        if (!canAccessOrder(scope(), order)) throw new NotFoundException("Ordem de serviço não encontrada.");
+        return order;
+    }
+
+    // Ownership may have changed since the order was recorded.
+    private boolean canAccessOrder(TenantScopePort.TenantScope current, ServiceOrder order) {
+        Long id = current.customerId();
+        return current.admin() || (id != null && id.equals(order.customer().id())
+                && (order.extinguisher() == null || id.equals(order.extinguisher().customer().id()))
+                && order.items().stream().allMatch(item -> id.equals(item.equipment().customer().id())));
+    }
+
+    private List<ServiceOrder> visibleOrders() {
+        TenantScopePort.TenantScope current = scope();
+        return current.admin() ? serviceOrders.findAll()
+                : current.customerId() == null ? List.of() : serviceOrders.findByCustomerId(current.customerId())
+                        .stream().filter(order -> canAccessOrder(current, order)).toList();
     }
 
     private Extinguisher recordExtinguisherItem(ServiceOrderItem item, LocalDate completedAt,
@@ -389,6 +464,7 @@ public final class MvpApplicationService implements MvpUseCases {
         List<Equipment> members = equipmentStore.findByIds(toEquipmentIds(ids));
         if (members.size() != ids.size()) throw new NotFoundException("Um ou mais equipamentos não foram encontrados.");
         if (members.stream().anyMatch(item -> !item.customer().id().equals(customerId))) {
+            if (!scope().admin()) throw new NotFoundException("Um ou mais equipamentos não foram encontrados.");
             throw new InvalidOperationException("Todos os equipamentos do grupo devem pertencer ao mesmo cliente.");
         }
         Set<Long> requested = Set.copyOf(ids);
@@ -444,8 +520,15 @@ public final class MvpApplicationService implements MvpUseCases {
     }
 
     private EquipmentGroupView equipmentGroupView(EquipmentGroup group) {
+        List<EquipmentId> members = group.equipmentIds();
+        if (!members.isEmpty() && !scope().admin()) {
+            Set<EquipmentId> owned = equipmentStore.findByIds(members).stream()
+                    .filter(item -> group.customer().id().equals(item.customer().id()))
+                    .map(Equipment::id).collect(Collectors.toSet());
+            members = members.stream().filter(owned::contains).toList();
+        }
         return new EquipmentGroupView(group.id(), group.customer().id(), group.name(), group.kind(),
-                group.equipmentIds().stream().map(EquipmentId::value).toList());
+                members.stream().map(EquipmentId::value).toList());
     }
 
     private ServiceOrderView serviceOrderView(ServiceOrder order) {

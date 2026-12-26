@@ -7,6 +7,9 @@ import java.util.Optional;
 
 public interface ServiceOrderStore {
     List<ServiceOrder> findAll();
+    default List<ServiceOrder> findByCustomerId(long customerId) {
+        return findAll().stream().filter(order -> order.customer().id().equals(customerId)).toList();
+    }
     List<ServiceOrder> findCompletedByExtinguisherId(long extinguisherId);
     Optional<ServiceOrder> findById(long id);
     ServiceOrder save(ServiceOrder serviceOrder);

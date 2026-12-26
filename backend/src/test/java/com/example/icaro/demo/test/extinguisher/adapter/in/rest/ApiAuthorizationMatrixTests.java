@@ -15,17 +15,22 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.UserAccountJpaEntity;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 class ApiAuthorizationMatrixTests {
     @Autowired private MockMvc mockMvc;
+    @Autowired private UserAccountJpaRepository users;
+    @Autowired private PasswordEncoder passwordEncoder;
 
     @Test
     void anonymousCannotReachProtectedApiMethods() throws Exception {
@@ -125,7 +130,8 @@ class ApiAuthorizationMatrixTests {
 
         MvcResult userSales = mockMvc.perform(withToken(get("/api/sales"), userToken)).andReturn();
         assertEquals(200, userSales.getResponse().getStatus(), userSales.getResponse().getContentAsString());
-        assertTrue(userSales.getResponse().getContentAsString().contains("\"notes\":\"Teste\""));
+        assertFalse(userSales.getResponse().getContentAsString().contains("\"notes\":\"Teste\""),
+                "USER must not see another customer's sales");
         MvcResult adminSales = mockMvc.perform(withToken(get("/api/sales"), adminToken)).andReturn();
         assertEquals(200, adminSales.getResponse().getStatus(), adminSales.getResponse().getContentAsString());
         assertTrue(adminSales.getResponse().getContentAsString().contains("\"equipmentType\":\"Hidrante\""));
@@ -134,9 +140,10 @@ class ApiAuthorizationMatrixTests {
     @Test
     void crossCustomerEquipmentAssociationsAreRejectedWithoutCreatingServiceOrder() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
-        long customerA = createCustomer(adminToken, "A-" + UUID.randomUUID().toString().substring(0, 8));
+        TenantUser user = createTenantUser(adminToken, "A-" + UUID.randomUUID().toString().substring(0, 8));
+        long customerA = user.customerId();
         long customerB = createCustomer(adminToken, "B-" + UUID.randomUUID().toString().substring(0, 8));
-        String userToken = createUserToken();
+        String userToken = user.token();
 
         MvcResult equipment = mockMvc.perform(withToken(post("/api/equipment")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -153,8 +160,7 @@ class ApiAuthorizationMatrixTests {
         MvcResult rejected = mockMvc.perform(withToken(post("/api/service-orders")
                         .contentType(MediaType.APPLICATION_JSON).content(request), userToken))
                 .andReturn();
-        assertEquals(400, rejected.getResponse().getStatus(), rejected.getResponse().getContentAsString());
-        assertTrue(rejected.getResponse().getContentAsString().contains("Todos os equipamentos"));
+        assertEquals(404, rejected.getResponse().getStatus(), rejected.getResponse().getContentAsString());
         MvcResult after = mockMvc.perform(withToken(get("/api/service-orders"), userToken)).andReturn();
         assertEquals(200, after.getResponse().getStatus());
         assertEquals(beforeCount, countField(after.getResponse().getContentAsString(), "customerId"),
@@ -165,19 +171,124 @@ class ApiAuthorizationMatrixTests {
                         .content("{\"customerId\":%d,\"name\":\"Cross\",\"kind\":\"HYDRANT\",\"equipmentIds\":[%d]}"
                                 .formatted(customerB, equipmentId)), userToken))
                 .andReturn();
-        assertEquals(400, rejectedGroup.getResponse().getStatus(), rejectedGroup.getResponse().getContentAsString());
+        assertEquals(404, rejectedGroup.getResponse().getStatus(), rejectedGroup.getResponse().getContentAsString());
         MvcResult groups = mockMvc.perform(withToken(get("/api/equipment-groups?customerId=%d".formatted(customerB)), userToken))
                 .andReturn();
-        assertEquals(200, groups.getResponse().getStatus());
-        assertEquals(0, countField(groups.getResponse().getContentAsString(), "customerId"),
-                "rejected group must not persist cross-customer members");
+        assertEquals(404, groups.getResponse().getStatus(), groups.getResponse().getContentAsString());
+    }
+
+    @Test
+    void userTenantCannotReadOrMutateOtherCustomersAndAdminRemainsGlobal() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        TenantUser tenantA = createTenantUser(adminToken, "Tenant-A-" + UUID.randomUUID().toString().substring(0, 8));
+        TenantUser tenantB = createTenantUser(adminToken, "Tenant-B-" + UUID.randomUUID().toString().substring(0, 8));
+
+        MvcResult equipmentB = mockMvc.perform(withToken(post("/api/equipment").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"family\":\"HYDRANT\",\"displayLabel\":\"B-PRIVATE\",\"details\":{}}"
+                                .formatted(tenantB.customerId())), adminToken)).andReturn();
+        assertEquals(201, equipmentB.getResponse().getStatus(), equipmentB.getResponse().getContentAsString());
+        long equipmentBId = numberField(equipmentB, "id");
+        MvcResult extinguisherB = mockMvc.perform(withToken(post("/api/extinguishers").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"serialNumber\":\"B-PRIVATE-" + UUID.randomUUID().toString().substring(0, 6)
+                                + "\",\"equipmentType\":\"ABC\",\"capacityKg\":6,\"customerId\":"
+                                + tenantB.customerId() + "}"), adminToken)).andReturn();
+        assertEquals(201, extinguisherB.getResponse().getStatus(), extinguisherB.getResponse().getContentAsString());
+        long extinguisherBId = numberField(extinguisherB, "id");
+        MvcResult saleB = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"equipmentType\":\"B-PRIVATE\",\"quantity\":1,\"unitPrice\":1,\"saleDate\":\"2026-01-01\",\"notes\":\"B-PRIVATE-NOTE\"}"
+                                .formatted(tenantB.customerId())), adminToken)).andReturn();
+        assertEquals(201, saleB.getResponse().getStatus(), saleB.getResponse().getContentAsString());
+        MvcResult groupB = mockMvc.perform(withToken(post("/api/equipment-groups").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"name\":\"B-PRIVATE-GROUP\",\"kind\":\"HYDRANT\",\"equipmentIds\":[%d]}"
+                                .formatted(tenantB.customerId(), equipmentBId)), adminToken)).andReturn();
+        assertEquals(201, groupB.getResponse().getStatus(), groupB.getResponse().getContentAsString());
+        long groupBId = numberField(groupB, "id");
+        MvcResult groupA = mockMvc.perform(withToken(post("/api/equipment-groups").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"name\":\"A-GROUP\",\"kind\":\"HYDRANT\",\"equipmentIds\":[]}"
+                                .formatted(tenantA.customerId())), tenantA.token())).andReturn();
+        assertEquals(201, groupA.getResponse().getStatus(), groupA.getResponse().getContentAsString());
+        long groupAId = numberField(groupA, "id");
+
+        MvcResult customersA = mockMvc.perform(withToken(get("/api/customers"), tenantA.token())).andReturn();
+        assertEquals(200, customersA.getResponse().getStatus(), customersA.getResponse().getContentAsString());
+        assertTrue(customersA.getResponse().getContentAsString().contains("Tenant-A-"));
+        assertFalse(customersA.getResponse().getContentAsString().contains("Tenant-B-"));
+        assertEquals(404, mockMvc.perform(withToken(get("/api/equipment?customerId=" + tenantB.customerId()), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        assertEquals(404, mockMvc.perform(withToken(get("/api/equipment/" + equipmentBId), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        assertEquals(404, mockMvc.perform(withToken(get("/api/extinguishers?customerId=" + tenantB.customerId()), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        assertEquals(404, mockMvc.perform(withToken(get("/api/extinguishers/" + extinguisherBId + "/history"), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        assertEquals(404, mockMvc.perform(withToken(get("/api/equipment-groups?customerId=" + tenantB.customerId()), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        assertEquals(404, mockMvc.perform(withToken(put("/api/equipment-groups/" + groupBId + "/members")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"equipmentIds\":[]}"), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        assertEquals(404, mockMvc.perform(withToken(put("/api/equipment-groups/" + groupAId + "/members")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"equipmentIds\":[%d]}".formatted(equipmentBId)), tenantA.token()))
+                .andReturn().getResponse().getStatus());
+        MvcResult groupsA = mockMvc.perform(withToken(get("/api/equipment-groups?customerId=" + tenantA.customerId()), tenantA.token()))
+                .andReturn();
+        assertEquals(200, groupsA.getResponse().getStatus(), groupsA.getResponse().getContentAsString());
+        assertTrue(groupsA.getResponse().getContentAsString().contains("\"equipmentIds\":[]"),
+                "a cross-tenant member attempt must not modify the tenant's group");
+
+        String crossEquipment = "{\"customerId\":%d,\"family\":\"HYDRANT\",\"displayLabel\":\"ATTACK\",\"details\":{}}"
+                .formatted(tenantB.customerId());
+        assertEquals(404, mockMvc.perform(withToken(post("/api/equipment").contentType(MediaType.APPLICATION_JSON)
+                        .content(crossEquipment), tenantA.token())).andReturn().getResponse().getStatus());
+        String crossSale = "{\"customerId\":%d,\"equipmentType\":\"ATTACK\",\"quantity\":1,\"unitPrice\":1,\"saleDate\":\"2026-01-01\"}"
+                .formatted(tenantB.customerId());
+        assertEquals(404, mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
+                        .content(crossSale), tenantA.token())).andReturn().getResponse().getStatus());
+        MvcResult salesA = mockMvc.perform(withToken(get("/api/sales"), tenantA.token())).andReturn();
+        assertEquals(200, salesA.getResponse().getStatus());
+        assertFalse(salesA.getResponse().getContentAsString().contains("B-PRIVATE-NOTE"));
+        MvcResult dashboardA = mockMvc.perform(withToken(get("/api/dashboard"), tenantA.token())).andReturn();
+        assertEquals(200, dashboardA.getResponse().getStatus(), dashboardA.getResponse().getContentAsString());
+        assertFalse(dashboardA.getResponse().getContentAsString().contains("Tenant-B-"));
+        assertFalse(dashboardA.getResponse().getContentAsString().contains("B-PRIVATE"));
+
+        MvcResult adminCustomers = mockMvc.perform(withToken(get("/api/customers"), adminToken)).andReturn();
+        assertTrue(adminCustomers.getResponse().getContentAsString().contains("Tenant-A-"));
+        assertTrue(adminCustomers.getResponse().getContentAsString().contains("Tenant-B-"));
+        MvcResult adminEquipment = mockMvc.perform(withToken(get("/api/equipment/" + equipmentBId), adminToken)).andReturn();
+        assertEquals(200, adminEquipment.getResponse().getStatus(), adminEquipment.getResponse().getContentAsString());
+        assertTrue(adminEquipment.getResponse().getContentAsString().contains("B-PRIVATE"));
+    }
+
+    @Test
+    void userWithoutCustomerCannotReadGlobalExtinguisherList() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        TenantUser tenant = createTenantUser(adminToken, "Unlinked-" + UUID.randomUUID().toString().substring(0, 8));
+        String serial = "UNLINKED-" + UUID.randomUUID().toString().substring(0, 8);
+        MvcResult extinguisher = mockMvc.perform(withToken(post("/api/extinguishers").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"serialNumber\":\"%s\",\"equipmentType\":\"ABC\",\"capacityKg\":6,\"customerId\":%d}"
+                                .formatted(serial, tenant.customerId())), adminToken)).andReturn();
+        assertEquals(201, extinguisher.getResponse().getStatus(), extinguisher.getResponse().getContentAsString());
+
+        String username = "invite-" + UUID.randomUUID().toString().substring(0, 8);
+        String password = "invite-password-123";
+        users.save(new UserAccountJpaEntity(username, passwordEncoder.encode(password), "USER"));
+        String unlinkedToken = loginToken(username, password);
+        MvcResult list = mockMvc.perform(withToken(get("/api/extinguishers"), unlinkedToken)).andReturn();
+        assertEquals(200, list.getResponse().getStatus(), list.getResponse().getContentAsString());
+        assertEquals("[]", list.getResponse().getContentAsString(), "an unlinked invitation account must see no tenant data");
+        assertEquals(404, mockMvc.perform(withToken(get("/api/extinguishers?customerId=" + tenant.customerId()), unlinkedToken))
+                .andReturn().getResponse().getStatus());
+        assertTrue(mockMvc.perform(withToken(get("/api/extinguishers"), adminToken)).andReturn()
+                .getResponse().getContentAsString().contains(serial), "ADMIN retains global extinguisher access");
     }
 
     @Test
     void protectedCustomerAndFamilyDetailsPropertiesCannotBeMassAssigned() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
-        long customerId = createCustomer(adminToken, "Property-" + UUID.randomUUID().toString().substring(0, 8));
-        String userToken = createUserToken();
+        TenantUser user = createTenantUser(adminToken, "Property-" + UUID.randomUUID().toString().substring(0, 8));
+        long customerId = user.customerId();
+        String userToken = user.token();
 
         MvcResult inactive = mockMvc.perform(withToken(patch("/api/customers/%d/status".formatted(customerId))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"active\":false}"), userToken))
@@ -192,14 +303,15 @@ class ApiAuthorizationMatrixTests {
         assertTrue(customerUpdate.getResponse().getContentAsString().contains("\"active\":false"),
                 "unrecognized active field must not reactivate customer");
 
-        long activeCustomerId = createCustomer(adminToken,
+        TenantUser detailsUser = createTenantUser(adminToken,
                 "Details-" + UUID.randomUUID().toString().substring(0, 8));
+        long activeCustomerId = detailsUser.customerId();
         for (String family : new String[]{"HYDRANT", "FIRE_HOSE", "VALVE", "FIRE_ALARM_DETECTOR",
                 "FIRE_ALARM_SENSOR", "FIRE_ALARM_PANEL", "EMERGENCY_LIGHT"}) {
             MvcResult unknownDetail = mockMvc.perform(withToken(post("/api/equipment")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"customerId\":%d,\"family\":\"%s\",\"displayLabel\":\"Item\",\"details\":{\"role\":\"ADMIN\"}}"
-                                    .formatted(activeCustomerId, family)), userToken))
+                                    .formatted(activeCustomerId, family)), detailsUser.token()))
                     .andReturn();
             assertEquals(400, unknownDetail.getResponse().getStatus(),
                     family + " should reject unknown detail keys: " + unknownDetail.getResponse().getContentAsString());
@@ -210,12 +322,17 @@ class ApiAuthorizationMatrixTests {
 
     private String createUserToken() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
-        String username = "matrix-" + UUID.randomUUID().toString().substring(0, 10);
+        return createTenantUser(adminToken, "Matrix-" + UUID.randomUUID().toString().substring(0, 8)).token();
+    }
+
+    private TenantUser createTenantUser(String adminToken, String companyName) throws Exception {
+        String username = "tenant-" + UUID.randomUUID().toString().substring(0, 10);
         MvcResult created = mockMvc.perform(withToken(post("/api/customers").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"companyName\":\"Matrix\",\"username\":\"%s\",\"role\":\"ADMIN\"}"
-                                .formatted(username)), adminToken))
+                        .content("{\"companyName\":\"%s\",\"username\":\"%s\",\"role\":\"ADMIN\"}"
+                                .formatted(companyName, username)), adminToken))
                 .andReturn();
         assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
+        long customerId = numberField(created, "id");
         String firstAccess = stringField(created, "token");
         mockMvc.perform(post("/api/auth/first-access/complete").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"token\":\"%s\",\"password\":\"matrix-password-123\"}".formatted(firstAccess)))
@@ -224,7 +341,7 @@ class ApiAuthorizationMatrixTests {
         int roleGuard = mockMvc.perform(withToken(get("/api/auth/password-reset-requests"), token))
                 .andReturn().getResponse().getStatus();
         assertEquals(403, roleGuard, "unrecognized role in customer payload must not create ADMIN account");
-        return token;
+        return new TenantUser(token, customerId);
     }
 
     private long createCustomer(String adminToken, String name) throws Exception {
@@ -240,6 +357,7 @@ class ApiAuthorizationMatrixTests {
     }
 
     private record AdminOnlyRequest(String route, Supplier<MockHttpServletRequestBuilder> request) {}
+    private record TenantUser(String token, long customerId) {}
 
     private String loginToken(String username, String password) throws Exception {
         MvcResult login = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)

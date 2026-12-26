@@ -35,6 +35,9 @@ public class ServiceOrderJpaAdapter implements ServiceOrderStore {
     public List<ServiceOrder> findAll() { return orders.findAllByOrderByCreatedAtDesc().stream()
             .map(order -> JpaMapper.serviceOrder(order, items.findByServiceOrder_IdOrderByIdAsc(order.getId()))).toList(); }
     @Override @Transactional(readOnly = true)
+    public List<ServiceOrder> findByCustomerId(long customerId) { return orders.findByCustomer_IdOrderByCreatedAtDesc(customerId).stream()
+            .map(order -> JpaMapper.serviceOrder(order, items.findByServiceOrder_IdOrderByIdAsc(order.getId()))).toList(); }
+    @Override @Transactional(readOnly = true)
     public List<ServiceOrder> findCompletedByExtinguisherId(long extinguisherId) {
         return items.findByEquipment_IdAndStatusOrderByCompletedAtDesc(extinguisherId, ServiceOrderStatus.COMPLETED)
                 .stream().map(ServiceOrderItemJpaEntity::getServiceOrder).distinct()

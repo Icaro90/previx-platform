@@ -10,4 +10,5 @@ public interface ExtinguisherStore {
     Optional<Extinguisher> findById(long id);
     Extinguisher save(Extinguisher extinguisher);
     long count();
+    default long countByCustomerId(long customerId) { return findByCustomerId(customerId).size(); }
 }

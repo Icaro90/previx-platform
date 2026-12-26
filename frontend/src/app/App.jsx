@@ -29,8 +29,28 @@ const navigation = [
 const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", equipment: "Equipamentos", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", sales: "Vendas" };
 
 export default function App() {
-  const [page, setPage] = useState("dashboard");
   const [session, setSession] = useState(null);
+  const [notice, setNotice] = useState(null);
+
+  function logout(expired = false) {
+    configureSession(null);
+    setSession(null);
+    setNotice(expired ? { kind: "error", message: "Sua sessão expirou. Entre novamente." } : null);
+  }
+
+  function login(next) {
+    configureSession(next.accessToken, () => logout(true));
+    setNotice(null);
+    setSession(next);
+  }
+
+  if (!session) return <><Login onAuthenticated={login} onError={(message) => setNotice({ kind: "error", message })} /><Toast toast={notice} /></>;
+  return <Workspace session={session} onLogout={() => logout()} />;
+}
+
+// Unmount all business data, pending dialogs and notifications at logout or expiry.
+function Workspace({ session, onLogout }) {
+  const [page, setPage] = useState("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [data, setData] = useState({ dashboard: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
   const [notice, setNotice] = useState(null);
@@ -52,14 +72,7 @@ export default function App() {
     }
   }, []);
 
-  useEffect(() => {
-    configureSession(session?.accessToken, () => {
-      setSession(null);
-      setData({ dashboard: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
-      setNotice({ kind: "error", message: "Sua sessão expirou. Entre novamente." });
-    });
-  }, [session?.accessToken]);
-  useEffect(() => { if (session?.accessToken) refreshAll(); }, [refreshAll, session?.accessToken]);
+  useEffect(() => { refreshAll(); }, [refreshAll]);
   useEffect(() => {
     if (!notice) return undefined;
     const timeout = window.setTimeout(() => setNotice(null), 4500);
@@ -88,8 +101,6 @@ export default function App() {
     });
     await refreshAll();
   };
-
-  if (!session?.accessToken) return <><Login onAuthenticated={setSession} onError={(message) => setNotice({ kind: "error", message })} /><Toast toast={notice} /></>;
 
   const role = String(session.role || "").toUpperCase();
   const activeNavigation = role === "ADMIN" ? [...navigation, { id: "users", label: "Usuários", icon: UserPlus }] : navigation;
@@ -135,7 +146,7 @@ export default function App() {
       <header className="topbar">
         <button className="mobile-menu" type="button" aria-label="Abrir menu" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} /></button>
         <div className="breadcrumb"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>
-        <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={() => { setSession(null); setPage("dashboard"); setData({ dashboard: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] }); }}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
+        <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>
       <div className="page-content">
         {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <ActiveTheme data={data} navigate={navigate} isAdmin={role === "ADMIN"} {...actions} />}

@@ -9,6 +9,7 @@ import com.example.icaro.demo.test.extinguisher.application.port.out.EquipmentSt
 import com.example.icaro.demo.test.extinguisher.application.port.out.ExtinguisherStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.SaleStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
+import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import java.util.List;
@@ -19,8 +20,8 @@ public class UseCaseConfiguration {
     public MvpUseCases mvpUseCases(CustomerStore customers, ExtinguisherStore extinguishers,
                                    ServiceOrderStore serviceOrders, SaleStore sales,
                                    EquipmentStore equipment, EquipmentGroupStore equipmentGroups,
-                                   List<EquipmentFamilyExtensionPort> familyExtensions) {
+                                   List<EquipmentFamilyExtensionPort> familyExtensions, TenantScopePort tenantScope) {
         return new MvpApplicationService(customers, extinguishers, serviceOrders, sales, equipment, equipmentGroups,
-                familyExtensions);
+                familyExtensions, tenantScope);
     }
 }

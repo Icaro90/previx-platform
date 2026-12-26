@@ -21,6 +21,10 @@ public class SaleJpaAdapter implements SaleStore {
 
     @Override @Transactional(readOnly = true)
     public List<Sale> findAll() { return sales.findAllByOrderBySaleDateDesc().stream().map(JpaMapper::sale).toList(); }
+    @Override @Transactional(readOnly = true)
+    public List<Sale> findByCustomerId(long customerId) {
+        return sales.findByCustomer_IdOrderBySaleDateDesc(customerId).stream().map(JpaMapper::sale).toList();
+    }
     @Override
     public Sale save(Sale sale) {
         SaleJpaEntity entity = sale.id() == null ? new SaleJpaEntity()
