@@ -18,3 +18,7 @@ The branch is based on current `origin/main`. Keep this change independent from 
 ## Independent Fixer review
 
 Fixer approved the workflow change conditionally on PR CI. It confirmed the frontend step follows `npm ci`, runs from `frontend/`, propagates npm failure, and leaves the backend test selection unchanged. Builder and Planner each observed 13 passing tests locally.
+
+## CI correction
+
+CI run #11 (`52001753275`) failed on Ubuntu/Node 20.20.2 because the `node --test src/**/*.test.js` package script passed the glob literally and Node could not find that path. Updated the script to `node --test`, which uses Node's test discovery without depending on shell glob expansion. Both Builder and Planner reran the corrected command locally: 13 passed, 0 failed. The PR CI rerun is still required.
