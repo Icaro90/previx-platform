@@ -29,12 +29,17 @@ class EquipmentSchemaMigrationTest {
 
         migration(source).migrate();
 
-        assertEquals("4", jdbc.queryForObject("SELECT MAX(\"version\") FROM \"flyway_schema_history\" WHERE \"success\" = TRUE", String.class));
+        assertEquals("5", jdbc.queryForObject("SELECT MAX(\"version\") FROM \"flyway_schema_history\" WHERE \"success\" = TRUE", String.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM customers", Integer.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM equipment", Integer.class));
         assertTrue(tableExists(jdbc, "SERVICE_ORDER_ITEMS"));
         assertTrue(tableExists(jdbc, "HYDRANT_EQUIPMENT_DETAILS"));
         assertTrue(tableExists(jdbc, "FIRE_ALARM_EQUIPMENT_DETAILS"));
+
+        jdbc.update("INSERT INTO customers(company_name, active) VALUES ('Cliente com equipamento', TRUE)");
+        jdbc.update("INSERT INTO equipment(customer_id, family, status, display_label) " +
+                "SELECT id, 'HYDRANT', 'ACTIVE', 'Hidrante novo' FROM customers WHERE company_name='Cliente com equipamento'");
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE display_label='Hidrante novo' AND id > 0", Integer.class));
     }
 
     @Test
@@ -52,7 +57,11 @@ class EquipmentSchemaMigrationTest {
         assertEquals("EXT-9", jdbc.queryForObject("SELECT serial_number FROM extinguishers WHERE id=9", String.class));
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE id=9 AND family='EXTINGUISHER'", Integer.class));
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM service_order_items WHERE service_order_id=4 AND equipment_id=9 AND result='Revisado'", Integer.class));
-        assertEquals("4", jdbc.queryForObject("SELECT \"version\" FROM \"flyway_schema_history\" WHERE \"success\"=TRUE ORDER BY \"installed_rank\" DESC LIMIT 1", String.class));
+        assertEquals("5", jdbc.queryForObject("SELECT \"version\" FROM \"flyway_schema_history\" WHERE \"success\"=TRUE ORDER BY \"installed_rank\" DESC LIMIT 1", String.class));
+
+        jdbc.update("INSERT INTO equipment(customer_id, family, status, display_label) VALUES (1, 'HYDRANT', 'ACTIVE', 'Novo equipamento')");
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE id=9 AND display_label='EXT-9'", Integer.class));
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE id=10 AND display_label='Novo equipamento'", Integer.class));
 
         strategy.migrate(migration(source));
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE id=9", Integer.class));
