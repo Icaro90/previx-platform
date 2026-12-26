@@ -4,6 +4,7 @@ import { formatDate } from "../../shared/lib/formatters.js";
 import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
+import OrderReceipt from "./OrderReceipt.jsx";
 import "./service-orders.css";
 
 export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
@@ -24,7 +25,12 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
   const outcomeLabel = (outcome, status) => ({ APPROVED: "Aprovado", FAILED: "Falha", NOT_TESTED: "Não testado", UNAVAILABLE: "Indisponível" })[String(outcome || "").toUpperCase()] || (String(status || "").toUpperCase() === "COMPLETED" ? "Sem classificação" : "Pendente");
 
   return <section className="theme-service-orders">
-    <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={<Button onClick={() => setOpen(true)}><Plus size={16} /> Nova ordem</Button>} />
+    <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={
+      <div className="order-heading-actions">
+        <OrderReceipt orders={data.orders} />
+        <Button onClick={() => setOpen(true)}><Plus size={16} /> Nova ordem</Button>
+      </div>
+    } />
     <section className="surface data-surface">
       <div className="list-toolbar"><label className="search-control"><Search size={15} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar cliente ou equipamento" aria-label="Buscar ordens" /></label><select className="toolbar-select" value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filtrar por status"><option value="">Todos os status</option><option value="OPEN">Abertas</option><option value="COMPLETED">Concluídas</option></select><span className="count-label">{rows.length} {rows.length === 1 ? "ordem" : "ordens"}</span></div>
       {data.orders.length ? <div className="table-scroll"><table><thead><tr><th>Ordem</th><th>Cliente / equipamentos</th><th>Serviços</th><th>Agendamento</th><th>Técnico</th><th>Status</th><th>Ações</th></tr></thead><tbody>{rows.map((item) => {
