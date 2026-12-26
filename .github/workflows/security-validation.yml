@@ -16,17 +16,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
 
       - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: npm
@@ -49,9 +49,42 @@ jobs:
           --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiDtosValidationTest'
           --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiInputValidationSecurityTests'
 
+      - name: Summarize focused test results
+        if: always()
+        working-directory: backend
+        run: |
+          python3 - <<'PY'
+          from glob import glob
+          from xml.etree import ElementTree
+
+          files = glob('build/test-results/test/TEST-*.xml')
+          tests_total = failures_total = errors_total = skipped_total = 0
+          failing_cases = []
+          for filename in files:
+              try:
+                  root = ElementTree.parse(filename).getroot()
+              except (ElementTree.ParseError, OSError) as exc:
+                  print(f'Could not parse {filename}: {exc.__class__.__name__}')
+                  continue
+              tests_total += int(root.attrib.get('tests', 0))
+              failures_total += int(root.attrib.get('failures', 0))
+              errors_total += int(root.attrib.get('errors', 0))
+              skipped_total += int(root.attrib.get('skipped', 0))
+              suite = root.attrib.get('name', filename)
+              for case in root.findall('testcase'):
+                  for kind in ('failure', 'error'):
+                      result = case.find(kind)
+                      if result is not None:
+                          message = ' '.join((result.attrib.get('message') or '').split())[:240]
+                          failing_cases.append((suite, case.attrib.get('name', '<unnamed>'), kind, message))
+          print(f'Suites: {len(files)}; tests: {tests_total}; failures: {failures_total}; errors: {errors_total}; skipped: {skipped_total}')
+          for suite, name, kind, message in failing_cases:
+              print(f'{kind}: {suite} :: {name} :: {message}')
+          PY
+
       - name: Upload focused test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-validation-reports
           path: |
