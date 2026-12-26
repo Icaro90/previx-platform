@@ -33,7 +33,8 @@ class AuthenticationRateLimitIntegrationTest {
         login(remoteAddress, "203.0.113.10").andExpect(status().isUnauthorized());
         login(remoteAddress, "203.0.113.11").andExpect(status().isUnauthorized());
 
-        MvcResult limited = login(remoteAddress, "203.0.113.12").andExpect(status().isTooManyRequests()).andReturn();
+        MvcResult limited = login(remoteAddress, "203.0.113.12").andReturn();
+        assertEquals(429, limited.getResponse().getStatus(), diagnostic(limited));
         assertTrue(Pattern.matches("[1-9][0-9]*", limited.getResponse().getHeader(HttpHeaders.RETRY_AFTER)));
         assertEquals("no-store", limited.getResponse().getHeader(HttpHeaders.CACHE_CONTROL));
         assertEquals("", limited.getResponse().getContentAsString());
@@ -56,7 +57,8 @@ class AuthenticationRateLimitIntegrationTest {
     void aDifferentPeerAddressGetsAnIndependentQuota() throws Exception {
         login("198.51.100.41", "192.0.2.1").andExpect(status().isUnauthorized());
         login("198.51.100.41", "192.0.2.1").andExpect(status().isUnauthorized());
-        login("198.51.100.41", "192.0.2.1").andExpect(status().isTooManyRequests());
+        MvcResult limited = login("198.51.100.41", "192.0.2.1").andReturn();
+        assertEquals(429, limited.getResponse().getStatus(), diagnostic(limited));
         login("198.51.100.42", "192.0.2.1").andExpect(status().isUnauthorized());
     }
 
@@ -76,6 +78,17 @@ class AuthenticationRateLimitIntegrationTest {
                 .header("X-Forwarded-For", forwardedFor)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"" + username + "\"}"));
+    }
+
+    private String diagnostic(MvcResult result) {
+        var request = result.getRequest();
+        return "expected 429, actual=" + result.getResponse().getStatus()
+                + ", method=" + request.getMethod()
+                + ", requestURI=" + request.getRequestURI()
+                + ", servletPath=" + request.getServletPath()
+                + ", contextPath=" + request.getContextPath()
+                + ", remoteAddr=" + request.getRemoteAddr()
+                + ", forwardedFor=" + request.getHeader("X-Forwarded-For");
     }
 
     private RequestPostProcessor source(String remoteAddress) {
