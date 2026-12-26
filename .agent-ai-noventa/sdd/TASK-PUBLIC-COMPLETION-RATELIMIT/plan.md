@@ -3,9 +3,9 @@
 | ID | Owner | Work | Status |
 |---|---|---|---|
 | D1 | Designer | Confirm public BCrypt DoS and endpoint-specific acceptance criteria | completed |
-| B1 | Builder | Extend existing filter and add exact-match + HTTP rate-limit tests | review |
-| F1 | Fixer | Independently review contract, code, and test evidence | review (conditionally approved; CI pending) |
-| CI | Planner | Run focused security validation on CI | pending |
+| B1 | Builder | Extend existing filter and add exact-match + HTTP rate-limit tests | completed |
+| F1 | Fixer | Independently review contract, code, and test evidence | completed |
+| CI | Planner | Run focused security validation on CI | completed |
 
 Implementation is isolated to the rate-limit configuration/filter and its tests. Keep endpoint limits in distinct endpoint buckets and do not trust `X-Forwarded-For`.
 
@@ -17,4 +17,8 @@ Implementation is isolated to the rate-limit configuration/filter and its tests.
 
 ## Independent Fixer review
 
-Fixer found no concrete issue in the implementation. It confirmed exact POST matching, distinct endpoint buckets, use of `remoteAddr`, no forwarded-header trust, unchanged token-consumption order, and tests for quota responses, peer separation, XFF variation, bucket independence and generic invalid-token responses. Approval is conditional on focused CI passing.
+Fixer found no concrete issue in the implementation. It confirmed exact POST matching, distinct endpoint buckets, use of `remoteAddr`, no forwarded-header trust, unchanged token-consumption order, and tests for quota responses, peer separation, XFF variation, bucket independence and generic invalid-token responses. Approval was conditional on focused CI passing.
+
+## CI final
+
+PR #6 was merged at `18bd2d8a93950c831f1104000a6ff4308386ea49`. Workflow run [52000988757](https://github.com/Icaro90/previx-platform/actions/runs/52000988757) passed: 9 suites, 30 tests, 0 failures, 0 errors and 0 skipped. The new first-access/password-reset completion limiter tests ran on Linux CI. The P1 finding is closed for the implemented scope; limiter state remains process-local.

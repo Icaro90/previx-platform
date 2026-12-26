@@ -36,6 +36,10 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: npm test
+
       - name: Run focused API security tests
         working-directory: backend
         run: >-
