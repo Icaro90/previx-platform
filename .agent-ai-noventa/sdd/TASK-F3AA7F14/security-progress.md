@@ -25,3 +25,26 @@ Este documento consolida entregas das execuções filhas. `completed` significa 
 - O worker Java/Gradle no Windows produz erro de attach-pipe e em algumas execuções não fecha nem escreve XML. Tarefas que dependem de HTTP/contexto permanecem evidence-blocked, sem veredito pass/fail. Não há evidência para declarar a suíte completa aprovada.
 - CORS, CSP, TLS, headers de borda, backups, firewall e gestão externa de secrets dependem da origem/topologia de implantação que ainda não foi definida; não foram configurados nem declarados satisfeitos.
 - `backend/src/test/resources/application.properties` foi atualizado em T7 e os testes focados passaram, mas o teste de contexto não gerou XML pós-correção. O Fixer T8 ficou sem veredito; a alteração permanece em review.
+
+## Planner follow-up — 2026-12-26
+
+O Designer aprovou retomada estreita, sem finding de produção confirmado que autorize mudança de código. As três validações reabertas permanecem sem veredito atual: F1 API1/API3 bloqueada por execução sem resultado/XML; F2 API6 bloqueada porque a tentativa não teve retorno do Fixer e não há processo nem XML atuais; F3 API4: a tentativa inicial parou antes de `:test` porque Vite estava ausente. `npm ci --ignore-scripts` encerrou com `npm error Exit handler never called!`; para destravar a dependência, foram copiados localmente os módulos de `demo-test/frontend/node_modules` após confirmar hashes idênticos de `package-lock.json` e Vite 7.3.8 nos dois projetos. O retry construiu frontend e compilou os testes, mas falhou no attach-pipe do worker Gradle e não produziu XML. Portanto, nenhuma dessas trilhas é declarada aprovada ou reprovada por teste.
+
+JWT/reset e P2 H2/SBOM/startup local mantêm os resultados históricos já registrados acima; não foram reabertos. CORS/CSP/TLS, backups, firewall e gestão externa de secrets continuam condicionados a uma topologia de deploy não fornecida. Não houve mudança de produção nem houve escopo seguro de Builder liberado sem finding e critério objetivo. O backlog de segurança não está completo.
+
+## Revalidação final de código — 2026-12-26
+
+Execução CI `Security validation` [51998300527](https://github.com/Icaro90/previx-platform/actions/runs/51998300527), head `3623f947302ed583d4905661659750846f35fdbe`: **verde**. O job registrou 9 suítes, 28 testes, 0 falhas, 0 erros e 0 ignorados; `:test` concluiu com `BUILD SUCCESSFUL` e os XML foram anexados no artifact `security-validation-reports`.
+
+| Escopo | Status atual | Evidência e entrega |
+|---|---|---|
+| P0 API1/API3 autorização | completed no escopo focado | `ApiAuthorizationMatrixTests` e `AuthHttpSecurityTests` passaram. Corrigido fixture que acumulava cabeçalhos Authorization; não houve relaxamento de política. |
+| P1 JWT/reset | completed (evidência histórica) | T3/T4 e issuer `brasa` permanecem aprovados conforme histórico; não reabertos. |
+| P1 API6 login/reset | completed no escopo focado | Configuração, limiter local, integração HTTP e contexto passaram. Seleção de path trata servletPath vazio; forwarded headers continuam ignorados. |
+| P1 validação/erros API4 | completed no escopo focado | `ApiDtosValidationTest` e `ApiInputValidationSecurityTests` passaram. |
+| Migrações/schema encontrados pelas rotas | completed | `EquipmentSchemaMigrationTest` passou. Migrações preservam IDs existentes; V6 renomeia as colunas sales legadas e adiciona `notes` nullable. |
+| P2 H2/SBOM/startup local | completed (evidência histórica) | Conforme relatórios T4–T7. |
+| CORS/CSP/TLS/edge/backup/firewall/secrets externos | pending, deployment-dependent | Topologia de deployment ainda não fornecida. |
+
+O workflow rodou Gradle serialmente em Ubuntu 24.04, Java 21 e Node 20. Isso encerra os bloqueios anteriores do worker Windows para os testes selecionados; não atesta os controles de deployment ainda sem contexto.
+

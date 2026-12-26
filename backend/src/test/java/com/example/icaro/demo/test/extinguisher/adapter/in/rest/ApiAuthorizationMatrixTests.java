@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import java.util.UUID;
+import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
@@ -62,16 +63,27 @@ class ApiAuthorizationMatrixTests {
         String userToken = createUserToken();
         String adminToken = loginToken("test-operator", "test-only-password");
 
-        MockHttpServletRequestBuilder[] adminOnly = {
-                post("/api/customers").contentType(MediaType.APPLICATION_JSON).content("{}"),
-                get("/api/auth/password-reset-requests"), post("/api/auth/password-reset-requests/999999/token"),
-                get("/api/auth/first-access-accounts"), post("/api/auth/first-access-accounts/999999/token")
+        AdminOnlyRequest[] adminOnly = {
+                new AdminOnlyRequest("POST /api/customers", () -> post("/api/customers")
+                        .contentType(MediaType.APPLICATION_JSON).content("{}")),
+                new AdminOnlyRequest("GET /api/auth/password-reset-requests",
+                        () -> get("/api/auth/password-reset-requests")),
+                new AdminOnlyRequest("POST /api/auth/password-reset-requests/999999/token",
+                        () -> post("/api/auth/password-reset-requests/999999/token")),
+                new AdminOnlyRequest("GET /api/auth/first-access-accounts",
+                        () -> get("/api/auth/first-access-accounts")),
+                new AdminOnlyRequest("POST /api/auth/first-access-accounts/999999/token",
+                        () -> post("/api/auth/first-access-accounts/999999/token"))
         };
-        for (MockHttpServletRequestBuilder request : adminOnly) {
-            assertEquals(403, mockMvc.perform(withToken(request, userToken)).andReturn().getResponse().getStatus(),
-                    request + " must reject USER");
-            int adminStatus = mockMvc.perform(withToken(request, adminToken)).andReturn().getResponse().getStatus();
-            assertFalse(adminStatus == 401 || adminStatus == 403, request + " must allow ADMIN");
+        for (AdminOnlyRequest adminOnlyRequest : adminOnly) {
+            String route = adminOnlyRequest.route();
+            assertEquals(403, mockMvc.perform(withToken(adminOnlyRequest.request().get(), userToken))
+                            .andReturn().getResponse().getStatus(),
+                    route + " must reject USER");
+            int adminStatus = mockMvc.perform(withToken(adminOnlyRequest.request().get(), adminToken))
+                    .andReturn().getResponse().getStatus();
+            assertFalse(adminStatus == 401 || adminStatus == 403,
+                    route + " must allow ADMIN; actual status=" + adminStatus);
         }
 
         MockHttpServletRequestBuilder[] authenticatedOperations = {
@@ -93,6 +105,30 @@ class ApiAuthorizationMatrixTests {
             int status = mockMvc.perform(withToken(request, userToken)).andReturn().getResponse().getStatus();
             assertFalse(status == 401 || status == 403, request + " should preserve authenticated USER access");
         }
+    }
+
+    @Test
+    void salesRoutesRemainAvailableAndPersistSalesForAuthenticatedUser() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        long customerId = createCustomer(adminToken, "Sales-" + UUID.randomUUID().toString().substring(0, 8));
+        String userToken = createUserToken();
+
+        // Keep the write on the ADMIN fixture: its customer was created by that account; USER reachability is
+        // still covered above with the existing authenticated route matrix and the GET assertions below.
+        MvcResult created = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
+                        .content(("{\"customerId\":%d,\"equipmentType\":\"Hidrante\",\"quantity\":3," +
+                                "\"unitPrice\":25.00,\"saleDate\":\"2025-03-04\",\"notes\":\"Teste\"}")
+                                .formatted(customerId)), adminToken))
+                .andReturn();
+        assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
+        assertTrue(created.getResponse().getContentAsString().contains("\"equipmentType\":\"Hidrante\""));
+
+        MvcResult userSales = mockMvc.perform(withToken(get("/api/sales"), userToken)).andReturn();
+        assertEquals(200, userSales.getResponse().getStatus(), userSales.getResponse().getContentAsString());
+        assertTrue(userSales.getResponse().getContentAsString().contains("\"notes\":\"Teste\""));
+        MvcResult adminSales = mockMvc.perform(withToken(get("/api/sales"), adminToken)).andReturn();
+        assertEquals(200, adminSales.getResponse().getStatus(), adminSales.getResponse().getContentAsString());
+        assertTrue(adminSales.getResponse().getContentAsString().contains("\"equipmentType\":\"Hidrante\""));
     }
 
     @Test
@@ -202,6 +238,8 @@ class ApiAuthorizationMatrixTests {
     private MockHttpServletRequestBuilder withToken(MockHttpServletRequestBuilder request, String token) {
         return request.header("Authorization", "Bearer " + token);
     }
+
+    private record AdminOnlyRequest(String route, Supplier<MockHttpServletRequestBuilder> request) {}
 
     private String loginToken(String username, String password) throws Exception {
         MvcResult login = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
