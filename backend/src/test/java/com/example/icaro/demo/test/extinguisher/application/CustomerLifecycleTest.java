@@ -117,6 +117,7 @@ class CustomerLifecycleTest {
         ServiceOrder open = new ServiceOrder(9L, inactive, equipment, ServiceType.INSPECTION,
                 ServiceOrderStatus.OPEN, LocalDate.now(), null, null, null, null, null);
         when(serviceOrders.findById(9)).thenReturn(Optional.of(open));
+        when(extinguishers.findById(8)).thenReturn(Optional.of(equipment));
         var completed = service.completeServiceOrder(9,
                 new com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases.CompleteServiceOrderInput(
                         "Concluída", LocalDate.now(), null, null));
