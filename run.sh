@@ -23,6 +23,7 @@ export APP_AUTH_USERNAME="${APP_AUTH_USERNAME:-admin}"
 export APP_AUTH_PASSWORD="${APP_AUTH_PASSWORD:-123}"
 export APP_JWT_EXPIRATION_SECONDS="${APP_JWT_EXPIRATION_SECONDS:-3600}"
 export SPRING_DATASOURCE_URL="${SPRING_DATASOURCE_URL:-jdbc:h2:file:./data/extintores-runtime}"
+export SERVER_ADDRESS=127.0.0.1
 if [[ -z "${GRADLE_USER_HOME:-}" ]]; then
   GRADLE_USER_HOME="$BACKEND_DIR/.gradle-review"
   if command -v cygpath >/dev/null 2>&1; then

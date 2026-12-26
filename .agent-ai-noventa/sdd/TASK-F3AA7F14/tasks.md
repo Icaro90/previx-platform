@@ -30,3 +30,7 @@ Nenhum Builder foi liberado. Os itens abaixo são propostas de feature para conf
 ## Resultado do Designer
 
 T2 aprovado sem decisão de produto bloqueadora. O Designer confirmou que reset já responde genericamente e os tokens one-time são persistidos como hash; não observou rate limiting. O token frontend é mantido em memória e enviado como bearer header; `csrf.disable()` é coerente com o fluxo atual, sujeito a revisão se forem introduzidos cookies. CORS/TLS/backups dependem da topologia de deploy, ainda não informada. Parecer completo: [designer-review.md](designer-review.md). Nenhuma implementação foi iniciada nesta execução.
+
+## Execuções filhas e status atual
+
+O backlog foi dividido em execuções pequenas com Builder/Fixer independentes. Status consolidado, evidências e limites estão em [security-progress.md](security-progress.md). P0/API6/validação permanecem evidence-blocked nos testes HTTP/contexto Windows; P2 de H2, SBOM e startup local passou pelo Fixer. CORS/CSP/TLS e controles operacionais continuam condicionais a deployment.

@@ -18,3 +18,6 @@ O projeto usa Spring Security stateless JWT. Login/password-reset request são p
 
 ## Risks
 Peer IP is not enough against distributed attacks; XFF spoofing is unsafe absent trusted proxy. Local state resets on restart. Fixed-window edge bursts and NAT users are tradeoffs; Designer to confirm or adjust defaults before implementation.
+
+## Test fixture correction (T7/T8)
+The independent P2 Fixer observed a reproducible `DemoTestApplicationTests.contextLoads` XML failure because `backend/src/test/resources/application.properties` omits the rate-limit settings and `RateLimitSettings` binds `maximumEntries` as zero. Add the already Designer-approved values to that test-only file; do not add production defaults or change limiter behavior. T8 reruns the context test and relevant rate-limit tests after T7, serializing Gradle against any other validation session. This is a test setup fix, not an additional product-security control.

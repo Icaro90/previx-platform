@@ -22,6 +22,7 @@ if (-not $env:APP_AUTH_USERNAME) { $env:APP_AUTH_USERNAME = 'admin' }
 if (-not $env:APP_AUTH_PASSWORD) { $env:APP_AUTH_PASSWORD = '123' }
 if (-not $env:APP_JWT_EXPIRATION_SECONDS) { $env:APP_JWT_EXPIRATION_SECONDS = '3600' }
 if (-not $env:SPRING_DATASOURCE_URL) { $env:SPRING_DATASOURCE_URL = 'jdbc:h2:file:./data/extintores-runtime' }
+$env:SERVER_ADDRESS = '127.0.0.1'
 if (-not $env:GRADLE_USER_HOME) { $env:GRADLE_USER_HOME = Join-Path $backendDir '.gradle-review' }
 if (-not $env:APP_JWT_SECRET) {
     $random = [Security.Cryptography.RandomNumberGenerator]::Create()

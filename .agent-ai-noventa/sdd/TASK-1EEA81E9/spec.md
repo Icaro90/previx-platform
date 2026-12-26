@@ -31,3 +31,7 @@ Designer deve aprovar key, limites default, endpoints e maximum entries; se a po
 
 ## Resultado do Designer
 T2 aprovou a proposta sem decisão de usuário: peer `getRemoteAddr()` only, 10 requests/60s login, 5 requests/600s reset, max 10,000 keys, expirations/eviction, 429/`Retry-After`, count all, no lockout. As limitações NAT/restart/distributed/eviction constam em [designer-review.md](designer-review.md).
+
+## Defeito confirmado de fixture de teste
+
+O `DemoTestApplicationTests.contextLoads` do Fixer gerou XML e falhou porque `backend/src/test/resources/application.properties` não declara `app.security.rate-limit.*`; `RateLimitSettings` vincula `maximumEntries` como zero. É uma falha de configuração de teste, sem necessidade de alterar defaults de produção. T7 adicionará os valores aprovados em T2 somente ao fixture; T8 repetirá `contextLoads` e testes API6 relevantes.

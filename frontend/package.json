@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "presbom": "node -e \"require('fs').mkdirSync('build/reports', { recursive: true })\"",
+    "sbom": "npm sbom --sbom-format=cyclonedx --package-lock-only --sbom-type=application > build/reports/sbom.cdx.json",
     "test": "node --test src/**/*.test.js"
   },
   "dependencies": {

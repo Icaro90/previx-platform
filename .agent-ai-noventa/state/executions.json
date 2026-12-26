@@ -268,10 +268,12 @@
       "T3",
       "T4",
       "T5",
-      "T6"
+      "T6",
+      "T7",
+      "T8"
     ],
     "createdAt": "2026-12-26T16:14:23.460Z",
-    "updatedAt": "2026-12-26T16:21:50.457Z"
+    "updatedAt": "2026-12-26T17:21:27.151Z"
   },
   {
     "id": "TASK-582430EA",
@@ -285,5 +287,51 @@
     ],
     "createdAt": "2026-12-26T16:14:47.336Z",
     "updatedAt": "2026-12-26T16:14:47.336Z"
+  },
+  {
+    "id": "TASK-3174F06E",
+    "request": "Segurança da aplicação: P1 validar todos os DTOs e limites de payload/coleções, reduzir mass assignment e garantir respostas de erro sem stack, SQL, segredo ou PII excessiva. Confirmar findings no código, preservar contratos válidos e adicionar testes negativos/positivos; evitar alterações JWT/CORS e regras de negócio.",
+    "featureName": "Segurança da aplicação",
+    "status": "planning",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-26T16:34:18.943Z",
+    "updatedAt": "2026-12-26T16:34:18.943Z"
+  },
+  {
+    "id": "TASK-CF2ABB17",
+    "request": "Segurança da aplicação: P1 fortalecer validação de entrada, limites de coleções e respostas de erro da API sem expor detalhes internos. Confirmar achados em DTOs/handlers, corrigir apenas falhas reproduzidas, preservar payloads válidos e contratos existentes.",
+    "featureName": "Segurança da aplicação",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "createdAt": "2026-12-26T16:34:50.028Z",
+    "updatedAt": "2026-12-26T16:50:01.069Z"
+  },
+  {
+    "id": "TASK-AA1FDA84",
+    "request": "Segurança da aplicação: P2 revisar segredos/configuração, logging e PII e inventário/SBOM reproduzível de backend e frontend. Confirmar achados antes de alterar código; preservar login/JWT. Excluir CORS/CSP/TLS e controles operacionais que dependem de origem/deploy, registrar esses limites. SDD + Designer checkpoint obrigatório antes de Builder; cada Builder tem Fixer independente.",
+    "featureName": "Segurança da aplicação",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "createdAt": "2026-12-26T16:51:32.365Z",
+    "updatedAt": "2026-12-26T17:12:06.703Z"
   }
 ]
