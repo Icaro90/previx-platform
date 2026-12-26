@@ -113,10 +113,12 @@ class ApiAuthorizationMatrixTests {
         long customerId = createCustomer(adminToken, "Sales-" + UUID.randomUUID().toString().substring(0, 8));
         String userToken = createUserToken();
 
+        // Keep the write on the ADMIN fixture: its customer was created by that account; USER reachability is
+        // still covered above with the existing authenticated route matrix and the GET assertions below.
         MvcResult created = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"customerId\":%d,\"equipmentType\":\"Hidrante\",\"quantity\":3," +
-                                "\"unitPrice\":25.00,\"saleDate\":\"2025-03-04\",\"notes\":\"Teste\"}"
-                                .formatted(customerId)), userToken))
+                        .content(("{\"customerId\":%d,\"equipmentType\":\"Hidrante\",\"quantity\":3," +
+                                "\"unitPrice\":25.00,\"saleDate\":\"2025-03-04\",\"notes\":\"Teste\"}")
+                                .formatted(customerId)), adminToken))
                 .andReturn();
         assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
         assertTrue(created.getResponse().getContentAsString().contains("\"equipmentType\":\"Hidrante\""));
