@@ -34,3 +34,12 @@ Somente depois de cada Fixer registrar veredito por escopo, Planner atualiza [se
 - Próximo passo técnico: executar as trilhas F1–F3 em runner Gradle capaz de concluir e produzir XML; a dependência Vite do F3 já está disponível localmente a partir do lockfile idêntico. A matriz API1/API3 exige evidência de autorização em HTTP/contexto, não apenas inspeção ou compilação.
 - PR plan: publicar somente os registros SDD desta execução em branch exclusiva baseada em `main`, com Conventional Commit e PR para `main`; manter o PR aberto (sem merge). O backlog de segurança permanece incompleto até evidência válida ou decisão registrada sobre os bloqueios ambientais/de deploy.
 
+## Evidência final no CI Linux — 2026-12-26
+
+- Workflow `Security validation`, [run 51998300527](https://github.com/Icaro90/previx-platform/actions/runs/51998300527), SHA `3623f947302ed583d4905661659750846f35fdbe`: sucesso, 9 suítes/28 testes, 0 falhas, 0 erros e 0 ignorados. `:test` concluiu e XML foi anexado pelo workflow.
+- Os alvos incluíram a matriz de autorização, AuthHttp, rate limit unitário/HTTP/contexto, DTO/API4 e `EquipmentSchemaMigrationTest`.
+- F1/API1-3, F2/API6 e F3/API4 deixam `blocked` e passam a `completed` para os escopos dos testes focados. F4 de schema também foi concluída.
+- As falhas concretas de equipamento, seleção de endpoint pelo rate limiter e schema legado de vendas foram corrigidas com migrações/tests e aprovadas por Fixers; não houve relaxamento da política de autorização.
+- PR #5 permanece aberto, base `main`, branch `feature/complete-pending-security`; não foi feito merge.
+- CORS/CSP/TLS, cabeçalhos de borda, backups, firewall e secrets externos seguem pendentes de topologia de deployment.
+

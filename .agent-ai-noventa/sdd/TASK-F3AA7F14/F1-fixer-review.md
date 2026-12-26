@@ -30,3 +30,7 @@ A distribuição Gradle 9.9.4 foi baixada. Depois, a única saída foi a mensage
 - Os testes não chegaram a produzir resultado atual observável. XML histórico ou compilação não foram usados como aprovação.
 - A tentativa subsequente de desabilitar instrumentation não tem resultado verificável nesta sessão e não foi considerada evidência.
 - Este verdict significa bloqueio de evidência de execução, não aprovação nem reprovação dos controles API1/API3.
+
+## Adendo final — CI Linux
+
+O veredito histórico acima descreve a tentativa Windows sem XML. No run [51998300527](https://github.com/Icaro90/previx-platform/actions/runs/51998300527), commit `3623f947302ed583d4905661659750846f35fdbe`, `ApiAuthorizationMatrixTests` e `AuthHttpSecurityTests` passaram dentro de 9 suítes/28 testes, sem falha. F1 está `completed` para a matriz de autorização e HTTP incluída no workflow. Isso não aprova controles de deployment.

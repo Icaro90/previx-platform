@@ -14,3 +14,7 @@
 ## Próxima ação
 
 Repetir em um ambiente de teste capaz de retornar saída de conclusão e XML. Até lá, não alterar os defaults nem declarar API6 aprovada.
+
+## Adendo final — CI Linux
+
+O estado `blocked` acima registra a tentativa histórica Windows sem conclusão/XML. No run [51998300527](https://github.com/Icaro90/previx-platform/actions/runs/51998300527), os testes `RateLimitSettingsTest`, `LocalRequestRateLimiterTest`, `AuthenticationRateLimitIntegrationTest` e `DemoTestApplicationTests` passaram. Contagem total: 9 suítes/28 testes, sem falhas, erros ou skips. F2 está `completed` para o escopo validado.

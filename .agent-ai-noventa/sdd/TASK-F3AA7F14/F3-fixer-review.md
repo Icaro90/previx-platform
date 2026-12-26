@@ -46,3 +46,7 @@ $env:GRADLE_USER_HOME = (Resolve-Path '..\.gradle-validation').Path
 ```
 
 Observed frontend `vite v7.3.8` build success, `:cyclonedxDirectBom`, `:cyclonedxBom`, `:processResources`, `:classes`, `:compileTestJava`, and `:testClasses`. Then Gradle emitted `[error][attach] could not open (5) pipe \\.\pipe\javatool-1094270463 to send result of operation load`. At the 30-second command bound the process had not completed; after a further 5-second bounded poll there was still no output. The invocation was interrupted (exit 1). Post-interruption inspection found no `java`, `javaw`, or `gradle` process and no `TEST-*.xml` in `build/test-results/test` (only the `binary` directory). Thus neither focused test has a current result; compilation and frontend build do not count as test passes. Final verdict remains **blocked** pending a runner that completes `:test` and emits XML.
+
+## Final CI addendum — Linux
+
+The blocked verdict above records the earlier Windows worker attempts. On run [51998300527](https://github.com/Icaro90/previx-platform/actions/runs/51998300527), `ApiDtosValidationTest` and `ApiInputValidationSecurityTests` passed as part of 9 suites and 28 tests (0 failures, errors, or skips); `:test` completed successfully and XML was uploaded. F3 is `completed` for this focused validation scope. Deployment-dependent headers and edge configuration remain outside this result.
