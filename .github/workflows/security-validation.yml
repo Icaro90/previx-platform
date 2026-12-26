@@ -40,21 +40,11 @@ jobs:
         working-directory: frontend
         run: npm test
 
-      - name: Run focused API security tests
+      - name: Run backend test suite
         working-directory: backend
-        run: >-
-          bash ./gradlew --no-daemon --max-workers=1 test --rerun-tasks
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiAuthorizationMatrixTests'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.AuthHttpSecurityTests'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.config.RateLimitSettingsTest'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.config.LocalRequestRateLimiterTest'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.AuthenticationRateLimitIntegrationTest'
-          --tests 'com.example.icaro.demo.test.DemoTestApplicationTests'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiDtosValidationTest'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.in.rest.ApiInputValidationSecurityTests'
-          --tests 'com.example.icaro.demo.test.extinguisher.adapter.out.persistence.EquipmentSchemaMigrationTest'
+        run: bash ./gradlew --no-daemon --max-workers=1 test --rerun-tasks
 
-      - name: Summarize focused test results
+      - name: Summarize backend test results
         if: always()
         working-directory: backend
         run: |
