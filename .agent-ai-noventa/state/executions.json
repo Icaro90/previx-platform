@@ -333,5 +333,20 @@
     ],
     "createdAt": "2026-12-26T16:51:32.365Z",
     "updatedAt": "2026-12-26T17:12:06.703Z"
+  },
+  {
+    "id": "TASK-07ED49F8",
+    "request": "Atualização do Noventa para 00159a8 preservando histórico, contexto e regras Previx",
+    "featureName": "Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "createdAt": "2026-12-26T21:11:43.758Z",
+    "updatedAt": "2026-12-26T21:15:34.623Z"
   }
 ]

@@ -1,10 +1,10 @@
 {
   "config.json": "55f658f47d9ad9074ead1a97da44cbed8d5db0e2a4c3e4c521c4884f40754116",
-  "AGENT_AI_NOVENTA_PROTOCOL.md": "d673c61ab60da156515e22c3165c53ecabe657e700e416c84673042b4ff7ec3e",
+  "AGENT_AI_NOVENTA_PROTOCOL.md": "a9a36b7e63b4e7d480f671d7df49afddede9f181d476eb579e2704019b361087",
   "sdd/SDD_GUIDE.md": "d9985a940e52de35024b3c5cca884f9a0ba02fbb9b918c765e7a62af83ae7c2d",
   "context/project-context.md": "d1f46ef5a1e878b604eecf928f09e51f0ecc47618dc1df9902cba108bcef34dc",
-  "agents/planner.md": "e0768cab19a88ec2205d3cad386fba4f8d6aeea8d6ec63c06d6408e7d93e231b",
-  "agents/designer.md": "bd77e103a5a59b3af0c9d9a6bf0e574222c1eef0b89beabc0afdf0dc9ec58c5f",
-  "agents/builder.md": "b9f9396f178e91c87696622a2507606687cdbd0f86014f79660a88ef596696ce",
-  "agents/fixer.md": "3cd5f6cc9085cc7d00e7bb3c6e091220adb486c5dfcd29e64377bfd21d61b1f2"
+  "agents/planner.md": "963d897e5d3a4f8cbb575e319df3e53cf9300425eaaea294136b3fa1c2caacf9",
+  "agents/designer.md": "3918adf6739f6d3251ae0de90fe202c5fb00a21f7a7d794814213e630eda2fa8",
+  "agents/builder.md": "ad262549bf2f4ad85ba8ac3071e5c6a7c9cddc22aef3bd2e39a8a84a766fa661",
+  "agents/fixer.md": "a105852e7e066e92d1d4b536aa6c080e02af36c662a343771c0d69fcb156d47b"
 }

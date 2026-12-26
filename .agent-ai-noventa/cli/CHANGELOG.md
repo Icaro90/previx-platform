@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0
+- Standardized reusable agent guidance for dedicated feature branches, Conventional Commits and PRs to `main`, with merge kept behind explicit user authorization.
 - Added a shared cleanup rule limited to disposable test/validation files and processes; project docs, SDD, tests, fixtures, reports and useful outputs are preserved.
 - Scoped task mutations and validation reviews by execution ID plus local task ID, preventing a repeated `T1`/`T2` from changing another execution.
 - Reframed the product around four collaboration roles: Planner, Designer, Builder and Fixer.

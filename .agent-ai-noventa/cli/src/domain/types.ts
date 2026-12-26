@@ -4,7 +4,7 @@ export type ExecutionMode = "single" | "parallel" | "sequential" | "hybrid";
 export type TaskStatus = "pending" | "ready" | "running" | "blocked" | "review" | "completed" | "cancelled";
 export type TaskKind = "planning" | "architecture-review" | "design" | "implementation" | "validation" | "correction" | "repair";
 export type ReviewVerdict = "pass" | "fail";
-export type MessageType = "information_request" | "review_request" | "review_feedback" | "correction_request" | "requirement_question" | "architecture_question" | "decision_proposal" | "human_decision" | "artifact_update" | "task_status" | "completion_report" | "escalation" | "message_response";
+export type MessageType = "information_request" | "review_request" | "review_feedback" | "correction_request" | "requirement_question" | "architecture_question" | "decision_proposal" | "human_question" | "human_decision" | "artifact_update" | "task_status" | "completion_report" | "escalation" | "message_response";
 export type MessageStatus = "pending" | "answered" | "resolved";
 export interface AgentTask {
   id: string; executionId: string; title: string; description: string; assignedTo: AgentId;
@@ -18,7 +18,7 @@ export interface TaskExecution {
   mode: ExecutionMode; taskIds: string[]; createdAt: string; updatedAt: string; featureName?: string; summary?: string;
 }
 export interface AgentMessage {
-  id: string; executionId: string; taskId?: string; from: AgentId | "user"; to: AgentId;
+  id: string; executionId: string; taskId?: string; from: AgentId | "user"; to: AgentId | "user";
   type: MessageType; content: string; artifactRefs: string[]; status: MessageStatus;
   correlationId: string; createdAt: string; responseTo?: string; response?: string;
 }

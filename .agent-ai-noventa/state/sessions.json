@@ -488,5 +488,25 @@
     "createdAt": "2026-12-26T16:46:31.224Z",
     "updatedAt": "2026-12-26T16:46:31.224Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
+  },
+  {
+    "id": "SESSION-T3-CE1CF3DA",
+    "executionId": "TASK-07ED49F8",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-26T21:13:21.978Z",
+    "updatedAt": "2026-12-26T21:15:34.630Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
+  },
+  {
+    "id": "SESSION-T4-2805340E",
+    "executionId": "TASK-07ED49F8",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-26T21:14:00.067Z",
+    "updatedAt": "2026-12-26T21:15:34.638Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
   }
 ]

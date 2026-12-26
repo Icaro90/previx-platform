@@ -39,9 +39,12 @@ npm link
 
 ```bash
 noventa init
+noventa upgrade
 ```
 
 This creates `.agent-ai-noventa/` with agent instructions, the shared protocol, SDD guide and local state. If `AGENTS.md` already exists, Noventa appends a clearly marked instruction section without replacing existing content.
+
+Use `noventa upgrade` to refresh managed files from the installed package. Files unchanged since the recorded manifest are updated; customized or unverifiable files are preserved and reported.
 
 ## Start a task
 
@@ -86,7 +89,9 @@ noventa task review <EXECUTION-ID> T4 pass "<comando executado, resultado real e
 noventa task review <EXECUTION-ID> T4 fail "Evidence: ...; expected: ...; actual: ..."
 ```
 
-The default correction limit is three cycles. After the limit, the execution stays blocked and asks Planner/user to resolve it. If Designer needs a human choice, keep T2 blocked and record the user's answer with `noventa task decision <EXECUTION-ID> T2 "<decisão>"`; the CLI stores it as a message from `user` and releases the Builder dependency. Builder can also request a Planner revisit for a business rule or a Designer revisit for architecture/security/integration decisions; affected work pauses until the decision is recorded. Planner reopens the Designer gate with `noventa task add <EXECUTION-ID> designer "Revisar arquitetura da feature" "<questão e evidências>" --kind=architecture-review`; new Builder tasks wait on that latest gate.
+The default correction limit is three cycles. After the limit, the execution stays blocked and asks Planner to assess whether user input is needed. The Designer checkpoint does not always ask you a question: agents should resolve routine choices from requirements and evidence. Planner owns business rules, scope, priorities and acceptance; Designer owns architecture, security, integration and technical contracts. Builder and Fixer route questions to the relevant role, which decides whether you need to choose.
+
+When Planner or Designer needs your decision, it records the exact question, options, impacts and recommendation with `noventa task ask <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<pergunta, opções, impactos e recomendação>"`. The task pauses and the question appears in `noventa status`, `noventa show` and `noventa resume`. Record your answer with `noventa task decision <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<decisão>"`; the CLI resolves the question and releases dependent work.
 
 Use separate sessions for independent Builder tasks. For parallel writers, prefer isolated worktrees/branches. If isolated workspaces are unavailable, assign non-overlapping files and do not allow simultaneous edits to shared files. The dispatcher also rejects parallel writes when file ownership is missing or overlaps.
 
@@ -113,7 +118,8 @@ noventa task add <TASK-ID> <agent> "<título>" "<descrição>" [--depends T1,T2]
 noventa task list <TASK-ID>
 noventa task claim <EXECUTION-ID> <TASK-ITEM-ID> <SESSION-ID>
 noventa task update <EXECUTION-ID> <TASK-ITEM-ID> <status> "<resultado>"
-noventa task decision <EXECUTION-ID> <DESIGNER-TASK-ID> "<decisão humana>"
+noventa task ask <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<pergunta, opções, impactos e recomendação>"
+noventa task decision <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<decisão humana>"
 noventa task review <EXECUTION-ID> <FIXER-TASK-ID> <pass|fail> "<evidência ou achados>"
 noventa artifact register <owner> <path> [--depends=path1,path2]
 noventa artifact list
@@ -136,7 +142,8 @@ Artifacts are created on demand. Planner owns planning artifacts; Designer owns 
 
 ## Safety and limitations
 
-- No commit, push, merge or deploy by default.
+- For repository changes, create a dedicated `feature/<short-topic>` branch from the latest `main`, then use Conventional Commits, push the branch and open a PR targeting `main` after required reviews. Do not merge unless the user explicitly asks.
+- The Planner reports the branch, commit and PR link with observed validation results. If push or PR creation fails, report the concrete blocker instead of claiming completion.
 - Do not invent business rules; ask the user when clarification is necessary.
 - Parallel writes require isolated workspaces or explicit non-overlapping file ownership.
 - Before completing a task, every agent removes only disposable files and processes it created solely for a test or validation when they have no further use. Fixer checks these before recording a pass. Documentation, SDD, tests, fixtures, reports, project outputs and required evidence are preserved.
