@@ -67,11 +67,21 @@ class ApiAuthorizationMatrixTests {
                 get("/api/auth/password-reset-requests"), post("/api/auth/password-reset-requests/999999/token"),
                 get("/api/auth/first-access-accounts"), post("/api/auth/first-access-accounts/999999/token")
         };
-        for (MockHttpServletRequestBuilder request : adminOnly) {
+        String[] adminOnlyRoutes = {
+                "POST /api/customers",
+                "GET /api/auth/password-reset-requests",
+                "POST /api/auth/password-reset-requests/999999/token",
+                "GET /api/auth/first-access-accounts",
+                "POST /api/auth/first-access-accounts/999999/token"
+        };
+        for (int i = 0; i < adminOnly.length; i++) {
+            MockHttpServletRequestBuilder request = adminOnly[i];
+            String route = adminOnlyRoutes[i];
             assertEquals(403, mockMvc.perform(withToken(request, userToken)).andReturn().getResponse().getStatus(),
-                    request + " must reject USER");
+                    route + " must reject USER");
             int adminStatus = mockMvc.perform(withToken(request, adminToken)).andReturn().getResponse().getStatus();
-            assertFalse(adminStatus == 401 || adminStatus == 403, request + " must allow ADMIN");
+            assertFalse(adminStatus == 401 || adminStatus == 403,
+                    route + " must allow ADMIN; actual status=" + adminStatus);
         }
 
         MockHttpServletRequestBuilder[] authenticatedOperations = {
