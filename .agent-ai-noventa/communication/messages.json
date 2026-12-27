@@ -1771,5 +1771,17 @@
     "status": "pending",
     "correlationId": "e45fb4d4-23b5-41cc-815f-cb0641991040",
     "createdAt": "2026-12-26T21:25:18.991Z"
+  },
+  {
+    "id": "c714cb4c-538b-4ef0-81bd-7d6267637723",
+    "executionId": "TASK-80DD22C8",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Revise o parecer SDD TASK-80DD22C8, principalmente R1–R4 e as recomendações condicionais. Confirme se o limite é correto (não adicionar retry global sem integração observada), se idempotência/controle de concorrência estão descritos com segurança, e registre no Designer se há ajuste arquitetural necessário ou sem revisão de design necessária; sinalize evidência ou questão material.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "20eb3218-1439-441b-9aaa-c4615fa8c379",
+    "createdAt": "2026-12-27T22:50:39.825Z"
   }
 ]
