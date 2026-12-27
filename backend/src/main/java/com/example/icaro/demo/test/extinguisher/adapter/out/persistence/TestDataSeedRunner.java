@@ -37,11 +37,27 @@ public class TestDataSeedRunner implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        repairDemoWorkflowModes();
         List<CustomerFixture> customers = seedCustomers();
         List<EquipmentFixture> equipment = seedEquipment(customers);
         seedGroups(customers, equipment);
         seedServiceOrders(customers, equipment);
         seedSales(customers);
+    }
+
+    /** Repairs only clearly identified demo rows from earlier versions of this seed. */
+    void repairDemoWorkflowModes() {
+        jdbc.update("UPDATE service_order_items i SET execution_mode = CASE "
+                        + "WHEN i.workflow_stage IN ('SCHEDULED', 'IN_PROGRESS', 'FIELD_COMPLETED') THEN 'FIELD' "
+                        + "ELSE 'WORKSHOP' END "
+                        + "WHERE i.workflow_stage IS NOT NULL AND i.execution_mode IS NOT NULL "
+                        + "AND ((i.workflow_stage IN ('SCHEDULED', 'IN_PROGRESS', 'FIELD_COMPLETED') AND i.execution_mode <> 'FIELD') "
+                        + "OR (i.workflow_stage IN ('AWAITING_COLLECTION', 'COLLECTED', 'IN_WORKSHOP', 'READY_FOR_DELIVERY', 'DELIVERED') "
+                        + "AND i.execution_mode <> 'WORKSHOP')) "
+                        + "AND EXISTS (SELECT 1 FROM service_orders o JOIN equipment e ON e.id = i.equipment_id "
+                        + "WHERE o.id = i.service_order_id AND o.customer_id = e.customer_id "
+                        + "AND o.notes LIKE ? AND e.display_label LIKE ?)",
+                PREFIX + "-OS-%", PREFIX + "-C%-%");
     }
 
     private List<CustomerFixture> seedCustomers() {
@@ -205,10 +221,7 @@ public class TestDataSeedRunner implements ApplicationRunner {
         String stage = closedOrder ? "DELIVERED" : STAGES.get((sequence - 1) % (STAGES.size() - 1));
         boolean completed = closedOrder || "FIELD_COMPLETED".equals(stage);
         String outcome = completed ? OUTCOMES.get((sequence - 1) % OUTCOMES.size()) : null;
-        String executionMode = switch (stage) {
-            case "AWAITING_COLLECTION", "COLLECTED", "IN_WORKSHOP", "READY_FOR_DELIVERY", "DELIVERED" -> "WORKSHOP";
-            default -> sequence % 2 == 0 ? "WORKSHOP" : "FIELD";
-        };
+        String executionMode = canonicalExecutionMode(stage);
         LocalDate completedAt = completed ? LocalDate.now().minusDays(sequence % 15) : null;
         LocalDate nextDate = "APPROVED".equals(outcome) ? LocalDate.now().plusDays(30 + sequence % 180) : null;
         Long itemId = findId("SELECT id FROM service_order_items WHERE service_order_id = ? AND equipment_id = ? AND activity_type = ?",
@@ -223,6 +236,14 @@ public class TestDataSeedRunner implements ApplicationRunner {
                     orderId, equipmentId, type);
         }
         seedWorkflowHistory(itemId, stage, sequence);
+    }
+
+    private String canonicalExecutionMode(String stage) {
+        return switch (stage) {
+            case "SCHEDULED", "IN_PROGRESS", "FIELD_COMPLETED" -> "FIELD";
+            case "AWAITING_COLLECTION", "COLLECTED", "IN_WORKSHOP", "READY_FOR_DELIVERY", "DELIVERED" -> "WORKSHOP";
+            default -> throw new IllegalArgumentException("Etapa de workflow desconhecida na seed: " + stage);
+        };
     }
 
     private void seedWorkflowHistory(long itemId, String stage, int sequence) {
