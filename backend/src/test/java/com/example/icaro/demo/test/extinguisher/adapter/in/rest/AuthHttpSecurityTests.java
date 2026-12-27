@@ -32,7 +32,7 @@ class AuthHttpSecurityTests {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
-                .andExpect(jsonPath("$.expiresIn").value(3600))
+                .andExpect(jsonPath("$.expiresIn").value(1800))
                 .andExpect(jsonPath("$.username").value("test-operator"))
                 .andExpect(jsonPath("$.role").value("ADMIN"))
                 .andReturn();

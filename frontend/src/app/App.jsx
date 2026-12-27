@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, Flame, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, UserPlus } from "lucide-react";
 import { api, configureSession, equipmentApi } from "../shared/api/client.js";
+import { accessTokenExpirationMs } from "../shared/auth/sessionExpiry.js";
 import { Toast } from "../shared/ui/Primitives.jsx";
 import Dashboard from "../themes/dashboard/Dashboard.jsx";
 import Customers from "../themes/customers/Customers.jsx";
@@ -45,6 +46,28 @@ export default function App() {
     setNotice(null);
     setSession(next);
   }
+
+  useEffect(() => {
+    if (!session?.accessToken) return undefined;
+    const expiresAt = accessTokenExpirationMs(session.accessToken);
+    if (expiresAt == null) return undefined;
+
+    const expireIfNeeded = () => {
+      if (Date.now() >= expiresAt) logout(true);
+    };
+    const timeout = window.setTimeout(expireIfNeeded, Math.max(0, expiresAt - Date.now()));
+    const checkWhenActive = () => {
+      if (document.visibilityState === "visible") expireIfNeeded();
+    };
+    window.addEventListener("focus", expireIfNeeded);
+    document.addEventListener("visibilitychange", checkWhenActive);
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener("focus", expireIfNeeded);
+      document.removeEventListener("visibilitychange", checkWhenActive);
+    };
+  }, [session]);
 
   if (!session) return <><Login onAuthenticated={login} onError={(message) => setNotice({ kind: "error", message })} /><Toast toast={notice} /></>;
   return <Workspace session={session} onLogout={() => logout()} />;
