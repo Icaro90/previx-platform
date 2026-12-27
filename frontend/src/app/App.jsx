@@ -67,8 +67,10 @@ function Workspace({ session, onLogout }) {
         return { ...item, ...detail, details };
       }));
       setData({ dashboard, customers: customers || [], extinguishers: extinguishers || [], equipment: equipmentWithDetails, orders: orders || [], sales: sales || [] });
+      return true;
     } catch (error) {
       setNotice({ kind: "error", message: error.message || "Não foi possível carregar os dados." });
+      return false;
     }
   }, []);
 
@@ -83,25 +85,6 @@ function Workspace({ session, onLogout }) {
   const navigate = (next) => { setPage(next); setMobileOpen(false); };
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
 
-  const saveFamilyEquipment = async ({ equipmentId, ...payload }) => equipmentId
-    ? equipmentApi.update(equipmentId, payload)
-    : equipmentApi.create(payload);
-  const recordFamilyService = async ({ equipmentId, activityType, outcome, completedAt, result, nextDate }) => {
-    const equipment = data.equipment.find((item) => String(item.id) === String(equipmentId));
-    if (!equipment) throw new Error("Equipamento não encontrado na carteira carregada.");
-    const order = await api("/api/service-orders", {
-      method: "POST",
-      body: JSON.stringify({ customerId: Number(equipment.customerId), items: [{ equipmentId: Number(equipmentId), activityType }] }),
-    });
-    const item = order?.items?.[0];
-    if (!order?.id || !item?.id) throw new Error("A API não retornou a ordem e o item necessários para registrar o resultado.");
-    await api(`/api/service-orders/${encodeURIComponent(order.id)}/items/${encodeURIComponent(item.id)}/complete`, {
-      method: "POST",
-      body: JSON.stringify({ completedAt, outcome, result, ...(nextDate ? { nextDate } : {}) }),
-    });
-    await refreshAll();
-  };
-
   const role = String(session.role || "").toUpperCase();
   const activeNavigation = role === "ADMIN" ? [...navigation, { id: "users", label: "Usuários", icon: UserPlus }] : navigation;
   const activePageNames = { ...pageNames, users: "Usuários" };
@@ -111,15 +94,7 @@ function Workspace({ session, onLogout }) {
     customers: Customers,
     extinguishers: Extinguishers,
     equipment: Equipment,
-    hydrants: (props) => <HydrantFamilyPanel
-      {...props}
-      detailsByEquipmentId={Object.fromEntries((data.equipment || []).map((item) => [item.id, item.details || {}]))}
-      historyByEquipmentId={Object.fromEntries((data.equipment || []).map((equipment) => [equipment.id, (data.orders || []).flatMap((order) => (order.items || [])
-        .filter((item) => String(item.equipmentId) === String(equipment.id) && (item.completedAt || String(item.status).toUpperCase() === "COMPLETED"))
-        .map((item) => ({ ...item, orderId: order.id })))]))}
-      onSaveEquipment={saveFamilyEquipment}
-      onRecordService={recordFamilyService}
-    />,
+    hydrants: Hydrants,
     "fire-alarms": FireAlarms,
     "emergency-lighting": EmergencyLighting,
     "service-orders": ServiceOrders,
@@ -154,4 +129,31 @@ function Workspace({ session, onLogout }) {
     </main>
     <Toast toast={notice} />
   </div>;
+}
+
+function Hydrants({ data, onSaved, ...props }) {
+  const saveEquipment = async ({ equipmentId, ...payload }) => {
+    if (equipmentId) await equipmentApi.update(equipmentId, payload);
+    else await equipmentApi.create(payload);
+    await onSaved();
+  };
+  const recordService = async (payload) => {
+    const receipt = await api("/api/service-orders/direct", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    return { ...receipt, refreshed: await onSaved() };
+  };
+  const history = {};
+  for (const order of data.orders) {
+    for (const item of order.items || []) {
+      if (item.completedAt || item.status === "COMPLETED") {
+        (history[item.equipmentId] ??= []).push({ ...item, orderId: order.id });
+      }
+    }
+  }
+  return <HydrantFamilyPanel {...props} equipment={data.equipment} customers={data.customers}
+    onSaveEquipment={saveEquipment} onRecordService={recordService}
+    detailsByEquipmentId={Object.fromEntries(data.equipment.map((item) => [item.id, item.details || {}]))}
+    historyByEquipmentId={history} />;
 }
