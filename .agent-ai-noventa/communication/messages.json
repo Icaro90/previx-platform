@@ -1773,6 +1773,18 @@
     "createdAt": "2026-12-26T21:25:18.991Z"
   },
   {
+    "id": "bbc9dde0-492b-479e-bf3c-bab3db6c19ef",
+    "executionId": "TASK-E41E4EBD",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise spec.md, plan.md e tasks.md para maxParallelSessions=10. Confirme que config ativa, exemplo, init/defaults e documentação devem compartilhar o valor; e que dispatcher limita tarefas ativas por execução sem iniciar runtimes. Informe que o executor nativo desta sessão só oferece quatro slots e que a configuração não muda esse limite. Indique ajustes, riscos de recursos e necessidade de decisão humana.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "ac121fa3-2035-422e-af93-a7e2e53c3eb4",
+    "createdAt": "2026-12-27T23:19:52.94Z"
+  },
+  {
     "id": "59a0f4f8-688c-4f59-bce9-0023c5348316",
     "executionId": "TASK-DD2A5022",
     "taskId": "T3",
