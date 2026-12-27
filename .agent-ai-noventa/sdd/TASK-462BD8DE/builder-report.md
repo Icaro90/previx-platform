@@ -25,3 +25,10 @@
 - `git diff --check`: exit code 0 (Git reported existing LF-to-CRLF normalization warnings for Noventa JSON state files).
 - No build or tests were run, per task instructions. Fixer should independently verify Spring API compatibility, security matcher behavior, exception mappings, request-ID lifecycle, and that labels/logs contain no high-cardinality or sensitive values.
 - Metrics provide a local diagnostic baseline only. Historical percentiles/alerts require a separately approved metrics destination.
+
+## Correction cycle — exception advice precedence
+
+The first Fixer/CI review found that the new generic `@ExceptionHandler(Exception.class)` could shadow authentication-specific advice, changing expected 401/400 responses to 500. Added explicit advice order: `AuthExceptionHandler` and the scoped `EvidenceExceptionHandler` use `Ordered.HIGHEST_PRECEDENCE`; `ApiExceptionHandler` uses `Ordered.LOWEST_PRECEDENCE`. This preserves specialized handlers before the generic unexpected-failure fallback.
+
+- Local validation: `git diff --check` passed.
+- No local tests/build run per instruction. CI on the PR is required to confirm the regression is fixed; Fixer revalidation remains pending.

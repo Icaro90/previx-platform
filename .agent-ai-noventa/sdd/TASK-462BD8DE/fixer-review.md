@@ -24,3 +24,13 @@ Verdict: **PASS — static review; build/runtime behavior unverified**
 The independent review passed, but the Noventa CLI state for this execution is inconsistent and was not changed by this Fixer: T2 (canonical Designer checkpoint) remains `pending`; T3 is recorded as superseded; T7 (the implemented Builder task) remains `pending` and still depends on T2 and T3; T8 (the canonical Fixer task) is already `completed` without a claim or result; and stale T5 remains `running` although its result says superseded. The SDD should be reconciled before the execution is represented as fully closed. No CLI review verdict was recorded to avoid writing a false task transition.
 
 No product correction request was necessary.
+
+## Correction cycle — advice precedence revalidation
+
+Revalidated the correction after the initial CI report found that the generic `@ExceptionHandler(Exception.class)` could supersede authentication/evidence-specific handlers:
+
+- `AuthExceptionHandler` is now `@Order(Ordered.HIGHEST_PRECEDENCE)`.
+- `EvidenceExceptionHandler` is controller-scoped and now also uses `HIGHEST_PRECEDENCE`.
+- `ApiExceptionHandler` is explicitly `@Order(Ordered.LOWEST_PRECEDENCE)`, leaving its generic fallback behind specialized advice.
+
+Static verdict: **PASS for the ordering correction**. Spring's ordered controller-advice resolution should now select the specialized handlers before the catch-all, preserving their 401/400/409/413/503 mappings. `git diff --check` passed. No local build or tests were run; CI must confirm the observed 401/400 regression is fixed after the correction is pushed. The task is not fully validated until that CI result is available.
