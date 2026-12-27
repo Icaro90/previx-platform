@@ -16,7 +16,7 @@
     "agent": "planner",
     "status": "completed",
     "createdAt": "2026-12-26T07:32:29.393Z",
-    "updatedAt": "2026-12-26T07:35:31.630Z",
+    "updatedAt": "2026-12-26T07:35:31.63Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -65,8 +65,8 @@
     "taskId": "T4",
     "agent": "fixer",
     "status": "prepared",
-    "createdAt": "2026-12-26T07:44:28.000Z",
-    "updatedAt": "2026-12-26T07:44:28.000Z",
+    "createdAt": "2026-12-26T07:44:28Z",
+    "updatedAt": "2026-12-26T07:44:28Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -86,7 +86,7 @@
     "agent": "planner",
     "status": "running",
     "createdAt": "2026-12-26T07:46:27.622Z",
-    "updatedAt": "2026-12-26T07:46:33.420Z",
+    "updatedAt": "2026-12-26T07:46:33.42Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -95,7 +95,7 @@
     "taskId": "T3",
     "agent": "builder",
     "status": "running",
-    "createdAt": "2026-12-26T07:51:46.710Z",
+    "createdAt": "2026-12-26T07:51:46.71Z",
     "updatedAt": "2026-12-26T07:54:30.603Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
@@ -125,8 +125,8 @@
     "taskId": "T4",
     "agent": "fixer",
     "status": "prepared",
-    "createdAt": "2026-12-26T10:12:17.090Z",
-    "updatedAt": "2026-12-26T10:12:17.090Z",
+    "createdAt": "2026-12-26T10:12:17.09Z",
+    "updatedAt": "2026-12-26T10:12:17.09Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -165,8 +165,8 @@
     "taskId": "T7",
     "agent": "builder",
     "status": "prepared",
-    "createdAt": "2026-12-26T14:23:54.400Z",
-    "updatedAt": "2026-12-26T14:23:54.400Z",
+    "createdAt": "2026-12-26T14:23:54.4Z",
+    "updatedAt": "2026-12-26T14:23:54.4Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -185,8 +185,8 @@
     "taskId": "T10",
     "agent": "fixer",
     "status": "prepared",
-    "createdAt": "2026-12-26T14:25:53.200Z",
-    "updatedAt": "2026-12-26T14:25:53.200Z",
+    "createdAt": "2026-12-26T14:25:53.2Z",
+    "updatedAt": "2026-12-26T14:25:53.2Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -195,7 +195,7 @@
     "taskId": "T11",
     "agent": "builder",
     "status": "completed",
-    "createdAt": "2026-12-26T14:27:20.210Z",
+    "createdAt": "2026-12-26T14:27:20.21Z",
     "updatedAt": "2026-12-26T14:38:07.843Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
@@ -255,8 +255,8 @@
     "taskId": "T1",
     "agent": "planner",
     "status": "prepared",
-    "createdAt": "2026-12-26T15:23:19.460Z",
-    "updatedAt": "2026-12-26T15:23:19.460Z",
+    "createdAt": "2026-12-26T15:23:19.46Z",
+    "updatedAt": "2026-12-26T15:23:19.46Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
   {
@@ -295,7 +295,7 @@
     "taskId": "T3",
     "agent": "builder",
     "status": "running",
-    "createdAt": "2026-12-26T15:37:40.460Z",
+    "createdAt": "2026-12-26T15:37:40.46Z",
     "updatedAt": "2026-12-26T15:37:58.467Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
@@ -315,7 +315,7 @@
     "taskId": "T5",
     "agent": "builder",
     "status": "running",
-    "createdAt": "2026-12-26T15:49:11.620Z",
+    "createdAt": "2026-12-26T15:49:11.62Z",
     "updatedAt": "2026-12-26T15:49:17.669Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\demo-test"
   },
@@ -496,7 +496,7 @@
     "agent": "builder",
     "status": "completed",
     "createdAt": "2026-12-26T21:13:21.978Z",
-    "updatedAt": "2026-12-26T21:15:34.630Z",
+    "updatedAt": "2026-12-26T21:15:34.63Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
   },
   {
@@ -548,6 +548,16 @@
     "createdAt": "2026-12-26T21:27:47.476Z",
     "updatedAt": "2026-12-26T21:32:27.683Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
+  },
+  {
+    "id": "SESSION-T1-B8C489EC",
+    "executionId": "TASK-DD2A5022",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-27T23:19:30.705Z",
+    "updatedAt": "2026-12-27T23:19:36.211Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\jwt-token-docs"
   },
   {
     "id": "SESSION-T1-BB1FB892",
