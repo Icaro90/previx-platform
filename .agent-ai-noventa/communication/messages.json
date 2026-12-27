@@ -1771,5 +1771,32 @@
     "status": "pending",
     "correlationId": "e45fb4d4-23b5-41cc-815f-cb0641991040",
     "createdAt": "2026-12-26T21:25:18.991Z"
+  },
+  {
+    "id": "59a0f4f8-688c-4f59-bce9-0023c5348316",
+    "executionId": "TASK-DD2A5022",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Documentar TTL JWT de 30 minutos no README do backend. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "pending",
+    "correlationId": "399ed4cd-6b24-42a8-bdb2-eaec65c29e7e",
+    "createdAt": "2026-12-27T23:18:44.278Z"
+  },
+  {
+    "id": "205fedc2-8c00-4d8c-b412-d7f175016a73",
+    "executionId": "TASK-DD2A5022",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Plan review request: README-only correction from 3600 to 1800 seconds. Runtime properties default is 1800 and user confirmed 30 minutes. Please check whether explicit deployment override guidance or any additional architectural/security caveat is needed; if not, record no architecture adjustment needed. No runtime behavior changes are planned.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c930aefb-b897-4064-a3e9-abf8078dd02d",
+    "createdAt": "2026-12-27T23:18:59.334Z"
   }
 ]

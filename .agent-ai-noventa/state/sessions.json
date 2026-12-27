@@ -548,5 +548,15 @@
     "createdAt": "2026-12-26T21:27:47.476Z",
     "updatedAt": "2026-12-26T21:32:27.683Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
+  },
+  {
+    "id": "SESSION-T1-B8C489EC",
+    "executionId": "TASK-DD2A5022",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-27T23:19:30.705Z",
+    "updatedAt": "2026-12-27T23:19:36.211Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\jwt-token-docs"
   }
 ]

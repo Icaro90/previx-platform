@@ -363,5 +363,19 @@
     ],
     "createdAt": "2026-12-26T21:24:28.932Z",
     "updatedAt": "2026-12-26T21:32:27.669Z"
+  },
+  {
+    "id": "TASK-DD2A5022",
+    "request": "Documentar TTL JWT de 30 minutos no README do backend",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "createdAt": "2026-12-27T23:18:04.354Z",
+    "updatedAt": "2026-12-27T23:19:40.464Z"
   }
 ]
