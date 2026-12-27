@@ -15,3 +15,15 @@ $env:APP_JWT_EXPIRATION_SECONDS = '3600'
 `APP_JWT_SECRET` must contain at least 32 UTF-8 bytes. `APP_JWT_EXPIRATION_SECONDS` defaults to `3600`. The configured password is BCrypt-hashed in memory at startup and compared through `PasswordEncoder.matches`; the application does not write it to the database. Replace all example values before deployment.
 
 Login is public at `POST /api/auth/login`; every other `/api/**` route requires `Authorization: Bearer <accessToken>`. Static frontend resources remain public. The browser should keep access tokens in memory only.
+
+## Request metrics and logs
+
+The application exposes only `/actuator/health` and `/actuator/metrics`. Health details are hidden. Reading metrics requires an administrator bearer token. For a local diagnostic snapshot, request the HTTP server metric:
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8080/actuator/metrics/http.server.requests
+```
+
+`http.server.requests` records request count and duration and uses bounded tags such as the matched route template, HTTP method, and response status/outcome. A histogram is enabled for compatible registries. This project currently keeps metrics in memory; values reset when the application restarts and do not provide historical monitoring. Use representative traffic and compare request counts and durations before choosing query or pagination changes. Centralized history needs a separately configured private metrics destination.
+
+Each response includes a server-generated `X-Request-Id`. The same ID appears in application log lines to help correlate a client report with server diagnostics. The server does not use a client-supplied ID as identity.

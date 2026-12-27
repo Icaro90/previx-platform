@@ -5,6 +5,11 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.Duration;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -12,6 +17,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 /** Limits only the public login and password-reset request endpoints, using the peer address. */
 public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticationRateLimitFilter.class);
+    private static final long RATE_LIMIT_WARNING_INTERVAL_NANOS = Duration.ofMinutes(1).toNanos();
+    private static final ConcurrentHashMap<String, AtomicLong> LAST_WARNING_BY_ENDPOINT = new ConcurrentHashMap<>();
+
     private static final String LOGIN_PATH = "/api/auth/login";
     private static final String PASSWORD_RESET_REQUESTS_PATH = "/api/auth/password-reset-requests";
     private static final String FIRST_ACCESS_COMPLETE_PATH = "/api/auth/first-access/complete";
@@ -50,12 +59,25 @@ public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
 
         LocalRequestRateLimiter.Decision decision = limiter.acquire(endpoint, request.getRemoteAddr(), limit, window);
         if (!decision.allowed()) {
+            logRateLimitWarning(endpoint, decision.retryAfterSeconds());
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.setHeader(HttpHeaders.RETRY_AFTER, Long.toString(decision.retryAfterSeconds()));
             response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
             return;
         }
         filterChain.doFilter(request, response);
+    }
+
+    private void logRateLimitWarning(String endpoint, long retryAfterSeconds) {
+        AtomicLong lastWarning = LAST_WARNING_BY_ENDPOINT.computeIfAbsent(endpoint, ignored -> new AtomicLong());
+        long now = System.nanoTime();
+        long previous;
+        do {
+            previous = lastWarning.get();
+            if (previous != 0 && now - previous < RATE_LIMIT_WARNING_INTERVAL_NANOS) return;
+        } while (!lastWarning.compareAndSet(previous, now));
+
+        LOGGER.warn("Authentication rate limit activated endpoint={} retryAfterSeconds={}", endpoint, retryAfterSeconds);
     }
 
     static boolean isLimitedRequest(HttpServletRequest request) {

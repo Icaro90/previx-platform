@@ -1771,5 +1771,44 @@
     "status": "pending",
     "correlationId": "e45fb4d4-23b5-41cc-815f-cb0641991040",
     "createdAt": "2026-12-26T21:25:18.991Z"
+  },
+  {
+    "id": "d5c8b5a1-a234-4107-85d4-2e00eb3cc757",
+    "executionId": "TASK-462BD8DE",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Backend observability. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "pending",
+    "correlationId": "9145a1b2-5488-4254-85eb-83633ce8b853",
+    "createdAt": "2026-12-27T23:20:11.082Z"
+  },
+  {
+    "id": "6536c666-6614-4832-9989-6366da7d823d",
+    "executionId": "TASK-462BD8DE",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise TASK-462BD8DE SDD. Confirm whether an ADMIN-protected GET /actuator/metrics/http.server.requests with only health,metrics exposure is proportionate under the existing anyRequest().permitAll() SecurityFilterChain; whether to enable the HTTP request histogram without inventing SLOs; whether correlation ID should be omitted or generated internally because no tracing bridge/contract exists; and review INFO/WARN/ERROR/DEBUG event policy to prevent floods and secrets/PII. No human product decision anticipated; recommend concrete edits and cite official current Spring docs if needed. T4 Builder must remain gated.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "41e8eadf-1531-4f22-9661-3d72537b074e",
+    "createdAt": "2026-12-27T23:22:11.895Z"
+  },
+  {
+    "id": "f6f26a54-37a0-4b13-8ef3-57d35207063f",
+    "executionId": "TASK-462BD8DE",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Canonical Designer checkpoint T2 for TASK-462BD8DE: review updated SDD for Actuator/Micrometer and logs. Confirm if ADMIN-protected /actuator/metrics/http.server.requests with only health,metrics exposure is proportionate under existing anyRequest().permitAll(); whether to enable HTTP request histogram without inventing SLOs; whether to omit request correlation or use an internally generated ID (no tracing bridge/X-Request-Id contract currently exists); and refine INFO/WARN/ERROR/DEBUG event policy to prevent log floods and avoid secrets/PII. No human product decision anticipated. T7 Builder remains blocked on T2.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "a01a5276-2380-41b3-a7ab-abd93e0cadd6",
+    "createdAt": "2026-12-27T23:24:59.107Z"
   }
 ]
