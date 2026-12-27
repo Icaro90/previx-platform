@@ -17,3 +17,11 @@
   .order-print { display: block; color: black; }
   .order-print .order-receipt { margin: 0; font-size: 11pt; }
 }
+
+@media(max-width:560px) {
+  .order-receipt { font-size: 12px; }
+  .order-receipt header { align-items: flex-start; flex-direction: column; }
+  .order-receipt header strong { font-size: 18px; }
+  .order-receipt dl { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .order-receipt dd { overflow-wrap: anywhere; }
+}

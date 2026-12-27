@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { AlertCircle, Check, X } from "lucide-react";
 import { humanStatus } from "../lib/formatters.js";
 
@@ -10,10 +11,11 @@ export function Button({ children, variant = "primary", className = "", ...props
 }
 
 export function Modal({ open, onClose, title, eyebrow, description, children, footer, wide = false }) {
+  const titleId = useId();
   if (!open) return null;
   return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className={`modal-card${wide ? " modal-wide" : ""}`} role="dialog" aria-modal="true" aria-label={title}>
-      <header className="modal-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><p>{description}</p></div><button className="icon-button" type="button" onClick={onClose} aria-label="Fechar"><X size={18} /></button></header>
+    <section className={`modal-card${wide ? " modal-wide" : ""}`} role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <header className="modal-heading"><div><p className="eyebrow">{eyebrow}</p><h2 id={titleId}>{title}</h2><p>{description}</p></div><button className="icon-button" type="button" onClick={onClose} aria-label="Fechar"><X size={18} aria-hidden="true" /></button></header>
       <div className="modal-content">{children}</div>
       {footer && <footer className="modal-actions">{footer}</footer>}
     </section>
@@ -21,7 +23,7 @@ export function Modal({ open, onClose, title, eyebrow, description, children, fo
 }
 
 export function EmptyState({ icon: Icon, title, description, action }) {
-  return <div className="empty-state"><span className="empty-icon">{Icon ? <Icon size={19} /> : <AlertCircle size={18} />}</span><strong>{title}</strong><p>{description}</p>{action}</div>;
+  return <div className="empty-state"><span className="empty-icon" aria-hidden="true">{Icon ? <Icon size={19} /> : <AlertCircle size={18} />}</span><strong>{title}</strong><p>{description}</p>{action}</div>;
 }
 
 export function StatusBadge({ status, label }) {
@@ -32,13 +34,13 @@ export function StatusBadge({ status, label }) {
   else if (["cancelled", "blocked", "retired"].includes(tone)) tone = "neutral";
   else tone = "neutral";
   const text = label || humanStatus(status);
-  return <span className={`badge badge-${tone}`}><i />{text}</span>;
+  return <span className={`badge badge-${tone}`}><i aria-hidden="true" />{text}</span>;
 }
 
 export function Toast({ toast }) {
   if (!toast) return null;
   const Icon = toast.kind === "error" ? AlertCircle : Check;
-  return <div className={`toast toast-${toast.kind}`} role="status"><Icon size={17} /><span>{toast.message}</span></div>;
+  return <div className={`toast toast-${toast.kind}`} role="status"><Icon size={17} aria-hidden="true" /><span>{toast.message}</span></div>;
 }
 
 export function Field({ label, required, children, className = "" }) {

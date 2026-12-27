@@ -79,6 +79,14 @@ function Workspace({ session, onLogout }) {
     const timeout = window.setTimeout(() => setNotice(null), 4500);
     return () => window.clearTimeout(timeout);
   }, [notice]);
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
 
   const openOrders = useMemo(() => data.orders.filter((item) => !["COMPLETED", "CANCELLED"].includes(String(item.status || "").toUpperCase())).length, [data.orders]);
   const navigate = (next) => { setPage(next); setMobileOpen(false); };
@@ -102,14 +110,15 @@ function Workspace({ session, onLogout }) {
   }[page] || Dashboard;
 
   return <div className="app-shell">
-    <aside className={`sidebar${mobileOpen ? " sidebar-open" : ""}`}>
+    {mobileOpen && <button className="sidebar-backdrop" type="button" aria-label="Fechar menu" onClick={() => setMobileOpen(false)} />}
+    <aside id="primary-navigation-panel" className={`sidebar${mobileOpen ? " sidebar-open" : ""}`}>
       <a className="brand" href="#dashboard" onClick={(event) => { event.preventDefault(); navigate("dashboard"); }}>
         <span className="brand-mark"><Flame size={21} strokeWidth={2.6} /></span>
         <span className="brand-text"><b>Previx</b><small>GESTÃO CONTRA INCÊNDIO</small></span>
       </a>
       <p className="nav-caption">GESTÃO</p>
-      <nav className="navigation" aria-label="Navegação principal">
-        {activeNavigation.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={`nav-link${page === id ? " active" : ""}`} onClick={() => navigate(id)}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{id === "service-orders" && <small className="nav-count">{openOrders}</small>}</button>)}
+      <nav id="primary-navigation" className="navigation" aria-label="Navegação principal">
+        {activeNavigation.map(({ id, label, icon: Icon }) => <button key={id} type="button" title={label} aria-label={id === "service-orders" ? `${label}: ${openOrders} em aberto` : label} className={`nav-link${page === id ? " active" : ""}`} onClick={() => navigate(id)}><Icon size={17} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>{id === "service-orders" && <small className="nav-count">{openOrders}</small>}</button>)}
       </nav>
       <div className="sidebar-bottom">
         <div className="help-card"><span><LifeBuoy size={17} /></span><div><b>Precisa de ajuda?</b><small>Consulte sua equipe</small></div></div>
@@ -119,7 +128,7 @@ function Workspace({ session, onLogout }) {
 
     <main className="main-area">
       <header className="topbar">
-        <button className="mobile-menu" type="button" aria-label="Abrir menu" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} /></button>
+        <button className="mobile-menu" type="button" aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileOpen} aria-controls="primary-navigation-panel" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} aria-hidden="true" /></button>
         <div className="breadcrumb"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>
         <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>

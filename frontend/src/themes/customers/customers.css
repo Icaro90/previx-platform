@@ -3,3 +3,6 @@
 .customer-inactive-row .cell-main{color:#8993a0}
 .customer-selection-empty{grid-column:1/-1;margin:0;padding:10px 12px;border:1px solid #f1e5c8;border-radius:6px;color:#78613b;background:#fffaf0;font-size:10px;line-height:1.5}
 @media(max-width:860px){.customer-row-actions{align-items:flex-start;flex-direction:column;gap:6px}}
+.theme-customers .row-action>svg{display:block;flex:0 0 auto}
+.theme-customers .table-scroll:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(max-width:900px){.theme-customers .list-toolbar{flex-wrap:wrap}.theme-customers .search-control{flex:1 1 100%;width:100%;max-width:none}.theme-customers .toolbar-select{flex:1 1 150px;max-width:none}.theme-customers .count-label{margin-left:auto}}
