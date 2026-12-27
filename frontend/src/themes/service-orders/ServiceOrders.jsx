@@ -18,6 +18,19 @@ function orderProgress(order) {
   return { order, items, count, stage };
 }
 
+function orderActionSummary(items) {
+  const actions = items.map((item) => {
+    const action = nextWorkflowAction(item);
+    if (!action || item.id == null) return { available: false, blocked: false };
+    const blocked = Boolean(action.requiresTechnicalCompletion && !isCompleted(item));
+    return { available: !blocked, blocked };
+  });
+  return {
+    availableCount: actions.filter(({ available }) => available).length,
+    blockedCount: actions.filter(({ blocked }) => blocked).length,
+  };
+}
+
 function ServiceItem({ item, orderId, onComplete, onTransition, onError, onSuccess }) {
   const label = equipmentLabel(item);
   const action = nextWorkflowAction(item);
@@ -30,7 +43,7 @@ function ServiceItem({ item, orderId, onComplete, onTransition, onError, onSucce
       <span>{activityLabel(item.activityType)}</span>
       {assigned ? <div className="workflow-item-status"><span>{workflowModeLabel(item.executionMode)}</span><b>{workflowStageLabel(item.workflowStage)}</b></div>
         : <p className="workflow-unassigned">Fluxo operacional não definido</p>}
-      {action?.requiresTechnicalCompletion && !isCompleted(item) && <p className="workflow-blocked-hint">Conclua o serviço técnico antes desta etapa.</p>}
+      {action?.requiresTechnicalCompletion && !isCompleted(item) && <p className="workflow-blocked-hint"><b>Próxima etapa bloqueada:</b> {action.label}. Pré-requisito: concluir o serviço técnico neste item.</p>}
       {isCompleted(item) && <details>
         <summary>{outcomeLabel(item.outcome)} · Ver resultado</summary>
         {item.completedAt && <div>Conclusão em {formatDate(item.completedAt)}</div>}
@@ -99,6 +112,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
           <thead><tr><th scope="col">Ordem / cliente</th><th scope="col">Agendamento / técnico</th><th scope="col">Status</th><th scope="col">Resumo operacional</th><th scope="col">Equipamentos e serviços</th></tr></thead>
           <tbody>{rows.map(({ order, items, count }) => {
             const flow = workflowSummary(items);
+            const actions = orderActionSummary(items);
             return <tr key={order.id}>
               <td><b className="cell-main">OS-{order.id} · {order.customerName || "Cliente"}</b><small className="cell-sub">Criada em {formatDate(order.createdAt)}</small></td>
               <td><span className="order-mobile-label">Agendamento </span>{formatDate(order.scheduledDate)}<small className="cell-sub">{order.technician || "—"}</small></td>
@@ -109,7 +123,17 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
                 <small>Serviço técnico concluído: {count}/{items.length}</small>
                 <progress aria-label={`Itens tecnicamente concluídos na OS-${order.id}`} value={count} max={items.length} />
               </div></td>
-              <td>{items.map((item, index) => <ServiceItem key={item.id ?? `legacy-${index}`} item={item} orderId={order.id} onComplete={() => setComplete({ order, item })} onTransition={() => setTransition({ order, item })} onError={onError} onSuccess={onSuccess} />)}</td>
+              <td>
+                <details className="order-item-disclosure">
+                  <summary aria-label={`Detalhes dos itens da OS-${order.id}; ${items.length} ${items.length === 1 ? "item" : "itens"}; ${actions.availableCount} ${actions.availableCount === 1 ? "transição de fluxo habilitada" : "transições de fluxo habilitadas"}${actions.blockedCount ? `; ${actions.blockedCount} com próxima transição dependente de conclusão técnica` : ""}`}>
+                    <span className="order-item-summary-title">Ver itens e próximas ações</span>
+                    <span className="order-item-summary-count">{items.length} {items.length === 1 ? "item" : "itens"}</span>
+                    <span className="order-item-summary-count">{actions.availableCount} {actions.availableCount === 1 ? "transição de fluxo habilitada" : "transições de fluxo habilitadas"}</span>
+                    {actions.blockedCount > 0 && <span className="order-item-summary-blocked">{actions.blockedCount} com próxima transição dependente de conclusão técnica</span>}
+                  </summary>
+                  <div className="order-item-list">{items.map((item, index) => <ServiceItem key={item.id ?? `legacy-${index}`} item={item} orderId={order.id} onComplete={() => setComplete({ order, item })} onTransition={() => setTransition({ order, item })} onError={onError} onSuccess={onSuccess} />)}</div>
+                </details>
+              </td>
             </tr>;
           })}</tbody>
         </table>
