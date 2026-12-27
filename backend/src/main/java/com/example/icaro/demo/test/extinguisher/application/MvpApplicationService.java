@@ -228,6 +228,21 @@ public final class MvpApplicationService implements MvpUseCases {
     }
 
     @Override
+    public EquipmentPage equipmentPage(Long customerId, EquipmentFamily family, EquipmentStatus status,
+                                       String search, int page, int size) {
+        requireEquipmentPorts();
+        if (page < 0 || size < 1 || size > 100 || (long) page * size > Integer.MAX_VALUE) {
+            throw new InvalidOperationException("Informe página a partir de zero e tamanho entre 1 e 100.");
+        }
+        String term = search == null ? "" : search.trim();
+        if (term.length() > 180) throw new InvalidOperationException("A busca aceita até 180 caracteres.");
+        Long scopedCustomerId = customerFilter(customerId);
+        if (scopedCustomerId == null && !scope().admin()) return new EquipmentPage(List.of(), 0, page, size);
+        EquipmentStore.Matches matches = equipmentStore.findPage(scopedCustomerId, family, status, term, page, size);
+        return new EquipmentPage(matches.items().stream().map(this::equipmentView).toList(), matches.total(), page, size);
+    }
+
+    @Override
     public EquipmentView equipment(long id) {
         requireEquipmentPorts();
         return equipmentStore.findById(new EquipmentId(id)).map(this::requireEquipmentAccess).map(item -> equipmentView(item, true))

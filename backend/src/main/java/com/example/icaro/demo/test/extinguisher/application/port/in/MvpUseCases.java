@@ -26,6 +26,8 @@ public interface MvpUseCases {
     ServiceOrderView completeServiceOrderItem(long id, long itemId, CompleteServiceOrderInput input);
 
     List<EquipmentView> equipment(Long customerId, EquipmentFamily family, EquipmentStatus status);
+    EquipmentPage equipmentPage(Long customerId, EquipmentFamily family, EquipmentStatus status,
+                                String search, int page, int size);
     EquipmentView equipment(long id);
     EquipmentView createEquipment(EquipmentInput input);
     EquipmentView updateEquipment(long id, EquipmentInput input);
