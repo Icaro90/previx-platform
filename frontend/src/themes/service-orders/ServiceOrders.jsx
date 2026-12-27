@@ -5,6 +5,7 @@ import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Pr
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
 import OrderReceipt from "./OrderReceipt.jsx";
+import ServiceOrderEvidencePanel from "./ServiceOrderEvidencePanel.jsx";
 import { activityLabel, equipmentLabel, isCompleted, orderItems, outcomeLabel } from "./orderPresentation.js";
 import "./service-orders.css";
 
@@ -15,7 +16,7 @@ function orderProgress(order) {
   return { order, items, count, stage };
 }
 
-function ServiceItem({ item, onComplete }) {
+function ServiceItem({ item, orderId, onComplete }) {
   const label = equipmentLabel(item);
   return <div className="order-service">
     <div>
@@ -27,6 +28,7 @@ function ServiceItem({ item, onComplete }) {
         {item.nextDate && <div>Próxima data em {formatDate(item.nextDate)}</div>}
         <p>{item.result || "Resultado não informado"}</p>
       </details>}
+      {item.id != null && <ServiceOrderEvidencePanel orderId={orderId} itemId={item.id} />}
     </div>
     {!isCompleted(item) && (item.id != null
       ? <button className="row-action" type="button" aria-label={`Concluir ${label}`} onClick={onComplete}>Concluir</button>
@@ -81,7 +83,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
               <b>{count}/{items.length} <span className="order-mobile-label">concluídos</span></b>
               <progress aria-label={`Itens concluídos na OS-${order.id}`} value={count} max={items.length} />
             </div></td>
-            <td>{items.map((item) => <ServiceItem key={item.id ?? "legacy"} item={item} onComplete={() => setComplete({ order, item })} />)}</td>
+            <td>{items.map((item) => <ServiceItem key={item.id ?? "legacy"} item={item} orderId={order.id} onComplete={() => setComplete({ order, item })} />)}</td>
           </tr>)}</tbody>
         </table>
         {!rows.length && <div className="no-results">Nenhuma ordem corresponde aos filtros.</div>}
