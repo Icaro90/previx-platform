@@ -18,4 +18,10 @@ public final class DuePortfolioData {
 
     public record DuePortfolioPage(List<DuePortfolioEntry> items, int page, int size,
                                    long totalElements, int totalPages) {}
+
+    public record DuePortfolioSummary(LocalDate asOf, LocalDate dueSoonThrough,
+                                      List<FamilyDueSummary> families) {}
+
+    public record FamilyDueSummary(String family, long dueRecords, long overdue,
+                                   long dueSoon, long future) {}
 }

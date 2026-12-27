@@ -1,6 +1,7 @@
 package com.example.icaro.demo.test.extinguisher.adapter.in.rest;
 
 import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.DuePortfolioPage;
+import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.DuePortfolioSummary;
 import com.example.icaro.demo.test.extinguisher.application.port.in.DuePortfolioUseCase;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentFamily;
 import jakarta.validation.constraints.Max;
@@ -28,6 +29,11 @@ public class DuePortfolioController {
                                  @RequestParam(defaultValue = "0") @Min(0) int page,
                                  @RequestParam(defaultValue = "50") @Min(1) @Max(100) int size) {
         return duePortfolio.list(customerId, family, status == null ? null : status.name(), page, size);
+    }
+
+    @GetMapping("/summary")
+    public DuePortfolioSummary summary(@RequestParam(required = false) Long customerId) {
+        return duePortfolio.summary(customerId);
     }
 
     public enum Status { ALL, OVERDUE, DUE_SOON, FUTURE }

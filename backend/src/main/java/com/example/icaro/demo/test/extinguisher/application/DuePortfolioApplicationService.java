@@ -1,8 +1,10 @@
 package com.example.icaro.demo.test.extinguisher.application;
 
 import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.DueDateSource;
+import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.FamilyDueSummary;
 import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.DuePortfolioEntry;
 import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.DuePortfolioPage;
+import com.example.icaro.demo.test.extinguisher.application.dto.DuePortfolioData.DuePortfolioSummary;
 import com.example.icaro.demo.test.extinguisher.application.port.in.DuePortfolioUseCase;
 import com.example.icaro.demo.test.extinguisher.application.port.out.DuePortfolioStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort;
@@ -10,8 +12,10 @@ import com.example.icaro.demo.test.extinguisher.domain.EquipmentFamily;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -63,13 +67,74 @@ public class DuePortfolioApplicationService implements DuePortfolioUseCase {
                 total == 0 ? 0 : (int) ((total + size - 1) / size));
     }
 
+    @Override
+    public DuePortfolioSummary summary(Long customerId) {
+        LocalDate asOf = LocalDate.now(clock);
+        LocalDate dueSoonThrough = asOf.plusDays(WINDOW_DAYS);
+        TenantScopePort.TenantScope scope = tenantScope.currentScope();
+        Map<EquipmentFamily, FamilyCounts> counts = emptyFamilyCounts();
+
+        if (!scope.admin() && (scope.customerId() == null
+                || (customerId != null && !customerId.equals(scope.customerId())))) {
+            return summary(asOf, dueSoonThrough, counts);
+        }
+
+        for (DueDateSource source : store.findVisible(scope, customerId, null)) {
+            EquipmentFamily family = Objects.requireNonNull(source.family(), "Due date family is required");
+            FamilyCounts familyCounts = Objects.requireNonNull(counts.get(family), "Unsupported due date family");
+            familyCounts.include(source.dueDate(), asOf, dueSoonThrough);
+        }
+
+        return summary(asOf, dueSoonThrough, counts);
+    }
+
     private DuePortfolioEntry toEntry(DueDateSource source) {
         LocalDate today = LocalDate.now(clock);
-        String status = source.dueDate().isBefore(today) ? "OVERDUE"
-                : source.dueDate().isBefore(today.plusDays(WINDOW_DAYS + 1)) ? "DUE_SOON" : "FUTURE";
+        String status = statusFor(source.dueDate(), today, today.plusDays(WINDOW_DAYS));
         return new DuePortfolioEntry(source.equipmentId(), source.customerId(), source.customerName(),
                 source.family().name(), source.displayLabel(), source.location(), source.activityType(),
                 source.dueDate(), status, source.outcome(), source.origin());
+    }
+
+    private String statusFor(LocalDate dueDate, LocalDate asOf, LocalDate dueSoonThrough) {
+        if (dueDate.isBefore(asOf)) return "OVERDUE";
+        if (dueDate.isAfter(dueSoonThrough)) return "FUTURE";
+        return "DUE_SOON";
+    }
+
+    private Map<EquipmentFamily, FamilyCounts> emptyFamilyCounts() {
+        Map<EquipmentFamily, FamilyCounts> counts = new EnumMap<>(EquipmentFamily.class);
+        for (EquipmentFamily family : EquipmentFamily.values()) counts.put(family, new FamilyCounts());
+        return counts;
+    }
+
+    private DuePortfolioSummary summary(LocalDate asOf, LocalDate dueSoonThrough,
+                                        Map<EquipmentFamily, FamilyCounts> counts) {
+        List<FamilyDueSummary> families = List.of(EquipmentFamily.values()).stream()
+                .map(family -> counts.get(family).toSummary(family))
+                .toList();
+        return new DuePortfolioSummary(asOf, dueSoonThrough, families);
+    }
+
+    private final class FamilyCounts {
+        private long dueRecords;
+        private long overdue;
+        private long dueSoon;
+        private long future;
+
+        private void include(LocalDate dueDate, LocalDate asOf, LocalDate dueSoonThrough) {
+            dueRecords++;
+            switch (statusFor(dueDate, asOf, dueSoonThrough)) {
+                case "OVERDUE" -> overdue++;
+                case "DUE_SOON" -> dueSoon++;
+                case "FUTURE" -> future++;
+                default -> throw new IllegalStateException("Unsupported due status");
+            }
+        }
+
+        private FamilyDueSummary toSummary(EquipmentFamily family) {
+            return new FamilyDueSummary(family.name(), dueRecords, overdue, dueSoon, future);
+        }
     }
 
     private String normalizeStatus(String status) {
