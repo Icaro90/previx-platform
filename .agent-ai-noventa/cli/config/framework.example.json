@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "maxParallelSessions": 4,
+  "maxParallelSessions": 10,
   "maxCorrectionCycles": 3,
   "maxCommunicationDepth": 5,
   "maxMessagesPerAgent": 10,

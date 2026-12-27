@@ -64,7 +64,7 @@
     "title": "Validar e revisar o MVP",
     "description": "Revisar os fluxos e contrato frontend/backend, executar testes e validações disponíveis, identificar bugs e melhorias de prioridade alta, corrigir problemas encontrados e registrar evidências.",
     "assignedTo": "fixer",
-    "status": "completed",
+    "status": "running",
     "dependsOn": [],
     "files": [
       "backend/src/main/java/com/example/icaro/demo/test/extinguisher",
@@ -1874,7 +1874,7 @@
       "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/config/JwtIssuerValidationTest.java"
     ],
     "createdAt": "2026-12-26T16:09:11.969Z",
-    "updatedAt": "2026-12-26T16:13:02.520Z",
+    "updatedAt": "2026-12-26T16:13:02.52Z",
     "claimedBy": "SESSION-T6-AFB23D11",
     "result": "Explicit issuer brasa validation implemented; T7 approved 2/2 tests and build. Tokens with existing issuer remain valid; correctly signed wrong issuer rejected."
   },
@@ -1912,7 +1912,7 @@
     "status": "completed",
     "dependsOn": [],
     "files": [],
-    "createdAt": "2026-12-26T16:14:23.460Z",
+    "createdAt": "2026-12-26T16:14:23.46Z",
     "updatedAt": "2026-12-26T16:17:03.537Z",
     "claimedBy": "SESSION-T1-1D6DEBA0",
     "result": "P1 API6 SDD records public login/reset request surfaces, proposed per-IP local fixed-window limits, bounded state, 429/Retry-After, no account lockout, and test criteria. Designer architecture question persisted; no Builder released."
@@ -1930,7 +1930,7 @@
       "T1"
     ],
     "files": [],
-    "createdAt": "2026-12-26T16:14:23.460Z",
+    "createdAt": "2026-12-26T16:14:23.46Z",
     "updatedAt": "2026-12-26T16:18:32.049Z",
     "claimedBy": "SESSION-T2-ACA89D48",
     "result": "Approved with adjustments in designer-review.md: peer IP only, 10 login/60s, 5 reset/600s, 10k bounded state, 429+Retry-After, count all requests, no account lockout; endpoints login + public reset only. Defaults are configurable; NAT/restart/distributed limits documented. No user decision needed."
@@ -2177,7 +2177,7 @@
       "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiDtosValidationTest.java",
       "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/ApiInputValidationSecurityTests.java"
     ],
-    "createdAt": "2026-12-26T16:39:14.110Z",
+    "createdAt": "2026-12-26T16:39:14.11Z",
     "updatedAt": "2026-12-26T16:50:01.063Z",
     "result": "Fixer reexecutou DTO: 4/4 XML pass; MockMvc compilou mas :test bloqueou no pipe javatool do worker Windows sem XML. Parecer parcial/evidence-blocked, sem veredito pass/fail."
   },
@@ -2271,7 +2271,7 @@
       "frontend/package.json"
     ],
     "createdAt": "2026-12-26T16:54:29.765Z",
-    "updatedAt": "2026-12-26T17:11:26.430Z",
+    "updatedAt": "2026-12-26T17:11:26.43Z",
     "result": "APROVADO: T4 scoped PASS: H2 disabled; Gradle CycloneDX 3.6.1 task passed and existing output validated (CycloneDX 1.6, 133 components, 339479 bytes, SHA matches Builder); npm SBOM rerun passed (CycloneDX 1.5, 116 components, 118101 bytes), output from lockfile though timestamp/UUID make hashes vary; compileJava/compileTestJava and RateLimitSettingsTest passed. DemoTestApplicationTests.contextLoads failed with XML due missing rate-limit properties in test resources, outside T4 ownership; no full suite pass claimed. Details t5-fixer-report.md.",
     "reviewVerdict": "pass"
   },
@@ -2338,7 +2338,7 @@
       "backend/src/test/resources/application.properties"
     ],
     "createdAt": "2026-12-26T17:12:24.152Z",
-    "updatedAt": "2026-12-26T17:16:45.360Z",
+    "updatedAt": "2026-12-26T17:16:45.36Z",
     "result": "Added only the test rate-limit properties approved in T2. compileTestJava, Vite build and focused RateLimitSettingsTest passed; DemoTestApplicationTests hit the Windows worker attach-pipe error and produced no new XML. Independent T8 Fixer required; no test/full-suite pass claimed."
   },
   {
@@ -2585,7 +2585,7 @@
       "backend/README.md"
     ],
     "createdAt": "2026-12-27T23:20:16.865Z",
-    "updatedAt": "2026-12-27T23:23:57.460Z",
+    "updatedAt": "2026-12-27T23:23:57.46Z",
     "claimedBy": "SESSION-T4-D8CB4875",
     "result": "Superseded during planning cleanup; no product implementation performed. Actual Builder task T7 depends on canonical Designer checkpoint T2; its Fixer is auto-created as T8."
   },
@@ -2633,7 +2633,7 @@
       "backend/README.md"
     ],
     "createdAt": "2026-12-27T23:20:21.846Z",
-    "updatedAt": "2026-12-27T23:24:10.000Z",
+    "updatedAt": "2026-12-27T23:24:10Z",
     "result": "Superseded duplicate Fixer task; no validation was performed. Canonical Fixer task T8 reviews Builder task T7."
   },
   {
@@ -2680,5 +2680,119 @@
     ],
     "createdAt": "2026-12-27T23:23:08.925Z",
     "updatedAt": "2026-12-27T23:23:08.925Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-E41E4EBD",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "kind": "planning",
+    "title": "Planejar: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:19:53.601Z",
+    "claimedBy": "SESSION-T1-2D12A5AA",
+    "result": "Requisitos esclarecidos e SDD preparado; checkpoint architecture_question enviado e registrado; Builders permanecem bloqueados até Designer revisar T2."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-E41E4EBD",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:23:14.11Z",
+    "claimedBy": "SESSION-T2-F72E898A",
+    "result": "Designer aprovado com ajustes registrados em designer-review.md: limite por execução é de tarefas running; alinhar os defaults para 10 preservando overrides; manter testes com limites intencionalmente baixos; config existente não é atualizada automaticamente pelo upgrade quando pacote não fornece source; o teto nativo desta sessão permanece 4."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-DD2A5022",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "kind": "planning",
+    "title": "Planejar: Documentar TTL JWT de 30 minutos no README do backend",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:04.354Z",
+    "updatedAt": "2026-12-27T23:19:40.451Z",
+    "claimedBy": "SESSION-T1-B8C489EC",
+    "result": "Runtime default confirmed as 1800 seconds; README contains stale 3600-second example and prose. Designer checkpoint requested before Builder; no runtime changes planned."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-DD2A5022",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Documentar TTL JWT de 30 minutos no README do backend",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:04.354Z",
+    "updatedAt": "2026-12-27T23:18:04.354Z"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-DD2A5022",
+    "title": "Documentar TTL JWT de 30 minutos no README do backend — Review JWT TTL documentation",
+    "description": "Confirm the README-only 30-minute correction matches runtime defaults and deployment override guidance; document no additional architecture changes if appropriate.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:44.26Z",
+    "updatedAt": "2026-12-27T23:18:44.26Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-80DD22C8",
+    "featureName": "Backend resiliência e retry",
+    "kind": "planning",
+    "title": "Planejar: Backend resiliência e retry",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:50:58.534Z",
+    "claimedBy": "SESSION-T1-BB1FB892",
+    "result": "Análise estática concluída com evidências nos quatro artefatos SDD; aguarda checkpoint independente do Designer antes de fechar."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-80DD22C8",
+    "featureName": "Backend resiliência e retry",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Backend resiliência e retry",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:48:36.186Z"
   }
 ]

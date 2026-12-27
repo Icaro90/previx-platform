@@ -21,14 +21,14 @@ const base = join(cwd, ".agent-ai-noventa");
 const [command, ...args] = process.argv.slice(2);
 function configuredLimits(): { maxParallel: number; maxCorrectionCycles: number } {
   const configPath = join(base, "config.json");
-  if (!existsSync(configPath)) return { maxParallel: 4, maxCorrectionCycles: 3 };
+  if (!existsSync(configPath)) return { maxParallel: 10, maxCorrectionCycles: 3 };
   try {
     const config = JSON.parse(readFileSync(configPath, "utf8")) as Partial<ProjectConfig>;
     return {
-      maxParallel: Number.isInteger(config.maxParallelSessions) && (config.maxParallelSessions ?? 0) > 0 ? config.maxParallelSessions! : 4,
+      maxParallel: Number.isInteger(config.maxParallelSessions) && (config.maxParallelSessions ?? 0) > 0 ? config.maxParallelSessions! : 10,
       maxCorrectionCycles: Number.isInteger(config.maxCorrectionCycles) && (config.maxCorrectionCycles ?? -1) >= 0 ? config.maxCorrectionCycles! : 3
     };
-  } catch { return { maxParallel: 4, maxCorrectionCycles: 3 }; }
+  } catch { return { maxParallel: 10, maxCorrectionCycles: 3 }; }
 }
 const executions = new JsonStore<TaskExecution[]>(join(base, "state", "executions.json"), []);
 const tasks = new JsonStore<import("../domain/types.js").AgentTask[]>(join(base, "state", "tasks.json"), []);
@@ -89,7 +89,7 @@ async function init(): Promise<void> {
   for (const agent of Object.keys(AGENTS)) await copyFile(join(packageRoot, "agents", `${agent}.md`), join(base, "agents", `${agent}.md`));
   await copyFile(join(packageRoot, "templates", "noventa", "AGENT_AI_NOVENTA_PROTOCOL.md"), join(base, "AGENT_AI_NOVENTA_PROTOCOL.md"));
   await copyFile(join(packageRoot, "templates", "noventa", "SDD_GUIDE.md"), join(base, "sdd", "SDD_GUIDE.md"));
-  const config: ProjectConfig = { version: "1.0.0", maxParallelSessions: 4, maxCorrectionCycles: 3, maxCommunicationDepth: 5, maxMessagesPerAgent: 10, requireIsolatedWorkspacesForParallelWrites: true };
+  const config: ProjectConfig = { version: "1.0.0", maxParallelSessions: 10, maxCorrectionCycles: 3, maxCommunicationDepth: 5, maxMessagesPerAgent: 10, requireIsolatedWorkspacesForParallelWrites: true };
   await writeFile(join(base, "config.json"), `${JSON.stringify(config, null, 2)}\n`);
   const markerStart = "<!-- AGENT AI NOVENTA START -->"; const markerEnd = "<!-- AGENT AI NOVENTA END -->";
   const instructions = `${markerStart}\nFollow the collaboration protocol in .agent-ai-noventa/AGENT_AI_NOVENTA_PROTOCOL.md. Agent definitions are in .agent-ai-noventa/agents/. Use SDD artifacts under .agent-ai-noventa/sdd/. Communicate directly through the Noventa message log/CLI and never overwrite another agent's work.\n${markerEnd}\n`;
