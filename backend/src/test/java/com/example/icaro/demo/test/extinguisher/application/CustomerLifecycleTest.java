@@ -128,9 +128,8 @@ class CustomerLifecycleTest {
 
     @Test
     void dashboardCountsOnlyActiveCustomers() {
-        when(customers.findAll()).thenReturn(List.of(customer(7, true), customer(8, false)));
+        when(customers.countActive()).thenReturn(1L);
         when(extinguishers.findAll()).thenReturn(List.of());
-        when(serviceOrders.findAll()).thenReturn(List.of());
         assertEquals(1, service.dashboard().customerCount());
     }
 

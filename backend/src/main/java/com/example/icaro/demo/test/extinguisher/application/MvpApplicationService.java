@@ -356,18 +356,11 @@ public final class MvpApplicationService implements MvpUseCases {
             addDueItem(dueItems, item, recharge, today, dueSoonLimit, "RECHARGE");
         }
         dueItems.sort(Comparator.comparing(DueItemView::dueDate));
-        List<ServiceOrder> orders = visibleOrders();
-        List<RecentOrderView> recentOrders = orders.stream().limit(8)
-                .map(item -> new RecentOrderView(item.id(), item.customer().companyName(),
-                        item.items().isEmpty() ? null : item.items().get(0).equipment().displayLabel(),
-                        item.type() == null ? (item.items().size() > 1 ? "MULTIPLE" : null) : item.type().name(),
-                        item.status().name(), item.createdAt())).toList();
-        long activeCustomerCount = currentScope.admin() ? customers.findAll().stream().filter(Customer::active).count()
+        List<RecentOrderView> recentOrders = serviceOrders.findRecentVisible(currentScope, 8);
+        long activeCustomerCount = currentScope.admin() ? customers.countActive()
                 : customerId == null ? 0 : (requireCustomer(customerId).active() ? 1 : 0);
-        long extinguisherCount = currentScope.admin() ? extinguishers.count()
-                : customerId == null ? 0 : extinguishers.countByCustomerId(customerId);
-        long openOrders = currentScope.admin() ? serviceOrders.countByStatus(ServiceOrderStatus.OPEN)
-                : orders.stream().filter(order -> order.status() == ServiceOrderStatus.OPEN).count();
+        long extinguisherCount = tenantExtinguishers.size();
+        long openOrders = serviceOrders.countVisibleByStatus(currentScope, ServiceOrderStatus.OPEN);
         return new DashboardView(activeCustomerCount, extinguisherCount, openOrders, overdue, dueSoon,
                 dueItems.stream().limit(12).toList(), recentOrders);
     }

@@ -6,6 +6,7 @@ import java.util.Optional;
 
 public interface CustomerStore {
     List<Customer> findAll();
+    long countActive();
     Optional<Customer> findById(long id);
     Customer save(Customer customer);
     void deleteById(long id);

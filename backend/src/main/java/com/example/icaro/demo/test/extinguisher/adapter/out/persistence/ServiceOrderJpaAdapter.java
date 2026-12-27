@@ -10,8 +10,11 @@ import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.reposito
 import com.example.icaro.demo.test.extinguisher.domain.ServiceOrder;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceOrderStatus;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
+import com.example.icaro.demo.test.extinguisher.application.dto.MvpData.RecentOrderView;
+import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort.TenantScope;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,4 +68,19 @@ public class ServiceOrderJpaAdapter implements ServiceOrderStore {
     }
     @Override @Transactional(readOnly = true)
     public long countByStatus(ServiceOrderStatus status) { return orders.countByStatus(status); }
+
+    @Override @Transactional(readOnly = true)
+    public long countVisibleByStatus(TenantScope scope, ServiceOrderStatus status) {
+        if (!scope.admin() && scope.customerId() == null) return 0;
+        return orders.countVisibleByStatus(scope.admin(), scope.customerId(), status);
+    }
+
+    @Override @Transactional(readOnly = true)
+    public List<RecentOrderView> findRecentVisible(TenantScope scope, int limit) {
+        if (!scope.admin() && scope.customerId() == null) return List.of();
+        return orders.findRecentVisible(scope.admin(), scope.customerId(), PageRequest.of(0, limit)).stream()
+                .map(row -> new RecentOrderView(row.getId(), row.getCustomerName(), row.getFirstLabel(),
+                        row.getOrderType() == null ? (row.getItemCount() > 1 ? "MULTIPLE" : null) : row.getOrderType().name(),
+                        row.getOrderStatus().name(), row.getCreatedAt())).toList();
+    }
 }
