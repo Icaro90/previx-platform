@@ -59,7 +59,7 @@
     "artifactRefs": [],
     "status": "answered",
     "correlationId": "32311807-17b9-417b-b7f0-d0f77103a530",
-    "createdAt": "2026-12-26T03:24:36.940Z",
+    "createdAt": "2026-12-26T03:24:36.94Z",
     "response": "Adicionei AuthHttpSecurityTests com MockMvc cobrindo POST /api/auth/login público e válido, credencial inválida com 401 genérico, GET /api/dashboard sem Bearer com 401, token inválido com 401 e token válido com 200. O login usa o adapter BCrypt configurado por propriedades isoladas em backend/src/test/resources/application.properties. Rodei cd backend; .\\\\gradlew.bat test --no-daemon --max-workers=1: BUILD SUCCESSFUL (6 actionable tasks, 3 executed, 3 up-to-date). T7 permanece em review para sua revalidação independente."
   },
   {
@@ -181,7 +181,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "9a7bf62f-84ee-4b1a-80d7-eadc9b009280",
-    "createdAt": "2026-12-26T05:10:42.700Z"
+    "createdAt": "2026-12-26T05:10:42.7Z"
   },
   {
     "id": "891e51dd-d587-4880-b3af-8d2dcc1f3831",
@@ -205,7 +205,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "42be5dc8-f1c3-49df-9a7d-81bb511b5f15",
-    "createdAt": "2026-12-26T05:32:59.580Z"
+    "createdAt": "2026-12-26T05:32:59.58Z"
   },
   {
     "id": "130b627e-b5d5-4549-b0b6-63d2f39190ba",
@@ -301,7 +301,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "ed2c756d-0fe0-4e20-a292-125e0e755cec",
-    "createdAt": "2026-12-26T06:10:03.240Z"
+    "createdAt": "2026-12-26T06:10:03.24Z"
   },
   {
     "id": "82162069-825d-4286-b7ba-a2564b32ded6",
@@ -445,7 +445,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "400858e7-74f6-43d7-b2b3-f8d5def040aa",
-    "createdAt": "2026-12-26T06:27:07.920Z"
+    "createdAt": "2026-12-26T06:27:07.92Z"
   },
   {
     "id": "36117d25-e819-4694-a0f6-11d9da87f155",
@@ -1006,7 +1006,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "1db16115-24c3-419e-9504-20f81d0d0fe9",
-    "createdAt": "2026-12-26T08:14:06.370Z"
+    "createdAt": "2026-12-26T08:14:06.37Z"
   },
   {
     "id": "5d52bd15-def7-4f0f-9209-397e11b799df",
@@ -1056,7 +1056,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "b8f9cc1a-207e-449e-9e19-c2818603dcd0",
-    "createdAt": "2026-12-26T10:14:15.590Z"
+    "createdAt": "2026-12-26T10:14:15.59Z"
   },
   {
     "id": "e5f753eb-f375-4205-be28-7e23a7cd33a6",
@@ -1320,7 +1320,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "5a570f68-a935-4c81-af3c-cc06728c0b1a",
-    "createdAt": "2026-12-26T14:26:43.910Z"
+    "createdAt": "2026-12-26T14:26:43.91Z"
   },
   {
     "id": "f6853c65-312e-427c-ac06-adadcf09c405",
@@ -1429,7 +1429,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "1a715fa4-0ede-45c0-8434-573a3129b986",
-    "createdAt": "2026-12-26T15:36:54.070Z"
+    "createdAt": "2026-12-26T15:36:54.07Z"
   },
   {
     "id": "ba3ba3b1-b617-480e-b468-817d22c1f062",
@@ -1442,7 +1442,7 @@
     "status": "resolved",
     "correlationId": "931e072f-618f-4c90-abbb-c9bdbfd48750",
     "responseTo": "71b1fd71-ede3-4e5d-9be5-ca88c6778b33",
-    "createdAt": "2026-12-26T15:37:15.360Z"
+    "createdAt": "2026-12-26T15:37:15.36Z"
   },
   {
     "id": "efa8ed80-32e4-43aa-aa7c-e74fb6c47e80",
@@ -1638,7 +1638,7 @@
     ],
     "status": "pending",
     "correlationId": "983b42d0-61e9-467d-a2b4-775e10e3c191",
-    "createdAt": "2026-12-26T16:53:28.240Z"
+    "createdAt": "2026-12-26T16:53:28.24Z"
   },
   {
     "id": "5f773049-a095-40d9-8295-faa0ea26bd03",
@@ -1650,7 +1650,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "6776fcb4-6927-4595-8a26-c8fbb47de99b",
-    "createdAt": "2026-12-26T16:53:48.210Z"
+    "createdAt": "2026-12-26T16:53:48.21Z"
   },
   {
     "id": "13e8eb8e-4753-43b8-b194-efb8ba5b7465",
@@ -1710,7 +1710,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "80e89bc2-242c-432a-878c-656d0242aa8f",
-    "createdAt": "2026-12-26T21:11:49.560Z"
+    "createdAt": "2026-12-26T21:11:49.56Z"
   },
   {
     "id": "9f591e5f-f673-495d-bf2d-83d3b49ef902",
@@ -1798,5 +1798,17 @@
     "status": "pending",
     "correlationId": "c930aefb-b897-4064-a3e9-abf8078dd02d",
     "createdAt": "2026-12-27T23:18:59.334Z"
+  },
+  {
+    "id": "c714cb4c-538b-4ef0-81bd-7d6267637723",
+    "executionId": "TASK-80DD22C8",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Revise o parecer SDD TASK-80DD22C8, principalmente R1–R4 e as recomendações condicionais. Confirme se o limite é correto (não adicionar retry global sem integração observada), se idempotência/controle de concorrência estão descritos com segurança, e registre no Designer se há ajuste arquitetural necessário ou sem revisão de design necessária; sinalize evidência ou questão material.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "20eb3218-1439-441b-9aaa-c4615fa8c379",
+    "createdAt": "2026-12-27T22:50:39.825Z"
   }
 ]
