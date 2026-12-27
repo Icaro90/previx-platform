@@ -2520,6 +2520,169 @@
   },
   {
     "id": "T1",
+    "executionId": "TASK-462BD8DE",
+    "featureName": "Backend observability",
+    "kind": "planning",
+    "title": "Planejar: Backend observability",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:46.547Z",
+    "updatedAt": "2026-12-27T23:25:11.428Z",
+    "claimedBy": "SESSION-T1-5D51DB2B",
+    "result": "Planning completed and persisted in spec/plan/tasks/report; Designer checkpoint architecture_question f6f26a54-37a0-4b13-8ef3-57d35207063f sent. T7 Builder remains blocked on canonical T2."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-462BD8DE",
+    "featureName": "Backend observability",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Backend observability",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:46.547Z",
+    "updatedAt": "2026-12-27T23:18:46.547Z"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-462BD8DE",
+    "title": "Backend observability — Revisar arquitetura: Backend observability",
+    "description": "Revisar exposição/autenticação do Actuator, cardinalidade das métricas HTTP, proposta de níveis de log e correlação. Responder se o desenho está aprovado, precisa de ajuste ou depende de decisão humana; Designer é gate antes de Builder.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Backend observability",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:20:11.069Z",
+    "updatedAt": "2026-12-27T23:23:34.271Z",
+    "claimedBy": "SESSION-T3-C0AB0AAB",
+    "result": "Superseded by canonical Designer checkpoint T2, which depends on Planner T1; no review was skipped. T2 is the only active architecture gate."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-462BD8DE",
+    "title": "Backend observability — Implementar métricas e logs do backend",
+    "description": "Adicionar observabilidade Actuator/Micrometer e logs seletivos conforme spec/plan, com correlação somente se Designer aprovar. Não expor endpoints sem auth, não registrar segredo/PII. Implementação inicia somente após o Designer T3 aprovar.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Backend observability",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/resources/application.properties",
+      "backend/src/main/java",
+      "backend/README.md"
+    ],
+    "createdAt": "2026-12-27T23:20:16.865Z",
+    "updatedAt": "2026-12-27T23:23:57.46Z",
+    "claimedBy": "SESSION-T4-D8CB4875",
+    "result": "Superseded during planning cleanup; no product implementation performed. Actual Builder task T7 depends on canonical Designer checkpoint T2; its Fixer is auto-created as T8."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-462BD8DE",
+    "title": "Validar implementação: Backend observability — Implementar métricas e logs do backend",
+    "description": "Testar e validar independentemente a tarefa T4 (Backend observability — Implementar métricas e logs do backend) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-462BD8DE T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Backend observability",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "running",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/resources/application.properties",
+      "backend/src/main/java",
+      "backend/README.md"
+    ],
+    "createdAt": "2026-12-27T23:20:16.887Z",
+    "updatedAt": "2026-12-27T23:24:07.108Z",
+    "claimedBy": "SESSION-T5-3FDB9ACA",
+    "result": "Superseded because its target T4 was closed without implementation. No validation was performed. Canonical Fixer task T8 reviews Builder task T7."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-462BD8DE",
+    "title": "Backend observability — Revisar métricas e logs do backend",
+    "description": "Revisão independente após Builder: conferir auth em Actuator, métricas/labels/custos, eventos/níveis de log e ausência de segredo/PII. Relatar evidência; rodar apenas validações permitidas pelo usuário.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Backend observability",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/resources/application.properties",
+      "backend/src/main/java",
+      "backend/README.md"
+    ],
+    "createdAt": "2026-12-27T23:20:21.846Z",
+    "updatedAt": "2026-12-27T23:24:10Z",
+    "result": "Superseded duplicate Fixer task; no validation was performed. Canonical Fixer task T8 reviews Builder task T7."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-462BD8DE",
+    "title": "Backend observability — Implementar métricas e logs do backend",
+    "description": "Adicionar Actuator/Micrometer e logs seletivos conforme spec/plan, com correlação somente se Designer aprovar. Não expor endpoint sem autorização, nem registrar segredos/PII. Depende do checkpoint canônico do Designer T2.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Backend observability",
+    "status": "pending",
+    "dependsOn": [
+      "T2",
+      "T3"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/resources/application.properties",
+      "backend/src/main/java",
+      "backend/README.md"
+    ],
+    "createdAt": "2026-12-27T23:23:08.908Z",
+    "updatedAt": "2026-12-27T23:23:08.908Z"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-462BD8DE",
+    "title": "Validar implementação: Backend observability — Implementar métricas e logs do backend",
+    "description": "Testar e validar independentemente a tarefa T7 (Backend observability — Implementar métricas e logs do backend) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-462BD8DE T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Backend observability",
+    "reviewOfTaskId": "T7",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "backend/build.gradle",
+      "backend/src/main/resources/application.properties",
+      "backend/src/main/java",
+      "backend/README.md"
+    ],
+    "createdAt": "2026-12-27T23:23:08.925Z",
+    "updatedAt": "2026-12-27T23:23:08.925Z"
+  },
+  {
+    "id": "T1",
     "executionId": "TASK-E41E4EBD",
     "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
     "kind": "planning",
