@@ -1,4 +1,5 @@
 import { AlertCircle, Check, X } from "lucide-react";
+import { humanStatus } from "../lib/formatters.js";
 
 export function PageHeading({ eyebrow, title, description, action }) {
   return <div className="page-heading"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="heading-description">{description}</p></div>{action}</div>;
@@ -30,7 +31,7 @@ export function StatusBadge({ status, label }) {
   else if (["completed", "active"].includes(tone)) tone = "success";
   else if (["cancelled", "blocked", "retired"].includes(tone)) tone = "neutral";
   else tone = "neutral";
-  const text = label || ({ OPEN: "Aberta", IN_PROGRESS: "Em andamento", COMPLETED: "Concluída", CANCELLED: "Cancelada", ACTIVE: "Ativo", IN_SERVICE: "Em atendimento", RETIRED: "Baixado" })[String(status || "").toUpperCase()] || status || "Sem status";
+  const text = label || humanStatus(status);
   return <span className={`badge badge-${tone}`}><i />{text}</span>;
 }
 

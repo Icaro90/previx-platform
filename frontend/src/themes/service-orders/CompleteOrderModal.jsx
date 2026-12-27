@@ -11,6 +11,7 @@ export default function CompleteOrderModal({ selection, onClose, onSaved, onErro
   const order = selection?.order;
   const item = selection?.item;
   const isExtinguisher = String(item?.family || "").toUpperCase() === "EXTINGUISHER";
+  const canRenew = isExtinguisher && form.outcome === "APPROVED";
 
   useEffect(() => { if (selection) setForm(empty); }, [selection]);
   const update = (key) => (event) => setForm((value) => ({ ...value, [key]: event.target.value }));
@@ -24,9 +25,8 @@ export default function CompleteOrderModal({ selection, onClose, onSaved, onErro
         outcome: form.outcome,
         result: form.result.trim(),
         completedAt: form.completedAt || null,
-        ...(isExtinguisher
-          ? { nextInspectionDate: form.nextInspectionDate || null, nextRechargeDate: form.nextRechargeDate || null }
-          : { nextDate: form.nextDate || null }),
+        ...(canRenew && { nextInspectionDate: form.nextInspectionDate || null, nextRechargeDate: form.nextRechargeDate || null }),
+        ...(!isExtinguisher && { nextDate: form.nextDate || null }),
       };
       await api(`/api/service-orders/${encodeURIComponent(order.id)}/items/${encodeURIComponent(item.id)}/complete`, { method: "POST", body: JSON.stringify(payload) });
       onClose();
@@ -42,10 +42,15 @@ export default function CompleteOrderModal({ selection, onClose, onSaved, onErro
       <Field label="Resultado da verificação" required><select autoFocus required value={form.outcome} onChange={update("outcome")}><option value="">Selecione o resultado</option><option value="APPROVED">Aprovado</option><option value="FAILED">Falhou</option><option value="NOT_TESTED">Não testado</option><option value="UNAVAILABLE">Indisponível</option></select></Field>
       <Field label="Data de conclusão"><input type="date" value={form.completedAt} onChange={update("completedAt")} /></Field>
       <Field label="Observações e achados" required className="field-wide"><textarea required rows="4" maxLength="4000" value={form.result} onChange={update("result")} placeholder="Descreva o que foi observado e executado" /></Field>
-      {isExtinguisher ? <>
+      {isExtinguisher && form.outcome && !canRenew && <p className="field-wide" role="status">
+        O extintor ficará pendente e os próximos prazos serão mantidos.
+        {item.activityType === "INSPECTION" && form.outcome === "FAILED" && " A data da última inspeção será atualizada."}
+      </p>}
+      {canRenew && <>
         <Field label="Próxima inspeção"><input type="date" value={form.nextInspectionDate} onChange={update("nextInspectionDate")} /></Field>
         <Field label="Próxima recarga"><input type="date" value={form.nextRechargeDate} onChange={update("nextRechargeDate")} /></Field>
-      </> : <Field label="Próxima data informada"><input type="date" value={form.nextDate} onChange={update("nextDate")} /></Field>}
+      </>}
+      {!isExtinguisher && <Field label="Próxima data informada"><input type="date" value={form.nextDate} onChange={update("nextDate")} /></Field>}
     </form>
   </Modal>;
 }

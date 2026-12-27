@@ -35,6 +35,10 @@ public record ServiceOrderItem(Long id, Equipment equipment, String activityType
         if (itemResult == null || itemResult.isBlank()) {
             throw new IllegalArgumentException("Informe o resultado do item da ordem de serviço.");
         }
+        if (equipment.family() == EquipmentFamily.EXTINGUISHER && itemOutcome != ServiceItemOutcome.APPROVED
+                && (itemOutcome != null || equipment.status() == EquipmentStatus.PENDING)) {
+            nextDate = null;
+        }
         return new ServiceOrderItem(id, equipment, activityType, ServiceOrderStatus.COMPLETED,
                 itemOutcome, itemResult.trim(), date, nextDate);
     }
