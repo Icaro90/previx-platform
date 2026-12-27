@@ -35,12 +35,12 @@ export default function OrderReceipt({ orders }) {
   const close = () => setSelectedId(null);
 
   return <>
-    <Button variant="quiet" onClick={() => setSelectedId("")}><FileText size={16} /> Comprovante</Button>
+    <Button variant="quiet" onClick={() => setSelectedId("")}><FileText size={16} aria-hidden="true" /> Comprovante</Button>
     <Modal open={selectedId !== null} onClose={close} title="Comprovante de serviço" eyebrow="ORDENS CONCLUÍDAS"
       description={completed.length ? "Selecione uma ordem para conferir os dados antes de imprimir." : "Não há ordens concluídas disponíveis."}
       footer={<>
         <Button variant="quiet" onClick={close}>Fechar</Button>
-        <Button disabled={!selected} onClick={() => selected && window.print()}><Printer size={16} /> Imprimir</Button>
+        <Button disabled={!selected} onClick={() => selected && window.print()}><Printer size={16} aria-hidden="true" /> Imprimir</Button>
       </>}>
       {completed.length > 0 && <Field label="Ordem de serviço">
         <select value={selected ? selectedId : ""} onChange={event => setSelectedId(event.target.value)}>

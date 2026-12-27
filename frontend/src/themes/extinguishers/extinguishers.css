@@ -1,1 +1,4 @@
 .theme-extinguishers .data-surface{min-height:255px}
+.theme-extinguishers .row-action>svg{display:block;flex:0 0 auto}
+.theme-extinguishers .table-scroll:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(max-width:900px){.theme-extinguishers .list-toolbar{flex-wrap:wrap}.theme-extinguishers .search-control{flex:1 1 100%;width:100%;max-width:none}.theme-extinguishers .toolbar-select{flex:1 1 150px;max-width:none}.theme-extinguishers .count-label{margin-left:auto}}

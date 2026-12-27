@@ -1,1 +1,16 @@
 .theme-family-equipment{display:grid;gap:18px}.family-row-actions{display:flex;align-items:center;gap:12px}.family-row-actions .row-action{white-space:nowrap}.family-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.family-detail-grid>div{padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff}.family-detail-grid dt{margin-bottom:5px;color:var(--muted);font-size:9px}.family-detail-grid dd{margin:0;color:var(--ink);font-size:11px;font-weight:600;overflow-wrap:anywhere}.family-detail-note{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.6}.family-history-list{display:grid;gap:9px}.family-history-entry{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px;border:1px solid var(--line);border-radius:8px}.family-history-entry>div{display:grid;gap:4px}.family-history-entry b{color:var(--ink);font-size:11px}.family-history-entry small{color:var(--muted);font-size:9px}.family-history-entry p{grid-column:1/-1;margin:2px 0;color:#788493;font-size:10px;line-height:1.5;white-space:pre-wrap}.family-history-entry>small{grid-column:1/-1}@media(max-width:760px){.family-row-actions{align-items:flex-start;flex-direction:column;gap:5px}.family-detail-grid{grid-template-columns:1fr}}
+
+/* Keep filters, detail values and row actions inside narrow viewports. */
+.theme-family-equipment,.theme-family-equipment .data-surface { min-width: 0; }
+.theme-family-equipment .list-toolbar { flex-wrap: wrap; }
+.theme-family-equipment .search-control { flex: 1 1 100%; min-width: 0; }
+.theme-family-equipment .toolbar-select { min-width: 0; flex: 1 1 180px; }
+.theme-family-equipment .table-scroll { min-width: 0; }
+.family-row-actions { flex-wrap: wrap; }
+.family-detail-grid dd,.family-history-entry { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width:760px) {
+  .family-row-actions { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .family-detail-grid { grid-template-columns: minmax(0,1fr); }
+  .family-history-entry { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:420px) { .family-detail-grid>div,.family-history-entry { padding: 10px; } }

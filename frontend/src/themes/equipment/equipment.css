@@ -2,3 +2,11 @@
 .equipment-loading,.equipment-pages { padding: 16px 20px; color: var(--muted); font-size: 13px; }
 .equipment-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
 .equipment-pages span { margin-right: auto; }
+.theme-equipment .row-action>svg{display:block;flex:0 0 auto}
+.theme-equipment .table-scroll:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.equipment-groups-heading>div,.equipment-group-card>div,.equipment-group-choice span,.equipment-history-entry>div{min-width:0}
+.equipment-group-card p,.equipment-group-choice small,.equipment-history-entry small{overflow-wrap:anywhere}
+.equipment-group-card{grid-template-columns:minmax(0,1fr) auto}
+.equipment-history-entry{grid-template-columns:minmax(0,1fr) auto}
+.equipment-group-actions{flex-wrap:wrap}
+@media(max-width:1100px){.theme-equipment .list-toolbar{flex-wrap:wrap}.theme-equipment .search-control{flex:1 1 100%;width:100%;max-width:none}.theme-equipment .toolbar-select{flex:1 1 150px;max-width:none}.theme-equipment .count-label{margin-left:auto}}

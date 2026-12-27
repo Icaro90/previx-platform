@@ -77,12 +77,12 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
     <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={
       <div className="order-heading-actions">
         <OrderReceipt orders={data.orders} />
-        <Button onClick={() => setOpen(true)}><Plus size={16} /> Nova ordem</Button>
+        <Button onClick={() => setOpen(true)}><Plus size={16} aria-hidden="true" /> Nova ordem</Button>
       </div>
     } />
     <section className="surface data-surface">
       <div className="list-toolbar">
-        <label className="search-control"><Search size={15} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar OS, cliente ou equipamento" aria-label="Buscar ordens" /></label>
+        <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar OS, cliente ou equipamento" aria-label="Buscar ordens" /></label>
         <select className="toolbar-select" value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filtrar por status">
           <option value="">Todos os status</option><option value="OPEN">Abertas</option><option value="COMPLETED">Concluídas</option>
         </select>
@@ -94,9 +94,9 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
         </select>
         <span className="count-label" aria-live="polite">{rows.length} {rows.length === 1 ? "ordem" : "ordens"}</span>
       </div>
-      {orders.length ? <div className="table-scroll">
+      {orders.length ? <div className="table-scroll" role="region" aria-label="Tabela de ordens de serviço; navegue para consultar as colunas" tabIndex={0}>
         <table>
-          <thead><tr><th>Ordem / cliente</th><th>Agendamento / técnico</th><th>Status</th><th>Resumo operacional</th><th>Equipamentos e serviços</th></tr></thead>
+          <thead><tr><th scope="col">Ordem / cliente</th><th scope="col">Agendamento / técnico</th><th scope="col">Status</th><th scope="col">Resumo operacional</th><th scope="col">Equipamentos e serviços</th></tr></thead>
           <tbody>{rows.map(({ order, items, count }) => {
             const flow = workflowSummary(items);
             return <tr key={order.id}>
