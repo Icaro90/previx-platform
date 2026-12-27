@@ -1,6 +1,6 @@
 import test, { afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { api, configureSession } from "./client.js";
+import { api, apiBlob, apiFormData, configureSession } from "./client.js";
 
 afterEach(() => configureSession(null));
 
@@ -76,4 +76,55 @@ test("login sends no bearer and a rejected login leaves the session intact", asy
   await api("/api/dashboard");
   assert.equal(request.mock.calls[0].arguments[1].headers.Authorization, undefined);
   assert.equal(request.mock.calls[1].arguments[1].headers.Authorization, "Bearer B");
+});
+
+test("multipart helper preserves bearer auth and lets fetch set the multipart boundary", async t => {
+  configureSession("upload-token");
+  const request = t.mock.method(globalThis, "fetch", async (_path, options) => {
+    assert.equal(options.method, "POST");
+    assert.equal(options.headers.Authorization, "Bearer upload-token");
+    assert.equal(options.headers["Content-Type"], undefined);
+    assert.ok(options.body instanceof FormData);
+    return Response.json({ id: 7 });
+  });
+  const form = new FormData();
+  form.append("file", new Blob(["pdf bytes"], { type: "application/pdf" }), "report.pdf");
+  assert.deepEqual(await apiFormData("/api/evidence", form), { id: 7 });
+  assert.equal(request.mock.callCount(), 1);
+});
+
+test("multipart helper applies the regular unauthorized-session handling", async t => {
+  const logout = t.mock.fn();
+  configureSession("expired", logout);
+  t.mock.method(globalThis, "fetch", async () => Response.json({ message: "Expired" }, { status: 401 }));
+  await assert.rejects(apiFormData("/api/evidence", new FormData()), /Expired/);
+  assert.equal(logout.mock.callCount(), 1);
+});
+
+test("binary helper preserves bearer auth and returns the original blob", async t => {
+  configureSession("download-token");
+  const payload = new Blob([new Uint8Array([0, 255, 1, 128])], { type: "application/pdf" });
+  const request = t.mock.method(globalThis, "fetch", async (_path, options) => {
+    assert.equal(options.headers.Authorization, "Bearer download-token");
+    return new Response(payload, { status: 200, headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="report.pdf"' } });
+  });
+  const downloaded = await apiBlob("/api/evidence/7/content");
+  assert.deepEqual(new Uint8Array(await downloaded.blob.arrayBuffer()), new Uint8Array([0, 255, 1, 128]));
+  assert.equal(downloaded.blob.type, "application/pdf");
+  assert.equal(downloaded.fileName, "report.pdf");
+  assert.equal(request.mock.callCount(), 1);
+});
+
+test("binary helper sanitizes file names from response headers", async t => {
+  t.mock.method(globalThis, "fetch", async () => new Response("binary", { status: 200, headers: { "Content-Disposition": "attachment; filename=../private.pdf" } }));
+  const downloaded = await apiBlob("/api/evidence/7/content");
+  assert.equal(downloaded.fileName, ".._private.pdf");
+});
+
+test("binary helper applies the regular unauthorized-session handling", async t => {
+  const logout = t.mock.fn();
+  configureSession("expired", logout);
+  t.mock.method(globalThis, "fetch", async () => Response.json({ message: "Expired" }, { status: 401 }));
+  await assert.rejects(apiBlob("/api/evidence/7/content"), /Expired/);
+  assert.equal(logout.mock.callCount(), 1);
 });

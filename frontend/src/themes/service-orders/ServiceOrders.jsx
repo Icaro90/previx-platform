@@ -5,6 +5,7 @@ import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Pr
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
 import OrderReceipt from "./OrderReceipt.jsx";
+import ServiceOrderEvidencePanel from "./ServiceOrderEvidencePanel.jsx";
 import WorkflowTransitionModal from "./WorkflowTransitionModal.jsx";
 import { activityLabel, equipmentLabel, isCompleted, orderItems, outcomeLabel } from "./orderPresentation.js";
 import { nextWorkflowAction, workflowModeLabel, workflowStageLabel, workflowSummary } from "./workflowPresentation.js";
@@ -17,7 +18,7 @@ function orderProgress(order) {
   return { order, items, count, stage };
 }
 
-function ServiceItem({ item, onComplete, onTransition }) {
+function ServiceItem({ item, orderId, onComplete, onTransition, onError, onSuccess }) {
   const label = equipmentLabel(item);
   const action = nextWorkflowAction(item);
   const history = item.workflowHistory || [];
@@ -52,6 +53,7 @@ function ServiceItem({ item, onComplete, onTransition }) {
         ? <button className="row-action" type="button" aria-label={`Concluir ${label}`} onClick={onComplete}>Concluir</button>
         : <span>Pendente</span>)}
     </div>
+    {item.id != null && <ServiceOrderEvidencePanel orderId={orderId} itemId={item.id} onError={onError} onSuccess={onSuccess} />}
   </div>;
 }
 
@@ -107,7 +109,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
                 <small>Serviço técnico concluído: {count}/{items.length}</small>
                 <progress aria-label={`Itens tecnicamente concluídos na OS-${order.id}`} value={count} max={items.length} />
               </div></td>
-              <td>{items.map((item, index) => <ServiceItem key={item.id ?? `legacy-${index}`} item={item} onComplete={() => setComplete({ order, item })} onTransition={() => setTransition({ order, item })} />)}</td>
+              <td>{items.map((item, index) => <ServiceItem key={item.id ?? `legacy-${index}`} item={item} orderId={order.id} onComplete={() => setComplete({ order, item })} onTransition={() => setTransition({ order, item })} onError={onError} onSuccess={onSuccess} />)}</td>
             </tr>;
           })}</tbody>
         </table>
