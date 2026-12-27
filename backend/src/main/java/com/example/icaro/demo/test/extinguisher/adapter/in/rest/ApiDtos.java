@@ -66,7 +66,17 @@ public final class ApiDtos {
 
     public record ServiceOrderItemRequest(
             @NotNull @Positive Long equipmentId,
-            @NotBlank @Pattern(regexp = "[A-Z][A-Z0-9_]{1,39}") String activityType) {}
+            @NotBlank @Pattern(regexp = "[A-Z][A-Z0-9_]{1,39}") String activityType,
+            @Pattern(regexp = "FIELD|WORKSHOP") String executionMode) {
+        public ServiceOrderItemRequest(Long equipmentId, String activityType) {
+            this(equipmentId, activityType, null);
+        }
+    }
+
+    public record WorkflowTransitionRequest(
+            @NotBlank @Pattern(regexp = "SCHEDULED|IN_PROGRESS|FIELD_COMPLETED|AWAITING_COLLECTION|COLLECTED|IN_WORKSHOP|READY_FOR_DELIVERY|DELIVERED") String targetStage,
+            @Size(max = 120) String responsibleName,
+            @Size(max = 1000) String note) {}
 
     public record CompleteServiceOrderRequest(
             @NotBlank @Size(max = 4000) String result,

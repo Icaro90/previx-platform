@@ -5,7 +5,9 @@ import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Pr
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
 import OrderReceipt from "./OrderReceipt.jsx";
+import WorkflowTransitionModal from "./WorkflowTransitionModal.jsx";
 import { activityLabel, equipmentLabel, isCompleted, orderItems, outcomeLabel } from "./orderPresentation.js";
+import { nextWorkflowAction, workflowModeLabel, workflowStageLabel, workflowSummary } from "./workflowPresentation.js";
 import "./service-orders.css";
 
 function orderProgress(order) {
@@ -15,28 +17,48 @@ function orderProgress(order) {
   return { order, items, count, stage };
 }
 
-function ServiceItem({ item, onComplete }) {
+function ServiceItem({ item, onComplete, onTransition }) {
   const label = equipmentLabel(item);
+  const action = nextWorkflowAction(item);
+  const history = item.workflowHistory || [];
+  const assigned = Boolean(item.executionMode && item.workflowStage);
+  const canTransition = action && (!action.requiresTechnicalCompletion || isCompleted(item));
   return <div className="order-service">
-    <div>
+    <div className="order-service-details">
       <b className="cell-main">{label}</b>
       <span>{activityLabel(item.activityType)}</span>
+      {assigned ? <div className="workflow-item-status"><span>{workflowModeLabel(item.executionMode)}</span><b>{workflowStageLabel(item.workflowStage)}</b></div>
+        : <p className="workflow-unassigned">Fluxo operacional não definido</p>}
+      {action?.requiresTechnicalCompletion && !isCompleted(item) && <p className="workflow-blocked-hint">Conclua o serviço técnico antes desta etapa.</p>}
       {isCompleted(item) && <details>
         <summary>{outcomeLabel(item.outcome)} · Ver resultado</summary>
         {item.completedAt && <div>Conclusão em {formatDate(item.completedAt)}</div>}
         {item.nextDate && <div>Próxima data em {formatDate(item.nextDate)}</div>}
         <p>{item.result || "Resultado não informado"}</p>
       </details>}
+      {assigned && <details className="workflow-history">
+        <summary>Histórico operacional ({history.length})</summary>
+        {history.length ? <ol>{history.map((event, index) => <li key={`${event.occurredAt || "event"}-${index}`}>
+          <b>{workflowStageLabel(event.fromStage)} → {workflowStageLabel(event.toStage)}</b>
+          <span>{formatDate(event.occurredAt)} · {event.actor || "Usuário autenticado"}</span>
+          {event.responsibleName && <span>Responsável pela passagem: {event.responsibleName}</span>}
+          {event.note && <p>{event.note}</p>}
+        </li>)}</ol> : <p>Sem movimentações registradas.</p>}
+      </details>}
     </div>
-    {!isCompleted(item) && (item.id != null
-      ? <button className="row-action" type="button" aria-label={`Concluir ${label}`} onClick={onComplete}>Concluir</button>
-      : <span>Pendente</span>)}
+    <div className="order-service-actions">
+      {canTransition && item.id != null && <button className="row-action" type="button" onClick={onTransition}>{action.label}</button>}
+      {!isCompleted(item) && (item.id != null
+        ? <button className="row-action" type="button" aria-label={`Concluir ${label}`} onClick={onComplete}>Concluir</button>
+        : <span>Pendente</span>)}
+    </div>
   </div>;
 }
 
 export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
   const [open, setOpen] = useState(false);
   const [complete, setComplete] = useState(null);
+  const [transition, setTransition] = useState(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [progress, setProgress] = useState("");
@@ -72,22 +94,28 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
       </div>
       {orders.length ? <div className="table-scroll">
         <table>
-          <thead><tr><th>Ordem / cliente</th><th>Agendamento / técnico</th><th>Status</th><th>Itens concluídos</th><th>Equipamentos e serviços</th></tr></thead>
-          <tbody>{rows.map(({ order, items, count }) => <tr key={order.id}>
-            <td><b className="cell-main">OS-{order.id} · {order.customerName || "Cliente"}</b><small className="cell-sub">Criada em {formatDate(order.createdAt)}</small></td>
-            <td><span className="order-mobile-label">Agendamento </span>{formatDate(order.scheduledDate)}<small className="cell-sub">{order.technician || "—"}</small></td>
-            <td><StatusBadge status={order.status} /></td>
-            <td><div className="order-progress">
-              <b>{count}/{items.length} <span className="order-mobile-label">concluídos</span></b>
-              <progress aria-label={`Itens concluídos na OS-${order.id}`} value={count} max={items.length} />
-            </div></td>
-            <td>{items.map((item) => <ServiceItem key={item.id ?? "legacy"} item={item} onComplete={() => setComplete({ order, item })} />)}</td>
-          </tr>)}</tbody>
+          <thead><tr><th>Ordem / cliente</th><th>Agendamento / técnico</th><th>Status</th><th>Resumo operacional</th><th>Equipamentos e serviços</th></tr></thead>
+          <tbody>{rows.map(({ order, items, count }) => {
+            const flow = workflowSummary(items);
+            return <tr key={order.id}>
+              <td><b className="cell-main">OS-{order.id} · {order.customerName || "Cliente"}</b><small className="cell-sub">Criada em {formatDate(order.createdAt)}</small></td>
+              <td><span className="order-mobile-label">Agendamento </span>{formatDate(order.scheduledDate)}<small className="cell-sub">{order.technician || "—"}</small></td>
+              <td><StatusBadge status={order.status} /></td>
+              <td><div className="order-progress">
+                <b>{flow.terminalCount}/{flow.totalCount} <span className="order-mobile-label">itens no terminal operacional</span></b>
+                <small>{flow.unassignedCount ? `${flow.unassignedCount} sem fluxo atribuído` : "Todos os itens têm caminho"}</small>
+                <small>Serviço técnico concluído: {count}/{items.length}</small>
+                <progress aria-label={`Itens tecnicamente concluídos na OS-${order.id}`} value={count} max={items.length} />
+              </div></td>
+              <td>{items.map((item, index) => <ServiceItem key={item.id ?? `legacy-${index}`} item={item} onComplete={() => setComplete({ order, item })} onTransition={() => setTransition({ order, item })} />)}</td>
+            </tr>;
+          })}</tbody>
         </table>
         {!rows.length && <div className="no-results">Nenhuma ordem corresponde aos filtros.</div>}
       </div> : <EmptyState icon={ClipboardList} title="Nenhuma ordem encontrada" description="Abra uma ordem para planejar o próximo atendimento." action={<Button onClick={() => setOpen(true)}>Criar primeira ordem</Button>} />}
     </section>
     <OrderModal open={open} onClose={() => setOpen(false)} customers={data.customers} equipment={data.equipment} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
     <CompleteOrderModal selection={complete} onClose={() => setComplete(null)} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
+    <WorkflowTransitionModal selection={transition} onClose={() => setTransition(null)} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
   </section>;
 }
