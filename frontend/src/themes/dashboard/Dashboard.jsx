@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AlertTriangle, ArrowRight, Building2, CalendarClock, ClipboardList, Flame, Plus, Wrench } from "lucide-react";
 import { dueTone, formatDate, humanOrderType } from "../../shared/lib/formatters.js";
 import { Button, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import { familyLabel } from "../due-portfolio/duePortfolioModel.js";
 import CustomerModal from "../customers/CustomerModal.jsx";
 import ExtinguisherModal from "../extinguishers/ExtinguisherModal.jsx";
 import OrderModal from "../service-orders/OrderModal.jsx";
@@ -10,6 +11,38 @@ import "./dashboard.css";
 
 function Metric({ label, value, note, icon: Icon, tone, warning = false }) {
   return <article className={`metric-card${warning ? " metric-warning" : ""}`}><div className="metric-head"><span>{label}</span><i className={`metric-icon ${tone}`}><Icon size={16} /></i></div><strong>{value ?? "—"}</strong><small>{note}</small></article>;
+}
+
+function DueFamilySummary({ summary, error, onRefresh, navigate }) {
+  const families = summary?.families || [];
+  if (error) {
+    return <div className="empty-compact" role="alert">
+      <AlertTriangle size={20} />
+      <b>Resumo multi-família indisponível</b>
+      <span>{error}</span>
+      <Button type="button" variant="secondary" onClick={onRefresh}>Tentar novamente</Button>
+    </div>;
+  }
+  if (!summary) return <div className="empty-compact" role="status"><CalendarClock size={20} /><b>Carregando resumo da carteira…</b></div>;
+  if (!families.length) return <div className="empty-compact"><CalendarClock size={20} /><b>Nenhuma família retornada</b><span>Atualize para consultar os registros de vencimento.</span><Button type="button" variant="secondary" onClick={onRefresh}>Atualizar</Button></div>;
+
+  const number = (value) => new Intl.NumberFormat("pt-BR").format(Number(value || 0));
+  return <>
+    <div className="table-scroll">
+      <table aria-label="Registros de vencimento por família">
+        <thead><tr><th scope="col">Família</th><th scope="col">Registros de vencimento</th><th scope="col">Vencidos</th><th scope="col">Até 30 dias</th><th scope="col">Depois de 30 dias</th></tr></thead>
+        <tbody>{families.map((item) => <tr key={item.family}>
+          <th scope="row">{familyLabel(item.family)}</th>
+          <td>{number(item.dueRecords)}</td>
+          <td>{number(item.overdue)}</td>
+          <td>{number(item.dueSoon)}</td>
+          <td>{number(item.future)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p className="heading-description">Denominador: registros de vencimento desta família, não equipamentos únicos. Referência em {formatDate(summary.asOf)}; a janela “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga; não há total geral entre famílias.</p>
+    <button className="subtle-link" onClick={() => navigate("due-portfolio")} type="button">Abrir carteira de vencimentos <ArrowRight size={13} /></button>
+  </>;
 }
 
 export default function Dashboard({ data, navigate, isAdmin = false, onSaved, onError, onSuccess }) {
@@ -25,12 +58,17 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
       <Metric label="Clientes ativos" value={summary.customerCount} note="empresas atendidas" icon={Building2} tone="blue" />
       <Metric label="Extintores cadastrados" value={summary.extinguisherCount} note="na sua carteira" icon={Flame} tone="orange" />
       <Metric label="Ordens abertas" value={summary.openServiceOrders} note="aguardando atendimento" icon={ClipboardList} tone="violet" />
-      <Metric label="Vencidos ou próximos" value={Number(summary.overdueExtinguishers || 0) + Number(summary.dueSoonExtinguishers || 0)} note={<><b>{summary.overdueExtinguishers ?? 0}</b> vencidos · <b>{summary.dueSoonExtinguishers ?? 0}</b> próximos</>} icon={AlertTriangle} tone="red" warning />
+      <Metric label="Extintores vencidos ou próximos" value={Number(summary.overdueExtinguishers || 0) + Number(summary.dueSoonExtinguishers || 0)} note={<><b>{summary.overdueExtinguishers ?? 0}</b> vencidos · <b>{summary.dueSoonExtinguishers ?? 0}</b> próximos</>} icon={AlertTriangle} tone="red" warning />
     </div>
+
+    <section className="surface due-surface" aria-label="Resumo de vencimentos por família">
+      <header className="surface-heading"><div><h2>Vencimentos por família</h2><p>Contagens multi-família com denominadores separados</p></div></header>
+      <DueFamilySummary summary={data.dueSummary} error={data.dueSummaryError} onRefresh={onSaved} navigate={navigate} />
+    </section>
 
     <div className="dashboard-columns">
       <section className="surface due-surface">
-        <header className="surface-heading"><div><h2>Próximos vencimentos</h2><p>Equipamentos que pedem atenção</p></div><button className="subtle-link" onClick={() => navigate("extinguishers")} type="button">Ver extintores <ArrowRight size={13} /></button></header>
+        <header className="surface-heading"><div><h2>Próximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className="subtle-link" onClick={() => navigate("extinguishers")} type="button">Ver extintores <ArrowRight size={13} /></button></header>
         {upcoming.length ? <div className="table-scroll"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 8).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className="cell-main">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || "—"}</td><td>{String(item.dueType || "").toUpperCase().includes("RECHARGE") ? "Recarga" : "Inspeção"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === "overdue" ? "OPEN" : dueTone(item.dueDate) === "soon" ? "IN_PROGRESS" : "COMPLETED"} label={dueTone(item.dueDate) === "overdue" ? "Vencido" : dueTone(item.dueDate) === "soon" ? "Próximo" : "No prazo"} /></td></tr>)}</tbody></table></div> : <div className="empty-compact"><CalendarClock size={20} /><b>Sem vencimentos próximos</b><span>Os prazos cadastrados aparecerão aqui.</span></div>}
       </section>
 
@@ -44,7 +82,7 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
 
     {isAdmin && <CustomerModal open={modal === "customer"} isAdmin={isAdmin} onClose={() => setModal("")} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />}
     <ExtinguisherModal open={modal === "extinguisher"} onClose={() => setModal("")} customers={data.customers} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
-    <OrderModal open={modal === "order"} onClose={() => setModal("")} customers={data.customers} extinguishers={data.extinguishers} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
+    <OrderModal open={modal === "order"} onClose={() => setModal("")} customers={data.customers} equipment={data.equipment} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
     <SaleModal open={modal === "sale"} onClose={() => setModal("")} customers={data.customers} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
   </section>;
 }

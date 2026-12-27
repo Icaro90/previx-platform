@@ -16,17 +16,25 @@ import FireAlarms from "../themes/fire-alarms/FireAlarms.jsx";
 import EmergencyLighting from "../themes/emergency-lighting/EmergencyLighting.jsx";
 import DuePortfolio from "../themes/due-portfolio/DuePortfolio.jsx";
 
-const navigation = [
-  { id: "dashboard", label: "Visão geral", icon: LayoutDashboard },
-  { id: "customers", label: "Clientes", icon: Building2 },
-  { id: "extinguishers", label: "Extintores", icon: CircleDot },
-  { id: "equipment", label: "Equipamentos", icon: Boxes },
-  { id: "hydrants", label: "Hidrantes e mangueiras", icon: LifeBuoy },
-  { id: "fire-alarms", label: "Alarmes de incêndio", icon: BellRing },
-  { id: "emergency-lighting", label: "Iluminação de emergência", icon: Lightbulb },
-  { id: "service-orders", label: "Ordens de serviço", icon: ClipboardList },
-  { id: "due-portfolio", label: "Vencimentos", icon: CalendarClock },
-  { id: "sales", label: "Vendas", icon: ReceiptText },
+const navigationSections = [
+  { label: "GESTÃO", items: [
+    { id: "dashboard", label: "Visão geral", icon: LayoutDashboard },
+    { id: "customers", label: "Clientes", icon: Building2 },
+  ] },
+  { label: "CARTEIRA", items: [
+    { id: "extinguishers", label: "Extintores", icon: CircleDot },
+    { id: "equipment", label: "Equipamentos", icon: Boxes },
+    { id: "hydrants", label: "Hidrantes e mangueiras", icon: LifeBuoy },
+    { id: "fire-alarms", label: "Alarmes de incêndio", icon: BellRing },
+    { id: "emergency-lighting", label: "Iluminação de emergência", icon: Lightbulb },
+    { id: "due-portfolio", label: "Vencimentos", icon: CalendarClock },
+  ] },
+  { label: "ATENDIMENTO", items: [
+    { id: "service-orders", label: "Ordens de serviço", icon: ClipboardList },
+  ] },
+  { label: "COMERCIAL", items: [
+    { id: "sales", label: "Vendas", icon: ReceiptText },
+  ] },
 ];
 
 const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", equipment: "Equipamentos", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
@@ -77,18 +85,21 @@ export default function App() {
 function Workspace({ session, onLogout }) {
   const [page, setPage] = useState("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [data, setData] = useState({ dashboard: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
+  const [data, setData] = useState({ dashboard: null, dueSummary: null, dueSummaryError: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
   const [notice, setNotice] = useState(null);
 
   const refreshAll = useCallback(async () => {
     try {
-      const [dashboard, customers, extinguishers, equipment, orders, sales] = await Promise.all([
+      const [dashboard, customers, extinguishers, equipment, orders, sales, dueSummaryResult] = await Promise.all([
         api("/api/dashboard"), api("/api/customers"), api("/api/extinguishers"), api("/api/equipment"), api("/api/service-orders"), api("/api/sales"),
+        api("/api/due-portfolio/summary")
+          .then((summary) => ({ summary, error: null }))
+          .catch((error) => ({ summary: null, error: error.message || "Não foi possível carregar o resumo multi-família." })),
       ]);
       const equipmentWithDetails = (equipment ?? []).map((item) =>
         item.details == null ? { ...item, details: {} } : item
       );
-      setData({ dashboard, customers: customers || [], extinguishers: extinguishers || [], equipment: equipmentWithDetails, orders: orders || [], sales: sales || [] });
+      setData({ dashboard, dueSummary: dueSummaryResult.summary, dueSummaryError: dueSummaryResult.error, customers: customers || [], extinguishers: extinguishers || [], equipment: equipmentWithDetails, orders: orders || [], sales: sales || [] });
       return true;
     } catch (error) {
       setNotice({ kind: "error", message: error.message || "Não foi possível carregar os dados." });
@@ -116,7 +127,9 @@ function Workspace({ session, onLogout }) {
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
 
   const role = String(session.role || "").toUpperCase();
-  const activeNavigation = role === "ADMIN" ? [...navigation, { id: "users", label: "Usuários", icon: UserPlus }] : navigation;
+  const activeNavigationSections = role === "ADMIN"
+    ? [...navigationSections, { label: "ADMINISTRAÇÃO", items: [{ id: "users", label: "Usuários", icon: UserPlus }] }]
+    : navigationSections;
   const activePageNames = { ...pageNames, users: "Usuários" };
 
   const ActiveTheme = {
@@ -139,9 +152,11 @@ function Workspace({ session, onLogout }) {
         <span className="brand-mark"><Flame size={21} strokeWidth={2.6} /></span>
         <span className="brand-text"><b>Previx</b><small>GESTÃO CONTRA INCÊNDIO</small></span>
       </a>
-      <p className="nav-caption">GESTÃO</p>
-      <nav id="primary-navigation" className="navigation" aria-label="Navegação principal">
-        {activeNavigation.map(({ id, label, icon: Icon }) => <button key={id} type="button" title={label} aria-label={id === "service-orders" ? `${label}: ${openOrders} em aberto` : label} className={`nav-link${page === id ? " active" : ""}`} onClick={() => navigate(id)}><Icon size={17} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>{id === "service-orders" && <small className="nav-count">{openOrders}</small>}</button>)}
+      <nav id="primary-navigation" className="navigation" aria-label="Navegação principal" style={{ overflowY: "auto", flex: "1 1 auto", minHeight: 0 }}>
+        {activeNavigationSections.map(({ label: sectionLabel, items }) => <div key={sectionLabel} role="group" aria-label={sectionLabel} style={{ display: "grid", gap: 5, marginBottom: 8 }}>
+          <p className="nav-caption">{sectionLabel}</p>
+          {items.map(({ id, label, icon: Icon }) => <button key={id} type="button" title={label} aria-label={id === "service-orders" ? `${label}: ${openOrders} em aberto` : label} className={`nav-link${page === id ? " active" : ""}`} onClick={() => navigate(id)}><Icon size={17} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>{id === "service-orders" && <small className="nav-count">{openOrders}</small>}</button>)}
+        </div>)}
       </nav>
       <div className="sidebar-bottom">
         <div className="help-card"><span><LifeBuoy size={17} /></span><div><b>Precisa de ajuda?</b><small>Consulte sua equipe</small></div></div>
@@ -190,6 +205,6 @@ function Hydrants({ data, onSaved, ...props }) {
     historyByEquipmentId={history} />;
 }
 
-function DuePortfolioView({ data }) {
-  return <DuePortfolio customers={data.customers} />;
+function DuePortfolioView({ data, ...actions }) {
+  return <DuePortfolio customers={data.customers} equipment={data.equipment} orders={data.orders} extinguishers={data.extinguishers} {...actions} />;
 }
