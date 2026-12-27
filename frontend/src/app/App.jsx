@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BellRing, Building2, Boxes, ChevronRight, CircleDot, ClipboardList, Flame, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, UserPlus } from "lucide-react";
+import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, Flame, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, UserPlus } from "lucide-react";
 import { api, configureSession, equipmentApi } from "../shared/api/client.js";
 import { Toast } from "../shared/ui/Primitives.jsx";
 import Dashboard from "../themes/dashboard/Dashboard.jsx";
@@ -13,6 +13,7 @@ import InvitationAdmin from "../themes/auth/InvitationAdmin.jsx";
 import HydrantFamilyPanel from "../themes/hydrants/HydrantFamilyPanel.jsx";
 import FireAlarms from "../themes/fire-alarms/FireAlarms.jsx";
 import EmergencyLighting from "../themes/emergency-lighting/EmergencyLighting.jsx";
+import DuePortfolio from "../themes/due-portfolio/DuePortfolio.jsx";
 
 const navigation = [
   { id: "dashboard", label: "Visão geral", icon: LayoutDashboard },
@@ -23,10 +24,11 @@ const navigation = [
   { id: "fire-alarms", label: "Alarmes de incêndio", icon: BellRing },
   { id: "emergency-lighting", label: "Iluminação de emergência", icon: Lightbulb },
   { id: "service-orders", label: "Ordens de serviço", icon: ClipboardList },
+  { id: "due-portfolio", label: "Vencimentos", icon: CalendarClock },
   { id: "sales", label: "Vendas", icon: ReceiptText },
 ];
 
-const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", equipment: "Equipamentos", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", sales: "Vendas" };
+const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", equipment: "Equipamentos", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -95,6 +97,7 @@ function Workspace({ session, onLogout }) {
     "fire-alarms": FireAlarms,
     "emergency-lighting": EmergencyLighting,
     "service-orders": ServiceOrders,
+    "due-portfolio": DuePortfolioView,
     sales: Sales,
   }[page] || Dashboard;
 
@@ -153,4 +156,8 @@ function Hydrants({ data, onSaved, ...props }) {
     onSaveEquipment={saveEquipment} onRecordService={recordService}
     detailsByEquipmentId={Object.fromEntries(data.equipment.map((item) => [item.id, item.details || {}]))}
     historyByEquipmentId={history} />;
+}
+
+function DuePortfolioView({ data }) {
+  return <DuePortfolio customers={data.customers} />;
 }
