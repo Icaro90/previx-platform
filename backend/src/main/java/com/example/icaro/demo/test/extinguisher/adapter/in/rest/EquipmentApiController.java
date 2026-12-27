@@ -1,6 +1,7 @@
 package com.example.icaro.demo.test.extinguisher.adapter.in.rest;
 
 import com.example.icaro.demo.test.extinguisher.application.dto.MvpData.EquipmentGroupView;
+import com.example.icaro.demo.test.extinguisher.application.dto.MvpData.EquipmentPage;
 import com.example.icaro.demo.test.extinguisher.application.dto.MvpData.EquipmentView;
 import com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentFamily;
@@ -34,6 +35,16 @@ public class EquipmentApiController {
                                          @RequestParam(required = false) EquipmentFamily family,
                                          @RequestParam(required = false) EquipmentStatus status) {
         return useCases.equipment(customerId, family, status);
+    }
+
+    @GetMapping("/equipment/page")
+    public EquipmentPage equipmentPage(@RequestParam(required = false) Long customerId,
+                                       @RequestParam(required = false) EquipmentFamily family,
+                                       @RequestParam(required = false) EquipmentStatus status,
+                                       @RequestParam(defaultValue = "") String search,
+                                       @RequestParam(defaultValue = "0") int page,
+                                       @RequestParam(defaultValue = "25") int size) {
+        return useCases.equipmentPage(customerId, family, status, search, page, size);
     }
 
     @GetMapping("/equipment/{id}")

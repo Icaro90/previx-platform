@@ -10,6 +10,7 @@ import com.example.icaro.demo.test.extinguisher.domain.EquipmentId;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentStatus;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,6 +29,14 @@ public class EquipmentJpaAdapter implements EquipmentStore {
     @Transactional(readOnly = true)
     public List<Equipment> findAll(Long customerId, EquipmentFamily family, EquipmentStatus status) {
         return equipment.findScoped(customerId, family, status).stream().map(JpaMapper::equipment).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Matches findPage(Long customerId, EquipmentFamily family, EquipmentStatus status,
+                            String search, int page, int size) {
+        var result = equipment.findPage(customerId, family, status, search, PageRequest.of(page, size));
+        return new Matches(result.getContent().stream().map(JpaMapper::equipment).toList(), result.getTotalElements());
     }
 
     @Override

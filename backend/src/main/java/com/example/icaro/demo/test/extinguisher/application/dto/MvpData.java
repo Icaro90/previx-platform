@@ -10,6 +10,8 @@ import java.util.Map;
 public final class MvpData {
     private MvpData() {}
 
+    public record EquipmentPage(List<EquipmentView> items, long total, int page, int size) {}
+
     public record CustomerView(Long id, String companyName, String document, String contactName,
                                String phone, String email, String address, boolean active) {}
     public record ExtinguisherView(Long id, String serialNumber, String equipmentType, BigDecimal capacityKg,
