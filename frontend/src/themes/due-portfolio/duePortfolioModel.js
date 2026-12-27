@@ -34,6 +34,7 @@ const OUTCOMES = {
   UNAVAILABLE: "Indisponível",
 };
 
+
 export function familyLabel(value) {
   const key = String(value || "").toUpperCase();
   return FAMILIES[key] || (key ? key.toLocaleLowerCase("pt-BR").replaceAll("_", " ") : "Família não informada");
@@ -59,6 +60,13 @@ export function originLabel(value) {
   if (origin === "EXTINGUISHER.nextRechargeDate") return "Cadastro do extintor · recarga";
   const match = origin.match(/^SERVICE_ORDER_ITEM:(\d+)$/);
   return match ? `Item da OS #${match[1]}` : "Origem do registro não informada";
+}
+
+export function matchesEquipmentIdentity(due, equipment) {
+  if (!due || !equipment || due.equipmentId == null || equipment.id == null) return false;
+  if (String(due.equipmentId) !== String(equipment.id)) return false;
+  if (due.customerId == null || equipment.customerId == null || String(due.customerId) !== String(equipment.customerId)) return false;
+  return String(due.family || "").toUpperCase() === String(equipment.family || "").toUpperCase();
 }
 
 export function duePortfolioQuery({ customerId = "", family = "", status = "", page = 0, size = PAGE_SIZE } = {}) {
