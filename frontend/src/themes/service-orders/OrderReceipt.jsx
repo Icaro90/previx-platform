@@ -1,19 +1,15 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { FileText, Printer } from "lucide-react";
-import { formatDate, humanOrderType } from "../../shared/lib/formatters.js";
+import { formatDate } from "../../shared/lib/formatters.js";
+import { activityLabel, equipmentLabel, isCompleted, orderItems, outcomeLabel } from "./orderPresentation.js";
 import { Button, Field, Modal } from "../../shared/ui/Primitives.jsx";
 import "./order-receipt.css";
 
-const outcomes = { APPROVED: "Aprovado", FAILED: "Falha", NOT_TESTED: "Não testado", UNAVAILABLE: "Indisponível" };
-const activities = { TEST: "Teste", FUNCTIONAL_TEST: "Teste funcional", BATTERY_TEST: "Teste de bateria" };
 const missing = "Não informado";
 
 function Receipt({ order }) {
-  const items = order.items?.length ? order.items : [{
-    displayLabel: order.extinguisherSerialNumber || (order.extinguisherId && `Extintor ${order.extinguisherId}`),
-    activityType: order.type, result: order.result, completedAt: order.completedAt,
-  }];
+  const items = orderItems(order);
 
   return <article className="order-receipt">
     <header><strong>Previx</strong><span>Comprovante de serviço · OS-{order.id}</span></header>
@@ -24,8 +20,8 @@ function Receipt({ order }) {
       <div><dt>Conclusão da ordem</dt><dd>{formatDate(order.completedAt)}</dd></div>
     </dl>
     {items.map((item, index) => <section key={item.id ?? index}>
-      <strong>{item.displayLabel || (item.equipmentId ? `EQ-${item.equipmentId}` : "Equipamento não identificado")}</strong>
-      <div>{activities[item.activityType] || humanOrderType(item.activityType)} · {outcomes[item.outcome] || "Sem classificação"}</div>
+      <strong>{equipmentLabel(item)}</strong>
+      <div>{activityLabel(item.activityType)} · {outcomeLabel(item.outcome)}</div>
       <p>{item.result || "Resultado não informado"}</p>
       <small>Conclusão do item em {formatDate(item.completedAt)}{item.nextDate && ` · Próxima data em ${formatDate(item.nextDate)}`}</small>
     </section>)}
@@ -34,7 +30,7 @@ function Receipt({ order }) {
 
 export default function OrderReceipt({ orders }) {
   const [selectedId, setSelectedId] = useState(null);
-  const completed = orders.filter(order => order.status === "COMPLETED" && order.id != null);
+  const completed = orders.filter(order => isCompleted(order) && order.id != null);
   const selected = completed.find(order => String(order.id) === selectedId);
   const close = () => setSelectedId(null);
 

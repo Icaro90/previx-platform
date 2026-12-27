@@ -5,24 +5,12 @@ import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Pr
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
 import OrderReceipt from "./OrderReceipt.jsx";
+import { activityLabel, equipmentLabel, isCompleted, orderItems, outcomeLabel } from "./orderPresentation.js";
 import "./service-orders.css";
 
-const completed = (item) => String(item.status).toUpperCase() === "COMPLETED";
-const equipmentLabel = (item) => item.displayLabel || (item.equipmentId ? `EQ-${item.equipmentId}` : "Equipamento");
-const outcomes = { APPROVED: "Aprovado", FAILED: "Falha", NOT_TESTED: "Não testado", UNAVAILABLE: "Indisponível" };
-
-function activityLabel(type) {
-  const code = String(type || "").toUpperCase();
-  const label = { INSPECTION: "Inspeção", MAINTENANCE: "Manutenção", RECHARGE: "Recarga", TEST: "Teste", FUNCTIONAL_TEST: "Teste funcional", BATTERY_TEST: "Teste de bateria" }[code];
-  return label || code.toLocaleLowerCase("pt-BR").replaceAll("_", " ") || "Serviço";
-}
-
 function orderProgress(order) {
-  const items = order.items?.length ? order.items : [{
-    displayLabel: order.extinguisherSerialNumber, activityType: order.type, status: order.status,
-    result: order.result, completedAt: order.completedAt,
-  }];
-  const count = items.filter(completed).length;
+  const items = orderItems(order);
+  const count = items.filter(isCompleted).length;
   const stage = count === 0 ? "NONE" : count === items.length ? "ALL" : "PARTIAL";
   return { order, items, count, stage };
 }
@@ -33,14 +21,14 @@ function ServiceItem({ item, onComplete }) {
     <div>
       <b className="cell-main">{label}</b>
       <span>{activityLabel(item.activityType)}</span>
-      {completed(item) && <details>
-        <summary>{outcomes[String(item.outcome).toUpperCase()] || "Sem classificação"} · Ver resultado</summary>
+      {isCompleted(item) && <details>
+        <summary>{outcomeLabel(item.outcome)} · Ver resultado</summary>
         {item.completedAt && <div>Conclusão em {formatDate(item.completedAt)}</div>}
         {item.nextDate && <div>Próxima data em {formatDate(item.nextDate)}</div>}
-        <p>{item.result || "Sem observações registradas."}</p>
+        <p>{item.result || "Resultado não informado"}</p>
       </details>}
     </div>
-    {!completed(item) && (item.id != null
+    {!isCompleted(item) && (item.id != null
       ? <button className="row-action" type="button" aria-label={`Concluir ${label}`} onClick={onComplete}>Concluir</button>
       : <span>Pendente</span>)}
   </div>;
