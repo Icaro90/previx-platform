@@ -2,8 +2,11 @@ package com.example.icaro.demo.test.extinguisher.adapter.out.persistence;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.flywaydb.core.Flyway;
+import org.flywaydb.core.api.callback.Callback;
 import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
@@ -37,7 +40,17 @@ public class SafeFlywayMigrationStrategy implements FlywayMigrationStrategy {
                 flyway.baseline();
             }
         }
-        flyway.migrate();
+        flywayWithEquipmentValidation(flyway).migrate();
+    }
+
+    private Flyway flywayWithEquipmentValidation(Flyway flyway) {
+        List<Callback> callbacks = new ArrayList<>(Arrays.asList(flyway.getConfiguration().getCallbacks()));
+        callbacks.removeIf(callback -> EquipmentRegistryMigrationValidationCallback.CALLBACK_NAME.equals(callback.getCallbackName()));
+        callbacks.add(new EquipmentRegistryMigrationValidationCallback());
+        return Flyway.configure()
+                .configuration(flyway.getConfiguration())
+                .callbacks(callbacks.toArray(Callback[]::new))
+                .load();
     }
 
     private boolean tableExists(JdbcTemplate jdbc, String name) {
@@ -51,14 +64,25 @@ public class SafeFlywayMigrationStrategy implements FlywayMigrationStrategy {
     private void backupFileDatabase(JdbcTemplate jdbc) {
         String url = environment.getProperty("spring.datasource.url", "");
         if (!url.startsWith("jdbc:h2:file:")) return;
+        Path reservation = null;
+        Path file = null;
         try {
             Path dir = Path.of(environment.getProperty("app.database.backup-directory", "./data/backups")).toAbsolutePath();
             Files.createDirectories(dir);
-            Path file = dir.resolve("extintores-before-flyway-" + Instant.now().toEpochMilli() + ".zip");
+            reservation = Files.createTempDirectory(dir, "extintores-before-flyway-");
+            file = reservation.resolve("database.zip");
             String escaped = file.toString().replace("'", "''");
             jdbc.execute("BACKUP TO '" + escaped + "'");
             if (!Files.exists(file) || Files.size(file) == 0) throw new IllegalStateException("H2 backup ausente ou vazio: " + file);
+            System.getLogger(SafeFlywayMigrationStrategy.class.getName()).log(System.Logger.Level.INFO,
+                    "Backup H2 anterior à migração criado em {0}", file);
         } catch (Exception ex) {
+            if (file != null) {
+                try { Files.deleteIfExists(file); } catch (Exception cleanupFailure) { ex.addSuppressed(cleanupFailure); }
+            }
+            if (reservation != null) {
+                try { Files.deleteIfExists(reservation); } catch (Exception cleanupFailure) { ex.addSuppressed(cleanupFailure); }
+            }
             throw new IllegalStateException("Backup H2 anterior à migração falhou; startup interrompido.", ex);
         }
     }
