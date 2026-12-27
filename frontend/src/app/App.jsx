@@ -60,12 +60,9 @@ function Workspace({ session, onLogout }) {
       const [dashboard, customers, extinguishers, equipment, orders, sales] = await Promise.all([
         api("/api/dashboard"), api("/api/customers"), api("/api/extinguishers"), api("/api/equipment"), api("/api/service-orders"), api("/api/sales"),
       ]);
-      const equipmentWithDetails = await Promise.all((equipment || []).map(async (item) => {
-        if (String(item.family || "").toUpperCase() === "EXTINGUISHER") return item;
-        const detail = await equipmentApi.get(item.id);
-        const details = detail?.details || item.details || {};
-        return { ...item, ...detail, details };
-      }));
+      const equipmentWithDetails = (equipment ?? []).map((item) =>
+        item.details == null ? { ...item, details: {} } : item
+      );
       setData({ dashboard, customers: customers || [], extinguishers: extinguishers || [], equipment: equipmentWithDetails, orders: orders || [], sales: sales || [] });
       return true;
     } catch (error) {
