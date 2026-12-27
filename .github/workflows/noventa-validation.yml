@@ -1,0 +1,40 @@
+name: Noventa validation
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.agent-ai-noventa/cli/**'
+      - '.github/workflows/noventa-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  noventa-tests:
+    name: Noventa CLI tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .agent-ai-noventa/cli
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: .agent-ai-noventa/cli/package-lock.json
+
+      - name: Install CLI dependencies
+        run: npm ci
+
+      - name: Build and test the CLI
+        run: npm test
