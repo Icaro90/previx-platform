@@ -25,6 +25,8 @@ public class CustomerJpaAdapter implements CustomerStore {
     @Override @Transactional(readOnly = true)
     public List<Customer> findAll() { return customers.findAll().stream().map(JpaMapper::customer).toList(); }
     @Override @Transactional(readOnly = true)
+    public long countActive() { return customers.countByActiveTrue(); }
+    @Override @Transactional(readOnly = true)
     public Optional<Customer> findById(long id) { return customers.findById(id).map(JpaMapper::customer); }
     @Override
     public Customer save(Customer customer) {
