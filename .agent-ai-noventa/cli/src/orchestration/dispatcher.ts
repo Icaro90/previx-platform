@@ -5,7 +5,7 @@ import { JsonStore } from "../persistence/json-store.js";
 type AddTaskInput = { title: string; description: string; assignedTo: AgentId; dependsOn?: string[]; files?: string[]; kind?: TaskKind; featureName?: string; reviewOfTaskId?: string; correctionCycle?: number };
 
 export class AgentDispatcher {
-  constructor(private readonly executions: JsonStore<TaskExecution[]>, private readonly tasks: JsonStore<AgentTask[]>, private readonly maxParallel = 3, private readonly maxCorrectionCycles = 3) {}
+  constructor(private readonly executions: JsonStore<TaskExecution[]>, private readonly tasks: JsonStore<AgentTask[]>, private readonly maxParallel = 10, private readonly maxCorrectionCycles = 3) {}
   async create(request: string): Promise<TaskExecution> {
     if (!request.trim()) throw new Error("Informe uma solicitação.");
     const normalizedRequest = request.trim(); const featureName = featureNameFromRequest(normalizedRequest); const now = new Date().toISOString();

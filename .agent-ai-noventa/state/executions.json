@@ -363,5 +363,18 @@
     ],
     "createdAt": "2026-12-26T21:24:28.932Z",
     "updatedAt": "2026-12-26T21:32:27.669Z"
+  },
+  {
+    "id": "TASK-E41E4EBD",
+    "request": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em configuração e defaults",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "status": "completed",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:23:14.125Z"
   }
 ]

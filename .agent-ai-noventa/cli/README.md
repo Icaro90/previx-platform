@@ -95,6 +95,8 @@ When Planner or Designer needs your decision, it records the exact question, opt
 
 Use separate sessions for independent Builder tasks. For parallel writers, prefer isolated worktrees/branches. If isolated workspaces are unavailable, assign non-overlapping files and do not allow simultaneous edits to shared files. The dispatcher also rejects parallel writes when file ownership is missing or overlaps.
 
+The project setting `maxParallelSessions` defaults to `10` and limits how many tasks may be in `running` state at once within one execution. It is a coordination limit: Noventa does not start AI sessions, and the host/runtime must provide enough agent capacity to realize that parallelism. Existing projects may keep a smaller positive value in `.agent-ai-noventa/config.json`.
+
 ## Agent communication
 
 Agents can communicate directly; Planner is not a mandatory relay.

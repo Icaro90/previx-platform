@@ -2517,5 +2517,39 @@
     "claimedBy": "SESSION-T4-1E318922",
     "result": "APROVADO: XML Gradle da execução Planner conferido: 26 suítes, 86 testes, 0 falhas, erros ou ignorados. npm test frontend 13/13. Simulação de troca de sessão com respostas antigas 200 e 401 descartadas. Revistos acessos por vínculo, rotas 404, grupos, painel, histórico e ADMIN. git diff --check limpo. Sem resíduos de validação.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-E41E4EBD",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "kind": "planning",
+    "title": "Planejar: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:19:53.601Z",
+    "claimedBy": "SESSION-T1-2D12A5AA",
+    "result": "Requisitos esclarecidos e SDD preparado; checkpoint architecture_question enviado e registrado; Builders permanecem bloqueados até Designer revisar T2."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-E41E4EBD",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:23:14.110Z",
+    "claimedBy": "SESSION-T2-F72E898A",
+    "result": "Designer aprovado com ajustes registrados em designer-review.md: limite por execução é de tarefas running; alinhar os defaults para 10 preservando overrides; manter testes com limites intencionalmente baixos; config existente não é atualizada automaticamente pelo upgrade quando pacote não fornece source; o teto nativo desta sessão permanece 4."
   }
 ]
