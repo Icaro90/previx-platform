@@ -2,6 +2,7 @@ package com.example.icaro.demo.test.extinguisher.domain;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
@@ -49,11 +50,25 @@ public record ServiceOrder(Long id, Customer customer, Extinguisher extinguisher
                                       LocalDate itemCompletedAt, LocalDate nextDate) {
         List<ServiceOrderItem> updated = items.stream().map(item -> item == target
                 ? item.complete(itemResult, outcome, itemCompletedAt, nextDate) : item).toList();
-        boolean allCompleted = updated.stream().allMatch(item -> item.status() == ServiceOrderStatus.COMPLETED);
+        boolean allCompleted = !updated.isEmpty() && updated.stream().allMatch(ServiceOrderItem::terminalForOrder);
         String legacyResult = updated.size() == 1 ? updated.get(0).result() : null;
         LocalDate headerCompletedAt = allCompleted ? itemCompletedAt : null;
         return new ServiceOrder(id, customer, extinguisher, type,
                 allCompleted ? ServiceOrderStatus.COMPLETED : ServiceOrderStatus.OPEN,
+                scheduledDate, technician, notes, legacyResult, createdAt, headerCompletedAt, updated);
+    }
+
+    public ServiceOrder transitionItemWorkflow(long itemId, WorkflowStage target, String actor,
+                                               String responsibleName, String note, Instant occurredAt) {
+        ServiceOrderItem current = items.stream().filter(item -> Objects.equals(item.id(), itemId)).findFirst()
+                .orElseThrow(() -> new NotFoundException("Item da ordem de serviço não encontrado."));
+        ServiceOrderItem transitioned = current.transition(target, actor, responsibleName, note, occurredAt);
+        List<ServiceOrderItem> updated = items.stream().map(item -> item == current ? transitioned : item).toList();
+        boolean allTerminal = !updated.isEmpty() && updated.stream().allMatch(ServiceOrderItem::terminalForOrder);
+        String legacyResult = updated.size() == 1 ? updated.get(0).result() : null;
+        LocalDate headerCompletedAt = allTerminal ? LocalDate.ofInstant(occurredAt, java.time.ZoneOffset.UTC) : null;
+        return new ServiceOrder(id, customer, extinguisher, type,
+                allTerminal ? ServiceOrderStatus.COMPLETED : ServiceOrderStatus.OPEN,
                 scheduledDate, technician, notes, legacyResult, createdAt, headerCompletedAt, updated);
     }
 

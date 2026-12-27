@@ -2,11 +2,13 @@ package com.example.icaro.demo.test.extinguisher.adapter.out.persistence;
 
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.ServiceOrderJpaEntity;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.ServiceOrderItemJpaEntity;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.ServiceOrderWorkflowEventJpaEntity;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.EquipmentJpaRepository;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.CustomerJpaRepository;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.ExtinguisherJpaRepository;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.ServiceOrderJpaRepository;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.ServiceOrderItemJpaRepository;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.ServiceOrderWorkflowEventJpaRepository;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceOrder;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceOrderStatus;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
@@ -26,29 +28,31 @@ public class ServiceOrderJpaAdapter implements ServiceOrderStore {
     private final ExtinguisherJpaRepository extinguishers;
     private final EquipmentJpaRepository equipment;
     private final ServiceOrderItemJpaRepository items;
+    private final ServiceOrderWorkflowEventJpaRepository workflowEvents;
 
     public ServiceOrderJpaAdapter(ServiceOrderJpaRepository orders, CustomerJpaRepository customers,
                                   ExtinguisherJpaRepository extinguishers, EquipmentJpaRepository equipment,
-                                  ServiceOrderItemJpaRepository items) {
+                                  ServiceOrderItemJpaRepository items,
+                                  ServiceOrderWorkflowEventJpaRepository workflowEvents) {
         this.orders = orders; this.customers = customers; this.extinguishers = extinguishers;
-        this.equipment = equipment; this.items = items;
+        this.equipment = equipment; this.items = items; this.workflowEvents = workflowEvents;
     }
 
     @Override @Transactional(readOnly = true)
     public List<ServiceOrder> findAll() { return orders.findAllByOrderByCreatedAtDesc().stream()
-            .map(order -> JpaMapper.serviceOrder(order, items.findByServiceOrder_IdOrderByIdAsc(order.getId()))).toList(); }
+            .map(this::mapOrder).toList(); }
     @Override @Transactional(readOnly = true)
     public List<ServiceOrder> findByCustomerId(long customerId) { return orders.findByCustomer_IdOrderByCreatedAtDesc(customerId).stream()
-            .map(order -> JpaMapper.serviceOrder(order, items.findByServiceOrder_IdOrderByIdAsc(order.getId()))).toList(); }
+            .map(this::mapOrder).toList(); }
     @Override @Transactional(readOnly = true)
     public List<ServiceOrder> findCompletedByExtinguisherId(long extinguisherId) {
         return items.findByEquipment_IdAndStatusOrderByCompletedAtDesc(extinguisherId, ServiceOrderStatus.COMPLETED)
                 .stream().map(ServiceOrderItemJpaEntity::getServiceOrder).distinct()
-                .map(order -> JpaMapper.serviceOrder(order, items.findByServiceOrder_IdOrderByIdAsc(order.getId()))).toList();
+                .map(this::mapOrder).toList();
     }
     @Override @Transactional(readOnly = true)
     public Optional<ServiceOrder> findById(long id) { return orders.findById(id)
-            .map(order -> JpaMapper.serviceOrder(order, items.findByServiceOrder_IdOrderByIdAsc(order.getId()))); }
+            .map(this::mapOrder); }
     @Override
     public ServiceOrder save(ServiceOrder order) {
         ServiceOrderJpaEntity entity = order.id() == null ? new ServiceOrderJpaEntity()
@@ -61,10 +65,31 @@ public class ServiceOrderJpaAdapter implements ServiceOrderStore {
             ServiceOrderItemJpaEntity itemEntity = item.id() == null ? new ServiceOrderItemJpaEntity()
                     : items.findById(item.id()).orElseGet(ServiceOrderItemJpaEntity::new);
             itemEntity.update(saved, equipment.getReferenceById(item.equipment().id().value()), item.activityType(),
-                    item.status(), item.outcome(), item.result(), item.completedAt(), item.nextDate());
-            return items.save(itemEntity);
+                    item.status(), item.outcome(), item.result(), item.completedAt(), item.nextDate(),
+                    item.executionMode(), item.workflowStage());
+            ServiceOrderItemJpaEntity savedItem = items.save(itemEntity);
+            item.workflowHistory().stream().filter(event -> event.id() == null).forEach(event -> {
+                ServiceOrderWorkflowEventJpaEntity eventEntity = new ServiceOrderWorkflowEventJpaEntity();
+                eventEntity.record(savedItem, event.fromStage(), event.toStage(), event.actor(),
+                        event.occurredAt(), event.responsibleName(), event.note());
+                workflowEvents.save(eventEntity);
+            });
+            return savedItem;
         }).toList();
-        return JpaMapper.serviceOrder(saved, savedItems);
+        return mapOrder(saved, savedItems);
+    }
+
+    private ServiceOrder mapOrder(ServiceOrderJpaEntity entity) {
+        return mapOrder(entity, items.findByServiceOrder_IdOrderByIdAsc(entity.getId()));
+    }
+
+    private ServiceOrder mapOrder(ServiceOrderJpaEntity entity, List<ServiceOrderItemJpaEntity> itemEntities) {
+        var itemIds = itemEntities.stream().map(ServiceOrderItemJpaEntity::getId).toList();
+        var history = itemIds.isEmpty() ? java.util.Map.<Long, List<ServiceOrderWorkflowEventJpaEntity>>of()
+                : workflowEvents.findByServiceOrderItem_IdInOrderByServiceOrderItem_IdAscOccurredAtAscIdAsc(itemIds)
+                        .stream().collect(java.util.stream.Collectors.groupingBy(
+                                event -> event.getServiceOrderItem().getId()));
+        return JpaMapper.serviceOrder(entity, itemEntities, history);
     }
     @Override @Transactional(readOnly = true)
     public long countByStatus(ServiceOrderStatus status) { return orders.countByStatus(status); }

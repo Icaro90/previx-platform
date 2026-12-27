@@ -7,6 +7,7 @@ import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.E
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.SaleJpaEntity;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.ServiceOrderJpaEntity;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.ServiceOrderItemJpaEntity;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.ServiceOrderWorkflowEventJpaEntity;
 import com.example.icaro.demo.test.extinguisher.domain.Customer;
 import com.example.icaro.demo.test.extinguisher.domain.Equipment;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentGroup;
@@ -17,6 +18,7 @@ import com.example.icaro.demo.test.extinguisher.domain.Sale;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceOrder;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceOrderItem;
 import java.util.List;
+import java.util.Map;
 
 final class JpaMapper {
     private JpaMapper() {}
@@ -50,9 +52,18 @@ final class JpaMapper {
     }
 
     static ServiceOrder serviceOrder(ServiceOrderJpaEntity entity, List<ServiceOrderItemJpaEntity> itemEntities) {
+        return serviceOrder(entity, itemEntities, Map.of());
+    }
+
+    static ServiceOrder serviceOrder(ServiceOrderJpaEntity entity, List<ServiceOrderItemJpaEntity> itemEntities,
+                                     Map<Long, List<ServiceOrderWorkflowEventJpaEntity>> history) {
         List<ServiceOrderItem> items = itemEntities.stream().map(item -> new ServiceOrderItem(item.getId(),
                 equipment(item.getEquipment()), item.getActivityType(), item.getStatus(), item.getOutcome(),
-                item.getResult(), item.getCompletedAt(), item.getNextDate())).toList();
+                item.getResult(), item.getCompletedAt(), item.getNextDate(), item.getExecutionMode(),
+                item.getWorkflowStage(), history.getOrDefault(item.getId(), List.of()).stream()
+                        .map(event -> new com.example.icaro.demo.test.extinguisher.domain.WorkflowTransitionEvent(
+                                event.getId(), event.getFromStage(), event.getToStage(), event.getActor(),
+                                event.getOccurredAt(), event.getResponsibleName(), event.getNote())).toList())).toList();
         Extinguisher legacyExtinguisher = entity.getExtinguisher() == null ? null : extinguisher(entity.getExtinguisher());
         return new ServiceOrder(entity.getId(), customer(entity.getCustomer()), legacyExtinguisher,
                 entity.getType(), entity.getStatus(), entity.getScheduledDate(), entity.getTechnician(), entity.getNotes(),

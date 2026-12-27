@@ -5,6 +5,7 @@ import com.example.icaro.demo.test.extinguisher.domain.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -46,5 +47,11 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> persistenceConflict() {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("message", "Não foi possível salvar: confira se o número de série já está cadastrado."));
+    }
+
+    @ExceptionHandler({OptimisticLockingFailureException.class, jakarta.persistence.OptimisticLockException.class})
+    public ResponseEntity<Map<String, String>> concurrentWorkflowUpdate() {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("message", "O item foi atualizado por outra operação. Atualize a ordem e tente novamente."));
     }
 }

@@ -3,6 +3,7 @@ package com.example.icaro.demo.test.extinguisher.application.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -25,7 +26,11 @@ public final class MvpData {
                                      List<Long> equipmentIds) {}
     public record ServiceOrderItemView(Long id, Long equipmentId, String family, String displayLabel,
                                        String activityType, String status, String result, String outcome,
-                                       LocalDate completedAt, LocalDate nextDate) {}
+                                       LocalDate completedAt, LocalDate nextDate,
+                                       String executionMode, String workflowStage,
+                                       List<WorkflowTransitionView> workflowHistory) {}
+    public record WorkflowTransitionView(Long id, String fromStage, String toStage, String actor,
+                                         Instant occurredAt, String responsibleName, String note) {}
     public record ServiceOrderView(Long id, Long customerId, String customerName, Long extinguisherId,
                                    String extinguisherSerialNumber, String type, String status,
                                    LocalDate scheduledDate, String technician, String notes, String result,

@@ -3,6 +3,7 @@ package com.example.icaro.demo.test.extinguisher.application.port.in;
 import com.example.icaro.demo.test.extinguisher.application.dto.MvpData.*;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentFamily;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentStatus;
+import com.example.icaro.demo.test.extinguisher.domain.ExecutionMode;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceType;
 import java.time.LocalDate;
 import java.util.List;
@@ -24,6 +25,7 @@ public interface MvpUseCases {
     ServiceOrderView createServiceOrder(ServiceOrderInput input);
     ServiceOrderView completeServiceOrder(long id, CompleteServiceOrderInput input);
     ServiceOrderView completeServiceOrderItem(long id, long itemId, CompleteServiceOrderInput input);
+    ServiceOrderView transitionServiceOrderItemWorkflow(long id, long itemId, WorkflowTransitionInput input);
 
     List<EquipmentView> equipment(Long customerId, EquipmentFamily family, EquipmentStatus status);
     EquipmentPage equipmentPage(Long customerId, EquipmentFamily family, EquipmentStatus status,
@@ -51,7 +53,12 @@ public interface MvpUseCases {
             this(customerId, extinguisherId, type, List.of(), scheduledDate, technician, notes);
         }
     }
-    record ServiceOrderItemInput(Long equipmentId, String activityType) {}
+    record ServiceOrderItemInput(Long equipmentId, String activityType, ExecutionMode executionMode) {
+        public ServiceOrderItemInput(Long equipmentId, String activityType) {
+            this(equipmentId, activityType, null);
+        }
+    }
+    record WorkflowTransitionInput(String targetStage, String responsibleName, String note) {}
     record CompleteServiceOrderInput(String result, LocalDate completedAt,
                                      LocalDate nextInspectionDate, LocalDate nextRechargeDate,
                                      String outcome, LocalDate nextDate) {

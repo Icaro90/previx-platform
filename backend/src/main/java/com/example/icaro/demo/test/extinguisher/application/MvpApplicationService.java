@@ -15,6 +15,7 @@ import com.example.icaro.demo.test.extinguisher.application.port.out.SaleStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.ServiceOrderStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScopePort;
 import java.time.LocalDate;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -157,7 +158,9 @@ public final class MvpApplicationService implements MvpUseCases {
                             EquipmentStatus.fromExtinguisherStatus(inService.status()), inService.serialNumber());
                     if (input.items().size() == 1) legacyExtinguisher = inService;
                 }
-                items.add(new ServiceOrderItem(null, equipment, itemInput.activityType(), ServiceOrderStatus.OPEN, null, null));
+                items.add(itemInput.executionMode() == null
+                        ? new ServiceOrderItem(null, equipment, itemInput.activityType(), ServiceOrderStatus.OPEN, null, null)
+                        : ServiceOrderItem.createWithWorkflow(null, equipment, itemInput.activityType(), itemInput.executionMode()));
             }
         } else {
             if (input.extinguisherId() == null || input.type() == null) {
@@ -217,6 +220,29 @@ public final class MvpApplicationService implements MvpUseCases {
                 updatedExtinguisher == null ? completed.extinguisher() : updatedExtinguisher,
                 completed.type(), completed.status(), completed.scheduledDate(), completed.technician(), completed.notes(),
                 completed.result(), completed.createdAt(), completed.completedAt(), completed.items())));
+    }
+
+    @Override
+    public ServiceOrderView transitionServiceOrderItemWorkflow(long id, long itemId, WorkflowTransitionInput input) {
+        ServiceOrder order = serviceOrders.findById(id)
+                .map(this::requireOrderAccess)
+                .orElseThrow(() -> new NotFoundException("Ordem de serviço não encontrada."));
+        if (input == null || input.targetStage() == null || input.targetStage().isBlank()) {
+            throw new InvalidOperationException("Informe o estágio de destino.");
+        }
+        WorkflowStage target;
+        try {
+            target = WorkflowStage.valueOf(input.targetStage().trim());
+        } catch (IllegalArgumentException exception) {
+            throw new InvalidOperationException("Estágio de fluxo operacional inválido.");
+        }
+        TenantScopePort.TenantScope currentScope = scope();
+        if (currentScope.username() == null || currentScope.username().isBlank()) {
+            throw new BusinessConflictException("Não foi possível identificar o usuário autenticado para a auditoria.");
+        }
+        ServiceOrder transitioned = order.transitionItemWorkflow(itemId, target, currentScope.username(),
+                input.responsibleName(), input.note(), Instant.now());
+        return serviceOrderView(serviceOrders.save(transitioned));
     }
 
     @Override
@@ -543,7 +569,12 @@ public final class MvpApplicationService implements MvpUseCases {
         List<ServiceOrderItemView> items = order.items().stream().map(item -> new ServiceOrderItemView(item.id(),
                 item.equipment().id().value(), item.equipment().family().name(), item.equipment().displayLabel(),
                 item.activityType(), item.status().name(), item.result(),
-                item.outcome() == null ? null : item.outcome().name(), item.completedAt(), item.nextDate())).toList();
+                item.outcome() == null ? null : item.outcome().name(), item.completedAt(), item.nextDate(),
+                item.executionMode() == null ? null : item.executionMode().name(),
+                item.workflowStage() == null ? null : item.workflowStage().name(),
+                item.workflowHistory().stream().map(event -> new WorkflowTransitionView(event.id(),
+                        event.fromStage() == null ? null : event.fromStage().name(), event.toStage().name(),
+                        event.actor(), event.occurredAt(), event.responsibleName(), event.note())).toList())).toList();
         return new ServiceOrderView(order.id(), order.customer().id(), order.customer().companyName(),
                 order.extinguisher() == null ? null : order.extinguisher().id(),
                 order.extinguisher() == null ? null : order.extinguisher().serialNumber(),

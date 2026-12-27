@@ -2,6 +2,7 @@ package com.example.icaro.demo.test.extinguisher.adapter.in.rest;
 
 import static com.example.icaro.demo.test.extinguisher.application.dto.MvpData.*;
 import com.example.icaro.demo.test.extinguisher.domain.ServiceType;
+import com.example.icaro.demo.test.extinguisher.domain.ExecutionMode;
 
 import com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases;
 import com.example.icaro.demo.test.extinguisher.application.port.in.AccountAccessUseCases;
@@ -97,7 +98,8 @@ public class ExtinguisherApiController {
         return useCases.createServiceOrder(new MvpUseCases.ServiceOrderInput(request.customerId(), request.extinguisherId(),
                 request.type() == null ? null : ServiceType.valueOf(request.type()),
                 request.items() == null ? List.of() : request.items().stream()
-                        .map(item -> new MvpUseCases.ServiceOrderItemInput(item.equipmentId(), item.activityType()))
+                        .map(item -> new MvpUseCases.ServiceOrderItemInput(item.equipmentId(), item.activityType(),
+                                item.executionMode() == null ? null : ExecutionMode.valueOf(item.executionMode())))
                         .toList(), request.scheduledDate(), request.technician(), request.notes()));
     }
 
@@ -117,6 +119,14 @@ public class ExtinguisherApiController {
         return useCases.completeServiceOrderItem(id, itemId, new MvpUseCases.CompleteServiceOrderInput(
                 request.result(), request.completedAt(), request.nextInspectionDate(), request.nextRechargeDate(),
                 request.outcome(), request.nextDate()));
+    }
+
+    @PostMapping("/service-orders/{id}/items/{itemId}/workflow-transitions")
+    @Transactional
+    public ServiceOrderView transitionServiceOrderItemWorkflow(@PathVariable long id, @PathVariable long itemId,
+                                                                @Valid @RequestBody ApiDtos.WorkflowTransitionRequest request) {
+        return useCases.transitionServiceOrderItemWorkflow(id, itemId, new MvpUseCases.WorkflowTransitionInput(
+                request.targetStage(), request.responsibleName(), request.note()));
     }
 
     @GetMapping("/sales")
