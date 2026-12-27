@@ -29,7 +29,8 @@ class EquipmentSchemaMigrationTest {
 
         migration(source).migrate();
 
-        assertEquals("6", jdbc.queryForObject("SELECT MAX(\"version\") FROM \"flyway_schema_history\" WHERE \"success\" = TRUE", String.class));
+        assertEquals(0, migration(source).info().pending().length);
+        assertTrue(tableExists(jdbc, "DIRECT_SERVICE_REQUESTS"));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM customers", Integer.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM equipment", Integer.class));
         assertTrue(tableExists(jdbc, "SERVICE_ORDER_ITEMS"));
@@ -61,7 +62,8 @@ class EquipmentSchemaMigrationTest {
         assertEquals("ABC", jdbc.queryForObject("SELECT equipment_type FROM sales WHERE id=7", String.class));
         assertEquals("2024-01-02", jdbc.queryForObject("SELECT CAST(sale_date AS VARCHAR) FROM sales WHERE id=7", String.class));
         assertEquals(null, jdbc.queryForObject("SELECT notes FROM sales WHERE id=7", String.class));
-        assertEquals("6", jdbc.queryForObject("SELECT \"version\" FROM \"flyway_schema_history\" WHERE \"success\"=TRUE ORDER BY \"installed_rank\" DESC LIMIT 1", String.class));
+        assertEquals(0, migration(source).info().pending().length);
+        assertTrue(tableExists(jdbc, "DIRECT_SERVICE_REQUESTS"));
 
         jdbc.update("INSERT INTO sales(customer_id,equipment_type,quantity,unit_price,sale_date,notes) " +
                 "VALUES (1,'Hidrante',3,25.00,DATE '2025-03-04','Venda migrada')");

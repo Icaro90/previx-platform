@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Activity, Plus, Search } from "lucide-react";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import { formatDate } from "../../shared/lib/formatters.js";
@@ -41,7 +41,7 @@ function labelFor(item) { return item.displayLabel || `${familyTitle(item.family
  *
  * Integration contract (deliberately callbacks, not guessed URLs):
  * onSaveEquipment({ equipmentId?, customerId, family, displayLabel, locationDescription, details })
- * onRecordService({ equipmentId, activityType, outcome, completedAt, result, nextDate? })
+ * onRecordService({ requestId, equipmentId, activityType, outcome, completedAt, result, nextDate? })
  * detailsByEquipmentId maps canonical EquipmentId to its family's persisted extension fields.
  */
 export default function HydrantFamilyPanel({
@@ -51,8 +51,15 @@ export default function HydrantFamilyPanel({
   const [familyFilter, setFamilyFilter] = useState("");
   const [query, setQuery] = useState("");
   const [editor, setEditor] = useState(null);
-  const [serviceEquipment, setServiceEquipment] = useState(null);
+  const [serviceEquipment, selectServiceEquipment] = useState(null);
+  const submissionId = useRef(null);
   const [busy, setBusy] = useState(false);
+
+  function setServiceEquipment(item) {
+    if (busy) return;
+    submissionId.current = null;
+    selectServiceEquipment(item);
+  }
 
   const rows = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -79,20 +86,25 @@ export default function HydrantFamilyPanel({
 
   async function saveService(event) {
     event.preventDefault();
-    if (!onRecordService) return;
+    if (!onRecordService || busy) return;
     const form = new FormData(event.currentTarget);
+    const result = form.get("result").trim();
+    if (!result) return onError("Informe as observações ou os achados do atendimento.");
     setBusy(true);
     try {
-      await onRecordService({
+      submissionId.current ??= crypto.randomUUID();
+      const { orderId, refreshed } = await onRecordService({
+        requestId: submissionId.current,
         equipmentId: serviceEquipment.id,
         activityType: form.get("activityType"),
         outcome: form.get("outcome"),
         completedAt: form.get("completedAt"),
-        result: form.get("result"),
+        result,
         nextDate: form.get("nextDate") || null,
       });
-      setServiceEquipment(null);
-      onSuccess("Resultado por equipamento enviado para salvar.");
+      selectServiceEquipment(null);
+      if (refreshed) onSuccess(`Resultado registrado na OS-${orderId}.`);
+      else onError(`OS-${orderId} salva. Não foi possível atualizar a lista. Recarregue a página.`);
     } catch (error) { onError(error.message || "Não foi possível registrar o serviço."); }
     finally { setBusy(false); }
   }
@@ -127,7 +139,7 @@ export default function HydrantFamilyPanel({
         <Field label="Resultado" required><select name="outcome" required defaultValue=""><option value="">Selecione</option>{OUTCOMES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></Field>
         <Field label="Data da execução" required><input type="date" name="completedAt" required /></Field>
         <Field label="Próxima data informada (opcional)"><input type="date" name="nextDate" /></Field>
-        <Field label="Observações / achados"><textarea name="result" rows="3" maxLength="2000" /></Field>
+        <Field label="Observações / achados" required><textarea name="result" rows="3" maxLength="2000" required /></Field>
         {historyByEquipmentId[serviceEquipment.id]?.length > 0 && <div className="hydrant-family-history"><b>Histórico recente</b>{historyByEquipmentId[serviceEquipment.id].slice(0, 3).map((entry) => <p key={entry.id}>OS-{entry.orderId} · {ACTIVITY_LABELS[entry.activityType] || entry.activityType} · {formatDate(entry.completedAt)} · {entry.outcome || entry.status}</p>)}</div>}
         <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setServiceEquipment(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onRecordService}>{busy ? "Salvando…" : "Registrar resultado"}</Button></div>
       </form>}
