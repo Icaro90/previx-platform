@@ -62,3 +62,16 @@ cd .agent-ai-noventa/cli
 npm install
 npm run build
 ```
+# Dados locais de demonstração
+
+Para iniciar o backend com a massa fictícia, rode na pasta `backend`:
+
+```powershell
+.\gradlew.bat bootRun --args="--spring.profiles.active=testdata"
+```
+
+Esse perfil é opt-in. Ele usa `backend/data/previx-testdata.mv.db`, separado do banco normal `backend/data/extintores`, e preserva a massa entre reinícios. A inicialização verifica a URL antes do Hibernate atualizar o schema; qualquer destino diferente do arquivo H2 dedicado é recusado.
+
+A carga é idempotente e pode ser repetida a cada inicialização. Os registros são fictícios e identificados pelo prefixo `DEMO-T7CFF5345`. São criados clientes, equipamentos, grupos, vendas, ordens e itens para todos os tipos, estados, etapas, modos de execução, resultados e faixas de datas suportados. Nenhum usuário ou senha padrão é criado. Use a conta admin configurada pelo ambiente; contas de cliente para testes de isolamento devem ser provisionadas separadamente.
+
+O backend não cria metadados de evidências sem arquivo associado. Os fluxos de upload/listagem precisam de armazenamento configurado e devem ser validados à parte. A base de demonstração não é apagada ao reiniciar o serviço; remova-a somente quando quiser descartar explicitamente os dados locais de demonstração.
