@@ -30,5 +30,5 @@ export function humanOrderType(type) {
 }
 
 export function humanStatus(status) {
-  return ({ OPEN: "Aberta", IN_PROGRESS: "Em andamento", COMPLETED: "Concluída", CANCELLED: "Cancelada", ACTIVE: "Ativo", IN_SERVICE: "Em atendimento", RETIRED: "Baixado" })[String(status || "").toUpperCase()] || (status || "Sem status");
+  return ({ OPEN: "Aberta", IN_PROGRESS: "Em andamento", COMPLETED: "Concluída", CANCELLED: "Cancelada", ACTIVE: "Ativo", IN_SERVICE: "Em atendimento", PENDING: "Pendente", RETIRED: "Baixado" })[String(status || "").toUpperCase()] || (status || "Sem status");
 }

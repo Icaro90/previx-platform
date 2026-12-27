@@ -191,7 +191,7 @@ public final class MvpApplicationService implements MvpUseCases {
         LocalDate completedAt = input.completedAt() == null ? LocalDate.now() : input.completedAt();
         ServiceOrder completed = current.complete(input.result().trim(), itemOutcome(input.outcome()), completedAt,
                 input.nextDate());
-        Extinguisher updatedExtinguisher = recordExtinguisherItem(current.items().get(0), completedAt,
+        Extinguisher updatedExtinguisher = recordExtinguisherItem(completed.items().get(0),
                 input.nextInspectionDate(), input.nextRechargeDate());
         return serviceOrderView(serviceOrders.save(new ServiceOrder(completed.id(), completed.customer(),
                 updatedExtinguisher, completed.type(), completed.status(), completed.scheduledDate(), completed.technician(),
@@ -204,14 +204,14 @@ public final class MvpApplicationService implements MvpUseCases {
                 .map(this::requireOrderAccess)
                 .orElseThrow(() -> new NotFoundException("Ordem de serviço não encontrada."));
         LocalDate completedAt = input.completedAt() == null ? LocalDate.now() : input.completedAt();
-        ServiceOrderItem target = current.items().stream().filter(item -> Objects.equals(item.id(), itemId))
-                .findFirst().orElseThrow(() -> new NotFoundException("Item da ordem de serviço não encontrado."));
         if (input.outcome() == null || input.outcome().isBlank()) {
             throw new InvalidOperationException("Informe o resultado do teste ou serviço para este item.");
         }
         ServiceOrder completed = current.completeItem(itemId, input.result(), itemOutcome(input.outcome()),
                 completedAt, input.nextDate());
-        Extinguisher updatedExtinguisher = recordExtinguisherItem(target, completedAt,
+        ServiceOrderItem target = completed.items().stream().filter(item -> Objects.equals(item.id(), itemId))
+                .findFirst().orElseThrow();
+        Extinguisher updatedExtinguisher = recordExtinguisherItem(target,
                 input.nextInspectionDate(), input.nextRechargeDate());
         return serviceOrderView(serviceOrders.save(new ServiceOrder(completed.id(), completed.customer(),
                 updatedExtinguisher == null ? completed.extinguisher() : updatedExtinguisher,
@@ -430,12 +430,12 @@ public final class MvpApplicationService implements MvpUseCases {
                         .stream().filter(order -> canAccessOrder(current, order)).toList();
     }
 
-    private Extinguisher recordExtinguisherItem(ServiceOrderItem item, LocalDate completedAt,
+    private Extinguisher recordExtinguisherItem(ServiceOrderItem item,
                                                 LocalDate nextInspectionDate, LocalDate nextRechargeDate) {
         if (item.equipment().family() != EquipmentFamily.EXTINGUISHER) return null;
         Extinguisher current = requireExtinguisher(item.equipment().id().value());
-        return extinguishers.save(current.recordService(serviceTypeForExtinguisher(item.activityType()), completedAt,
-                nextInspectionDate, nextRechargeDate));
+        return extinguishers.save(current.recordService(serviceTypeForExtinguisher(item.activityType()),
+                item.outcome(), item.completedAt(), nextInspectionDate, nextRechargeDate));
     }
 
     private ServiceType serviceTypeForExtinguisher(String activityType) {
