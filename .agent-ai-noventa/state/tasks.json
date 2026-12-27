@@ -2517,5 +2517,37 @@
     "claimedBy": "SESSION-T4-1E318922",
     "result": "APROVADO: XML Gradle da execução Planner conferido: 26 suítes, 86 testes, 0 falhas, erros ou ignorados. npm test frontend 13/13. Simulação de troca de sessão com respostas antigas 200 e 401 descartadas. Revistos acessos por vínculo, rotas 404, grupos, painel, histórico e ADMIN. git diff --check limpo. Sem resíduos de validação.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-80DD22C8",
+    "featureName": "Backend resiliência e retry",
+    "kind": "planning",
+    "title": "Planejar: Backend resiliência e retry",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:50:58.534Z",
+    "claimedBy": "SESSION-T1-BB1FB892",
+    "result": "Análise estática concluída com evidências nos quatro artefatos SDD; aguarda checkpoint independente do Designer antes de fechar."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-80DD22C8",
+    "featureName": "Backend resiliência e retry",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Backend resiliência e retry",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:48:36.186Z"
   }
 ]

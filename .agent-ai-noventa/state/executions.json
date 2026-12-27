@@ -363,5 +363,18 @@
     ],
     "createdAt": "2026-12-26T21:24:28.932Z",
     "updatedAt": "2026-12-26T21:32:27.669Z"
+  },
+  {
+    "id": "TASK-80DD22C8",
+    "request": "Backend resiliência e retry",
+    "featureName": "Backend resiliência e retry",
+    "status": "active",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:50:58.547Z"
   }
 ]
