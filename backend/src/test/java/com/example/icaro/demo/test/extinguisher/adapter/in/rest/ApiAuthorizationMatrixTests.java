@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import java.util.UUID;
+import java.time.LocalDate;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -52,7 +53,7 @@ class ApiAuthorizationMatrixTests {
                 post("/api/equipment-groups").contentType(MediaType.APPLICATION_JSON).content("{}"),
                 put("/api/equipment-groups/1/members").contentType(MediaType.APPLICATION_JSON).content("{}"),
                 get("/api/sales"), post("/api/sales").contentType(MediaType.APPLICATION_JSON).content("{}"),
-                get("/api/dashboard"), get("/api/auth/password-reset-requests"),
+                get("/api/dashboard"), get("/api/due-portfolio"), get("/api/auth/password-reset-requests"),
                 post("/api/auth/password-reset-requests/1/token"), get("/api/auth/first-access-accounts"),
                 post("/api/auth/first-access-accounts/1/token")
         };
@@ -188,12 +189,34 @@ class ApiAuthorizationMatrixTests {
                                 .formatted(tenantB.customerId())), adminToken)).andReturn();
         assertEquals(201, equipmentB.getResponse().getStatus(), equipmentB.getResponse().getContentAsString());
         long equipmentBId = numberField(equipmentB, "id");
+        completeDueItem(adminToken, tenantB.customerId(), equipmentBId, "FAILED", LocalDate.now().plusDays(12));
+        completeDueItem(adminToken, tenantB.customerId(), equipmentBId, "NOT_TESTED", null);
         MvcResult extinguisherB = mockMvc.perform(withToken(post("/api/extinguishers").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"serialNumber\":\"B-PRIVATE-" + UUID.randomUUID().toString().substring(0, 6)
                                 + "\",\"equipmentType\":\"ABC\",\"capacityKg\":6,\"customerId\":"
-                                + tenantB.customerId() + "}"), adminToken)).andReturn();
+                                + tenantB.customerId() + ",\"nextInspectionDate\":\""
+                                + LocalDate.now().plusDays(10) + "\"}"), adminToken)).andReturn();
         assertEquals(201, extinguisherB.getResponse().getStatus(), extinguisherB.getResponse().getContentAsString());
         long extinguisherBId = numberField(extinguisherB, "id");
+        MvcResult duePortfolioA = mockMvc.perform(withToken(get("/api/due-portfolio"), tenantA.token())).andReturn();
+        assertEquals(200, duePortfolioA.getResponse().getStatus(), duePortfolioA.getResponse().getContentAsString());
+        assertFalse(duePortfolioA.getResponse().getContentAsString().contains("Tenant-B-"),
+                "company due portfolio must not include another tenant's explicit dates");
+        assertEquals(0, numberField(duePortfolioA, "totalElements"));
+        MvcResult crossDueFilter = mockMvc.perform(withToken(get("/api/due-portfolio?customerId=" + tenantB.customerId()),
+                tenantA.token())).andReturn();
+        assertEquals(200, crossDueFilter.getResponse().getStatus(), crossDueFilter.getResponse().getContentAsString());
+        assertEquals(0, numberField(crossDueFilter, "totalElements"));
+        MvcResult duePortfolioAdmin = mockMvc.perform(withToken(get("/api/due-portfolio"), adminToken)).andReturn();
+        assertEquals(200, duePortfolioAdmin.getResponse().getStatus(), duePortfolioAdmin.getResponse().getContentAsString());
+        assertTrue(duePortfolioAdmin.getResponse().getContentAsString().contains("Tenant-B-"),
+                "ADMIN due portfolio remains global");
+        MvcResult latestNullBlocksPreviousHydrantDate = mockMvc.perform(withToken(
+                get("/api/due-portfolio?family=HYDRANT&status=ALL"), adminToken)).andReturn();
+        assertEquals(200, latestNullBlocksPreviousHydrantDate.getResponse().getStatus(),
+                latestNullBlocksPreviousHydrantDate.getResponse().getContentAsString());
+        assertEquals(0, numberField(latestNullBlocksPreviousHydrantDate, "totalElements"),
+                "latest completed event without nextDate must not resurrect an older due date");
         MvcResult saleB = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"customerId\":%d,\"equipmentType\":\"B-PRIVATE\",\"quantity\":1,\"unitPrice\":1,\"saleDate\":\"2026-01-01\",\"notes\":\"B-PRIVATE-NOTE\"}"
                                 .formatted(tenantB.customerId())), adminToken)).andReturn();
@@ -323,6 +346,22 @@ class ApiAuthorizationMatrixTests {
     private String createUserToken() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
         return createTenantUser(adminToken, "Matrix-" + UUID.randomUUID().toString().substring(0, 8)).token();
+    }
+
+    private void completeDueItem(String adminToken, long customerId, long equipmentId,
+                                 String outcome, LocalDate nextDate) throws Exception {
+        MvcResult created = mockMvc.perform(withToken(post("/api/service-orders").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"items\":[{\"equipmentId\":%d,\"activityType\":\"INSPECTION\"}]}"
+                                .formatted(customerId, equipmentId)), adminToken)).andReturn();
+        assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
+        long orderId = numberField(created, "id");
+        String nextDateJson = nextDate == null ? "" : ",\"nextDate\":\"" + nextDate + "\"";
+        MvcResult completed = mockMvc.perform(withToken(post("/api/service-orders/%d/complete".formatted(orderId))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"result\":\"test result\",\"completedAt\":\"" + LocalDate.now()
+                                + "\",\"outcome\":\"" + outcome + "\"" + nextDateJson + "}"), adminToken))
+                .andReturn();
+        assertEquals(200, completed.getResponse().getStatus(), completed.getResponse().getContentAsString());
     }
 
     private TenantUser createTenantUser(String adminToken, String companyName) throws Exception {
