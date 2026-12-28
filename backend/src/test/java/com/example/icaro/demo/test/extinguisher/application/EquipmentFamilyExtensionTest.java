@@ -4,6 +4,7 @@ import com.example.icaro.demo.test.extinguisher.application.port.out.TenantScope
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases.EquipmentInput;
 import com.example.icaro.demo.test.extinguisher.application.port.out.CustomerStore;
@@ -19,14 +20,28 @@ import com.example.icaro.demo.test.extinguisher.domain.EquipmentFamily;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentId;
 import com.example.icaro.demo.test.extinguisher.domain.EquipmentStatus;
 import com.example.icaro.demo.test.extinguisher.domain.InvalidOperationException;
+import com.example.icaro.demo.test.extinguisher.equipment.hydrants.adapter.out.persistence.FireHoseFamilyExtensionAdapter;
+import com.example.icaro.demo.test.extinguisher.equipment.hydrants.adapter.out.persistence.HydrantFamilyExtensionAdapter;
+import com.example.icaro.demo.test.extinguisher.equipment.hydrants.adapter.out.persistence.ValveFamilyExtensionAdapter;
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiFunction;
 import org.junit.jupiter.api.Test;
+import org.springframework.stereotype.Repository;
 
 class EquipmentFamilyExtensionTest {
+    @Test
+    void hydraulicFamilyAdaptersAreSpringRepositoriesAndExposeTheirExpectedFamilies() {
+        assertTrue(HydrantFamilyExtensionAdapter.class.isAnnotationPresent(Repository.class));
+        assertTrue(FireHoseFamilyExtensionAdapter.class.isAnnotationPresent(Repository.class));
+        assertTrue(ValveFamilyExtensionAdapter.class.isAnnotationPresent(Repository.class));
+        assertEquals(EquipmentFamily.HYDRANT, new HydrantFamilyExtensionAdapter(null).family());
+        assertEquals(EquipmentFamily.FIRE_HOSE, new FireHoseFamilyExtensionAdapter(null).family());
+        assertEquals(EquipmentFamily.VALVE, new ValveFamilyExtensionAdapter(null).family());
+    }
+
     @Test
     void equipmentCreateDispatchesTypedFamilyDetailsToItsExtension() {
         Customer customer = new Customer(4L, "Cliente", null, null, null, null, null, true);

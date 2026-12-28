@@ -918,5 +918,125 @@
     "createdAt": "2026-12-28T00:38:31.005Z",
     "updatedAt": "2026-12-28T00:38:37.421Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T1-65AF3ECD",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-28T00:15:10.388Z",
+    "updatedAt": "2026-12-28T00:16:51.655Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T2-311CB377",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:26:58.181Z",
+    "updatedAt": "2026-12-28T00:26:58.181Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T3-00C52F4A",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T3",
+    "agent": "designer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:34:32.669Z",
+    "updatedAt": "2026-12-28T00:34:32.669Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T3-6C42B828",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T3",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:34:51.054Z",
+    "updatedAt": "2026-12-28T00:38:32.379Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T4-62516112",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T4",
+    "agent": "builder",
+    "status": "blocked",
+    "createdAt": "2026-12-28T00:39:37.007Z",
+    "updatedAt": "2026-12-28T00:42:35.327Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T6-E3B33F04",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T6",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:51:50.224Z",
+    "updatedAt": "2026-12-28T01:24:33.514Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T7-0EBB201B",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T7",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:58:14.476Z",
+    "updatedAt": "2026-12-28T01:01:09.591Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T8-4EC7E863",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T8",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T01:01:49.299Z",
+    "updatedAt": "2026-12-28T01:24:33.527Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T9-795BC64C",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T9",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T01:07:36.454Z",
+    "updatedAt": "2026-12-28T01:11:21.082Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T10-252D3918",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T10",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T01:11:42.127Z",
+    "updatedAt": "2026-12-28T01:24:33.539Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T11-2BF42ABC",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T11",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T01:22:02.859Z",
+    "updatedAt": "2026-12-28T01:24:33.550Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T1-686E2E46",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "prepared",
+    "createdAt": "2026-12-28T01:38:09.864Z",
+    "updatedAt": "2026-12-28T01:38:09.864Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   }
 ]

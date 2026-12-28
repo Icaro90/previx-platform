@@ -3,6 +3,7 @@ import { Activity, ClipboardList, Search } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { formatDate } from "../../shared/lib/formatters.js";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import { familyForSpecializedCreate } from "../equipment/equipmentCreateFlow.js";
 import "./family-equipment.css";
 
 const OUTCOME_LABELS = { APPROVED: "Aprovado", FAILED: "Falha", NOT_TESTED: "Não testado", UNAVAILABLE: "Indisponível" };
@@ -21,7 +22,7 @@ function equipmentHistory(orders, equipmentId) {
     .sort((left, right) => String(right.completedAt || "").localeCompare(String(left.completedAt || "")));
 }
 
-export default function FamilyEquipmentPage({ family, data, onSaved, onError, onSuccess }) {
+export default function FamilyEquipmentPage({ family, data, navigate, onSaved, onError, onSuccess }) {
   const alarm = family === "fire-alarm";
   const allowedFamilies = familiesFor(family);
   const [query, setQuery] = useState("");
@@ -86,7 +87,7 @@ export default function FamilyEquipmentPage({ family, data, onSaved, onError, on
     : [["Solução", selectedDetails.solutionType], ["Circuito / fonte", selectedDetails.powerSource], ["Tipo de bateria", selectedDetails.batteryTechnology], ["Instalada em", selectedDetails.batteryInstalledAt && formatDate(selectedDetails.batteryInstalledAt)], ["Autonomia observada", selectedDetails.runtimeObservedMinutes != null ? `${selectedDetails.runtimeObservedMinutes} min` : null]];
 
   return <section className="theme-family-equipment">
-    <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} />
+    <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} action={<Button type="button" variant="secondary" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate(alarm ? "fire-alarm" : "emergency-lighting") })}>Novo equipamento</Button>} />
     <section className="surface data-surface">
       <div className="list-toolbar">
         <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar equipamento, local ou sistema" aria-label={`Buscar itens de ${pageTitle}`} /></label>

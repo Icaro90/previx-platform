@@ -3,6 +3,7 @@ import { Boxes, History, Plus, Search } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import { formatDate } from "../../shared/lib/formatters.js";
+import EquipmentCreateModal from "./EquipmentCreateModal.jsx";
 import "./equipment.css";
 
 const FAMILY_NAMES = {
@@ -33,7 +34,7 @@ const activityName = (type) => {
 
 const PAGE_SIZE = 25;
 
-export default function Equipment({ data, navigate, onError, onSuccess }) {
+export default function Equipment({ data, navigate, createFamily = "", createRequestKey = 0, onError, onSuccess }) {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("");
   const [customerId, setCustomerId] = useState("");
@@ -51,6 +52,11 @@ export default function Equipment({ data, navigate, onError, onSuccess }) {
   const [selectedEquipment, setSelectedEquipment] = useState([]);
   const [editingGroup, setEditingGroup] = useState(null);
   const [historyEquipment, setHistoryEquipment] = useState(null);
+  const [createOpen, setCreateOpen] = useState(false);
+
+  useEffect(() => {
+    if (createRequestKey > 0 && createFamily) setCreateOpen(true);
+  }, [createFamily, createRequestKey]);
 
   useEffect(() => {
     setGroupsError("");
@@ -138,7 +144,7 @@ export default function Equipment({ data, navigate, onError, onSuccess }) {
       eyebrow="CARTEIRA DE EQUIPAMENTOS"
       title="Equipamentos"
       description="Consulte os ativos vinculados aos clientes e agrupe componentes por sistema, circuito ou fonte quando fizer sentido."
-      action={<Button type="button" variant="secondary" onClick={() => navigate("extinguishers")}><Plus size={16} /> Cadastrar extintor</Button>}
+      action={<Button type="button" variant="secondary" onClick={() => setCreateOpen(true)}><Plus size={16} /> Novo equipamento</Button>}
     />
 
     <section className="surface data-surface">
@@ -151,7 +157,7 @@ export default function Equipment({ data, navigate, onError, onSuccess }) {
       </div>
       {inventoryError ? <EmptyState title="Falha ao carregar equipamentos" description={inventoryError} action={<Button onClick={() => setRevision((value) => value + 1)}>Tentar novamente</Button>} />
         : !inventory ? <p role="status" className="equipment-loading">Carregando equipamentos…</p>
-        : rows.length ? <div className="table-scroll" role="region" tabIndex="0" aria-label="Tabela de equipamentos; deslize horizontalmente para consultar todas as colunas"><table><thead><tr><th scope="col">Identificação</th><th scope="col">Família</th><th scope="col">Cliente</th><th scope="col">Localização</th><th scope="col">Situação</th><th scope="col">Histórico</th></tr></thead><tbody>{rows.map((item) => <tr key={item.id}><td><b className="cell-main">{item.displayLabel || `EQ-${item.id}`}</b><small className="cell-sub">ID {item.id}</small></td><td>{familyName(item.family)}</td><td>{item.customerName || data.customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || "—"}</td><td>{item.locationDescription || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} /></td><td><button className="row-action" type="button" onClick={() => setHistoryEquipment(item)} aria-label={`Histórico de ${item.displayLabel || `EQ-${item.id}`}`}><History size={14} aria-hidden="true" /> Histórico</button></td></tr>)}</tbody></table></div> : <EmptyState icon={Boxes} title={data.equipment?.length ? "Nenhum equipamento corresponde aos filtros" : "Nenhum equipamento encontrado"} description={data.equipment?.length ? "Ajuste os filtros para consultar outros equipamentos." : "Os equipamentos cadastrados aparecerão aqui."} action={!data.equipment?.length ? <Button onClick={() => navigate("extinguishers")}>Cadastrar extintor</Button> : undefined} />}
+        : rows.length ? <div className="table-scroll" role="region" tabIndex="0" aria-label="Tabela de equipamentos; deslize horizontalmente para consultar todas as colunas"><table><thead><tr><th scope="col">Identificação</th><th scope="col">Família</th><th scope="col">Cliente</th><th scope="col">Localização</th><th scope="col">Situação</th><th scope="col">Histórico</th></tr></thead><tbody>{rows.map((item) => <tr key={item.id}><td><b className="cell-main">{item.displayLabel || `EQ-${item.id}`}</b><small className="cell-sub">ID {item.id}</small></td><td>{familyName(item.family)}</td><td>{item.customerName || data.customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || "—"}</td><td>{item.locationDescription || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} /></td><td><button className="row-action" type="button" onClick={() => setHistoryEquipment(item)} aria-label={`Histórico de ${item.displayLabel || `EQ-${item.id}`}`}><History size={14} aria-hidden="true" /> Histórico</button></td></tr>)}</tbody></table></div> : <EmptyState icon={Boxes} title={data.equipment?.length ? "Nenhum equipamento corresponde aos filtros" : "Nenhum equipamento encontrado"} description={data.equipment?.length ? "Ajuste os filtros para consultar outros equipamentos." : "Os equipamentos cadastrados aparecerão aqui."} action={!data.equipment?.length ? <Button onClick={() => setCreateOpen(true)}>Novo equipamento</Button> : undefined} />}
       {total > PAGE_SIZE && <nav className="equipment-pages" aria-label="Páginas de equipamentos">
         <span>{page * PAGE_SIZE + 1}–{page * PAGE_SIZE + rows.length} de {total}</span>
         <Button variant="quiet" disabled={page === 0} onClick={() => setPage(page - 1)}>Anterior</Button>
@@ -182,5 +188,6 @@ export default function Equipment({ data, navigate, onError, onSuccess }) {
         return <article className="equipment-history-entry" key={`${entry.orderId}-${entry.id}`}><div><b>OS-{entry.orderId} · {activityName(entry.activityType)}</b><small>{formatDate(entry.completedAt || entry.scheduledDate)}{entry.technician ? ` · ${entry.technician}` : ""}{nextDates.length ? ` · próxima data: ${nextDates.map((value) => formatDate(value)).join(" / ")}` : ""}</small></div><StatusBadge status={entry.outcome || entry.status} label={({ APPROVED: "Aprovado", FAILED: "Falha", NOT_TESTED: "Não testado", UNAVAILABLE: "Indisponível" })[String(entry.outcome || "").toUpperCase()] || undefined} /><p>{entry.result || "Sem observações registradas."}</p></article>;
       })}</div> : <p className="equipment-history-empty">Nenhum resultado de serviço foi registrado para este equipamento.</p>}
     </Modal>
+    <EquipmentCreateModal open={createOpen} initialFamily={createFamily} requestKey={createRequestKey} onClose={() => setCreateOpen(false)} customers={data.customers} onSaved={async () => { await onSaved(); setRevision((value) => value + 1); }} onError={onError} onSuccess={onSuccess} />
   </section>;
 }
