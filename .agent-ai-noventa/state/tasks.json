@@ -3041,5 +3041,215 @@
     "claimedBy": "SESSION-T8-04B8B07D",
     "result": "APROVADO: Revisão independente do diff de Customers.jsx: Desabilitar abre Modal compartilhado com nome/efeito; cancel/close/backdrop chamam closeDisableModal sem API; confirmação mantém PATCH active:false, ref síncrona bloqueia duplicatas, modal limpa após sucesso, callbacks de sucesso/erro e reativação imediata preservados. npm test em frontend: 34/34 passou. git diff --check limpo. npm run build não validado porque vite não está instalado na worktree; não houve instalação/rede.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-24C8FC6E",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "kind": "planning",
+    "title": "Planejar: Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:05.136Z",
+    "updatedAt": "2026-12-28T00:13:34.012Z",
+    "claimedBy": "SESSION-T1-10564EB3",
+    "result": "Spec, plan e tasks registrados; aguardando checkpoint do Designer."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-24C8FC6E",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:05.136Z",
+    "updatedAt": "2026-12-28T00:11:05.136Z"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens",
+    "description": "Após checkpoint Designer, reproduzir em desktop/tablet/celular e corrigir a fragmentação visual sem remover dados/ações; registrar evidências.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "pending",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:12:57.681Z",
+    "updatedAt": "2026-12-28T00:12:57.681Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Validar implementação: Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens",
+    "description": "Testar e validar independentemente a tarefa T4 (Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-24C8FC6E T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:12:57.715Z",
+    "updatedAt": "2026-12-28T00:12:57.715Z"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Revisar layout das ordens de serviço (checkpoint reaberto)",
+    "description": "Revisar spec/plan/tasks atualizados. Checkpoint anterior não foi reivindicável porque T1 permanece em review; este checkpoint independente deve registrar no adjustment needed ou mudanças. Builder continua aguardando este task.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:34:19.714Z",
+    "updatedAt": "2026-12-28T00:36:17.691Z",
+    "claimedBy": "SESSION-T6-B7DF8305",
+    "result": "Sem ajuste de design necessário antes de reproduzir a falha. Revisão estática registrada; Builder deve reproduzir em viewports/estados e pedir captura se necessário. Planner deve criar Builder/Fixer dependentes do checkpoint T6 vigente, pois T4/T5 ainda apontam ao T2 obsoleto."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens (após Designer)",
+    "description": "Reproduzir e corrigir a quebra visual dos itens da tabela conforme o checkpoint Designer T6 e critérios da spec. Registrar viewports, estados recolhido/expandido e evidências.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "blocked",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:38:27.966Z",
+    "updatedAt": "2026-12-28T00:41:34.320Z",
+    "claimedBy": "SESSION-T7-833FB003",
+    "result": "Reprodução visual não foi possível: worktree sem frontend/node_modules e nenhum servidor local nas portas verificadas. Nenhuma alteração de UI. Planner deve pedir captura ou viewport/largura ao usuário antes de escolher correção, conforme SDD e T6."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Validar implementação: Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens (após Designer)",
+    "description": "Testar e validar independentemente a tarefa T7 (Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens (após Designer)) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-24C8FC6E T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "reviewOfTaskId": "T7",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:38:27.995Z",
+    "updatedAt": "2026-12-28T00:38:27.995Z"
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Validar correção do layout da tabela",
+    "description": "Revisão independente do Builder T7 contra critérios da spec e recomendações do Designer T6; registrar pass/fail com evidências.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "pending",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:38:33.857Z",
+    "updatedAt": "2026-12-28T00:38:33.857Z"
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Obter evidência da quebra da tabela de OS",
+    "description": "Solicitar ao usuário a captura e o contexto mínimo para reproduzir a quebra antes de liberar correção: dispositivo/viewport, largura aproximada e detalhes abertos/fechados. Depois atualizar SDD e retomar Builder T7.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:42:22.113Z",
+    "updatedAt": "2026-12-28T00:53:03.575Z",
+    "claimedBy": "SESSION-T10-8045CE96",
+    "result": "DECISÃO HUMANA: Captura anexada em 1544x1159 px; desktop; coluna Equipamentos e serviços com cerca de 40 px; texto DEMO quebra verticalmente; painéis de evidência expandidos.",
+    "humanDecision": "Captura anexada em 1544x1159 px; desktop; coluna Equipamentos e serviços com cerca de 40 px; texto DEMO quebra verticalmente; painéis de evidência expandidos.",
+    "decisionRecordedAt": "2026-12-28T00:53:03.575Z"
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir coluna comprimida da tabela de OS",
+    "description": "Usar a evidência do screenshot desktop 1544x1159: coluna Equipamentos e serviços ~40px, DEMO-... quebrando verticalmente e painéis de evidência expandidos. Investigar distribuição de largura em desktop amplo e corrigir preservando os painéis e conteúdo. Depende de checkpoint T6 e resolução CLI do Planner T10.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "completed",
+    "dependsOn": [
+      "T6",
+      "T10"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:46:19.389Z",
+    "updatedAt": "2026-12-28T00:57:13.799Z",
+    "claimedBy": "SESSION-T11-91A547EB",
+    "result": "Correção feita: tabela com layout fixo e proporções definidas; item em grid com evidências abaixo para preservar largura do equipamento. npm test: 34/34 passou; npm run build bloqueado, Vite indisponível por ausência de node_modules; git diff --check limpo."
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Validar implementação: Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir coluna comprimida da tabela de OS",
+    "description": "Testar e validar independentemente a tarefa T11 (Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir coluna comprimida da tabela de OS) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-24C8FC6E T11 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "reviewOfTaskId": "T11",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T11"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:46:19.425Z",
+    "updatedAt": "2026-12-28T00:57:13.799Z",
+    "claimedBy": "SESSION-T12-1AB89BDF",
+    "result": "APROVADO: Reviewed T11 diff: fixed-layout table columns total 100% (23/15/10/18/34), item disclosure remains intact, evidence panel is full-width second grid row below item details/actions and mobile grid collapses to one column. npm test: 34/34 pass; git diff --check clean. npm run build blocked: vite command missing in worktree.",
+    "reviewVerdict": "pass"
   }
-]\n
+]

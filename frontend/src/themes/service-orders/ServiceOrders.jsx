@@ -108,7 +108,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
         <span className="count-label" aria-live="polite">{rows.length} {rows.length === 1 ? "ordem" : "ordens"}</span>
       </div>
       {orders.length ? <div className="table-scroll" role="region" aria-label="Tabela de ordens de serviço; navegue para consultar as colunas" tabIndex={0}>
-        <table>
+        <table className="service-orders-table">
           <thead><tr><th scope="col">Ordem / cliente</th><th scope="col">Agendamento / técnico</th><th scope="col">Status</th><th scope="col">Resumo operacional</th><th scope="col">Equipamentos e serviços</th></tr></thead>
           <tbody>{rows.map(({ order, items, count }) => {
             const flow = workflowSummary(items);
