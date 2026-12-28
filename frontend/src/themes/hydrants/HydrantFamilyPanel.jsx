@@ -66,8 +66,9 @@ export default function HydrantFamilyPanel({
   const rows = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
     return equipment.filter((item) => FAMILY[item.family] && (!familyFilter || item.family === familyFilter))
-      .filter((item) => [labelFor(item), item.locationDescription, item.customerName].some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(term)));
-  }, [equipment, familyFilter, query]);
+      .filter((item) => [labelFor(item), item.id, item.locationDescription, item.customerName || customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName, detailsByEquipmentId[item.id]?.serialNumber]
+        .some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(term)));
+  }, [customers, detailsByEquipmentId, equipment, familyFilter, query]);
 
   function openEditor(item = null, family = item?.family || familyFilter || "HYDRANT") {
     setEditor({ item, family, customerId: String(item?.customerId || ""), displayLabel: item?.displayLabel || "", locationDescription: item?.locationDescription || "", details: { ...(detailsByEquipmentId[item?.id] || {}) } });
@@ -116,10 +117,20 @@ export default function HydrantFamilyPanel({
 
     <section className="surface hydrant-family-list">
       <div className="hydrant-family-toolbar">
-        <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar identificação ou local" aria-label="Buscar equipamentos hidráulicos" /></label>
+        <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar equipamento, cliente, local ou série" aria-label="Buscar equipamentos hidráulicos por identificação, cliente, local ou série" /></label>
         <select className="toolbar-select" value={familyFilter} onChange={(event) => setFamilyFilter(event.target.value)} aria-label="Filtrar família"><option value="">Todas as famílias</option>{Object.entries(FAMILY).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select>
         <span className="count-label">{rows.length} {rows.length === 1 ? "equipamento" : "equipamentos"}</span>
       </div>
+      {rows.length > 0 && <div className="hydrant-mobile-cards" role="list" aria-label="Equipamentos hidráulicos em cartões">{rows.map((item) => {
+        const historyCount = historyByEquipmentId[item.id]?.length || 0;
+        const customer = item.customerName || customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName || "—";
+        const details = detailsByEquipmentId[item.id] || {};
+        return <article className="hydrant-mobile-card" role="listitem" key={`mobile-${item.id}`}>
+          <div className="hydrant-mobile-heading"><div><h2>{labelFor(item)}</h2><p>{familyTitle(item.family)}{details.serialNumber ? ` · Série ${details.serialNumber}` : ""}</p></div><StatusBadge status={item.status || "ACTIVE"} /></div>
+          <dl className="hydrant-mobile-details"><div><dt>Cliente</dt><dd>{customer}</dd></div><div><dt>Local</dt><dd>{item.locationDescription || "Não informado"}</dd></div></dl>
+          <div className="hydrant-mobile-actions"><button type="button" className="row-action" onClick={() => openEditor(item)}>Editar ficha</button><button type="button" className="row-action" aria-label={`Histórico de ${labelFor(item)}: ${historyCount} itens`} onClick={() => setHistoryEquipment(item)}><History size={15} aria-hidden="true" /> Histórico <span className="history-count">{historyCount}</span></button><button type="button" className="row-action" onClick={() => setServiceEquipment(item)}><Activity size={15} aria-hidden="true" /> Registrar serviço</button></div>
+        </article>;
+      })}</div>}
       {rows.length ? <div className="table-scroll" role="region" aria-label="Tabela de equipamentos hidráulicos; deslize horizontalmente para consultar as colunas" tabIndex={0}><table><thead><tr><th scope="col">Identificação</th><th scope="col">Família</th><th scope="col">Cliente</th><th scope="col">Local</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>{rows.map((item) => { const historyCount = historyByEquipmentId[item.id]?.length || 0; return <tr key={item.id}><td><b className="cell-main">{labelFor(item)}</b><small className="cell-sub">ID {item.id}</small></td><td>{familyTitle(item.family)}</td><td>{item.customerName || customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || "—"}</td><td>{item.locationDescription || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} /></td><td className="hydrant-family-actions"><button type="button" className="row-action" onClick={() => openEditor(item)}>Editar ficha</button><button type="button" className="row-action" aria-label={`Histórico de ${labelFor(item)}: ${historyCount} itens`} onClick={() => setHistoryEquipment(item)}><History size={14} aria-hidden="true" /> Histórico <span className="history-count">{historyCount}</span></button><button type="button" className="row-action" onClick={() => setServiceEquipment(item)}><Activity size={14} aria-hidden="true" /> Registrar serviço</button></td></tr>; })}</tbody></table></div> : <EmptyState title="Nenhum equipamento desta família" description="Cadastros de hidrante, mangueira ou válvula vinculados ao contrato comum aparecerão aqui." />}
     </section>
 
