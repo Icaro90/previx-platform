@@ -1,0 +1,54 @@
+.due-portfolio-batch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 17px 12px;
+  padding: 13px 15px;
+  border: 1px solid #ead8cf;
+  border-radius: 9px;
+  background: #fff8f4;
+}
+
+.due-portfolio-batch-bar > div:first-child { display: grid; gap: 4px; }
+.due-portfolio-batch-bar b { color: #354354; font-size: 12px; }
+.due-portfolio-batch-bar span { color: #657181; font-size: 10px; line-height: 1.45; }
+.due-portfolio-batch-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.due-portfolio-batch-actions .button { min-height: 34px; white-space: nowrap; }
+.due-portfolio-selection-message { margin: 0 17px 12px; color: #a84e3b; font-size: 11px; line-height: 1.45; }
+.due-portfolio-select-row { display: inline-flex; align-items: center; gap: 7px; color: #526173; font-size: 10px; white-space: nowrap; cursor: pointer; }
+.due-portfolio-select-row input { width: 17px; height: 17px; margin: 0; accent-color: #d96f4e; }
+.due-portfolio-select-row input:focus-visible { outline: 2px solid #d96f4e; outline-offset: 2px; }
+
+.service-order-due-review {
+  padding: 13px;
+  border: 1px solid #e7ebef;
+  border-radius: 8px;
+  background: #f8fafb;
+}
+.service-order-due-review h3 { margin: 0; color: #354354; font-size: 12px; }
+.service-order-due-review > p { margin: 5px 0 10px; color: #697687; font-size: 10px; line-height: 1.5; }
+.service-order-due-review ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.service-order-due-review li {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(100px, .8fr) minmax(130px, .8fr);
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px solid #edf0f3;
+  border-radius: 6px;
+  background: #fff;
+  color: #5e6a79;
+  font-size: 10px;
+}
+.service-order-due-review li > span:first-child { display: grid; gap: 3px; }
+.service-order-due-review li b { color: #354354; }
+.service-order-due-review li small { color: #7a8796; font-size: 9px; }
+
+@media (max-width: 760px) {
+  .due-portfolio-batch-bar { align-items: stretch; flex-direction: column; margin: 0 12px 10px; }
+  .due-portfolio-batch-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .due-portfolio-batch-actions .button { justify-content: center; white-space: normal; }
+  .service-order-due-review li { grid-template-columns: 1fr; gap: 5px; }
+  .due-portfolio-select-row { min-height: 38px; }
+}
