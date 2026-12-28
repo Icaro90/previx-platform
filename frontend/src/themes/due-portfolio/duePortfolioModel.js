@@ -76,3 +76,44 @@ export function duePortfolioQuery({ customerId = "", family = "", status = "", p
   if (status) params.set("status", status);
   return params.toString();
 }
+
+export function duePortfolioEquipmentKey(item) {
+  if (!item || item.customerId == null || item.equipmentId == null) return "";
+  return `${item.customerId}:${item.equipmentId}`;
+}
+
+export function duePortfolioRowKey(item) {
+  const equipmentKey = duePortfolioEquipmentKey(item);
+  if (!equipmentKey) return "";
+  return [equipmentKey, String(item.family || "").toUpperCase(), String(item.activityType || "").toUpperCase(), String(item.dueDate || ""), String(item.origin || "")].join(":");
+}
+
+/**
+ * Adds or removes one explicit due row while keeping an OS constrained to one customer
+ * and one due activity per equipment. Locations may differ and remain reviewable per item.
+ */
+export function toggleDuePortfolioSelection(selection = {}, item) {
+  const rowKey = duePortfolioRowKey(item);
+  const equipmentKey = duePortfolioEquipmentKey(item);
+  if (!rowKey || !equipmentKey) return { selection, error: "Não foi possível validar cliente e equipamento deste vencimento." };
+
+  if (selection[rowKey]) {
+    const next = { ...selection };
+    delete next[rowKey];
+    return { selection: next, error: "" };
+  }
+
+  const selectedRows = Object.values(selection);
+  if (selectedRows.some((selected) => String(selected.customerId) !== String(item.customerId))) {
+    return { selection, error: "Uma ordem em lote pode incluir equipamentos de apenas um cliente. Limpe a seleção para trocar de cliente." };
+  }
+  if (selectedRows.some((selected) => duePortfolioEquipmentKey(selected) === equipmentKey)) {
+    return { selection, error: "Este equipamento tem outro vencimento selecionado. Escolha uma atividade ou crie ordens separadas." };
+  }
+
+  return { selection: { ...selection, [rowKey]: item }, error: "" };
+}
+
+export function duePortfolioSelectedCustomerId(selection = {}) {
+  return Object.values(selection)[0]?.customerId == null ? "" : String(Object.values(selection)[0].customerId);
+}

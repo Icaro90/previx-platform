@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { CalendarClock, ChevronLeft, ChevronRight, ClipboardList, History, RefreshCw } from "lucide-react";
+import { CalendarClock, ChevronLeft, ChevronRight, ClipboardList, History, RefreshCw, X } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { Button, EmptyState, Modal, PageHeading } from "../../shared/ui/Primitives.jsx";
 import { formatDate } from "../../shared/lib/formatters.js";
 import HistoryModal from "../extinguishers/HistoryModal.jsx";
 import OrderModal from "../service-orders/OrderModal.jsx";
-import { activityLabel, duePortfolioQuery, familyLabel, matchesEquipmentIdentity, originLabel, outcomeLabel, statusLabel } from "./duePortfolioModel.js";
+import { activityLabel, duePortfolioEquipmentKey, duePortfolioQuery, duePortfolioRowKey, duePortfolioSelectedCustomerId, familyLabel, matchesEquipmentIdentity, originLabel, outcomeLabel, statusLabel, toggleDuePortfolioSelection } from "./duePortfolioModel.js";
 import "./due-portfolio.css";
+import "./due-portfolio-batch.css";
 
 const FAMILIES = [
   ["EXTINGUISHER", "Extintores"],
@@ -60,6 +61,8 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
   const [refresh, setRefresh] = useState(0);
   const [historyTarget, setHistoryTarget] = useState(null);
   const [orderPrefill, setOrderPrefill] = useState(null);
+  const [orderSelection, setOrderSelection] = useState({});
+  const [selectionMessage, setSelectionMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -79,6 +82,23 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
   const updateFilter = (setter) => (event) => {
     setter(event.target.value);
     setPage(0);
+  };
+  const selectedRows = Object.values(orderSelection);
+  const selectedCustomerId = duePortfolioSelectedCustomerId(orderSelection);
+  const selectedCustomer = customers.find((customer) => String(customer.id) === selectedCustomerId);
+  const selectedEquipmentKeys = new Set(selectedRows.map(duePortfolioEquipmentKey));
+  const toggleOrderSelection = (item) => {
+    const outcome = toggleDuePortfolioSelection(orderSelection, item);
+    setSelectionMessage(outcome.error);
+    setOrderSelection(outcome.selection);
+  };
+  const planSelectedOrder = () => {
+    if (!selectedRows.length) return;
+    setOrderPrefill({
+      customerId: selectedCustomerId,
+      items: selectedRows.map((item) => ({ equipmentId: item.equipmentId, family: item.family, activityType: item.activityType })),
+      dueItems: selectedRows,
+    });
   };
 
   return <section className="theme-due-portfolio">
@@ -114,7 +134,7 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
             <option value="ALL">Todas as datas</option>
           </select>
         </label>
-        <Button type="button" variant="secondary" className="due-portfolio-refresh" onClick={() => setRefresh((value) => value + 1)} disabled={loading} aria-label="Atualizar carteira">
+        <Button type="button" variant="secondary" className="due-portfolio-refresh" onClick={() => { setOrderSelection({}); setSelectionMessage(""); setRefresh((value) => value + 1); }} disabled={loading} aria-label="Atualizar carteira">
           <RefreshCw size={15} /> Atualizar
         </Button>
       </div>
@@ -124,6 +144,15 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
         <span>Datas explícitas · o resultado técnico é apresentado separadamente.</span>
       </div>
 
+      {selectedRows.length > 0 && <div className="due-portfolio-batch-bar" aria-live="polite">
+        <div><b>{selectedRows.length} {selectedRows.length === 1 ? "equipamento selecionado" : "equipamentos selecionados"}</b><span>Cliente: {selectedCustomer?.companyName || selectedCustomer?.name || `#${selectedCustomerId}`} · locais diferentes podem entrar na mesma OS e serão mostrados na revisão.</span></div>
+        <div className="due-portfolio-batch-actions">
+          <Button type="button" variant="quiet" onClick={() => { setOrderSelection({}); setSelectionMessage(""); }}><X size={14} aria-hidden="true" /> Limpar seleção</Button>
+          <Button type="button" onClick={planSelectedOrder}><ClipboardList size={14} aria-hidden="true" /> Planejar OS em lote</Button>
+        </div>
+      </div>}
+      {selectionMessage && <p className="due-portfolio-selection-message" role="status">{selectionMessage}</p>}
+
       {error ? <EmptyState
         icon={CalendarClock}
         title="Não foi possível carregar os vencimentos"
@@ -132,7 +161,7 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
       /> : loading ? <div className="due-portfolio-loading" role="status"><span className="due-portfolio-spinner" />Carregando carteira…</div>
         : rows.length ? <div className="table-scroll due-portfolio-table-wrap">
           <table className="due-portfolio-table">
-            <thead><tr><th>Equipamento</th><th>Família e atividade</th><th>Cliente</th><th>Localização</th><th>Data registrada</th><th>Situação</th><th>Resultado técnico</th><th>Origem</th><th>Ações</th></tr></thead>
+            <thead><tr><th>Selecionar para OS</th><th>Equipamento</th><th>Família e atividade</th><th>Cliente</th><th>Localização</th><th>Data registrada</th><th>Situação</th><th>Resultado técnico</th><th>Origem</th><th>Ações</th></tr></thead>
             <tbody>{rows.map((item) => {
               const verifiedEquipment = equipment.find((candidate) => matchesEquipmentIdentity(item, candidate));
               const extinguisher = String(item.family || "").toUpperCase() === "EXTINGUISHER"
@@ -140,7 +169,13 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
                 : null;
               const historyAvailable = String(item.family || "").toUpperCase() === "EXTINGUISHER" ? Boolean(extinguisher) : Boolean(verifiedEquipment);
               const equipmentLabelText = item.displayLabel || `EQ-${item.equipmentId}`;
+              const rowKey = duePortfolioRowKey(item);
+              const selected = Boolean(orderSelection[rowKey]);
+              const equipmentAlreadySelected = selectedEquipmentKeys.has(duePortfolioEquipmentKey(item)) && !selected;
+              const anotherCustomerSelected = selectedRows.length > 0 && String(item.customerId) !== selectedCustomerId;
+              const selectionDisabled = !verifiedEquipment || anotherCustomerSelected || equipmentAlreadySelected;
               return <tr key={`${item.equipmentId}-${item.activityType}-${item.origin}`}>
+              <td><label className="due-portfolio-select-row"><input type="checkbox" checked={selected} disabled={selectionDisabled} onChange={() => toggleOrderSelection(item)} aria-label={`Selecionar ${equipmentLabelText} para ordem de serviço`} title={selectionDisabled ? (anotherCustomerSelected ? "Uma OS em lote aceita equipamentos de um cliente por vez" : equipmentAlreadySelected ? "Este equipamento já está selecionado com outro vencimento" : "Não foi possível validar cliente e equipamento") : "Adicionar à ordem de serviço em lote"} /><span>{selected ? "Selecionado" : "Adicionar"}</span></label></td>
               <td><b className="cell-main">{item.displayLabel || `EQ-${item.equipmentId}`}</b><small className="cell-sub">ID {item.equipmentId}</small></td>
               <td><b className="due-portfolio-family">{familyLabel(item.family)}</b><small className="cell-sub">{activityLabel(item.activityType)}</small></td>
               <td>{item.customerName || customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || `Cliente #${item.customerId}`}</td>
@@ -153,7 +188,7 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
                 <Button type="button" variant="quiet" disabled={!historyAvailable} aria-label={`Histórico de ${equipmentLabelText}`} title={historyAvailable ? "Abrir histórico validado do equipamento" : "Não foi possível validar cliente e equipamento para consultar o histórico"} onClick={() => setHistoryTarget(extinguisher ? { kind: "extinguisher", equipment: extinguisher } : { kind: "equipment", equipment: verifiedEquipment })}>
                   <History size={14} aria-hidden="true" /> Histórico
                 </Button>
-                <Button type="button" variant="secondary" disabled={!verifiedEquipment} aria-label={`Planejar ordem de serviço para ${equipmentLabelText}`} title={verifiedEquipment ? "Abrir uma ordem revisável para este equipamento" : "Não foi possível validar cliente, equipamento e família"} onClick={() => setOrderPrefill({ equipmentId: item.equipmentId, customerId: item.customerId, family: item.family, activityType: item.activityType })}>
+                <Button type="button" variant="secondary" disabled={!verifiedEquipment} aria-label={`Planejar ordem de serviço para ${equipmentLabelText}`} title={verifiedEquipment ? "Abrir uma ordem revisável para este equipamento" : "Não foi possível validar cliente, equipamento e família"} onClick={() => setOrderPrefill({ customerId: item.customerId, items: [{ equipmentId: item.equipmentId, family: item.family, activityType: item.activityType }], dueItems: [item] })}>
                   <ClipboardList size={14} aria-hidden="true" /> Planejar OS
                 </Button>
               </td>
@@ -178,6 +213,6 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
     <p className="due-portfolio-note">A situação indica somente a distância até a data registrada. Ela não representa aprovação técnica nem conformidade regulatória.</p>
     <HistoryModal key={historyTarget?.kind === "extinguisher" ? `${historyTarget.equipment.customerId}-${historyTarget.equipment.id}` : "no-extinguisher-history"} extinguisher={historyTarget?.kind === "extinguisher" ? historyTarget.equipment : null} onClose={() => setHistoryTarget(null)} onError={onError} />
     <EquipmentHistoryModal equipment={historyTarget?.kind === "equipment" ? historyTarget.equipment : null} orders={orders} onClose={() => setHistoryTarget(null)} />
-    <OrderModal open={Boolean(orderPrefill)} onClose={() => setOrderPrefill(null)} customers={customers} equipment={equipment} prefill={orderPrefill} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
+    <OrderModal open={Boolean(orderPrefill)} onClose={() => { setOrderPrefill(null); setOrderSelection({}); setSelectionMessage(""); }} customers={customers} equipment={equipment} prefill={orderPrefill} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
   </section>;
 }

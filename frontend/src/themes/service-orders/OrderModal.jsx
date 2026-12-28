@@ -10,11 +10,13 @@ export default function OrderModal({ open, onClose, customers, equipment, prefil
   const [form, setForm] = useState(empty);
   const [saving, setSaving] = useState(false);
   const [prefillNotice, setPrefillNotice] = useState("");
+  const [dueItems, setDueItems] = useState([]);
   const availableCustomers = activeCustomers(customers);
   useEffect(() => {
     if (!open) {
       setForm(empty);
       setPrefillNotice("");
+      setDueItems([]);
       setSaving(false);
       return;
     }
@@ -22,38 +24,55 @@ export default function OrderModal({ open, onClose, customers, equipment, prefil
     if (!prefill) {
       setForm(empty);
       setPrefillNotice("");
+      setDueItems([]);
       return;
     }
 
     const customerId = String(prefill.customerId ?? "");
-    const equipmentId = String(prefill.equipmentId ?? "");
+    const requestedItems = Array.isArray(prefill.items) ? prefill.items : prefill.equipmentId != null ? [prefill] : [];
     const customerExists = activeCustomers(customers).some((item) => String(item.id) === customerId);
-    const selectedEquipment = (equipment || []).find((item) =>
-      String(item.id) === equipmentId
+    const requestedIds = requestedItems.map((item) => String(item.equipmentId ?? ""));
+    const duplicateEquipment = new Set(requestedIds).size !== requestedIds.length;
+    const selectedEquipment = requestedItems.map((requested) => (equipment || []).find((item) =>
+      String(item.id) === String(requested.equipmentId)
       && String(item.customerId) === customerId
-      && String(item.family || "").toUpperCase() === String(prefill.family || "").toUpperCase()
-    );
+      && (!requested.family || String(item.family || "").toUpperCase() === String(requested.family || "").toUpperCase())
+    ));
 
-    if (!customerId || !equipmentId || !customerExists || !selectedEquipment) {
+    if (!customerId || !requestedItems.length || !customerExists || duplicateEquipment || selectedEquipment.some((item) => !item)) {
       setForm(empty);
-      setPrefillNotice("Não foi possível validar cliente, equipamento e família deste vencimento nos dados disponíveis. Confira os dados antes de montar a ordem.");
+      setDueItems([]);
+      setPrefillNotice(duplicateEquipment
+        ? "A seleção contém mais de um vencimento para o mesmo equipamento. Escolha uma atividade ou divida em ordens separadas."
+        : "Não foi possível validar cliente e todos os equipamentos da seleção nos dados disponíveis. Confira os dados antes de montar a ordem.");
       return;
     }
 
-    const requestedActivity = String(prefill.activityType || "").toUpperCase();
-    const compatibleActivity = ORDER_ACTIVITIES.has(requestedActivity) ? requestedActivity : "";
+    const nextItems = requestedItems.map((requested) => {
+      const requestedActivity = String(requested.activityType || "").toUpperCase();
+      return {
+        equipmentId: Number(requested.equipmentId),
+        activityType: ORDER_ACTIVITIES.has(requestedActivity) ? requestedActivity : "",
+        executionMode: "",
+      };
+    });
     setForm({
       ...empty,
       customerId,
-      items: [{ equipmentId: Number(equipmentId), activityType: compatibleActivity, executionMode: "" }],
+      items: nextItems,
     });
-    setPrefillNotice(requestedActivity && !compatibleActivity
-      ? `A atividade registrada para este vencimento (${requestedActivity.replaceAll("_", " ").toLocaleLowerCase("pt-BR")}) não está disponível na ordem de serviço. Escolha uma atividade compatível antes de continuar.`
-      : "Revise o equipamento e escolha a atividade compatível e o caminho operacional antes de criar a ordem.");
+    setDueItems(Array.isArray(prefill.dueItems) ? prefill.dueItems : []);
+    const incompatibleActivities = requestedItems.map((item) => String(item.activityType || "").toUpperCase()).filter((activity) => activity && !ORDER_ACTIVITIES.has(activity));
+    setPrefillNotice(incompatibleActivities.length
+      ? `Uma ou mais atividades dos vencimentos (${[...new Set(incompatibleActivities)].map((activity) => activity.replaceAll("_", " ").toLocaleLowerCase("pt-BR")).join(", ")}) não estão disponíveis na OS. Escolha uma atividade compatível para cada equipamento.`
+      : "Revise cliente, equipamento, localização, vencimento, atividade e caminho operacional antes de criar a ordem.");
   }, [open, prefill, equipment, customers]);
 
   const update = (key) => (event) => {
-    if (key === "customerId") setPrefillNotice("");
+    if (key === "customerId") {
+      setPrefillNotice("");
+      setDueItems([]);
+    }
     setForm((value) => ({ ...value, [key]: event.target.value, ...(key === "customerId" ? { items: [] } : {}) }));
   };
   const available = form.customerId ? (equipment || []).filter((item) => String(item.customerId) === form.customerId) : [];
@@ -77,6 +96,7 @@ export default function OrderModal({ open, onClose, customers, equipment, prefil
     setSaving(true);
     try {
       if (!form.items.length) throw new Error("Selecione ao menos um equipamento para a ordem de serviço.");
+      if (new Set(form.items.map((item) => String(item.equipmentId))).size !== form.items.length) throw new Error("Cada equipamento pode aparecer uma única vez na ordem. Resolva vencimentos duplicados antes de continuar.");
       if (form.items.some((item) => !ORDER_ACTIVITIES.has(String(item.activityType || "").toUpperCase()))) throw new Error("Escolha uma atividade compatível para cada equipamento da ordem.");
       if (form.items.some((item) => !item.executionMode)) throw new Error("Escolha campo ou oficina para cada equipamento da ordem.");
       await api("/api/service-orders", { method: "POST", body: JSON.stringify({ customerId: Number(form.customerId), items: form.items.map((item) => ({ equipmentId: Number(item.equipmentId), activityType: item.activityType, executionMode: item.executionMode })), scheduledDate: form.scheduledDate || null, technician: form.technician || null, notes: form.notes || null }) });
@@ -89,9 +109,20 @@ export default function OrderModal({ open, onClose, customers, equipment, prefil
   }
 
   const itemsReady = form.items.length > 0 && form.items.every((item) => item.executionMode && ORDER_ACTIVITIES.has(String(item.activityType || "").toUpperCase()));
+  const selectedEquipmentIds = new Set(form.items.map((item) => String(item.equipmentId)));
+  const reviewedDueItems = dueItems.filter((item) => selectedEquipmentIds.has(String(item.equipmentId)));
   return <Modal open={open} onClose={onClose} eyebrow="ROTINA DE SERVIÇOS" title="Nova ordem de serviço" description="Planeje um atendimento e escolha equipamentos e caminhos por item." footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="order-form" disabled={saving || !availableCustomers.length || !itemsReady}>{saving ? "Criando…" : "Criar ordem"}</Button></>}>
     <form id="order-form" className="form-grid" onSubmit={submit}>
       {prefillNotice && <p className="service-order-picker-hint" role="status">{prefillNotice}</p>}
+      {reviewedDueItems.length > 0 && <section className="service-order-due-review field-wide" aria-label="Vencimentos selecionados para revisão">
+        <h3>Vencimentos selecionados</h3>
+        <p>Confira o local e a data registrada de cada equipamento. A data de vencimento não define a data agendada da ordem.</p>
+        <ul>{reviewedDueItems.map((item) => <li key={`${item.customerId}-${item.equipmentId}-${item.family}-${item.activityType}-${item.dueDate}-${item.origin}`}>
+          <span><b>{item.displayLabel || `EQ-${item.equipmentId}`}</b><small>{item.location || "Localização não informada"}</small></span>
+          <span>{String(item.activityType || "Atividade não informada").replaceAll("_", " ").toLocaleLowerCase("pt-BR")}</span>
+          <span>Vencimento: {item.dueDate || "Data não informada"}</span>
+        </li>)}</ul>
+      </section>}
       <Field label="Cliente" required><select autoFocus required disabled={!availableCustomers.length} value={form.customerId} onChange={update("customerId")}><option value="">{availableCustomers.length ? "Selecione um cliente" : "Nenhum cliente ativo disponível"}</option>{availableCustomers.map((item) => <option value={item.id} key={item.id}>{item.companyName}</option>)}</select></Field>
       {!availableCustomers.length && <p className="customer-selection-empty" role="status">Cadastre um cliente ou reative um cliente inativo antes de abrir uma ordem de serviço.</p>}
       <div className="service-order-equipment-picker field-wide"><span className="service-order-picker-label">Equipamentos do atendimento <b>*</b></span>{available.length ? <div className="service-order-equipment-list">{available.map((item) => {
