@@ -38,6 +38,23 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+tasks.named('bootRun') {
+	doFirst {
+		def explicitProfile = System.getenv('SPRING_PROFILES_ACTIVE')
+			?: System.getProperty('spring.profiles.active')
+			?: project.findProperty('spring.profiles.active')
+		def explicitProfileArgument = (args ?: []).any {
+			it == '--spring.profiles.active' || it.startsWith('--spring.profiles.active=')
+		}
+
+		if (explicitProfile) {
+			systemProperty 'spring.profiles.active', explicitProfile
+		} else if (!explicitProfileArgument) {
+			systemProperty 'spring.profiles.active', 'testdata'
+		}
+	}
+}
+
 def frontendDir = layout.projectDirectory.dir('../frontend')
 tasks.register('buildFrontend', Exec) {
 	workingDir frontendDir

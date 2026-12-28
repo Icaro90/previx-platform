@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Activity, Plus, Search } from "lucide-react";
+import { Activity, History, Plus, Search } from "lucide-react";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import { formatDate } from "../../shared/lib/formatters.js";
 import { familyForSpecializedCreate } from "../equipment/equipmentCreateFlow.js";
@@ -53,6 +53,7 @@ export default function HydrantFamilyPanel({
   const [query, setQuery] = useState("");
   const [editor, setEditor] = useState(null);
   const [serviceEquipment, selectServiceEquipment] = useState(null);
+  const [historyEquipment, setHistoryEquipment] = useState(null);
   const submissionId = useRef(null);
   const [busy, setBusy] = useState(false);
 
@@ -111,7 +112,7 @@ export default function HydrantFamilyPanel({
   }
 
   return <section className="theme-hydrant-family">
-    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Consulte fichas técnicas e registre serviços por equipamento. O cadastro é feito na carteira geral de equipamentos." action={<Button type="button" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate("hydraulic", familyFilter) })}><Plus size={16} aria-hidden="true" /> Novo equipamento</Button>} />
+    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Consulte fichas técnicas e registre serviços por equipamento. O cadastro usa o formulário compartilhado." action={<Button type="button" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate("hydraulic", familyFilter) })}><Plus size={16} aria-hidden="true" /> Novo equipamento</Button>} />
 
     <section className="surface hydrant-family-list">
       <div className="hydrant-family-toolbar">
@@ -119,8 +120,12 @@ export default function HydrantFamilyPanel({
         <select className="toolbar-select" value={familyFilter} onChange={(event) => setFamilyFilter(event.target.value)} aria-label="Filtrar família"><option value="">Todas as famílias</option>{Object.entries(FAMILY).map(([key, value]) => <option value={key} key={key}>{value.label}</option>)}</select>
         <span className="count-label">{rows.length} {rows.length === 1 ? "equipamento" : "equipamentos"}</span>
       </div>
-      {rows.length ? <div className="table-scroll" role="region" aria-label="Tabela de equipamentos hidráulicos; deslize horizontalmente para consultar as colunas" tabIndex={0}><table><thead><tr><th scope="col">Identificação</th><th scope="col">Família</th><th scope="col">Cliente</th><th scope="col">Local</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>{rows.map((item) => <tr key={item.id}><td><b className="cell-main">{labelFor(item)}</b><small className="cell-sub">ID {item.id}</small></td><td>{familyTitle(item.family)}</td><td>{item.customerName || customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || "—"}</td><td>{item.locationDescription || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} /></td><td className="hydrant-family-actions"><button type="button" className="row-action" onClick={() => openEditor(item)}>Editar ficha</button><button type="button" className="row-action" onClick={() => setServiceEquipment(item)}><Activity size={14} aria-hidden="true" /> Registrar serviço</button></td></tr>)}</tbody></table></div> : <EmptyState title="Nenhum equipamento desta família" description="Cadastros de hidrante, mangueira ou válvula vinculados ao contrato comum aparecerão aqui." />}
+      {rows.length ? <div className="table-scroll" role="region" aria-label="Tabela de equipamentos hidráulicos; deslize horizontalmente para consultar as colunas" tabIndex={0}><table><thead><tr><th scope="col">Identificação</th><th scope="col">Família</th><th scope="col">Cliente</th><th scope="col">Local</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>{rows.map((item) => { const historyCount = historyByEquipmentId[item.id]?.length || 0; return <tr key={item.id}><td><b className="cell-main">{labelFor(item)}</b><small className="cell-sub">ID {item.id}</small></td><td>{familyTitle(item.family)}</td><td>{item.customerName || customers.find((customer) => String(customer.id) === String(item.customerId))?.companyName || "—"}</td><td>{item.locationDescription || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} /></td><td className="hydrant-family-actions"><button type="button" className="row-action" onClick={() => openEditor(item)}>Editar ficha</button><button type="button" className="row-action" aria-label={`Histórico de ${labelFor(item)}: ${historyCount} itens`} onClick={() => setHistoryEquipment(item)}><History size={14} aria-hidden="true" /> Histórico <span className="history-count">{historyCount}</span></button><button type="button" className="row-action" onClick={() => setServiceEquipment(item)}><Activity size={14} aria-hidden="true" /> Registrar serviço</button></td></tr>; })}</tbody></table></div> : <EmptyState title="Nenhum equipamento desta família" description="Cadastros de hidrante, mangueira ou válvula vinculados ao contrato comum aparecerão aqui." />}
     </section>
+
+    <Modal open={Boolean(historyEquipment)} onClose={() => setHistoryEquipment(null)} eyebrow="HISTÓRICO POR EQUIPAMENTO" title={historyEquipment ? labelFor(historyEquipment) : "Histórico"} description={`${historyEquipment ? familyTitle(historyEquipment.family) : ""} · ${historyEquipment?.locationDescription || "Localização não informada"}`}>
+      {(historyByEquipmentId[historyEquipment?.id] || []).length ? <div className="hydrant-family-history">{historyByEquipmentId[historyEquipment.id].map((entry) => <p key={`${entry.orderId}-${entry.id}`}><b>OS-{entry.orderId}</b> · {ACTIVITY_LABELS[entry.activityType] || entry.activityType} · {formatDate(entry.completedAt)} · {entry.outcome || entry.status}{entry.result ? ` · ${entry.result}` : ""}</p>)}</div> : <p className="family-detail-note">Ainda não há resultados concluídos para este equipamento.</p>}
+    </Modal>
 
     <Modal open={Boolean(editor)} onClose={() => setEditor(null)} eyebrow="FICHA TÉCNICA" title={editor?.item ? "Editar equipamento" : "Cadastrar equipamento"} description="Os campos técnicos descrevem o ativo; não definem automaticamente uma exigência ou periodicidade legal.">
       {editor && <form className="hydrant-family-form" onSubmit={saveEquipment}>

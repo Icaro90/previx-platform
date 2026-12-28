@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield } from "lucide-react";
+import { BellRing, Building2, CalendarClock, ChevronRight, CircleDot, ClipboardList, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield, UserPlus } from "lucide-react";
 import { api, configureSession, equipmentApi } from "../shared/api/client.js";
 import { accessTokenExpirationMs } from "../shared/auth/sessionExpiry.js";
 import { Toast } from "../shared/ui/Primitives.jsx";
@@ -7,7 +7,7 @@ import Dashboard from "../themes/dashboard/Dashboard.jsx";
 import Customers from "../themes/customers/Customers.jsx";
 import Extinguishers from "../themes/extinguishers/Extinguishers.jsx";
 import ServiceOrders from "../themes/service-orders/ServiceOrders.jsx";
-import Equipment from "../themes/equipment/Equipment.jsx";
+import EquipmentCreateModal from "../themes/equipment/EquipmentCreateModal.jsx";
 import Sales from "../themes/sales/Sales.jsx";
 import Login from "../themes/auth/Login.jsx";
 import HydrantFamilyPanel from "../themes/hydrants/HydrantFamilyPanel.jsx";
@@ -22,7 +22,6 @@ const navigationSections = [
   ] },
   { label: "CARTEIRA", items: [
     { id: "extinguishers", label: "Extintores", icon: CircleDot },
-    { id: "equipment", label: "Equipamentos", icon: Boxes },
     { id: "hydrants", label: "Hidrantes e mangueiras", icon: LifeBuoy },
     { id: "fire-alarms", label: "Alarmes de incêndio", icon: BellRing },
     { id: "emergency-lighting", label: "Iluminação de emergência", icon: Lightbulb },
@@ -36,7 +35,7 @@ const navigationSections = [
   ] },
 ];
 
-const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", equipment: "Equipamentos", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
+const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -132,11 +131,12 @@ function Workspace({ session, onLogout }) {
   );
   const dueCountUnavailable = Boolean(data.dueSummaryError) || Boolean(data.dueSummary && !hasValidDueSummary);
   const navigate = (next, options = {}) => {
-    if (next === "equipment" && options.createFamily) {
-      setEquipmentCreateRequest((current) => ({ family: options.createFamily, key: current.key + 1 }));
-    } else if (next !== "equipment") {
-      setEquipmentCreateRequest((current) => ({ ...current, family: "" }));
+    if (next === "equipment") {
+      if (options.createFamily) setEquipmentCreateRequest((current) => ({ family: options.createFamily, key: current.key + 1 }));
+      setMobileOpen(false);
+      return;
     }
+    setEquipmentCreateRequest((current) => ({ ...current, family: "" }));
     setPage(next); setMobileOpen(false);
   };
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
@@ -149,7 +149,6 @@ function Workspace({ session, onLogout }) {
     dashboard: Dashboard,
     customers: Customers,
     extinguishers: Extinguishers,
-    equipment: Equipment,
     hydrants: Hydrants,
     "fire-alarms": FireAlarms,
     "emergency-lighting": EmergencyLighting,
@@ -193,9 +192,10 @@ function Workspace({ session, onLogout }) {
         <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>
       <div className="page-content">
-        <ActiveTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />
+        {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <ActiveTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />}
       </div>
     </main>
+    <EquipmentCreateModal open={Boolean(equipmentCreateRequest.family)} initialFamily={equipmentCreateRequest.family} requestKey={equipmentCreateRequest.key} onClose={() => setEquipmentCreateRequest((current) => ({ ...current, family: "" }))} customers={data.customers} onSaved={refreshAll} onError={(message) => setNotice({ kind: "error", message })} onSuccess={(message) => setNotice({ kind: "success", message })} />
     <Toast toast={notice} />
   </div>;
 }
