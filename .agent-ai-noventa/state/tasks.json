@@ -3788,5 +3788,39 @@
     "claimedBy": "SESSION-T4-DA43CE9E",
     "result": "APROVADO: Revisão T4 aprovada. \frontend/npm test: 34/34; Gradle focado de AuthHttpSecurityTests, ApiAuthorizationMatrixTests, AccountAccessApplicationServiceTest, LoginApplicationServiceTest e JwtIssuerValidationTest: BUILD SUCCESSFUL, XMLs somam 22 testes sem falhas; git diff --check passou. Ver fixer-review.md. Reexecução da suíte completa não foi afirmada: houve EOF/resultado binário ausente enquanto outro Gradle compartilhava backend/build/test-results; Builder havia registrado execução anterior completa aprovada. Build Vite permanece sem validação por dependências ausentes.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-B6466253",
+    "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pas…",
+    "kind": "planning",
+    "title": "Planejar: alinhar testes backend ao contrato atual primeiro acesso username pas…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T04:18:33.169Z",
+    "updatedAt": "2026-12-28T04:19:55.506Z",
+    "claimedBy": "SESSION-T1-04CA143F",
+    "result": "Plan categorized all 16 CI failures and persisted Designer checkpoint; no code changed"
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-B6466253",
+    "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pas…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: alinhar testes backend ao contrato atual primeiro acesso username pas…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T04:18:33.169Z",
+    "updatedAt": "2026-12-28T04:22:09.652Z",
+    "claimedBy": "SESSION-T2-21C72ED0",
+    "result": "sem mudança de arquitetura; contratos atuais conforme checkpoint; manter disabled-account e rate limits"
   }
 ]

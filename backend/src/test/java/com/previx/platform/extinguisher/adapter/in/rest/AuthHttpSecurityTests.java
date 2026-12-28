@@ -48,7 +48,7 @@ class AuthHttpSecurityTests {
     }
 
     @Test
-    void firstAccessAndResetTokensOnlySetPasswordAndCannotBeReused() throws Exception {
+    void firstAccessUsesUsernameAndPasswordAndOneTimeTokenRoutesAreGone() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
         String username = "employee-" + UUID.randomUUID().toString().substring(0, 8);
         MvcResult created = mockMvc.perform(post("/api/customers")
@@ -60,9 +60,8 @@ class AuthHttpSecurityTests {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.customer.companyName").value("Empresa de teste"))
                 .andExpect(jsonPath("$.userAccount.username").value(username))
-                .andExpect(jsonPath("$.firstAccessToken.expiresAt").isNotEmpty())
+                .andExpect(jsonPath("$.firstAccessToken").doesNotExist())
                 .andReturn();
-        String firstAccessToken = jsonStringField(created, "token");
 
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -71,12 +70,12 @@ class AuthHttpSecurityTests {
 
         mockMvc.perform(post("/api/auth/first-access/complete")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"%s\",\"password\":\"first-password-123\"}".formatted(firstAccessToken)))
+                        .content("{\"username\":\"%s\",\"password\":\"first-password-123\"}".formatted(username)))
                 .andExpect(status().isNoContent());
         mockMvc.perform(post("/api/auth/first-access/complete")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"%s\",\"password\":\"second-password-123\"}".formatted(firstAccessToken)))
-                .andExpect(status().isBadRequest());
+                        .content("{\"username\":\"%s\",\"password\":\"second-password-123\"}".formatted(username)))
+                .andExpect(status().isNoContent());
 
         String userToken = loginToken(username, "first-password-123");
         mockMvc.perform(post("/api/customers")
@@ -84,43 +83,12 @@ class AuthHttpSecurityTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"companyName\":\"Sem permissão\",\"username\":\"denied-user\"}"))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(get("/api/auth/password-reset-requests")
+        mockMvc.perform(post("/api/customers/999999/access/require-password-change")
                         .header("Authorization", "Bearer " + userToken))
                 .andExpect(status().isForbidden());
-
-        String knownRequest = requestPasswordReset(username);
-        String unknownRequest = requestPasswordReset("missing-" + UUID.randomUUID());
-        assertEquals(knownRequest, unknownRequest, "public response must not enumerate registered accounts");
-
-        MvcResult pending = mockMvc.perform(get("/api/auth/password-reset-requests")
-                        .header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].username").value(username))
-                .andReturn();
-        long requestId = resetRequestId(pending, username);
-        MvcResult issued = mockMvc.perform(post("/api/auth/password-reset-requests/%d/token".formatted(requestId))
-                        .header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.expiresAt").isNotEmpty())
-                .andReturn();
-        String resetToken = jsonStringField(issued, "token");
-
-        mockMvc.perform(post("/api/auth/password-reset/complete")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"%s\",\"password\":\"reset-password-456\"}".formatted(resetToken)))
-                .andExpect(status().isNoContent());
-        mockMvc.perform(post("/api/auth/password-reset/complete")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"%s\",\"password\":\"another-password-789\"}".formatted(resetToken)))
-                .andExpect(status().isBadRequest());
-        mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"%s\",\"password\":\"first-password-123\"}".formatted(username)))
+        mockMvc.perform(post("/api/auth/password-reset/complete").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"token\":\"legacy\",\"password\":\"reset-password-456\"}"))
                 .andExpect(status().isUnauthorized());
-        mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"%s\",\"password\":\"reset-password-456\"}".formatted(username)))
-                .andExpect(status().isOk());
     }
 
     @Test
@@ -133,12 +101,8 @@ class AuthHttpSecurityTests {
                         .content("{\"companyName\":\"Conta protegida\",\"username\":\"%s\"}".formatted(username)))
                 .andExpect(status().isCreated()).andReturn();
         long customerId = numberField(created, "id");
-        MvcResult reissued = mockMvc.perform(post("/api/customers/%d/access/first-access-token".formatted(customerId))
-                        .header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk()).andReturn();
-        String firstAccessToken = jsonStringField(reissued, "token");
         mockMvc.perform(post("/api/auth/first-access/complete").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"%s\",\"password\":\"initial-password-123\"}".formatted(firstAccessToken)))
+                        .content("{\"username\":\"%s\",\"password\":\"initial-password-123\"}".formatted(username)))
                 .andExpect(status().isNoContent());
 
         String existingSession = loginToken(username, "initial-password-123");
@@ -146,8 +110,6 @@ class AuthHttpSecurityTests {
                 .andExpect(status().isOk()).andReturn();
         assertTrue(customerList.getResponse().getContentAsString().contains("\"username\":\"" + username + "\""));
         assertTrue(customerList.getResponse().getContentAsString().contains("\"firstAccessPending\":false"));
-        assertFalse(customerList.getResponse().getContentAsString().contains(firstAccessToken),
-                "customer reads must never return a raw token");
 
         mockMvc.perform(post("/api/customers/%d/access/require-password-change".formatted(customerId))
                         .header("Authorization", "Bearer " + adminToken))

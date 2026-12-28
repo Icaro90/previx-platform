@@ -19,9 +19,9 @@ class AuthenticationRateLimitFilterTest {
 
     @Test
     void removesNonEmptyContextPathBeforeMatchingExactEndpoint() {
-        MockHttpServletRequest request = request("POST", "/tenant-a/api/auth/password-reset-requests", "/tenant-a");
+        MockHttpServletRequest request = request("POST", "/tenant-a/api/auth/first-access/complete", "/tenant-a");
 
-        assertEquals("/api/auth/password-reset-requests", AuthenticationRateLimitFilter.requestPath(request));
+        assertEquals("/api/auth/first-access/complete", AuthenticationRateLimitFilter.requestPath(request));
         assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(request));
     }
 
@@ -42,14 +42,16 @@ class AuthenticationRateLimitFilterTest {
     }
 
     @Test
-    void matchesExactPublicCredentialCompletionPosts() {
+    void onlyLoginAndFirstAccessCompletionPostsAreLimited() {
         MockHttpServletRequest firstAccess = request("POST", "/api/auth/first-access/complete", "");
         MockHttpServletRequest passwordReset = request("POST", "/api/auth/password-reset/complete", "");
+        MockHttpServletRequest login = request("POST", "/api/auth/login", "");
         MockHttpServletRequest firstAccessNearPrefix = request("POST", "/api/auth/first-access/complete-extra", "");
         MockHttpServletRequest passwordResetGet = request("GET", "/api/auth/password-reset/complete", "");
 
         assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(firstAccess));
-        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(passwordReset));
+        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(login));
+        assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(passwordReset));
         assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(firstAccessNearPrefix));
         assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(passwordResetGet));
     }

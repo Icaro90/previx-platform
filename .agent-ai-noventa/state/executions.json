@@ -532,5 +532,18 @@
     ],
     "createdAt": "2026-12-28T00:11:52.604Z",
     "updatedAt": "2026-12-28T01:34:24.316Z"
+  },
+  {
+    "id": "TASK-B6466253",
+    "request": "alinhar testes backend ao contrato atual primeiro acesso username password sem tokens e reset exige troca",
+    "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pas…",
+    "status": "completed",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-28T04:18:33.169Z",
+    "updatedAt": "2026-12-28T04:22:09.661Z"
   }
 ]

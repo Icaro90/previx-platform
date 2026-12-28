@@ -214,14 +214,14 @@ class ServiceOrderWorkflowApiTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"companyName\":\"Foreign Workflow Tenant\",\"username\":\"" + username + "\"}"), adminToken))
                 .andReturn());
-        String firstAccessToken = created.path("firstAccessToken").path("token").asText();
+        String initialPassword = "workflow-password-123";
         MvcResult completed = mockMvc.perform(post("/api/auth/first-access/complete")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"" + firstAccessToken + "\",\"password\":\"workflow-password-123\"}"))
+                        .content("{\"username\":\"" + username + "\",\"password\":\"" + initialPassword + "\"}"))
                 .andReturn();
         assertEquals(204, completed.getResponse().getStatus());
         MvcResult login = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"" + username + "\",\"password\":\"workflow-password-123\"}"))
+                        .content("{\"username\":\"" + username + "\",\"password\":\"" + initialPassword + "\"}"))
                 .andReturn();
         assertEquals(200, login.getResponse().getStatus(), login.getResponse().getContentAsString());
         return body(login).path("accessToken").asText();
