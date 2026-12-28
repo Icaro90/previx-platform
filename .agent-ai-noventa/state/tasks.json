@@ -3251,5 +3251,102 @@
     "claimedBy": "SESSION-T12-1AB89BDF",
     "result": "APROVADO: Reviewed T11 diff: fixed-layout table columns total 100% (23/15/10/18/34), item disclosure remains intact, evidence panel is full-width second grid row below item details/actions and mobile grid collapses to one column. npm test: 34/34 pass; git diff --check clean. npm run build blocked: vite command missing in worktree.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-4BB69002",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "kind": "planning",
+    "title": "Planejar: Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:50.045Z",
+    "updatedAt": "2026-12-28T00:16:17.083Z",
+    "claimedBy": "SESSION-T1-CC8C0746",
+    "result": "Análise do repositório concluída. SDD refinado com contrato existente, soma de ocorrências overdue, acessibilidade, falha de resumo e observação de timezone. Sem implementação."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-4BB69002",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:50.045Z",
+    "updatedAt": "2026-12-28T00:26:25.570Z",
+    "claimedBy": "SESSION-T2-E70FD403",
+    "result": "Checkpoint Designer aprovado sem ajuste arquitetural ou decisão de produto. Review em .agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md: resumo existente é fonte correta, soma de overdue conta registros, usar asOf do backend, acessibilidade e carregamento/erro não podem parecer zero. T4 é Fixer correto; T5 duplicado pendente, não executar."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-4BB69002",
+    "title": "Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos",
+    "description": "Somar overdue do resumo por família, mostrar badge junto a Vencimentos e atualizar nome acessível; definir estado de carregamento/falha sem apresentar falha como zero.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx"
+    ],
+    "createdAt": "2026-12-28T00:16:01.806Z",
+    "updatedAt": "2026-12-28T00:37:44.129Z",
+    "claimedBy": "SESSION-T3-9989D6B3",
+    "result": "Implementei o badge de vencimentos acessível a partir de families[].overdue do resumo backend; badge só aparece após resumo válido e falha não vira zero. npm test passou 34/34. Build bloqueado por Vite ausente; npm ci --offline falhou sem cache de yallist. Builder report registrado; pronto para Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-4BB69002",
+    "title": "Validar implementação: Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos",
+    "description": "Testar e validar independentemente a tarefa T3 (Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-4BB69002 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx"
+    ],
+    "createdAt": "2026-12-28T00:16:01.842Z",
+    "updatedAt": "2026-12-28T00:37:44.129Z",
+    "claimedBy": "SESSION-T4-E51603F9",
+    "result": "APROVADO: Fixer revisou independentemente frontend/src/app/App.jsx: total usa soma de families[].overdue do summary backend, zero só após shape válido, erro/carga não anuncia zero, contagem está no accessible name e badge visual aria-hidden. npm test: 34/34 passou. npm run build não validado: vite não instalado/reconhecido nesta worktree (node_modules ausente); sem rede/install. Não encontrei defeito no diff; registro limitação de build.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-4BB69002",
+    "title": "Planejar contador de vencimentos comparável ao contador de ordens de… — Validar contador de vencimentos",
+    "description": "Revisar soma, acessibilidade, estados de resumo e evidência de teste independentemente.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx"
+    ],
+    "createdAt": "2026-12-28T00:16:03.019Z",
+    "updatedAt": "2026-12-28T00:38:37.387Z",
+    "claimedBy": "SESSION-T5-36209761",
+    "result": "Duplicata de Fixer criada por engano; T4 já concluiu a validação independente do Builder T3."
   }
 ]

@@ -858,5 +858,65 @@
     "createdAt": "2026-12-28T00:56:06.243Z",
     "updatedAt": "2026-12-28T00:57:13.867Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T1-CC8C0746",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:16:10.393Z",
+    "updatedAt": "2026-12-28T00:16:17.188Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T5-01D41BE6",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:16:53.063Z",
+    "updatedAt": "2026-12-28T00:16:53.063Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T2-E70FD403",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:24:51.104Z",
+    "updatedAt": "2026-12-28T00:26:25.615Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T3-9989D6B3",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:32:25.214Z",
+    "updatedAt": "2026-12-28T00:37:44.181Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T4-E51603F9",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:35:31.887Z",
+    "updatedAt": "2026-12-28T00:37:44.196Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T5-36209761",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "cancelled",
+    "createdAt": "2026-12-28T00:38:31.005Z",
+    "updatedAt": "2026-12-28T00:38:37.421Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
   }
 ]

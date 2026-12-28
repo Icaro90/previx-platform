@@ -123,6 +123,14 @@ function Workspace({ session, onLogout }) {
   }, [mobileOpen]);
 
   const openOrders = useMemo(() => data.orders.filter((item) => !["COMPLETED", "CANCELLED"].includes(String(item.status || "").toUpperCase())).length, [data.orders]);
+  const dueFamilies = data.dueSummary?.families;
+  const hasValidDueSummary = Array.isArray(dueFamilies)
+    && dueFamilies.every((family) => Number.isFinite(family?.overdue) && family.overdue >= 0);
+  const overdueDueCount = useMemo(
+    () => hasValidDueSummary ? dueFamilies.reduce((total, family) => total + family.overdue, 0) : null,
+    [dueFamilies, hasValidDueSummary],
+  );
+  const dueCountUnavailable = Boolean(data.dueSummaryError) || Boolean(data.dueSummary && !hasValidDueSummary);
   const navigate = (next) => { setPage(next); setMobileOpen(false); };
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
 
@@ -155,7 +163,16 @@ function Workspace({ session, onLogout }) {
       <nav id="primary-navigation" className="navigation" aria-label="Navegação principal" style={{ overflowY: "auto", flex: "1 1 auto", minHeight: 0 }}>
         {activeNavigationSections.map(({ label: sectionLabel, items }) => <div key={sectionLabel} role="group" aria-label={sectionLabel} style={{ display: "grid", gap: 5, marginBottom: 8 }}>
           <p className="nav-caption">{sectionLabel}</p>
-          {items.map(({ id, label, icon: Icon }) => <button key={id} type="button" title={label} aria-label={id === "service-orders" ? `${label}: ${openOrders} em aberto` : label} className={`nav-link${page === id ? " active" : ""}`} onClick={() => navigate(id)}><Icon size={17} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>{id === "service-orders" && <small className="nav-count">{openOrders}</small>}</button>)}
+          {items.map(({ id, label, icon: Icon }) => {
+            const ariaLabel = id === "service-orders"
+              ? `${label}: ${openOrders} em aberto`
+              : id === "due-portfolio" && overdueDueCount !== null
+                ? `${label}: ${overdueDueCount} ocorrências vencidas`
+                : id === "due-portfolio" && dueCountUnavailable
+                  ? `${label}: contagem indisponível`
+                  : label;
+            return <button key={id} type="button" title={label} aria-label={ariaLabel} className={`nav-link${page === id ? " active" : ""}`} onClick={() => navigate(id)}><Icon size={17} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>{id === "service-orders" && <small className="nav-count">{openOrders}</small>}{id === "due-portfolio" && overdueDueCount !== null && <small className="nav-count" aria-hidden="true">{overdueDueCount}</small>}</button>;
+          })}
         </div>)}
       </nav>
       <div className="sidebar-bottom">
