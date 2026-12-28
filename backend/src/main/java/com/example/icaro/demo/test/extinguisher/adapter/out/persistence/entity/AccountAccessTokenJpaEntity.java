@@ -1,6 +1,7 @@
 package com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity;
 
-import com.example.icaro.demo.test.extinguisher.application.port.out.AccountAccessStore.TokenPurpose;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -17,6 +18,7 @@ import java.time.Instant;
 @Entity
 @Table(name = "auth_access_tokens")
 public class AccountAccessTokenJpaEntity {
+    public enum TokenPurpose { FIRST_ACCESS, PASSWORD_RESET }
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

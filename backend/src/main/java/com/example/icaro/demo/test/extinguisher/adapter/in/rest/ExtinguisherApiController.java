@@ -64,14 +64,6 @@ public class ExtinguisherApiController {
         return accountAccess.requirePasswordChangeForCustomer(id);
     }
 
-    @PostMapping("/customers/{id}/access/first-access-token")
-    public AccountAccessUseCases.IssuedCredential issueCustomerFirstAccess(@PathVariable long id) {
-        var account = accountAccess.customerAccounts().stream().filter(item -> item.customerId() == id)
-                .findFirst().orElseThrow(() -> new com.example.icaro.demo.test.extinguisher.application.auth.InvalidAccountAccessRequestException());
-        if (!account.firstAccessPending()) throw new com.example.icaro.demo.test.extinguisher.application.auth.InvalidAccountAccessRequestException();
-        return accountAccess.issueFirstAccess(account.accountId());
-    }
-
     @PostMapping("/auth/required-password-change/complete")
     public LoginUseCase.LoginResult completeRequiredPasswordChange(
             @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody RequiredPasswordChangeRequest request) {
@@ -91,8 +83,7 @@ public class ExtinguisherApiController {
         CustomerView customer = useCases.createCustomer(new MvpUseCases.CustomerInput(request.companyName(), request.document(),
                 request.contactName(), request.phone(), request.email(), request.address()));
         var account = accountAccess.provisionForCustomer(customer.id(), request.username());
-        return new CustomerCreationResponse(customer, new UserAccountSummary(account.userId(), account.username()),
-                account.firstAccessToken());
+        return new CustomerCreationResponse(customer, new UserAccountSummary(account.userId(), account.username()));
     }
 
     @PutMapping("/customers/{id}")
@@ -201,8 +192,7 @@ public class ExtinguisherApiController {
     public record CustomerResponse(Long id, String companyName, String document, String contactName, String phone,
                                    String email, String address, boolean active,
                                    AccountAccessUseCases.CustomerAccountAccess accountAccess) {}
-    public record CustomerCreationResponse(CustomerView customer, UserAccountSummary userAccount,
-                                           AccountAccessUseCases.IssuedCredential firstAccessToken) {}
+    public record CustomerCreationResponse(CustomerView customer, UserAccountSummary userAccount) {}
     public record RequiredPasswordChangeRequest(@jakarta.validation.constraints.NotBlank
                                                 @jakarta.validation.constraints.Size(min = 12, max = 72) String password) {}
 }

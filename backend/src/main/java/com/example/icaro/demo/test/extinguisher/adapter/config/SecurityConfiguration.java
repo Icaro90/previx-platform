@@ -7,7 +7,6 @@ import com.example.icaro.demo.test.extinguisher.application.port.out.Authenticat
 import com.example.icaro.demo.test.extinguisher.application.port.out.PasswordHashPort;
 import com.example.icaro.demo.test.extinguisher.application.port.in.AccountAccessUseCases;
 import com.example.icaro.demo.test.extinguisher.application.port.out.AccountAccessStore;
-import com.example.icaro.demo.test.extinguisher.application.port.out.OneTimeTokenPort;
 import com.example.icaro.demo.test.extinguisher.application.auth.AccountAccessApplicationService;
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
 import java.time.Clock;
@@ -84,12 +83,9 @@ public class SecurityConfiguration {
                 .addFilterBefore(new AuthenticationRateLimitFilter(rateLimiter, rateLimitSettings),
                         UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete",
-                                "/api/auth/password-reset/complete", "/api/auth/password-reset-requests").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/required-password-change/complete")
                         .hasAuthority("SCOPE_PASSWORD_CHANGE")
-                        .requestMatchers("/api/auth/password-reset-requests", "/api/auth/password-reset-requests/**",
-                                "/api/auth/first-access-accounts", "/api/auth/first-access-accounts/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/customers/*/access/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/customers").hasRole("ADMIN")
                         .requestMatchers("/api/**").hasAuthority("SCOPE_FULL_ACCESS")
@@ -106,8 +102,9 @@ public class SecurityConfiguration {
         }
         if (!(rawAccountId instanceof Number accountIdValue)) return false;
         long accountId = accountIdValue.longValue();
-        var account = users.findById(accountId).orElse(null);
+        var account = users.findByIdWithCustomer(accountId).orElse(null);
         if (account == null) return false;
+        if (account.getCustomer() != null && !account.getCustomer().isActive()) return false;
         Object rawVersion = jwt.getClaims().get("credential_version");
         if (!(rawVersion instanceof Number versionValue) || versionValue.intValue() != account.getCredentialVersion()
                 || !account.getUsername().equalsIgnoreCase(jwt.getSubject())
@@ -132,8 +129,7 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    AccountAccessUseCases accountAccessUseCases(AccountAccessStore store, OneTimeTokenPort tokens,
-                                                PasswordHashPort passwords, Clock clock) {
-        return new AccountAccessApplicationService(store, tokens, passwords, clock);
+    AccountAccessUseCases accountAccessUseCases(AccountAccessStore store, PasswordHashPort passwords) {
+        return new AccountAccessApplicationService(store, passwords);
     }
 }
