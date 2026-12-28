@@ -17,7 +17,9 @@ public final class LoginApplicationService implements LoginUseCase {
     public LoginResult login(LoginCommand command) {
         if (command == null || command.username() == null || command.password() == null) throw new InvalidCredentialsException();
         var user = credentials.authenticate(command.username(), command.password()).orElseThrow(InvalidCredentialsException::new);
-        var token = accessTokens.issue(user.username(), user.role());
-        return new LoginResult(token.value(), "Bearer", token.expiresInSeconds(), user.username(), user.role());
+        var token = accessTokens.issue(user.username(), user.role(), user.accountId(), user.credentialVersion(),
+                user.mustChangePassword());
+        return new LoginResult(token.value(), "Bearer", token.expiresInSeconds(), user.username(), user.role(),
+                user.mustChangePassword());
     }
 }

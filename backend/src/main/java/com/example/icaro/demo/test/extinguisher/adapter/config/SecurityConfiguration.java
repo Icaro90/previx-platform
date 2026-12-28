@@ -9,7 +9,13 @@ import com.example.icaro.demo.test.extinguisher.application.port.in.AccountAcces
 import com.example.icaro.demo.test.extinguisher.application.port.out.AccountAccessStore;
 import com.example.icaro.demo.test.extinguisher.application.port.out.OneTimeTokenPort;
 import com.example.icaro.demo.test.extinguisher.application.auth.AccountAccessApplicationService;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
 import java.time.Clock;
+import java.util.ArrayList;
+import java.util.Collection;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.Jwt;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.http.HttpMethod;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -54,12 +60,24 @@ public class SecurityConfiguration {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, LocalRequestRateLimiter rateLimiter,
-                                            RateLimitSettings rateLimitSettings) throws Exception {
+                                            RateLimitSettings rateLimitSettings,
+                                            UserAccountJpaRepository users) throws Exception {
         JwtGrantedAuthoritiesConverter authorities = new JwtGrantedAuthoritiesConverter();
         authorities.setAuthoritiesClaimName("role");
         authorities.setAuthorityPrefix("ROLE_");
         JwtAuthenticationConverter jwtAuthentication = new JwtAuthenticationConverter();
-        jwtAuthentication.setJwtGrantedAuthoritiesConverter(authorities);
+        jwtAuthentication.setJwtGrantedAuthoritiesConverter(jwt -> {
+            Collection<GrantedAuthority> granted = new ArrayList<>(authorities.convert(jwt));
+            if (hasValidAccountState(jwt, users)) {
+                String access = jwt.getClaimAsString("access");
+                if ("PASSWORD_CHANGE".equals(access)) granted.add(new SimpleGrantedAuthority("SCOPE_PASSWORD_CHANGE"));
+                if ("FULL".equals(access) || (access == null && jwt.getClaimAsString("role") != null
+                        && "ADMIN".equalsIgnoreCase(jwt.getClaimAsString("role")))) {
+                    granted.add(new SimpleGrantedAuthority("SCOPE_FULL_ACCESS"));
+                }
+            }
+            return granted;
+        });
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -68,14 +86,36 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete",
                                 "/api/auth/password-reset/complete", "/api/auth/password-reset-requests").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/required-password-change/complete")
+                        .hasAuthority("SCOPE_PASSWORD_CHANGE")
                         .requestMatchers("/api/auth/password-reset-requests", "/api/auth/password-reset-requests/**",
                                 "/api/auth/first-access-accounts", "/api/auth/first-access-accounts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/customers/*/access/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/customers").hasRole("ADMIN")
-                        .requestMatchers("/api/**").authenticated()
+                        .requestMatchers("/api/**").hasAuthority("SCOPE_FULL_ACCESS")
                         .requestMatchers("/actuator/metrics", "/actuator/metrics/**").hasRole("ADMIN")
                         .anyRequest().permitAll())
                 .oauth2ResourceServer(resourceServer -> resourceServer.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthentication)))
                 .build();
+    }
+
+    private boolean hasValidAccountState(Jwt jwt, UserAccountJpaRepository users) {
+        Object rawAccountId = jwt.getClaims().get("account_id");
+        if (rawAccountId == null) {
+            return "ADMIN".equalsIgnoreCase(jwt.getClaimAsString("role"));
+        }
+        if (!(rawAccountId instanceof Number accountIdValue)) return false;
+        long accountId = accountIdValue.longValue();
+        var account = users.findById(accountId).orElse(null);
+        if (account == null) return false;
+        Object rawVersion = jwt.getClaims().get("credential_version");
+        if (!(rawVersion instanceof Number versionValue) || versionValue.intValue() != account.getCredentialVersion()
+                || !account.getUsername().equalsIgnoreCase(jwt.getSubject())
+                || !account.getRole().equalsIgnoreCase(jwt.getClaimAsString("role"))) {
+            return false;
+        }
+        String access = jwt.getClaimAsString("access");
+        return account.isMustChangePassword() == "PASSWORD_CHANGE".equals(access) && !account.isFirstAccessPending();
     }
 
     @Bean

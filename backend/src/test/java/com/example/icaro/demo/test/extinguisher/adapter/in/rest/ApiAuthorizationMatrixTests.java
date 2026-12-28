@@ -55,7 +55,9 @@ class ApiAuthorizationMatrixTests {
                 get("/api/sales"), post("/api/sales").contentType(MediaType.APPLICATION_JSON).content("{}"),
                 get("/api/dashboard"), get("/api/due-portfolio"), get("/api/auth/password-reset-requests"),
                 post("/api/auth/password-reset-requests/1/token"), get("/api/auth/first-access-accounts"),
-                post("/api/auth/first-access-accounts/1/token")
+                post("/api/auth/first-access-accounts/1/token"),
+                post("/api/customers/1/access/require-password-change"),
+                post("/api/customers/1/access/first-access-token")
         };
 
         for (MockHttpServletRequestBuilder request : requests) {
@@ -79,7 +81,11 @@ class ApiAuthorizationMatrixTests {
                 new AdminOnlyRequest("GET /api/auth/first-access-accounts",
                         () -> get("/api/auth/first-access-accounts")),
                 new AdminOnlyRequest("POST /api/auth/first-access-accounts/999999/token",
-                        () -> post("/api/auth/first-access-accounts/999999/token"))
+                        () -> post("/api/auth/first-access-accounts/999999/token")),
+                new AdminOnlyRequest("POST /api/customers/999999/access/require-password-change",
+                        () -> post("/api/customers/999999/access/require-password-change")),
+                new AdminOnlyRequest("POST /api/customers/999999/access/first-access-token",
+                        () -> post("/api/customers/999999/access/first-access-token"))
         };
         for (AdminOnlyRequest adminOnlyRequest : adminOnly) {
             String route = adminOnlyRequest.route();

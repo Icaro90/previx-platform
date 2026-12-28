@@ -14,9 +14,14 @@ public interface AccountAccessStore {
     List<PendingAccount> pendingFirstAccessAccounts();
     Optional<PendingAccount> issueFirstAccess(long accountId, String tokenHash, Instant expiresAt, Instant issuedAt);
     boolean consumeToken(String tokenHash, String passwordHash, Instant consumedAt, TokenPurpose purpose);
+    List<CustomerAccount> customerAccounts();
+    Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId);
+    boolean completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String passwordHash);
 
     enum TokenPurpose { FIRST_ACCESS, PASSWORD_RESET }
     record ProvisionedUser(long id, String username) {}
     record ResetRequest(long id, String username, String customerName, Instant requestedAt) {}
     record PendingAccount(long id, String username, String customerName) {}
+    record CustomerAccount(long customerId, long accountId, String username, boolean firstAccessPending,
+                           boolean mustChangePassword) {}
 }

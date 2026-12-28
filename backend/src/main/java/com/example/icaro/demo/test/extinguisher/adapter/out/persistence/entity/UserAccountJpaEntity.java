@@ -28,6 +28,10 @@ public class UserAccountJpaEntity {
     private CustomerJpaEntity customer;
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean firstAccessPending;
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean mustChangePassword;
+    @Column(nullable = false, columnDefinition = "integer default 0")
+    private int credentialVersion;
 
     protected UserAccountJpaEntity() {}
     public UserAccountJpaEntity(String username, String passwordHash, String role) {
@@ -47,10 +51,28 @@ public class UserAccountJpaEntity {
     public String getRole() { return role; }
     public CustomerJpaEntity getCustomer() { return customer; }
     public boolean isFirstAccessPending() { return firstAccessPending; }
+    public boolean isMustChangePassword() { return mustChangePassword; }
+    public int getCredentialVersion() { return credentialVersion; }
     public void setUsername(String username) {
         this.username = username;
         this.usernameNormalized = username.trim().toLowerCase(java.util.Locale.ROOT);
     }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
-    public void completeFirstAccess(String passwordHash) { this.passwordHash = passwordHash; this.firstAccessPending = false; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; this.credentialVersion++; }
+    public void completeFirstAccess(String passwordHash) {
+        this.passwordHash = passwordHash;
+        this.firstAccessPending = false;
+        this.mustChangePassword = false;
+        this.credentialVersion++;
+    }
+    public void requirePasswordChange() {
+        if (!mustChangePassword) {
+            mustChangePassword = true;
+            credentialVersion++;
+        }
+    }
+    public void completeRequiredPasswordChange(String passwordHash) {
+        this.passwordHash = passwordHash;
+        this.mustChangePassword = false;
+        this.credentialVersion++;
+    }
 }

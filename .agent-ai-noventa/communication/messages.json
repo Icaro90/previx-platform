@@ -2413,5 +2413,61 @@
     "status": "pending",
     "correlationId": "f041e72a-4ee7-4058-ad01-2e9b4525bdfd",
     "createdAt": "2026-12-28T01:11:21.044Z"
+  },
+  {
+    "id": "9497948f-c3ca-47f8-a046-74e941a72361",
+    "executionId": "TASK-C8A948E0",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Revise SDD do TASK-C8A948E0. Evidências e proposta em spec.md/plan.md: emissão inicial já ocorre no cadastro; distinguir customers.active de firstAccessPending; hoje há um usuário por cliente, token manual, finalidade reset só emite a partir de pedido público. Avalie UX/arquitetura/segurança de trazer acesso à ficha do cliente, endpoint admin direto de reset, state/contrato de conta, sem expor token em leituras. Há pergunta de produto pendente sobre iniciar reset manual via token vs forçar reset no próximo login; aguarde decisão para fechar o gate e registre se a proposta precisa ajuste.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "22cd33bf-ed17-4487-a32e-7a69fd9ef022",
+    "createdAt": "2026-12-28T00:17:17.863Z"
+  },
+  {
+    "id": "27ffa4db-086c-4a6e-8a80-6b4875621625",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T1",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "No cliente, quando a empresa está ativa e a conta já definiu uma senha, qual comportamento você quer? A) O ADMIN inicia o reset na ficha do cliente e entrega manualmente o token de uso único; o usuário troca a senha ao usar esse token (reaproveita o fluxo atual, recomendado por simplicidade). B) Marcar a conta para exigir troca durante o próximo login; isso exige novo estado e uma etapa de autenticação/contrato. Para esta regra, 'ativa' significa cliente ativo na carteira ou conta que já concluiu o primeiro acesso? Hoje esses estados são distintos.",
+    "artifactRefs": [
+      "T1"
+    ],
+    "status": "answered",
+    "correlationId": "ca3f357d-62a1-4ed2-91a9-41c143d2b3af",
+    "createdAt": "2026-12-28T00:17:31.335Z",
+    "response": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha."
+  },
+  {
+    "id": "9de3f899-fea8-4138-bc47-cf9a1e9b6472",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T1",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
+    "artifactRefs": [
+      "T1"
+    ],
+    "status": "resolved",
+    "correlationId": "ca3f357d-62a1-4ed2-91a9-41c143d2b3af",
+    "responseTo": "27ffa4db-086c-4a6e-8a80-6b4875621625",
+    "createdAt": "2026-12-28T00:52:17.115Z"
+  },
+  {
+    "id": "2ab65f23-09fd-499f-8de5-135d722e6776",
+    "executionId": "TASK-C8A948E0",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint T2 concluído: com decisão do usuário, conta com senha definida é ativa para esta função e a ação da ficha exige troca no próximo login. Revisei spec/plan/tasks e recomendo persistir uma flag de troca obrigatória, retornar fluxo de autenticação com escopo limitado até a troca e invalidar JWTs anteriores (tokens stateless atuais poderiam continuar autorizando APIs). Não há nova decisão de produto pendente. A análise está em designer-review.md; CLI usada via nó dist disponível na raiz.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "df510f20-e269-4488-8146-df248587c43a",
+    "createdAt": "2026-12-28T01:01:30.348Z"
   }
 ]

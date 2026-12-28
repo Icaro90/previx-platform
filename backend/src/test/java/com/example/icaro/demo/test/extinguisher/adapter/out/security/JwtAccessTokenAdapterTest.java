@@ -29,7 +29,7 @@ class JwtAccessTokenAdapterTest {
                 new AuthSettings("admin", "password", SECRET, lifetime));
         Instant beforeIssue = Instant.now();
 
-        var issued = adapter.issue("operator-a", "ADMIN");
+        var issued = adapter.issue("operator-a", "ADMIN", null, 0, false);
         var jwt = decoder.decode(issued.value());
 
         assertEquals("brasa", jwt.getClaimAsString("iss"));
@@ -46,7 +46,7 @@ class JwtAccessTokenAdapterTest {
     @Test
     void decoderRejectsTokenSignedWithDifferentSecret() {
         var token = new JwtAccessTokenAdapter(encoder(SECRET),
-                new AuthSettings("admin", "password", SECRET, 900)).issue("operator-a", "USER");
+                new AuthSettings("admin", "password", SECRET, 900)).issue("operator-a", "USER", 4L, 2, false);
         assertThrows(JwtException.class, () -> decoder("different-test-secret-long-enough-hs256").decode(token.value()));
     }
 
