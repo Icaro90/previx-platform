@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Flame, KeyRound, LockKeyhole, UserRound } from "lucide-react";
+import { KeyRound, LockKeyhole, Shield, UserRound } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { accessModeFromSearch, AUTH_MODE, isValidNewPassword, passwordCompletionEndpoint } from "./authFlow.js";
 import "./auth.css";
@@ -80,7 +80,7 @@ export default function Login({ onAuthenticated, onError }) {
     [RESET_PASSWORD]: "Use o token recebido do administrador e defina uma nova senha.",
   }[mode];
 
-  return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><span className="brand-mark"><Flame size={21} strokeWidth={2.6} /></span><span><b>Previx</b><small>GESTÃO CONTRA INCÊNDIO</small></span></div><div className="auth-intro"><p className="eyebrow">ÁREA DA EQUIPE</p><h1>{title}</h1><p>{description}</p></div>
+  return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><span className="brand-mark"><Shield size={21} strokeWidth={2.6} aria-hidden="true" /></span><span><b>Previx</b><small>GESTÃO DE EQUIPAMENTOS DE SEGURANÇA</small></span></div><div className="auth-intro"><p className="eyebrow">ÁREA DA EQUIPE</p><h1>{title}</h1><p>{description}</p></div>
     {mode === REQUEST_RESET ? <form className="auth-form" onSubmit={submit}><label className="field"><span>Usuário</span><div className="auth-input"><UserRound size={16} /><input autoComplete="username" required maxLength={120} value={username} onChange={(event) => setUsername(event.target.value)} placeholder="Seu usuário" /></div></label>{error && <p className="auth-error" role="alert">{error}</p>}{notice && <p className="auth-notice" role="status">{notice}</p>}<button className="button button-primary auth-submit" disabled={busy}>{busy ? "Enviando…" : "Solicitar redefinição"}</button></form> : <form className="auth-form" onSubmit={submit}>
       {mode === LOGIN && <label className="field"><span>Usuário</span><div className="auth-input"><UserRound size={16} /><input autoComplete="username" required maxLength={120} value={username} onChange={(event) => setUsername(event.target.value)} placeholder="Seu usuário" /></div></label>}
       {mode === FIRST_ACCESS && <label className="field"><span>Token de primeiro acesso</span><div className="auth-input"><KeyRound size={16} /><input autoComplete="one-time-code" required value={token} onChange={(event) => setToken(event.target.value)} placeholder="Token enviado pelo administrador" /></div></label>}

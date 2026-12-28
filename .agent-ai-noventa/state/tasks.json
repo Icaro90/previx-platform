@@ -2794,5 +2794,105 @@
     "files": [],
     "createdAt": "2026-12-27T22:48:36.186Z",
     "updatedAt": "2026-12-27T22:48:36.186Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-FAE8487D",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "kind": "planning",
+    "title": "Planejar: Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:02.545Z",
+    "updatedAt": "2026-12-28T00:13:05.695Z",
+    "claimedBy": "SESSION-T1-0FDBCD4B",
+    "result": "Inventário e avaliação documentados em spec/plan/tasks. O escopo separa marca Previx de ícone/subtítulo; revisão do Designer solicitada via mensagem persistida. Sem alterações de produto ou testes."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-FAE8487D",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:02.545Z",
+    "updatedAt": "2026-12-28T00:22:46.413Z",
+    "claimedBy": "SESSION-T2-7114F886",
+    "result": "No architecture adjustment needed para a avaliação. Parecer registrado em designer-review.md; marca Previx e chama seguem coerentes com domínio, subtítulo recomendado GESTÃO DE SEGURANÇA CONTRA INCÊNDIO, sem pesquisa ou testes; futura implementação depende da escolha visual do usuário."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-FAE8487D",
+    "title": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Decidir nome e ícone do sistema",
+    "description": "Solicitar ao usuário a escolha do subtítulo e do ícone após review Designer. Registrar opções e recomendação: manter Previx e chama; subtítulo recomendado Gestão de segurança contra incêndio. Não implementar até decisão humana.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:35:49.501Z",
+    "updatedAt": "2026-12-28T00:48:29.145Z",
+    "claimedBy": "SESSION-T3-58EAD7AC",
+    "result": "DECISÃO HUMANA: Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
+    "humanDecision": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
+    "decisionRecordedAt": "2026-12-28T00:48:29.144Z"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-FAE8487D",
+    "title": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação",
+    "description": "Substituir o ícone Flame por Shield e o subtítulo por Gestão de equipamentos de segurança nas superfícies de marca da navegação e login. Atualizar title e descrição HTML para consistência. Não alterar a marca Previx nem identificadores técnicos.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "status": "completed",
+    "dependsOn": [
+      "T2",
+      "T3"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/index.html"
+    ],
+    "createdAt": "2026-12-28T00:50:51.787Z",
+    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "claimedBy": "SESSION-T4-D2C3E0B4",
+    "result": "Implementação concluída em App.jsx, Login.jsx e index.html; build bloqueado por dependências indisponíveis após npm ci sem saída; entregar ao Fixer T5 para validação independente."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-FAE8487D",
+    "title": "Validar implementação: Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação",
+    "description": "Testar e validar independentemente a tarefa T4 (Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-FAE8487D T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/index.html"
+    ],
+    "createdAt": "2026-12-28T00:50:51.816Z",
+    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "claimedBy": "SESSION-T5-8B60402B",
+    "result": "APROVADO: Reviewed App.jsx, Login.jsx, index.html: Shield replaces Flame on app and login, approved subtitle appears consistently, Previx retained, title and description updated; aria-hidden set on decorative icons; no stale old tagline/Flame in these surfaces. git diff --check passed. Build not run because frontend/node_modules/.bin/vite.cmd is absent; Builder's npm ci attempt was interrupted. No disposable validation files/processes created.",
+    "reviewVerdict": "pass"
   }
 ]

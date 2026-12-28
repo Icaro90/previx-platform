@@ -1861,5 +1861,73 @@
     "status": "pending",
     "correlationId": "20eb3218-1439-441b-9aaa-c4615fa8c379",
     "createdAt": "2026-12-27T22:50:39.825Z"
+  },
+  {
+    "id": "7febf0ea-7ab7-4fa0-bef1-173dcef15729",
+    "executionId": "TASK-FAE8487D",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise o refinement de branding registrado em spec/plan/tasks. O produto já cobre extintores, hidrantes/mangueiras/válvulas, alarmes e iluminação. Avalie se a chama continua apropriada versus escudo/ícone de ativos, manter Previx, as cinco opções de subtítulo e riscos de UX/legibilidade/consistência entre login e aplicação. Indique se há pesquisa necessária ou decisão do usuário; não implementar.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "9af49d0f-3fd6-4e19-bb85-032a6aca45d7",
+    "createdAt": "2026-12-28T00:13:05.391Z"
+  },
+  {
+    "id": "de07b5dd-b874-4527-a52c-50a60cc97a09",
+    "executionId": "TASK-FAE8487D",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint concluído: no architecture adjustment needed para esta execução de discovery; sem mudança de contrato ou fluxo. Parecer em designer-review.md. Recomendo manter Previx e a chama, que continua identificando o setor, e usar GESTÃO DE SEGURANÇA CONTRA INCÊNDIO como opção de subtítulo mais abrangente. Escudo é alternativa mais neutra mas pode soar como segurança genérica; a escolha do texto/ícone deve ser confirmada antes de futura tarefa Builder. Conferir consistência sidebar/login/título e legibilidade em sidebar compacta. Sem pesquisa externa ou testes.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "f44e4b82-5a8e-4d1e-9600-54251a8c7cf6",
+    "createdAt": "2026-12-28T00:22:45.744Z"
+  },
+  {
+    "id": "abe90993-96fe-4ff1-93e5-09073c456a30",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Qual identidade visual você aprova antes de implementar? A) Manter a chama e usar o subtítulo recomendado ‘Gestão de segurança contra incêndio’ (recomendação do Designer). B) Manter a chama e escolher outro subtítulo: ‘Gestão de equipamentos de segurança’, ‘Equipamentos e serviços de segurança’, ‘Gestão de sistemas de proteção contra incêndio’ ou ‘Operação de segurança contra incêndio’. C) Trocar a chama por um escudo e usar o subtítulo recomendado. D) Outra combinação (descreva).",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "answered",
+    "correlationId": "e21f66c8-619a-4a08-a9ef-05c88c96b6ac",
+    "createdAt": "2026-12-28T00:36:06.932Z",
+    "response": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança."
+  },
+  {
+    "id": "5a38337a-e41d-435b-b3c8-eefc2610a9c6",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T3",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "resolved",
+    "correlationId": "e21f66c8-619a-4a08-a9ef-05c88c96b6ac",
+    "responseTo": "abe90993-96fe-4ff1-93e5-09073c456a30",
+    "createdAt": "2026-12-28T00:48:29.127Z"
+  },
+  {
+    "id": "7dad15ba-5bd7-4e5d-8696-dfba141f3c5d",
+    "executionId": "TASK-FAE8487D",
+    "from": "planner",
+    "to": "designer",
+    "type": "artifact_update",
+    "content": "Decisão humana T3 registrada: escudo e subtítulo ‘Gestão de equipamentos de segurança’. Plano e tasks atualizados; Builder T4 só inicia após T2 e T3. T4 arquivos: App.jsx, Login.jsx, index.html; T5 Fixer automático.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "3ba07846-673a-45a4-be78-745a98961ee1",
+    "createdAt": "2026-12-28T00:51:10.988Z"
   }
 ]
