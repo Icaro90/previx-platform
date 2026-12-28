@@ -19,3 +19,123 @@
   .icon-button{width:40px;height:40px}
   .modal-actions{flex-wrap:wrap}
 }
+
+/* Shared visual foundations: semantic roles with legacy aliases for theme CSS. */
+:root {
+  --color-text-primary: #182332;
+  --color-text-secondary: #596575;
+  --color-text-subtle: #687586;
+  --color-surface: #ffffff;
+  --color-canvas: #f5f6f8;
+  --color-border: #d8dee7;
+  --color-brand: #b94120;
+  --color-brand-hover: #9e3519;
+  --color-brand-soft: #fff0e9;
+  --color-success: #147653;
+  --color-success-soft: #e8f6ef;
+  --color-warning: #875a10;
+  --color-warning-soft: #fff5e6;
+  --color-danger: #a63d3d;
+  --color-danger-soft: #fff0ef;
+  --color-info: #315caa;
+  --color-info-soft: #eef3fd;
+  --focus-ring: #b94120;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.25rem;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Legacy variable names remain aliases for theme-level consumers. */
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --paper: var(--color-surface);
+  --canvas: var(--color-canvas);
+  --orange: var(--color-brand);
+  --orange-dark: var(--color-brand-hover);
+  --orange-soft: var(--color-brand-soft);
+  --green: var(--color-success);
+  --green-soft: var(--color-success-soft);
+  --red: var(--color-danger);
+  --blue: var(--color-info);
+}
+
+/* Readable defaults for shared controls; themes can still override intentionally. */
+.page-heading h1 { line-height: var(--line-height-tight); }
+.heading-description,
+.breadcrumb,
+.topbar-right,
+.modal-heading p:not(.eyebrow),
+.history-card p,
+.toast { line-height: var(--line-height-normal); }
+.list-toolbar { gap: var(--space-3); }
+.table-scroll th { color: var(--color-text-secondary); font-size: var(--font-size-xs); line-height: var(--line-height-normal); }
+.table-scroll td { color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-normal); }
+.search-control,
+.toolbar-select { min-height: 2.5rem; border-color: var(--color-border); }
+.search-control input,
+.toolbar-select,
+.count-label,
+.no-results,
+.field > span,
+.field input,
+.field select,
+.field textarea,
+.modal-heading p:not(.eyebrow),
+.history-card p,
+.history-card time,
+.history-card small,
+.toast { font-size: var(--font-size-sm); }
+.cell-main { font-size: var(--font-size-sm); }
+.cell-sub { color: var(--color-text-subtle); font-size: var(--font-size-xs); line-height: var(--line-height-normal); }
+.row-action { min-height: 2.5rem; align-items: center; padding: 0 var(--space-2); color: var(--color-brand); font-size: var(--font-size-sm); }
+.badge { font-size: var(--font-size-xs); line-height: var(--line-height-normal); }
+.badge-warning { color: var(--color-warning); background: var(--color-warning-soft); }
+.badge-info { color: var(--color-info); background: var(--color-info-soft); }
+.badge-success { color: var(--color-success); background: var(--color-success-soft); }
+.badge-neutral { color: var(--color-text-secondary); }
+.empty-state > p { color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-relaxed); }
+.field > span { color: var(--color-text-secondary); }
+.field input,
+.field select,
+.field textarea { min-height: 2.75rem; border-color: var(--color-border); font-size: var(--font-size-md); }
+.field input::placeholder,
+.field textarea::placeholder,
+.search-control input::placeholder { color: var(--color-text-subtle); opacity: 1; }
+.button { min-height: 2.5rem; border-radius: var(--radius-md); font-size: var(--font-size-sm); }
+.button-primary { background: var(--color-brand); }
+.button-primary:hover { background: var(--color-brand-hover); }
+.button-quiet { color: var(--color-text-primary); }
+.surface,
+.metric-card { border-color: var(--color-border); border-radius: var(--radius-lg); }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.sidebar :focus-visible {
+  outline-color: #ffd2c1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
