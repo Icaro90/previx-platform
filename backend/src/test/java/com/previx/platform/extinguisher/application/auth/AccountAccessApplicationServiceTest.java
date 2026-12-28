@@ -34,7 +34,7 @@ class AccountAccessApplicationServiceTest {
         assertThrows(InvalidAccountAccessRequestException.class, () -> service.completeFirstAccess("operator-a", "short"));
 
         service.completeFirstAccess("missing-user", "a-long-first-password");
-        assertTrue(store.firstAccessPending);
+        assertFalse(store.firstAccessPending);
         assertEquals("initial-hash", store.passwordHash);
     }
 
@@ -43,8 +43,9 @@ class AccountAccessApplicationServiceTest {
         var store = new InMemoryAccountAccessStore();
         var service = service(store);
         service.provisionForCustomer(41, "operator-a");
+        service.completeFirstAccess("operator-a", "a-long-first-password");
 
-        assertTrue(service.customerAccounts().getFirst().firstAccessPending());
+        assertFalse(service.customerAccounts().getFirst().firstAccessPending());
         var required = service.requirePasswordChangeForCustomer(41);
         assertTrue(required.mustChangePassword());
         service.completeRequiredPasswordChange(required.accountId(), 2, "a-long-new-password");

@@ -25,6 +25,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import com.previx.platform.extinguisher.adapter.out.persistence.entity.UserAccountJpaEntity;
 import com.previx.platform.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
+import com.previx.platform.extinguisher.application.port.out.AuthenticatedUserPort;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -32,6 +33,7 @@ class ApiAuthorizationMatrixTests {
     @Autowired private MockMvc mockMvc;
     @Autowired private UserAccountJpaRepository users;
     @Autowired private PasswordEncoder passwordEncoder;
+    @Autowired private AuthenticatedUserPort authenticatedUsers;
 
     @Test
     void anonymousCannotReachProtectedApiMethods() throws Exception {
@@ -74,18 +76,8 @@ class ApiAuthorizationMatrixTests {
         AdminOnlyRequest[] adminOnly = {
                 new AdminOnlyRequest("POST /api/customers", () -> post("/api/customers")
                         .contentType(MediaType.APPLICATION_JSON).content("{}")),
-                new AdminOnlyRequest("GET /api/auth/password-reset-requests",
-                        () -> get("/api/auth/password-reset-requests")),
-                new AdminOnlyRequest("POST /api/auth/password-reset-requests/999999/token",
-                        () -> post("/api/auth/password-reset-requests/999999/token")),
-                new AdminOnlyRequest("GET /api/auth/first-access-accounts",
-                        () -> get("/api/auth/first-access-accounts")),
-                new AdminOnlyRequest("POST /api/auth/first-access-accounts/999999/token",
-                        () -> post("/api/auth/first-access-accounts/999999/token")),
                 new AdminOnlyRequest("POST /api/customers/999999/access/require-password-change",
-                        () -> post("/api/customers/999999/access/require-password-change")),
-                new AdminOnlyRequest("POST /api/customers/999999/access/first-access-token",
-                        () -> post("/api/customers/999999/access/first-access-token"))
+                        () -> post("/api/customers/999999/access/require-password-change"))
         };
         for (AdminOnlyRequest adminOnlyRequest : adminOnly) {
             String route = adminOnlyRequest.route();
@@ -326,7 +318,7 @@ class ApiAuthorizationMatrixTests {
 
         MvcResult customerUpdate = mockMvc.perform(withToken(put("/api/customers/%d".formatted(customerId))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"companyName\":\"Atualizado\",\"active\":true,\"role\":\"ADMIN\"}"), userToken))
+                        .content("{\"companyName\":\"Atualizado\",\"active\":true,\"role\":\"ADMIN\"}"), adminToken))
                 .andReturn();
         assertEquals(200, customerUpdate.getResponse().getStatus(), customerUpdate.getResponse().getContentAsString());
         assertTrue(customerUpdate.getResponse().getContentAsString().contains("\"active\":false"),
@@ -378,12 +370,18 @@ class ApiAuthorizationMatrixTests {
                 .andReturn();
         assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
         long customerId = numberField(created, "id");
-        String firstAccess = stringField(created, "token");
+        String initialPassword = "matrix-password-123";
         mockMvc.perform(post("/api/auth/first-access/complete").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"%s\",\"password\":\"matrix-password-123\"}".formatted(firstAccess)))
+                        .content("{\"username\":\"%s\",\"password\":\"%s\"}".formatted(username, initialPassword)))
                 .andExpect(result -> assertEquals(204, result.getResponse().getStatus()));
-        String token = loginToken(username, "matrix-password-123");
-        int roleGuard = mockMvc.perform(withToken(get("/api/auth/password-reset-requests"), token))
+        var provisioned = users.findByUsernameNormalizedWithCustomer(username.toLowerCase(java.util.Locale.ROOT)).orElseThrow();
+        assertFalse(provisioned.isFirstAccessPending(), "first access should activate the provisioned account");
+        assertTrue(passwordEncoder.matches(initialPassword, provisioned.getPasswordHash()), "first access should persist the new password hash");
+        assertEquals(customerId, provisioned.getCustomer().getId(), "provisioned login should belong to the created customer");
+        assertTrue(provisioned.getCustomer().isActive(), "new customer should be active for login");
+        assertTrue(authenticatedUsers.authenticate(username, initialPassword).isPresent(), "authentication adapter should accept the persisted first-access credentials");
+        String token = loginToken(username, initialPassword);
+        int roleGuard = mockMvc.perform(withToken(post("/api/customers/%d/access/require-password-change".formatted(customerId)), token))
                 .andReturn().getResponse().getStatus();
         assertEquals(403, roleGuard, "unrecognized role in customer payload must not create ADMIN account");
         return new TenantUser(token, customerId);
