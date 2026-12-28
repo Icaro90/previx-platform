@@ -457,5 +457,27 @@
     ],
     "createdAt": "2026-12-28T00:11:03.882Z",
     "updatedAt": "2026-12-28T00:42:16.255Z"
+  },
+  {
+    "id": "TASK-24C8FC6E",
+    "request": "Investigar e planejar correção dos itens quebrando/estourando nas tabelas de ordens de serviço. Encontrar causa, telas e estados afetados, definir critérios de aceite e validação. Sem implementar.",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "blocked",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "createdAt": "2026-12-28T00:11:05.136Z",
+    "updatedAt": "2026-12-28T00:57:13.838Z"
   }
-]\n
+]

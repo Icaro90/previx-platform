@@ -778,5 +778,85 @@
     "createdAt": "2026-12-28T00:40:53.380Z",
     "updatedAt": "2026-12-28T00:42:16.285Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
+    "id": "SESSION-T1-72DCB7B7",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:13:17.903Z",
+    "updatedAt": "2026-12-28T00:13:17.903Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T1-10564EB3",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-28T00:13:23.296Z",
+    "updatedAt": "2026-12-28T00:13:33.546Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T2-74F144AF",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:22:18.902Z",
+    "updatedAt": "2026-12-28T00:22:18.902Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T6-B7DF8305",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T6",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:34:49.889Z",
+    "updatedAt": "2026-12-28T00:36:17.713Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T7-833FB003",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "blocked",
+    "createdAt": "2026-12-28T00:39:34.358Z",
+    "updatedAt": "2026-12-28T00:41:34.354Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T10-8045CE96",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T10",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:42:22.569Z",
+    "updatedAt": "2026-12-28T00:53:03.610Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T11-91A547EB",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T11",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:53:15.839Z",
+    "updatedAt": "2026-12-28T00:57:13.853Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T12-1AB89BDF",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T12",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:56:06.243Z",
+    "updatedAt": "2026-12-28T00:57:13.867Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
   }
-]\n
+]
