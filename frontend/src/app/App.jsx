@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield, UserPlus } from "lucide-react";
+import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield } from "lucide-react";
 import { api, configureSession, equipmentApi } from "../shared/api/client.js";
 import { accessTokenExpirationMs } from "../shared/auth/sessionExpiry.js";
 import { Toast } from "../shared/ui/Primitives.jsx";
@@ -10,7 +10,6 @@ import ServiceOrders from "../themes/service-orders/ServiceOrders.jsx";
 import Equipment from "../themes/equipment/Equipment.jsx";
 import Sales from "../themes/sales/Sales.jsx";
 import Login from "../themes/auth/Login.jsx";
-import InvitationAdmin from "../themes/auth/InvitationAdmin.jsx";
 import HydrantFamilyPanel from "../themes/hydrants/HydrantFamilyPanel.jsx";
 import FireAlarms from "../themes/fire-alarms/FireAlarms.jsx";
 import EmergencyLighting from "../themes/emergency-lighting/EmergencyLighting.jsx";
@@ -143,10 +142,8 @@ function Workspace({ session, onLogout }) {
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
 
   const role = String(session.role || "").toUpperCase();
-  const activeNavigationSections = role === "ADMIN"
-    ? [...navigationSections, { label: "ADMINISTRAÇÃO", items: [{ id: "users", label: "Usuários", icon: UserPlus }] }]
-    : navigationSections;
-  const activePageNames = { ...pageNames, users: "Usuários" };
+  const activeNavigationSections = navigationSections;
+  const activePageNames = pageNames;
 
   const ActiveTheme = {
     dashboard: Dashboard,
@@ -196,7 +193,7 @@ function Workspace({ session, onLogout }) {
         <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>
       <div className="page-content">
-        {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <ActiveTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />}
+        <ActiveTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />
       </div>
     </main>
     <Toast toast={notice} />

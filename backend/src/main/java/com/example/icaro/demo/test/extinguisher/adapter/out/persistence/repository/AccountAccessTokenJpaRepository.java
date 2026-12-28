@@ -1,7 +1,7 @@
 package com.example.icaro.demo.test.extinguisher.adapter.out.persistence.repository;
 
 import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.AccountAccessTokenJpaEntity;
-import com.example.icaro.demo.test.extinguisher.application.port.out.AccountAccessStore.TokenPurpose;
+import com.example.icaro.demo.test.extinguisher.adapter.out.persistence.entity.AccountAccessTokenJpaEntity.TokenPurpose;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
