@@ -1,7 +1,7 @@
 package com.previx.platform.extinguisher.adapter.out.persistence.repository;
 
 import com.previx.platform.extinguisher.adapter.out.persistence.entity.AccountAccessTokenJpaEntity;
-import com.previx.platform.extinguisher.application.port.out.AccountAccessStore.TokenPurpose;
+import com.previx.platform.extinguisher.adapter.out.persistence.entity.AccountAccessTokenJpaEntity.TokenPurpose;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;

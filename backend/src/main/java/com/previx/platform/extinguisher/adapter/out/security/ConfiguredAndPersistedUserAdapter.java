@@ -26,8 +26,9 @@ public final class ConfiguredAndPersistedUserAdapter implements AuthenticatedUse
         if (settings.username().equalsIgnoreCase(username) && passwordEncoder.matches(rawPassword, bootstrapPasswordHash)) {
             return Optional.of(new AuthenticatedUser(settings.username(), "ADMIN", null, 0, false));
         }
-        return users.findByUsernameNormalized(username.trim().toLowerCase(java.util.Locale.ROOT))
+        return users.findByUsernameNormalizedWithCustomer(username.trim().toLowerCase(java.util.Locale.ROOT))
                 .filter(user -> !user.isFirstAccessPending())
+                .filter(user -> user.getCustomer() == null || user.getCustomer().isActive())
                 .filter(user -> passwordEncoder.matches(rawPassword, user.getPasswordHash()))
                 .map(user -> new AuthenticatedUser(user.getUsername(), user.getRole(), user.getId(),
                         user.getCredentialVersion(), user.isMustChangePassword()));

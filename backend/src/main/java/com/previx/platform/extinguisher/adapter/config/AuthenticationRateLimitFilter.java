@@ -15,16 +15,14 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** Limits only the public login and password-reset request endpoints, using the peer address. */
+/** Limits public login and first-access completion endpoints, using the peer address. */
 public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
     private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticationRateLimitFilter.class);
     private static final long RATE_LIMIT_WARNING_INTERVAL_NANOS = Duration.ofMinutes(1).toNanos();
     private static final ConcurrentHashMap<String, AtomicLong> LAST_WARNING_BY_ENDPOINT = new ConcurrentHashMap<>();
 
     private static final String LOGIN_PATH = "/api/auth/login";
-    private static final String PASSWORD_RESET_REQUESTS_PATH = "/api/auth/password-reset-requests";
     private static final String FIRST_ACCESS_COMPLETE_PATH = "/api/auth/first-access/complete";
-    private static final String PASSWORD_RESET_COMPLETE_PATH = "/api/auth/password-reset/complete";
 
     private final LocalRequestRateLimiter limiter;
     private final RateLimitSettings settings;
@@ -47,15 +45,11 @@ public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
         boolean firstAccessCompletion = FIRST_ACCESS_COMPLETE_PATH.equals(path);
         String endpoint = switch (path) {
             case LOGIN_PATH -> "login";
-            case PASSWORD_RESET_REQUESTS_PATH -> "password-reset";
             case FIRST_ACCESS_COMPLETE_PATH -> "first-access-completion";
-            case PASSWORD_RESET_COMPLETE_PATH -> "password-reset-completion";
             default -> throw new IllegalStateException("Rota sem limite de autenticação: " + path);
         };
-        int limit = loginRequest || firstAccessCompletion
-                ? settings.loginRequests() : settings.passwordResetRequests();
-        var window = loginRequest || firstAccessCompletion
-                ? settings.loginWindow() : settings.passwordResetWindow();
+        int limit = settings.loginRequests();
+        var window = settings.loginWindow();
 
         LocalRequestRateLimiter.Decision decision = limiter.acquire(endpoint, request.getRemoteAddr(), limit, window);
         if (!decision.allowed()) {
@@ -83,8 +77,7 @@ public final class AuthenticationRateLimitFilter extends OncePerRequestFilter {
     static boolean isLimitedRequest(HttpServletRequest request) {
         if (!HttpMethod.POST.matches(request.getMethod())) return false;
         String path = requestPath(request);
-        return LOGIN_PATH.equals(path) || PASSWORD_RESET_REQUESTS_PATH.equals(path)
-                || FIRST_ACCESS_COMPLETE_PATH.equals(path) || PASSWORD_RESET_COMPLETE_PATH.equals(path);
+        return LOGIN_PATH.equals(path) || FIRST_ACCESS_COMPLETE_PATH.equals(path);
     }
 
     static String requestPath(HttpServletRequest request) {

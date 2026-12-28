@@ -3,6 +3,7 @@ import { api } from "../../shared/api/client.js";
 import { activeCustomers } from "../../shared/customers/customerStatus.js";
 import { Button, Field, Modal } from "../../shared/ui/Primitives.jsx";
 import { EQUIPMENT_FAMILIES, FAMILY_FIELDS, equipmentCreateRequest } from "./equipmentCreateFlow.js";
+import "./equipment-create.css";
 
 const blankForm = (family = "") => ({ family, customerId: "", displayLabel: "", locationDescription: "", details: {} });
 
