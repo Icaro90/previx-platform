@@ -3,6 +3,16 @@
 ## 1. Purpose
 This protocol defines how Planner, Designer, Builders and Fixer collaborate. It is the shared operating agreement of the squad and is independent of any execution tool or provider.
 
+## 1.1 Proportional workflow
+- First classify the request. Read-only questions, product analysis and research do not create a branch, worktree, Noventa execution or SDD. Return evidence and cited sources directly; do not wait for permission to perform the requested read-only work.
+- A small, isolated change uses a dedicated branch and PR, with a short problem/change/validation summary in the PR or issue. A full SDD and separate Planner/Designer/Fixer sessions are not default requirements for trivial changes. Use independent Fixer review when behavior, risk or impact warrants it; otherwise record proportionate peer/CI validation.
+- A feature, cross-file behavior change, medium bug or technical debt with user impact uses a lightweight SDD (`spec`, `plan`, `tasks`) and Planner. Use a Designer checkpoint for material UX, architecture, security, API/contract, data migration or operational risk. For a trivial change, record briefly why a checkpoint does not apply rather than creating a pending Designer task with no work.
+- Authentication, authorization/tenant isolation, persisted data, migrations, security, or hard-to-reverse architecture decisions require detailed SDD and independent Designer and Fixer review.
+- Use an ADR for a significant technical decision and its consequences, not for every task.
+- Branch/worktree creation is covered by authorization to implement the task; do not ask again. Ask the user only for a material unresolved product choice. If an agent slot or tool blocks a dependent gate, notify the user promptly, continue independent work and do not leave agents idle or marked `running` without active work.
+- Subagents immediately send any question or request—access/permission, missing context, business rule, requirement, tool, validation or product decision—to Planner/root with the affected action, reason, options and recommendation. Planner/root surfaces it in the user conversation. Do not rely on automatic UI propagation of child-agent prompts and never wait silently. If one capability is blocked, continue independent work.
+- Check agent capacity before parallelizing. Sequence dependent Planner → Designer → Builder → Fixer stages when capacity is full; a Planner should hand off its artifacts/status and finish its session to release a slot. Use worktrees for implementation branches or likely write conflicts, not read-only analysis.
+
 ## 2. Agent roles
 - **Planner:** understands the request, plans and decomposes work, coordinates dependencies and consolidates results. Does not implement product features.
 - **Designer:** designs technical solutions, architecture, flows and specifications when needed.
@@ -34,7 +44,7 @@ Messages must be specific, actionable and linked to the relevant task/artifact. 
 
 ## 3.1 Feature naming and architecture checkpoint
 - Every execution has a concise feature name summarizing the request's topic (normally 2–6 words); omit conversational framing, reasons, and handoff instructions. Task titles include that short feature name; task IDs remain stable `Tn` identifiers for dependencies. The execution folder/ID is technical and does not replace its display name. A task is addressed by the pair `<EXECUTION-ID> + <TASK-ITEM-ID>` because local IDs repeat between executions.
-- Planner always sends Designer a persisted architecture review/question before finishing planning. Designer evaluates requirements, plan, task breakdown, risks, needed research and any human decision.
+- For work that qualifies for a Planner/SDD under section 1.1, Planner sends Designer a persisted architecture review before releasing a Builder. Designer evaluates requirements, plan, task breakdown, risks, needed research and any human decision. Read-only work has no execution/checkpoint; trivial changes may record why the checkpoint does not apply.
 - Builder tasks depend on the Designer checkpoint and cannot be claimed while it is pending or blocked.
 - Designer records `no adjustment needed`, concrete changes, or a human decision request. The architecture checkpoint does not imply that a question is always needed. Ask the user only for a material choice that cannot be resolved from requirements, repository evidence or relevant research and whose options have meaningfully different consequences.
 - Planner or Designer asks the user with `noventa task ask <EXECUTION-ID> <PLANNER-OU-DESIGNER-TASK-ID> "<pergunta, opções, impactos e recomendação>"`. This persists a `human_question`, blocks the asking task and makes the question visible in `noventa status`, `noventa show` and `noventa resume`. Without an actual human decision need, the role documents its rationale and completes normally.
@@ -43,7 +53,7 @@ Messages must be specific, actionable and linked to the relevant task/artifact. 
 - To reopen an architecture checkpoint, Planner adds a Designer task with `--kind=architecture-review`; subsequent Builder tasks depend on the newest checkpoint. Reopened Planner/Designer decisions must be reflected in SDD and task dependencies before implementation resumes.
 
 ## 4. Review and self-correction
-1. Every Builder implementation task has a dependent Fixer validation task.
+1. Every material Builder implementation task has a dependent Fixer validation task. For trivial isolated changes, the Planner may use proportionate peer review and CI instead of a dedicated Fixer session, recording the rationale.
 2. Fixer independently checks acceptance criteria and tests, then records `pass` or `fail` plus evidence through `noventa task review <EXECUTION-ID> <FIXER-TASK-ID> <pass|fail> "<evidência>"`.
 3. A failed review automatically creates a feature-named Builder correction task and a dependent Fixer revalidation task.
 4. Builder corrects only the reported issue, updates SDD and reports exact test outcomes; Fixer revalidates independently.
@@ -62,6 +72,8 @@ Use single-agent execution for isolated work; parallel execution for independent
 
 ## 7. SDD and artifact ownership
 SDD is the shared engineering memory. Each artifact has a primary owner, but other agents may review or propose changes. Create artifacts only when useful and keep them aligned with the actual implementation.
+
+Use the smallest artifact set that preserves decisions and acceptance criteria. Read-only analysis has no SDD. Small changes can use the PR description/checklist. Medium work uses spec/plan/tasks. Detailed architecture/security/data work adds Designer artifacts and ADRs only for decisions that need a durable rationale.
 
 - Planner: specification, plan, task breakdown, execution report.
 - Designer: architecture, diagrams, technical specifications, meaningful ADRs.
