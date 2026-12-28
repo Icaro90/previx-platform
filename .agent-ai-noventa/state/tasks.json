@@ -2894,5 +2894,152 @@
     "claimedBy": "SESSION-T5-8B60402B",
     "result": "APROVADO: Reviewed App.jsx, Login.jsx, index.html: Shield replaces Flame on app and login, approved subtitle appears consistently, Previx retained, title and description updated; aria-hidden set on decorative icons; no stale old tagline/Flame in these surfaces. git diff --check passed. Build not run because frontend/node_modules/.bin/vite.cmd is absent; Builder's npm ci attempt was interrupted. No disposable validation files/processes created.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-864C8BB4",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "kind": "planning",
+    "title": "Planejar: Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:03.882Z",
+    "updatedAt": "2026-12-28T00:13:19.394Z",
+    "claimedBy": "SESSION-T1-8BAD244E",
+    "result": "Planner concluiu requisitos, plano e tasks; checkpoint Designer persistido; Builder bloqueado até T2."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-864C8BB4",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:03.882Z",
+    "updatedAt": "2026-12-28T00:11:03.882Z"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-864C8BB4",
+    "title": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Trocar confirmação nativa por modal para desabilitar cliente",
+    "description": "Implementar confirmação no Modal/ Button compartilhados; manter PATCH, callbacks, mensagem, cancelamento e reativação atuais.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "status": "pending",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/customers/Customers.jsx"
+    ],
+    "createdAt": "2026-12-28T00:12:59.681Z",
+    "updatedAt": "2026-12-28T00:12:59.681Z"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-864C8BB4",
+    "title": "Validar implementação: Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Trocar confirmação nativa por modal para desabilitar cliente",
+    "description": "Testar e validar independentemente a tarefa T3 (Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Trocar confirmação nativa por modal para desabilitar cliente) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-864C8BB4 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/customers/Customers.jsx"
+    ],
+    "createdAt": "2026-12-28T00:12:59.715Z",
+    "updatedAt": "2026-12-28T00:12:59.715Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-864C8BB4",
+    "title": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Validar modal de desabilitação de cliente",
+    "description": "Revisar critérios, cancelamento, chamada PATCH, erros e build/testes; registrar pass/fail com evidência.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/customers/Customers.jsx"
+    ],
+    "createdAt": "2026-12-28T00:12:59.990Z",
+    "updatedAt": "2026-12-28T00:12:59.990Z"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-864C8BB4",
+    "title": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Checkpoint vigente: revisar modal de desabilitação",
+    "description": "Reabrir checkpoint de arquitetura/UX. Revisar SDD atual e avaliar fluxo, acessibilidade do Modal compartilhado, riscos e necessidade de decisão humana. Este checkpoint substitui T2, cujo dependency gate impede claim após T1 entrar em review.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:33:40.524Z",
+    "updatedAt": "2026-12-28T00:36:14.824Z",
+    "claimedBy": "SESSION-T6-52437C08",
+    "result": "Revisão UX/arquitetura concluída. Sem decisão humana; reutilizar Modal/Button, preservar PATCH e proteger foco/envio em andamento. Designer review registrado em .agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md. Planner deve criar novo Builder dependente do T6 devido ao Builder legado depender de T2 deadlocked."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-864C8BB4",
+    "title": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Implementar modal de confirmação de desabilitação",
+    "description": "Substituir window.confirm por Modal compartilhado; preservar PATCH, callbacks, mensagem e reativação imediata. Garantir cancelamento sem request e envio único. Critérios em spec.md.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "frontend/src/themes/customers/Customers.jsx"
+    ],
+    "createdAt": "2026-12-28T00:37:02.725Z",
+    "updatedAt": "2026-12-28T00:42:16.218Z",
+    "claimedBy": "SESSION-T7-E825DFA7",
+    "result": "Modal de desabilitação implementado em Customers.jsx; npm test 34/34 passou; npm run build não executou pois Vite ausente na worktree. Relatório SDD registrado; aguardando Fixer T8 independente."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-864C8BB4",
+    "title": "Validar implementação: Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Implementar modal de confirmação de desabilitação",
+    "description": "Testar e validar independentemente a tarefa T7 (Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Implementar modal de confirmação de desabilitação) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-864C8BB4 T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
+    "reviewOfTaskId": "T7",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/customers/Customers.jsx"
+    ],
+    "createdAt": "2026-12-28T00:37:02.806Z",
+    "updatedAt": "2026-12-28T00:42:16.218Z",
+    "claimedBy": "SESSION-T8-04B8B07D",
+    "result": "APROVADO: Revisão independente do diff de Customers.jsx: Desabilitar abre Modal compartilhado com nome/efeito; cancel/close/backdrop chamam closeDisableModal sem API; confirmação mantém PATCH active:false, ref síncrona bloqueia duplicatas, modal limpa após sucesso, callbacks de sucesso/erro e reativação imediata preservados. npm test em frontend: 34/34 passou. git diff --check limpo. npm run build não validado porque vite não está instalado na worktree; não houve instalação/rede.",
+    "reviewVerdict": "pass"
   }
-]
+]\n

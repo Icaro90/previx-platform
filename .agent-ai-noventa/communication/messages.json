@@ -1929,5 +1929,92 @@
     "status": "pending",
     "correlationId": "3ba07846-673a-45a4-be78-745a98961ee1",
     "createdAt": "2026-12-28T00:51:10.988Z"
+  },
+  {
+    "id": "9c04da8b-df55-42b8-a7f3-75e9e3118a7a",
+    "executionId": "TASK-864C8BB4",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Checkpoint de arquitetura/UX: revisar TASK-864C8BB4 spec.md, plan.md e tasks.md. Confirmação atual de desabilitar cliente usa window.confirm em Customers.jsx; sugiro Modal compartilhado com identificação e efeito já comunicados, Cancelar/Desabilitar e preservação do PATCH/callbacks. Avaliar padrão de acessibilidade/foco do Modal, se há componente melhor e riscos/ajustes. Não vejo decisão de produto pendente porque texto e efeito já existem. Registrar conclusão no SDD e atualizar T2.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c0c60794-dfa2-43d9-ad30-c7595d0cbe7f",
+    "createdAt": "2026-12-28T00:13:00.251Z"
+  },
+  {
+    "id": "427b98cb-3d7c-416c-8e4d-66fcc7e9dc29",
+    "executionId": "TASK-864C8BB4",
+    "from": "designer",
+    "to": "planner",
+    "type": "architecture_question",
+    "content": "No consigo iniciar o checkpoint: noventa task claim TASK-864C8BB4 T2 SESSION-T2-53308582 retorna dependência T1 ainda não concluída. T1 está em review embora a review_request esteja persistida e SDD/tasks tenham sido registrados. Por favor, conclua T1 ou esclareça a dependência para liberar T2; pausei a revisão até isso.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "f5d9ec2a-b7b3-4cd8-839d-a98cd1c48aba",
+    "createdAt": "2026-12-28T00:22:56.233Z"
+  },
+  {
+    "id": "ee983962-93bc-42d2-9d9b-f714d21905aa",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T6",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T6"
+    ],
+    "status": "pending",
+    "correlationId": "df75da23-cfe4-4844-ba5e-60a19edd36ee",
+    "createdAt": "2026-12-28T00:33:40.553Z"
+  },
+  {
+    "id": "75d7a3bb-bed0-4a92-99e5-4633ed51d15e",
+    "executionId": "TASK-864C8BB4",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Checkpoint vigente reaberto como nova tarefa architecture-review sem dependência de T1, por deadlock do gate anterior. Revise spec.md, plan.md, tasks.md; responda no SDD e conclua a tarefa nova. T5 duplicado está documentado no plan.md e deve ser ignorado; T4 é o Fixer canônico.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "44ef7ceb-c16a-4974-ba47-dc2c7c60c582",
+    "createdAt": "2026-12-28T00:33:40.805Z"
+  },
+  {
+    "id": "c32bfed9-ac68-4ecc-8753-d6356676e99d",
+    "executionId": "TASK-864C8BB4",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint T6 concluído sem ajuste arquitetural ou decisão de produto. Reutilize Modal/Button compartilhados; preserve PATCH active:false, sem chamada em cancelamento, sucesso só após PATCH e sem reativação confirmatória. Como T3 depende de T2 deadlocked, adicione novo Builder dependente de T6 e use o Fixer gerado; mantenha T3/T4/T5 sem claim. A revisão .agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md também recomenda foco inicial no Cancelar e bloquear fechamento/duplicação durante o PATCH; Modal não tem foco inicial/trap/restore. Registrei limitações sem ampliar infraestrutura compartilhada.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "3baed485-5013-4e69-a262-157d5ce03ae3",
+    "createdAt": "2026-12-28T00:36:14.694Z"
+  },
+  {
+    "id": "d7441486-afb5-432e-bf6b-9fb90c9c849f",
+    "executionId": "TASK-864C8BB4",
+    "from": "planner",
+    "to": "builder",
+    "type": "information_request",
+    "content": "Tarefa vigente T7: implementar confirmação de desabilitação com Modal compartilhado em Customers.jsx, conforme spec/plan. T3/T4/T5 são legados: T3/T4 dependiam do checkpoint obsoleto T2; T5 é duplicado acidental. Use T7 e Fixer automático T8.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "e6911623-8f63-419a-a77a-d4a61bee1b11",
+    "createdAt": "2026-12-28T00:37:03.140Z"
+  },
+  {
+    "id": "0caa947e-c92c-4d99-8e51-4a9a8551322a",
+    "executionId": "TASK-864C8BB4",
+    "from": "builder",
+    "to": "planner",
+    "type": "artifact_update",
+    "content": "T7 implemented in Customers.jsx. Frontend tests 34/34 passed; build unavailable because Vite is missing in this worktree. Report registered at .agent-ai-noventa/sdd/TASK-864C8BB4/builder-report.md. Leaving T7 in review for independent Fixer T8.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "524ac86c-a523-4a32-9ee3-5f80a44a6752",
+    "createdAt": "2026-12-28T00:40:40.059Z"
   }
-]
+]\n

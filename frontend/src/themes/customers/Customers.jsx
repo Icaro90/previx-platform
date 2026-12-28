@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Building2, Pencil, Plus, Search, UserCheck, UserX } from "lucide-react";
-import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import { Button, EmptyState, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import CustomerModal from "./CustomerModal.jsx";
 import { formatCnpj, formatPhone } from "../../shared/forms/contactFields.js";
 import { filterCustomersByStatus, isActiveCustomer } from "../../shared/customers/customerStatus.js";
@@ -10,6 +10,9 @@ import "./customers.css";
 export default function Customers({ data, isAdmin = false, onSaved, onError, onSuccess }) {
   const [editingCustomer, setEditingCustomer] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [customerToDisable, setCustomerToDisable] = useState(null);
+  const [statusSubmitting, setStatusSubmitting] = useState(false);
+  const statusSubmissionRef = useRef(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const rows = useMemo(() => filterCustomersByStatus(data.customers, statusFilter).filter((item) => [item.companyName, item.contactName, item.document, item.email].some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")))), [data.customers, query, statusFilter]);
@@ -22,12 +25,32 @@ export default function Customers({ data, isAdmin = false, onSaved, onError, onS
 
   async function changeStatus(customer) {
     const nextActive = !isActiveCustomer(customer);
-    if (!nextActive && !window.confirm(`Desabilitar ${customer.companyName}? O histórico continuará disponível, mas novas vendas, extintores e ordens não poderão ser vinculados a este cliente.`)) return;
+    if (!nextActive) {
+      setCustomerToDisable(customer);
+      return;
+    }
+    await saveStatus(customer, nextActive);
+  }
+
+  async function saveStatus(customer, nextActive) {
+    if (!customer || statusSubmissionRef.current) return;
+    statusSubmissionRef.current = true;
+    setStatusSubmitting(true);
     try {
       await api(`/api/customers/${customer.id}/status`, { method: "PATCH", body: JSON.stringify({ active: nextActive }) });
+      if (!nextActive) setCustomerToDisable(null);
       onSuccess(nextActive ? "Cliente reativado." : "Cliente desabilitado.");
       await onSaved();
     } catch (error) { onError(error.message); }
+    finally {
+      statusSubmissionRef.current = false;
+      setStatusSubmitting(false);
+    }
+  }
+
+  function closeDisableModal() {
+    if (statusSubmissionRef.current) return;
+    setCustomerToDisable(null);
   }
 
   return <section className="theme-customers">
@@ -40,5 +63,13 @@ export default function Customers({ data, isAdmin = false, onSaved, onError, onS
       })}</tbody></table>{!rows.length && <div className="no-results">Nenhum cliente corresponde aos filtros.</div>}</div> : <EmptyState icon={Building2} title="Nenhum cliente cadastrado" description="Cadastre uma empresa para começar a organizar sua carteira." action={isAdmin ? <Button onClick={openCreate}>Cadastrar primeiro cliente</Button> : null} />}
     </section>
     <CustomerModal open={modalOpen} customer={editingCustomer} isAdmin={isAdmin} onClose={() => setModalOpen(false)} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
+    <Modal
+      open={Boolean(customerToDisable)}
+      onClose={closeDisableModal}
+      eyebrow="CARTEIRA COMERCIAL"
+      title={`Desabilitar ${customerToDisable?.companyName || "cliente"}?`}
+      description="O histórico continuará disponível, mas novas vendas, extintores e ordens não poderão ser vinculados a este cliente."
+      footer={<><Button variant="quiet" type="button" onClick={closeDisableModal} disabled={statusSubmitting} autoFocus>Cancelar</Button><Button type="button" onClick={() => saveStatus(customerToDisable, false)} disabled={statusSubmitting}>{statusSubmitting ? "Desabilitando…" : "Desabilitar"}</Button></>}
+    />
   </section>;
 }
