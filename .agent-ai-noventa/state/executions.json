@@ -479,5 +479,21 @@
     ],
     "createdAt": "2026-12-28T00:11:05.136Z",
     "updatedAt": "2026-12-28T00:57:13.838Z"
+  },
+  {
+    "id": "TASK-4BB69002",
+    "request": "Planejar contador de vencimentos comparável ao contador de ordens de serviço, com quantidade de itens vencidos calculada pela data atual do sistema. Investigar fonte de datas, timezone e definição existente; definir critérios e possíveis ambiguidades de negócio. Sem implementar.",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "status": "cancelled",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "createdAt": "2026-12-28T00:11:50.045Z",
+    "updatedAt": "2026-12-28T00:38:37.406Z"
   }
 ]

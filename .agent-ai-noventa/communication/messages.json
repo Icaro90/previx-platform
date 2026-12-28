@@ -2186,5 +2186,41 @@
     "correlationId": "cb339f45-74a7-41d0-82ec-659769723eab",
     "responseTo": "203bba3a-bccc-4068-82cb-1e9d3c0e2377",
     "createdAt": "2026-12-28T00:53:03.555Z"
+  },
+  {
+    "id": "3c40da57-754e-4ab4-a0a4-ad107df69d43",
+    "executionId": "TASK-4BB69002",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Checkpoint do Planner: confirme (1) se o badge deve representar ocorrências de vencimento do contrato atual, somando FamilyDueSummary.overdue, ou equipamentos únicos; recomendação: ocorrências, porque o endpoint /api/due-portfolio/summary entrega overdue por família e um extintor pode ter inspeção e recarga vencidas separadamente; (2) se devemos manter as datas classificadas pelo asOf já retornado ou padronizar timezone primeiro; hoje DuePortfolioApplicationService usa Clock.systemDefaultZone(), apesar de existir Clock.systemUTC() em SecurityConfiguration. Avalie o estado do badge quando o resumo falha; recomendo não exibir zero enganoso. Evidências e critérios estão nos artifacts TASK-4BB69002 spec/plan/tasks. Nenhum Builder iniciado.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "7e31d290-6f53-49b9-a723-51294c5f4b05",
+    "createdAt": "2026-12-28T00:16:04.210Z"
+  },
+  {
+    "id": "ffc54259-3545-4b40-b914-2ff67d1f25fc",
+    "executionId": "TASK-4BB69002",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Designer checkpoint concluído: sem ajuste arquitetural ou decisão de produto necessária para a proposta atual. Somar families[].overdue via /api/due-portfolio/summary é coerente com o contrato, contando registros de vencimento (não equipamentos únicos), e deve usar as classificações já calculadas com asOf do backend. Não é necessário mudar timezone para o badge; caso se exija timezone de negócio fixo, trate em configuração backend separada. UX: mostrar badge após resposta válida, incluindo zero legítimo; durante carga/erro não anunciar zero; no erro sinalizar contagem indisponível no nome acessível do botão; incluir semântica da quantidade e ocultar badge decorativo de AT. T4 é o Fixer automático, T5 é duplicata e não deve ser executado; CLI não permite cancelar pending sem claim, não alterei JSON.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "2e519c67-f32a-4da1-9291-470b3236e0c7",
+    "createdAt": "2026-12-28T00:26:25.246Z"
+  },
+  {
+    "id": "a94b5c72-7326-4e8f-b92a-b85dfc7ff1f4",
+    "executionId": "TASK-4BB69002",
+    "from": "builder",
+    "to": "fixer",
+    "type": "review_request",
+    "content": "T3 está em review. Valide independentemente frontend/src/app/App.jsx: soma de families[].overdue, badge zero após resumo válido, ausência durante carga/erro, aria-label de contagem indisponível e badge aria-hidden. npm test 34/34 passou. npm run build não rodou por Vite ausente; npm ci --offline falhou porque yallist@3.1.1 não está no cache. Use T4, Fixer automático; ignore T5 duplicado e registre pass/fail com evidência.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "34aa21b7-1598-4526-b4ac-60f2889678bc",
+    "createdAt": "2026-12-28T00:35:17.486Z"
   }
 ]
