@@ -124,6 +124,26 @@ class AccountAccessApplicationServiceTest {
         service.completePasswordReset(secondReset.token(), "a-new-password-123");
     }
 
+    @Test
+    void customerAccountCanBeForcedToChangePasswordAndCompletesWithExpectedVersion() {
+        MutableClock clock = new MutableClock(START);
+        InMemoryAccountAccessStore store = new InMemoryAccountAccessStore();
+        AccountAccessApplicationService service = service(store, clock);
+        var provisioned = service.provisionForCustomer(41, "operator-a");
+        service.completeFirstAccess(provisioned.firstAccessToken().token(), "a-long-first-password");
+
+        var account = service.requirePasswordChangeForCustomer(41);
+        assertTrue(account.mustChangePassword());
+        assertFalse(account.firstAccessPending());
+        assertTrue(service.customerAccounts().getFirst().mustChangePassword());
+        assertThrows(InvalidAccountAccessTokenException.class,
+                () -> service.completeRequiredPasswordChange(account.accountId(), 0, "a-new-password-456"));
+
+        service.completeRequiredPasswordChange(account.accountId(), 2, "a-new-password-456");
+        assertFalse(service.customerAccounts().getFirst().mustChangePassword());
+        assertEquals("bcrypt(a-new-password-456)", store.users.get(account.accountId()).passwordHash);
+    }
+
     private AccountAccessApplicationService service(InMemoryAccountAccessStore store, MutableClock clock) {
         OneTimeTokenPort tokens = new OneTimeTokenPort() {
             private int counter;
@@ -212,7 +232,34 @@ class AccountAccessApplicationServiceTest {
             if (purpose == TokenPurpose.PASSWORD_RESET && user.firstAccessPending) return false;
             user.passwordHash = passwordHash;
             user.firstAccessPending = false;
+            user.credentialVersion++;
             token.consumed = true;
+            return true;
+        }
+
+        @Override
+        public List<CustomerAccount> customerAccounts() {
+            return users.values().stream().map(user -> new CustomerAccount(user.customerId, user.id, user.username,
+                    user.firstAccessPending, user.mustChangePassword)).toList();
+        }
+
+        @Override
+        public Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId) {
+            User user = users.values().stream().filter(value -> value.customerId == customerId).findFirst().orElse(null);
+            if (user == null || user.firstAccessPending) return Optional.empty();
+            user.mustChangePassword = true;
+            user.credentialVersion++;
+            return Optional.of(new CustomerAccount(customerId, user.id, user.username, false, true));
+        }
+
+        @Override
+        public boolean completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String passwordHash) {
+            User user = users.get(accountId);
+            if (user == null || user.firstAccessPending || !user.mustChangePassword
+                    || user.credentialVersion != expectedCredentialVersion) return false;
+            user.passwordHash = passwordHash;
+            user.mustChangePassword = false;
+            user.credentialVersion++;
             return true;
         }
 
@@ -229,6 +276,8 @@ class AccountAccessApplicationServiceTest {
         private final long customerId;
         private String passwordHash;
         private boolean firstAccessPending;
+        private boolean mustChangePassword;
+        private int credentialVersion;
         private User(long id, String username, String role, long customerId, String passwordHash, boolean pending) {
             this.id = id;
             this.username = username;

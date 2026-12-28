@@ -3,6 +3,7 @@ export const AUTH_MODE = Object.freeze({
   FIRST_ACCESS: "first-access",
   REQUEST_RESET: "request-reset",
   RESET_PASSWORD: "reset-password",
+  REQUIRED_PASSWORD_CHANGE: "required-password-change",
 });
 
 export function accessModeFromSearch(search) {

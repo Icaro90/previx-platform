@@ -18,6 +18,10 @@ public interface UserAccountJpaRepository extends JpaRepository<UserAccountJpaEn
     Optional<UserAccountJpaEntity> findByUsernameNormalized(String normalizedUsername);
     boolean existsByUsernameNormalized(String normalizedUsername);
     boolean existsByCustomer_Id(long customerId);
+    List<UserAccountJpaEntity> findAllByCustomer_IdIsNotNullOrderByUsernameNormalizedAsc();
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select u from UserAccountJpaEntity u where u.customer.id = :customerId")
+    Optional<UserAccountJpaEntity> findByCustomerIdForUpdate(@org.springframework.data.repository.query.Param("customerId") long customerId);
     List<UserAccountJpaEntity> findAllByFirstAccessPendingTrueOrderByUsernameNormalizedAsc();
     Optional<UserAccountJpaEntity> findByIdAndFirstAccessPendingTrue(long id);
     @Lock(LockModeType.PESSIMISTIC_WRITE)

@@ -99,6 +99,29 @@ public final class AccountAccessApplicationService implements AccountAccessUseCa
         return new IssuedCredential(token, expiresAt);
     }
 
+    @Override
+    public List<CustomerAccountAccess> customerAccounts() {
+        return accounts.customerAccounts().stream().map(item -> new CustomerAccountAccess(item.customerId(),
+                item.accountId(), item.username(), item.firstAccessPending(), item.mustChangePassword())).toList();
+    }
+
+    @Override
+    public CustomerAccountAccess requirePasswordChangeForCustomer(long customerId) {
+        if (customerId < 1) throw new InvalidAccountAccessRequestException();
+        var account = accounts.requirePasswordChangeForCustomer(customerId)
+                .orElseThrow(InvalidAccountAccessRequestException::new);
+        return new CustomerAccountAccess(account.customerId(), account.accountId(), account.username(),
+                account.firstAccessPending(), account.mustChangePassword());
+    }
+
+    @Override
+    public void completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String password) {
+        if (accountId < 1 || password == null || password.length() < 12 || password.length() > 72
+                || !accounts.completeRequiredPasswordChange(accountId, expectedCredentialVersion, passwords.hash(password))) {
+            throw new InvalidAccountAccessTokenException();
+        }
+    }
+
     private String normalize(String username) {
         return username == null ? "" : username.trim().toLowerCase(Locale.ROOT);
     }

@@ -1,6 +1,7 @@
 package com.example.icaro.demo.test.extinguisher.adapter.in.rest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -123,6 +124,63 @@ class AuthHttpSecurityTests {
     }
 
     @Test
+    void adminRequiresPasswordChangeAndRestrictsThenRevokesEveryOlderSession() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String username = "change-" + UUID.randomUUID().toString().substring(0, 8);
+        MvcResult created = mockMvc.perform(post("/api/customers")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"companyName\":\"Conta protegida\",\"username\":\"%s\"}".formatted(username)))
+                .andExpect(status().isCreated()).andReturn();
+        long customerId = numberField(created, "id");
+        MvcResult reissued = mockMvc.perform(post("/api/customers/%d/access/first-access-token".formatted(customerId))
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andReturn();
+        String firstAccessToken = jsonStringField(reissued, "token");
+        mockMvc.perform(post("/api/auth/first-access/complete").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"token\":\"%s\",\"password\":\"initial-password-123\"}".formatted(firstAccessToken)))
+                .andExpect(status().isNoContent());
+
+        String existingSession = loginToken(username, "initial-password-123");
+        MvcResult customerList = mockMvc.perform(get("/api/customers").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andReturn();
+        assertTrue(customerList.getResponse().getContentAsString().contains("\"username\":\"" + username + "\""));
+        assertTrue(customerList.getResponse().getContentAsString().contains("\"firstAccessPending\":false"));
+        assertFalse(customerList.getResponse().getContentAsString().contains(firstAccessToken),
+                "customer reads must never return a raw token");
+
+        mockMvc.perform(post("/api/customers/%d/access/require-password-change".formatted(customerId))
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mustChangePassword").value(true));
+        mockMvc.perform(post("/api/customers/%d/access/first-access-token".formatted(customerId))
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/dashboard").header("Authorization", "Bearer " + existingSession))
+                .andExpect(status().isForbidden());
+
+        MvcResult restrictedLogin = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"%s\",\"password\":\"initial-password-123\"}".formatted(username)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.mustChangePassword").value(true)).andReturn();
+        String restrictedToken = jsonStringField(restrictedLogin, "accessToken");
+        mockMvc.perform(get("/api/dashboard").header("Authorization", "Bearer " + restrictedToken))
+                .andExpect(status().isForbidden());
+
+        MvcResult completed = mockMvc.perform(post("/api/auth/required-password-change/complete")
+                        .header("Authorization", "Bearer " + restrictedToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"password\":\"replacement-password-456\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.mustChangePassword").value(false)).andReturn();
+        mockMvc.perform(get("/api/dashboard").header("Authorization", "Bearer " + restrictedToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/dashboard").header("Authorization", "Bearer " + jsonStringField(completed, "accessToken")))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"%s\",\"password\":\"initial-password-123\"}".formatted(username)))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void customerCreationRequiresAdminAndInvitationCodeFlowIsGone() throws Exception {
         mockMvc.perform(post("/api/customers")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -165,6 +223,13 @@ class AuthHttpSecurityTests {
                 .matcher(result.getResponse().getContentAsString());
         assertTrue(matcher.find(), "JSON string field not found: " + field);
         return matcher.group(1);
+    }
+
+    private long numberField(MvcResult result, String field) throws Exception {
+        Matcher matcher = Pattern.compile("\\\"" + Pattern.quote(field) + "\\\"\\s*:\\s*(\\d+)")
+                .matcher(result.getResponse().getContentAsString());
+        assertTrue(matcher.find(), "JSON numeric field not found: " + field);
+        return Long.parseLong(matcher.group(1));
     }
 
     private long resetRequestId(MvcResult result, String username) throws Exception {

@@ -6,8 +6,15 @@ import com.example.icaro.demo.test.extinguisher.domain.ExecutionMode;
 
 import com.example.icaro.demo.test.extinguisher.application.port.in.MvpUseCases;
 import com.example.icaro.demo.test.extinguisher.application.port.in.AccountAccessUseCases;
+import com.example.icaro.demo.test.extinguisher.application.port.in.LoginUseCase;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,14 +34,55 @@ import org.springframework.web.bind.annotation.RestController;
 public class ExtinguisherApiController {
     private final MvpUseCases useCases;
     private final AccountAccessUseCases accountAccess;
+    private final LoginUseCase login;
 
     public ExtinguisherApiController(MvpUseCases useCases, AccountAccessUseCases accountAccess) {
+        this(useCases, accountAccess, null);
+    }
+
+    @Autowired
+    public ExtinguisherApiController(MvpUseCases useCases, AccountAccessUseCases accountAccess, LoginUseCase login) {
         this.useCases = useCases;
         this.accountAccess = accountAccess;
+        this.login = login;
     }
 
     @GetMapping("/customers")
-    public List<CustomerView> customers() { return useCases.customers(); }
+    public List<CustomerResponse> customers(@AuthenticationPrincipal Jwt jwt) {
+        boolean admin = jwt != null && "ADMIN".equalsIgnoreCase(jwt.getClaimAsString("role"));
+        Map<Long, AccountAccessUseCases.CustomerAccountAccess> accounts = admin
+                ? accountAccess.customerAccounts().stream().collect(Collectors.toMap(
+                        AccountAccessUseCases.CustomerAccountAccess::customerId, Function.identity()))
+                : Map.of();
+        return useCases.customers().stream().map(customer -> new CustomerResponse(customer.id(), customer.companyName(),
+                customer.document(), customer.contactName(), customer.phone(), customer.email(), customer.address(),
+                customer.active(), accounts.get(customer.id()))).toList();
+    }
+
+    @PostMapping("/customers/{id}/access/require-password-change")
+    public AccountAccessUseCases.CustomerAccountAccess requireCustomerPasswordChange(@PathVariable long id) {
+        return accountAccess.requirePasswordChangeForCustomer(id);
+    }
+
+    @PostMapping("/customers/{id}/access/first-access-token")
+    public AccountAccessUseCases.IssuedCredential issueCustomerFirstAccess(@PathVariable long id) {
+        var account = accountAccess.customerAccounts().stream().filter(item -> item.customerId() == id)
+                .findFirst().orElseThrow(() -> new com.example.icaro.demo.test.extinguisher.application.auth.InvalidAccountAccessRequestException());
+        if (!account.firstAccessPending()) throw new com.example.icaro.demo.test.extinguisher.application.auth.InvalidAccountAccessRequestException();
+        return accountAccess.issueFirstAccess(account.accountId());
+    }
+
+    @PostMapping("/auth/required-password-change/complete")
+    public LoginUseCase.LoginResult completeRequiredPasswordChange(
+            @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody RequiredPasswordChangeRequest request) {
+        Object rawAccountId = jwt.getClaims().get("account_id");
+        Object rawVersion = jwt.getClaims().get("credential_version");
+        if (!(rawAccountId instanceof Number accountId) || !(rawVersion instanceof Number credentialVersion)) {
+            throw new com.example.icaro.demo.test.extinguisher.application.auth.InvalidAccountAccessTokenException();
+        }
+        accountAccess.completeRequiredPasswordChange(accountId.longValue(), credentialVersion.intValue(), request.password());
+        return login.login(new LoginUseCase.LoginCommand(jwt.getSubject(), request.password()));
+    }
 
     @PostMapping("/customers")
     @ResponseStatus(HttpStatus.CREATED)
@@ -150,6 +198,11 @@ public class ExtinguisherApiController {
     }
 
     public record UserAccountSummary(long id, String username) {}
+    public record CustomerResponse(Long id, String companyName, String document, String contactName, String phone,
+                                   String email, String address, boolean active,
+                                   AccountAccessUseCases.CustomerAccountAccess accountAccess) {}
     public record CustomerCreationResponse(CustomerView customer, UserAccountSummary userAccount,
                                            AccountAccessUseCases.IssuedCredential firstAccessToken) {}
+    public record RequiredPasswordChangeRequest(@jakarta.validation.constraints.NotBlank
+                                                @jakarta.validation.constraints.Size(min = 12, max = 72) String password) {}
 }

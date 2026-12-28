@@ -82,5 +82,10 @@ class AccountAccessControllerTest {
         @Override public IssuedCredential issueFirstAccess(long accountId) {
             return new IssuedCredential("issued-first-token", Instant.EPOCH);
         }
+        @Override public List<CustomerAccountAccess> customerAccounts() { return List.of(); }
+        @Override public CustomerAccountAccess requirePasswordChangeForCustomer(long customerId) {
+            return new CustomerAccountAccess(customerId, 1, "some-user", false, true);
+        }
+        @Override public void completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String password) {}
     }
 }

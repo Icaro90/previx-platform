@@ -24,11 +24,12 @@ public final class ConfiguredAndPersistedUserAdapter implements AuthenticatedUse
     @Override
     public Optional<AuthenticatedUser> authenticate(String username, String rawPassword) {
         if (settings.username().equalsIgnoreCase(username) && passwordEncoder.matches(rawPassword, bootstrapPasswordHash)) {
-            return Optional.of(new AuthenticatedUser(settings.username(), "ADMIN"));
+            return Optional.of(new AuthenticatedUser(settings.username(), "ADMIN", null, 0, false));
         }
         return users.findByUsernameNormalized(username.trim().toLowerCase(java.util.Locale.ROOT))
                 .filter(user -> !user.isFirstAccessPending())
                 .filter(user -> passwordEncoder.matches(rawPassword, user.getPasswordHash()))
-                .map(user -> new AuthenticatedUser(user.getUsername(), user.getRole()));
+                .map(user -> new AuthenticatedUser(user.getUsername(), user.getRole(), user.getId(),
+                        user.getCredentialVersion(), user.isMustChangePassword()));
     }
 }

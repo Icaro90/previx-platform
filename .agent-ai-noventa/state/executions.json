@@ -517,5 +517,20 @@
     ],
     "createdAt": "2026-12-28T00:11:51.336Z",
     "updatedAt": "2026-12-28T01:24:33.498Z"
+  },
+  {
+    "id": "TASK-C8A948E0",
+    "request": "Avaliar mover geração de token de acesso para dentro do cliente e simplificar o fluxo por empresa: se empresa/usuário já tiver cadastro ativo, não gerar token novo e iniciar reset de senha no próximo acesso. Investigar auth atual, segurança, contrato e UX; apontar ambiguidades de produto. Sem implementar.",
+    "featureName": "Avaliar mover geração de token de acesso para dentro do cliente e sim…",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "createdAt": "2026-12-28T00:11:52.604Z",
+    "updatedAt": "2026-12-28T01:34:24.316Z"
   }
 ]

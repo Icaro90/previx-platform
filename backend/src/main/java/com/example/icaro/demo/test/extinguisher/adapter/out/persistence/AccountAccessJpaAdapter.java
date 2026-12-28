@@ -126,6 +126,35 @@ public class AccountAccessJpaAdapter implements AccountAccessStore {
         return true;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<CustomerAccount> customerAccounts() {
+        return users.findAllByCustomer_IdIsNotNullOrderByUsernameNormalizedAsc().stream()
+                .map(user -> new CustomerAccount(user.getCustomer().getId(), user.getId(), user.getUsername(),
+                        user.isFirstAccessPending(), user.isMustChangePassword()))
+                .toList();
+    }
+
+    @Override
+    public Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId) {
+        var user = users.findByCustomerIdForUpdate(customerId).orElse(null);
+        if (user == null || user.isFirstAccessPending()) return Optional.empty();
+        user.requirePasswordChange();
+        users.save(user);
+        return Optional.of(new CustomerAccount(customerId, user.getId(), user.getUsername(),
+                user.isFirstAccessPending(), user.isMustChangePassword()));
+    }
+
+    @Override
+    public boolean completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String passwordHash) {
+        var user = users.findByIdForUpdate(accountId).orElse(null);
+        if (user == null || user.isFirstAccessPending() || !user.isMustChangePassword()
+                || user.getCredentialVersion() != expectedCredentialVersion) return false;
+        user.completeRequiredPasswordChange(passwordHash);
+        users.save(user);
+        return true;
+    }
+
     private void invalidate(long userId, TokenPurpose purpose, Instant now) {
         for (AccountAccessTokenJpaEntity token : tokens.findUnusedForUserAndPurposeForUpdate(userId, purpose)) {
             token.consume(now);
