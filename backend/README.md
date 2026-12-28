@@ -14,6 +14,18 @@ $env:APP_JWT_EXPIRATION_SECONDS = '1800'
 
 `APP_JWT_SECRET` must contain at least 32 UTF-8 bytes. `APP_JWT_EXPIRATION_SECONDS` defaults to `1800` seconds (30 minutes). The configured password is BCrypt-hashed in memory at startup and compared through `PasswordEncoder.matches`; the application does not write it to the database. Replace all example values before deployment.
 
+## Dados locais de demonstração
+
+O `bootRun` inicia com o perfil `testdata` quando nenhum perfil Spring foi informado. Esse perfil mantém registros DEMO idempotentes no H2 isolado `backend/data/previx-testdata`; o banco operacional `backend/data/extintores` não recebe esses dados. A carga acontece ao iniciar a aplicação, depois da compilação.
+
+Um perfil informado explicitamente prevalece. Por exemplo, para iniciar usando outro perfil:
+
+```powershell
+.\gradlew.bat bootRun --args="--spring.profiles.active=local"
+```
+
+O perfil de demonstração só é selecionado por `bootRun`; `compileJava`, o JAR empacotado e execuções fora desse fluxo não ativam a carga automaticamente.
+
 Login is public at `POST /api/auth/login`; every other `/api/**` route requires `Authorization: Bearer <accessToken>`. Static frontend resources remain public. The browser should keep access tokens in memory only.
 
 ## Request metrics and logs
