@@ -84,6 +84,7 @@ export default function App() {
 // Unmount all business data, pending dialogs and notifications at logout or expiry.
 function Workspace({ session, onLogout }) {
   const [page, setPage] = useState("dashboard");
+  const [equipmentCreateRequest, setEquipmentCreateRequest] = useState({ family: "", key: 0 });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [data, setData] = useState({ dashboard: null, dueSummary: null, dueSummaryError: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
   const [notice, setNotice] = useState(null);
@@ -131,7 +132,14 @@ function Workspace({ session, onLogout }) {
     [dueFamilies, hasValidDueSummary],
   );
   const dueCountUnavailable = Boolean(data.dueSummaryError) || Boolean(data.dueSummary && !hasValidDueSummary);
-  const navigate = (next) => { setPage(next); setMobileOpen(false); };
+  const navigate = (next, options = {}) => {
+    if (next === "equipment" && options.createFamily) {
+      setEquipmentCreateRequest((current) => ({ family: options.createFamily, key: current.key + 1 }));
+    } else if (next !== "equipment") {
+      setEquipmentCreateRequest((current) => ({ ...current, family: "" }));
+    }
+    setPage(next); setMobileOpen(false);
+  };
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
 
   const role = String(session.role || "").toUpperCase();
@@ -188,7 +196,7 @@ function Workspace({ session, onLogout }) {
         <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>
       <div className="page-content">
-        {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <ActiveTheme data={data} navigate={navigate} isAdmin={role === "ADMIN"} {...actions} />}
+        {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <ActiveTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />}
       </div>
     </main>
     <Toast toast={notice} />

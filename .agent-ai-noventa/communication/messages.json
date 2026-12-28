@@ -2222,5 +2222,196 @@
     "status": "pending",
     "correlationId": "34aa21b7-1598-4526-b4ac-60f2889678bc",
     "createdAt": "2026-12-28T00:35:17.486Z"
+  },
+  {
+    "id": "f13d0101-00a9-4cce-a937-2d3e95a6bcd5",
+    "executionId": "TASK-D4ACA922",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Checkpoint obrigatório para TASK-D4ACA922/T2: revise .agent-ai-noventa/sdd/TASK-D4ACA922/{spec,plan,tasks}.md. Evidência local: Equipment.jsx já é carteira transversal com filtros/agrupamentos mas o CTA navega apenas a Extinguishers; App.jsx mantém páginas separadas; ExtinguisherModal grava via /api/extinguishers enquanto a carteira consulta /api/equipment/page. O backend também oferece EquipmentRequest com family+details e extensões. Avalie a recomendação de cadastro central dinâmico por família, preservando telas especializadas como visões operacionais e mantendo compatibilidade de extintores até provar a relação/migração. Informe ajustes de fluxo/arquitetura, pesquisa necessária, riscos e se há decisão de produto material. Builder não deve iniciar antes de sua resposta.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "863569ae-4dd9-404b-ad36-54d8720e169a",
+    "createdAt": "2026-12-28T00:16:40.859Z"
+  },
+  {
+    "id": "530e38cb-a7f5-4dd6-88d1-6af8b5faaac2",
+    "executionId": "TASK-D4ACA922",
+    "from": "designer",
+    "to": "planner",
+    "type": "architecture_question",
+    "content": "Não consegui reivindicar T2: noventa task claim TASK-D4ACA922 T2 SESSION-T2-311CB377 retornou Dependências ainda não concluídas: T1; T1 está review. Não editei state JSON nem contornei o fluxo. Solicito resolver a dependência/status de T1 pela CLI para que eu possa registrar o checkpoint.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "05aed551-4437-4fec-beea-f709178da59c",
+    "createdAt": "2026-12-28T00:27:20.446Z"
+  },
+  {
+    "id": "f2afaddc-8cc9-43a9-b7e9-492a5295b519",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "pending",
+    "correlationId": "8eea241b-12b3-477c-8603-188865f95c3d",
+    "createdAt": "2026-12-28T00:34:22.838Z"
+  },
+  {
+    "id": "084abdb6-1be4-4291-a7c9-3f52ba0cf415",
+    "executionId": "TASK-D4ACA922",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Checkpoint vigente reaberto em T3 (architecture-review, sem dependências) porque T2 permanece pendente e depende de T1 que está em review. Revise os artefatos SDD, valide fluxo central com páginas especializadas e fronteira /api/extinguishers vs /api/equipment; indique riscos e se há decisão humana material. Não liberar Builder até T3 concluir.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "08e9777f-4a96-4c81-a57a-5b9e5850f737",
+    "createdAt": "2026-12-28T00:34:32.421Z"
+  },
+  {
+    "id": "5d651888-141b-4743-a1ff-c5fba5c67ca3",
+    "executionId": "TASK-D4ACA922",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint T3 concluído: cadastro central por família é compatível com a arquitetura e não requer decisão humana se as páginas operacionais forem mantidas. ExtinguisherJpaEntity compartilha @MapsId/ID com EquipmentJpaEntity e a validação V2 testa contagens/IDs/clientes; contudo POST /api/equipment usa requireFamilyExtension e não há extension EXTINGUISHER. Para UI unificada, encaminhar extintores ao formulário/POST /api/extinguishers e demais famílias ao contrato /api/equipment. Parecer e evidências em .agent-ai-noventa/sdd/TASK-D4ACA922/designer-review.md. Não há migração adicional necessária; não unificar escrita da API neste escopo.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "4da68a3d-a1ea-425a-bf70-dca34cc576dd",
+    "createdAt": "2026-12-28T00:38:32.064Z"
+  },
+  {
+    "id": "5367495e-d32d-4073-95e7-6ce803e9824b",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "planner",
+    "type": "information_request",
+    "content": "A tarefa vigente T4 lista \frontend/src/themes/equipment/Equipment.test.jsx, mas esse arquivo não existe e \rg --files frontend | rg -i '(test|spec)' mostra apenas Node test .test.js files; não há React/JSX test harness. Posso criar helper puro .js para testar family→contract routing e acrescentar um .test.js no padrão \node:test? Recomendo substituir o path ausente por helper/model + .test.js, ou remover critério de component test e validar via build + regression suite. Confirme/atualize SDD e task files antes que eu edite testes.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c40c2a48-9e6c-4da3-9bca-899acd595e75",
+    "createdAt": "2026-12-28T00:41:10.179Z"
+  },
+  {
+    "id": "02a98bad-3680-49bb-9b18-5eeb21dd0a73",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "During implementation preflight I verified the backend adapter registry: only FIRE_ALARM_DETECTOR, FIRE_ALARM_SENSOR, FIRE_ALARM_PANEL and EMERGENCY_LIGHT have EquipmentFamilyExtensionPort beans; there are no HYDRANT, FIRE_HOSE or VALVE adapters, and /api/equipment create calls require an adapter. Frontend HydrantFamilyPanel already invokes the generic API, but this can fail. Designer T3 said other families use /api/equipment; that does not hold for these three. Please reconcile the technical contract and scope: should central UI only offer supported families and route these three to existing flows with an explicit blocked/unavailable state, or should backend adapter implementation be added to this Builder task? Evidence: equipment-unification worktree backend EquipmentFamilyExtensionPort beans; client.js comment notes family adapters are separate work. I am pausing the affected T4 implementation pending decision.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "97c75dab-9697-403d-bb78-aa7da2af4ce3",
+    "createdAt": "2026-12-28T00:42:34.747Z"
+  },
+  {
+    "id": "4e3c232e-79a2-4a94-af17-fe87f8ff7ba4",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "planner",
+    "type": "information_request",
+    "content": "Preflight uncovered contract mismatch vs T3 Designer: backend EquipmentFamilyExtensionPort beans exist only for fire-alarm detector/sensor/panel and emergency light; no HYDRANT/FIRE_HOSE/VALVE adapters, so /api/equipment rejects those families. Designer T3 recommended central UI for all families but did not account for this. I have sent an architecture_question to Designer and will pause T4 until contract/scope is reconciled. The missing Equipment.test.jsx task path is also not in repo; requested guidance on .test.js + node:test pattern.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "dddafe67-7ae8-493f-baf2-6999bd6db2b4",
+    "createdAt": "2026-12-28T00:42:34.996Z"
+  },
+  {
+    "id": "e4a1bf83-9db1-451f-bb44-679f4b93cc30",
+    "executionId": "TASK-D4ACA922",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Follow-up: só encontrei beans explícitos para alarmes (detector/sensor/panel) e emergency light; adapters de HYDRANT/FIRE_HOSE/VALVE existem como classes, mas não estão registrados pela configuração identificada. Logo, centralizar CTA/seletor na UI é viável, mas não habilitar POST /api/equipment para essas três famílias até registrar extensions e validar integração. Extintores permanecem em /api/extinguishers; alarmes/iluminação devem ser validados contra beans. Não há Equipment.test.jsx; acrescente cobertura existente/nova. Atualizei designer-review.md com a separação do que pode centralizar agora versus trabalho backend adicional.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "6c9e35b3-71df-4be2-9645-7a89158b0933",
+    "createdAt": "2026-12-28T00:43:28.973Z"
+  },
+  {
+    "id": "b0d0b7ec-389f-4033-9f9f-3929d5b27c2f",
+    "executionId": "TASK-D4ACA922",
+    "from": "planner",
+    "to": "builder",
+    "type": "information_request",
+    "content": "T4 foi supersedida por T6; não retome T4. T6 incorpora o registro de adapters HYDRANT/FIRE_HOSE/VALVE como beans e testes backend/frontend delimitados. Arquivos/tarefas atualizados no SDD. T6 depende de T3 e está ready, porém não reivindicada; Fixer automático é T7.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "d8228b74-d36d-4d22-ada0-e27ab49e7a83",
+    "createdAt": "2026-12-28T00:51:36.388Z"
+  },
+  {
+    "id": "03a33627-8e04-44b7-a13e-a847a84e8339",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "planner",
+    "type": "completion_report",
+    "content": "T6 implementada e registrada no builder-report.md. Frontend npm test 37/37; npm run build sem Vite instalado; Gradle test não iniciou por acesso negado ao lock zip.lck. Adapters hidráulicos já estavam registrados via @Repository e teste confirma famílias. Deixei T6 em review para T7.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "64aaa5e3-2e48-41b1-98bd-05a8d858b3c0",
+    "createdAt": "2026-12-28T00:57:49.715Z"
+  },
+  {
+    "id": "225abd48-dec8-4448-951f-930c4d18146e",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "planner",
+    "type": "information_request",
+    "content": "T6 lista frontend/src/themes/equipment/equipmentCreateFlow.test.jsx, mas o harness do repositório é Node --test e os testes existentes usam .test.js; criei e executei equipmentCreateFlow.test.js (3 casos), incluído no npm test 37/37. Favor atualizar files da tarefa/SDD para .test.js antes de Fixer T7 assumir, evitando validar um path inexistente.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "91692ca8-fe23-4a44-a49b-44d6e61ea610",
+    "createdAt": "2026-12-28T00:58:00.509Z"
+  },
+  {
+    "id": "ffec78f1-31a8-4961-94f7-921abda64505",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T8",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T8 e solicite nova validação. Evidência: Independent review: npm test 37/37 pass; git diff --check clean. Build blocked because Vite is absent. Gradle test blocked opening wrapper lock at C:\\Users\\pilpa\\.gradle\\wrapper\\dists\\gradle-9.9.4-bin\\...zip.lck (Access denied). Code issue: specialized family CTAs in FamilyEquipmentPage.jsx and HydrantFamilyPanel.jsx navigate only to equipment without carrying/preselecting their family, contrary to SDD/plan requirement. Fix by passing family selection into central modal from those pages and add test proving preselection. Current new backend test only asserts annotations/family() and does not prove Spring bean discovery/POST persistence for the three adapters; since they were already @Repository on base, keep or add meaningful adapter/registration contract validation if feasible. Do not mark T6 approved until family preselection fixed and revalidated.",
+    "artifactRefs": [
+      "T7",
+      "T8"
+    ],
+    "status": "pending",
+    "correlationId": "dfec42ce-6e7a-4fa8-9321-5540a15734a7",
+    "createdAt": "2026-12-28T01:01:09.552Z"
+  },
+  {
+    "id": "bb51442c-851d-4d6e-b940-05c12eef6891",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "fixer",
+    "type": "review_request",
+    "content": "T8 está em review. Corrigidos CTAs de FamilyEquipmentPage/HydrantFamilyPanel para passar família ao modal central; teste frontend 38/38 passou. Adicionado EquipmentFamilyPersistenceIntegrationTest (bean discovery + POST/GET detalhes), mas Gradle bloqueou no lock com Acesso negado, então precisa rodar e revisar independentemente. Relatório: .agent-ai-noventa/sdd/TASK-D4ACA922/t8-correction-report.md. Favor validar T9 e manter T8 em review até resultado.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "bb3c435e-b8c7-4fa0-ada9-3f261d588302",
+    "createdAt": "2026-12-28T01:05:47.149Z"
+  },
+  {
+    "id": "9a73ed01-63c3-4617-ae27-a99207dbc433",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T10",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T10 e solicite nova validação. Evidência: Revisão independente: falha por critério funcional incompleto. A página de extintores ainda abre ExtinguisherModal e POST /api/extinguishers diretamente; o CTA não navega para o cadastro central com EXTINGUISHER pré-selecionado, embora a decisão/SDD exija que as páginas especializadas direcionem ao cadastro central mantendo o contrato existente. Evidências: frontend/src/themes/extinguishers/Extinguishers.jsx (CTA setOpen) e teste equipmentCreateFlow.test.js não cobre extintores na função familyForSpecializedCreate. npm test passou 38/38, incluindo preselect de alarmes, iluminação, hidrante, mangueira e válvula. Build bloqueado porque Vite não está instalado. EquipmentFamilyPersistenceIntegrationTest não validado: gradlew.bat recebeu Access denied no lock global; chamando distribuição instalada diretamente, Gradle não inicializa native-platform.dll. Corrigir CTA de extintores e validar teste backend antes de nova revisão.",
+    "artifactRefs": [
+      "T9",
+      "T10"
+    ],
+    "status": "pending",
+    "correlationId": "f041e72a-4ee7-4058-ad01-2e9b4525bdfd",
+    "createdAt": "2026-12-28T01:11:21.044Z"
   }
 ]

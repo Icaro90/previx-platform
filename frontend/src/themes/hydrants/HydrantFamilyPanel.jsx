@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Activity, Plus, Search } from "lucide-react";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import { formatDate } from "../../shared/lib/formatters.js";
+import { familyForSpecializedCreate } from "../equipment/equipmentCreateFlow.js";
 import "./hydrant-family.css";
 
 const FAMILY = {
@@ -46,7 +47,7 @@ function labelFor(item) { return item.displayLabel || `${familyTitle(item.family
  */
 export default function HydrantFamilyPanel({
   equipment = [], customers = [], detailsByEquipmentId = {}, historyByEquipmentId = {},
-  onSaveEquipment, onRecordService, onError = () => {}, onSuccess = () => {},
+  onSaveEquipment, onRecordService, navigate, onError = () => {}, onSuccess = () => {},
 }) {
   const [familyFilter, setFamilyFilter] = useState("");
   const [query, setQuery] = useState("");
@@ -110,7 +111,7 @@ export default function HydrantFamilyPanel({
   }
 
   return <section className="theme-hydrant-family">
-    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Cadastre os dados técnicos e registre serviços por equipamento. Tipos de atividade e próximas datas são informados pela prestadora conforme contrato e referência aplicável." action={<Button type="button" onClick={() => openEditor()}><Plus size={16} aria-hidden="true" /> Novo equipamento</Button>} />
+    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Consulte fichas técnicas e registre serviços por equipamento. O cadastro é feito na carteira geral de equipamentos." action={<Button type="button" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate("hydraulic", familyFilter) })}><Plus size={16} aria-hidden="true" /> Novo equipamento</Button>} />
 
     <section className="surface hydrant-family-list">
       <div className="hydrant-family-toolbar">
