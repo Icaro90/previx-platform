@@ -41,7 +41,7 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
     if (status && String(item.status || "").toUpperCase() !== status) return false;
     const customer = item.customerName || data.customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName || "";
     const details = item.details || {};
-    return !query.trim() || [item.displayLabel, item.locationDescription, customer, item.family, details.componentType, details.systemName]
+    return !query.trim() || [item.displayLabel, item.id, item.locationDescription, customer, item.family, details.serialNumber, details.componentType, details.systemName]
       .some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query.trim().toLocaleLowerCase("pt-BR")));
   }), [allowedFamilies, customerId, data.customers, data.equipment, query, status]);
 
@@ -90,11 +90,23 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
     <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} action={<Button type="button" variant="secondary" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate(alarm ? "fire-alarm" : "emergency-lighting") })}>Novo equipamento</Button>} />
     <section className="surface data-surface">
       <div className="list-toolbar">
-        <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar equipamento, local ou sistema" aria-label={`Buscar itens de ${pageTitle}`} /></label>
+        <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar identificação, série, cliente, local ou sistema" aria-label={`Buscar itens de ${pageTitle} por identificação, série, cliente, local ou sistema`} /></label>
         <select className="toolbar-select" value={customerId} onChange={(event) => setCustomerId(event.target.value)} aria-label="Filtrar por cliente"><option value="">Todos os clientes</option>{data.customers.map((item) => <option value={item.id} key={item.id}>{item.companyName}</option>)}</select>
         <select className="toolbar-select" value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="ACTIVE">Ativos</option><option value="IN_SERVICE">Em atendimento</option><option value="RETIRED">Baixados</option></select>
         <span className="count-label">{rows.length} {rows.length === 1 ? "item" : "itens"}</span>
       </div>
+      {rows.length > 0 && <div className="family-mobile-cards" role="list" aria-label={`${pageTitle} em cartões`}>{rows.map((item) => {
+        const customer = item.customerName || data.customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName || "—";
+        const details = item.details || {};
+        const type = details.componentType || details.solutionType || ({ FIRE_ALARM_DETECTOR: "Detector", FIRE_ALARM_SENSOR: "Sensor", FIRE_ALARM_PANEL: "Central", EMERGENCY_LIGHT: "Luminária / bloco" })[String(item.family).toUpperCase()] || item.family;
+        const historyCount = equipmentHistory(data.orders, item.id).length;
+        const itemLabel = item.displayLabel || `EQ-${item.id}`;
+        return <article className="family-mobile-card" role="listitem" key={`mobile-${item.id}`}>
+          <div className="family-mobile-card-heading"><div><h2>{itemLabel}</h2><p>{type || "Equipamento"}</p></div><StatusBadge status={item.status || "ACTIVE"} label={label(STATUS_LABELS, item.status || "ACTIVE")} /></div>
+          <dl className="family-mobile-card-details"><div><dt>Cliente</dt><dd>{customer}</dd></div><div><dt>Local</dt><dd>{[item.locationDescription, details.systemName, item.groupName].filter(Boolean).join(" · ") || "Não informado"}</dd></div>{details.serialNumber && <div><dt>Número de série</dt><dd>{details.serialNumber}</dd></div>}</dl>
+          <div className="family-mobile-card-actions"><button className="row-action" type="button" onClick={() => setSelected(item)}>Detalhes</button><button className="row-action" type="button" aria-label={`Histórico de ${itemLabel}: ${historyCount} itens`} onClick={() => setHistoryItem(item)}><History size={15} aria-hidden="true" /> Histórico <span className="history-count">{historyCount}</span></button><button className="row-action" type="button" onClick={() => openOrder(item)}><ClipboardList size={15} aria-hidden="true" /> Nova OS</button></div>
+        </article>;
+      })}</div>}
       {rows.length ? <div className="table-scroll" role="region" aria-label={`Tabela de ${pageTitle}; deslize horizontalmente para consultar as colunas`} tabIndex={0}><table><thead><tr><th scope="col">Equipamento</th><th scope="col">Tipo</th><th scope="col">Cliente</th><th scope="col">Local / agrupamento</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>{rows.map((item) => {
         const customer = item.customerName || data.customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName || "—";
         const details = item.details || {};

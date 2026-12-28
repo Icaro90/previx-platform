@@ -18,3 +18,18 @@
   .hydrant-family-form-actions { align-items: stretch; flex-direction: column-reverse; }
   .hydrant-family-form-actions > button { width: 100%; }
 }
+
+.theme-hydrant-family .hydrant-mobile-cards{display:none}
+@media(max-width:760px){
+  .theme-hydrant-family .table-scroll{display:none}
+  .theme-hydrant-family .hydrant-mobile-cards{display:grid;gap:10px}
+  .theme-hydrant-family .hydrant-mobile-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .theme-hydrant-family .hydrant-mobile-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .theme-hydrant-family .hydrant-mobile-heading h2{margin:0;color:var(--ink);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+  .theme-hydrant-family .hydrant-mobile-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+  .theme-hydrant-family .hydrant-mobile-details{display:grid;gap:8px;margin:12px 0}
+  .theme-hydrant-family .hydrant-mobile-details dt{color:var(--muted);font-size:11px}
+  .theme-hydrant-family .hydrant-mobile-details dd{margin:2px 0 0;color:var(--ink);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+  .theme-hydrant-family .hydrant-mobile-actions{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+  .theme-hydrant-family .hydrant-mobile-actions .row-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;white-space:normal;text-align:center}
+}

@@ -14,3 +14,19 @@
   .family-history-entry { grid-template-columns: minmax(0,1fr); }
 }
 @media(max-width:420px) { .family-detail-grid>div,.family-history-entry { padding: 10px; } }
+
+.theme-family-equipment .family-mobile-cards{display:none}
+@media(max-width:760px){
+  .theme-family-equipment .table-scroll{display:none}
+  .theme-family-equipment .family-mobile-cards{display:grid;gap:10px}
+  .theme-family-equipment .family-mobile-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .theme-family-equipment .family-mobile-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .theme-family-equipment .family-mobile-card-heading h2{margin:0;color:var(--ink);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+  .theme-family-equipment .family-mobile-card-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+  .theme-family-equipment .family-mobile-card-details{display:grid;gap:8px;margin:12px 0}
+  .theme-family-equipment .family-mobile-card-details>div{min-width:0}
+  .theme-family-equipment .family-mobile-card-details dt{color:var(--muted);font-size:11px}
+  .theme-family-equipment .family-mobile-card-details dd{margin:2px 0 0;color:var(--ink);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+  .theme-family-equipment .family-mobile-card-actions{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+  .theme-family-equipment .family-mobile-card-actions .row-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;white-space:normal;text-align:center}
+}
