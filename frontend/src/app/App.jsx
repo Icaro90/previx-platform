@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, Flame, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, UserPlus } from "lucide-react";
+import { BellRing, Building2, Boxes, CalendarClock, ChevronRight, CircleDot, ClipboardList, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield, UserPlus } from "lucide-react";
 import { api, configureSession, equipmentApi } from "../shared/api/client.js";
 import { accessTokenExpirationMs } from "../shared/auth/sessionExpiry.js";
 import { Toast } from "../shared/ui/Primitives.jsx";
@@ -149,8 +149,8 @@ function Workspace({ session, onLogout }) {
     {mobileOpen && <button className="sidebar-backdrop" type="button" aria-label="Fechar menu" onClick={() => setMobileOpen(false)} />}
     <aside id="primary-navigation-panel" className={`sidebar${mobileOpen ? " sidebar-open" : ""}`}>
       <a className="brand" href="#dashboard" onClick={(event) => { event.preventDefault(); navigate("dashboard"); }}>
-        <span className="brand-mark"><Flame size={21} strokeWidth={2.6} /></span>
-        <span className="brand-text"><b>Previx</b><small>GESTÃO CONTRA INCÊNDIO</small></span>
+        <span className="brand-mark"><Shield size={21} strokeWidth={2.6} aria-hidden="true" /></span>
+        <span className="brand-text"><b>Previx</b><small>GESTÃO DE EQUIPAMENTOS DE SEGURANÇA</small></span>
       </a>
       <nav id="primary-navigation" className="navigation" aria-label="Navegação principal" style={{ overflowY: "auto", flex: "1 1 auto", minHeight: 0 }}>
         {activeNavigationSections.map(({ label: sectionLabel, items }) => <div key={sectionLabel} role="group" aria-label={sectionLabel} style={{ display: "grid", gap: 5, marginBottom: 8 }}>

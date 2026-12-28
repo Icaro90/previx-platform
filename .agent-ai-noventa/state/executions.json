@@ -422,5 +422,21 @@
     ],
     "createdAt": "2026-12-27T22:48:36.186Z",
     "updatedAt": "2026-12-27T22:50:58.547Z"
+  },
+  {
+    "id": "TASK-FAE8487D",
+    "request": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo serve para vários equipamentos? Propor alternativas de nome para substituir Gestão contra incêndio. Manter como planejamento/avaliação, sem implementar. Identificar evidências e decisões de produto que dependam do usuário.",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "createdAt": "2026-12-28T00:11:02.545Z",
+    "updatedAt": "2026-12-28T00:57:08.336Z"
   }
 ]
