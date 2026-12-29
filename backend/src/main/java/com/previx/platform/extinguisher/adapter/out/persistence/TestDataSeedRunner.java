@@ -199,8 +199,8 @@ public class TestDataSeedRunner implements ApplicationRunner {
             Long orderId = findUniqueId("ordem DEMO " + marker, "SELECT id FROM service_orders WHERE notes = ?", marker);
             String type = SERVICE_TYPES.get((number - 1) % SERVICE_TYPES.size());
             String orderStatus = number % 2 == 0 ? "COMPLETED" : "OPEN";
+            LocalDate scheduled = scheduledDate(number);
             if (orderId == null) {
-                LocalDate scheduled = scheduledDate(number);
                 LocalDate completed = "COMPLETED".equals(orderStatus) ? LocalDate.now().minusDays(number % 12) : null;
                 jdbc.update("INSERT INTO service_orders (customer_id, extinguisher_id, type, status, scheduled_date, technician, "
                                 + "notes, result, created_at, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -214,6 +214,9 @@ public class TestDataSeedRunner implements ApplicationRunner {
                 String actualType = jdbc.queryForObject("SELECT type FROM service_orders WHERE id = ?", String.class, orderId);
                 if (ownerId != customer.id() || !type.equals(actualType)) {
                     throw collision("ordem de serviço", marker, "customer_id/type divergente do fixture esperado");
+                }
+                if (number == 1 || number == 3 || number == 5 || number == 7) {
+                    jdbc.update("UPDATE service_orders SET scheduled_date = ? WHERE id = ?", scheduled, orderId);
                 }
             }
             int itemCount = number <= 12 ? 1 : 3;
@@ -287,11 +290,16 @@ public class TestDataSeedRunner implements ApplicationRunner {
     }
 
     private LocalDate scheduledDate(int number) {
+        LocalDate today = LocalDate.now();
+        if (number == 1) return today;
+        if (number == 3) return today.plusDays(1);
+        if (number == 5) return today.plusDays(3);
+        if (number == 7) return today.plusDays(7);
         return switch (number % 4) {
             case 0 -> null;
-            case 1 -> LocalDate.now().minusDays(3 + number % 20);
-            case 2 -> LocalDate.now().plusDays(1 + number % 10);
-            default -> LocalDate.now().plusDays(35 + number % 90);
+            case 1 -> today.minusDays(3 + number % 20);
+            case 2 -> today.plusDays(1 + number % 10);
+            default -> today.plusDays(35 + number % 90);
         };
     }
 
