@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, ArrowRight, Building2, CalendarClock, ClipboardList, Flame, Plus, Wrench } from "lucide-react";
+import { api } from "../../shared/api/client.js";
 import { dueTone, formatDate, humanOrderType } from "../../shared/lib/formatters.js";
 import { Button, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
 import { familyLabel } from "../due-portfolio/duePortfolioModel.js";
+import { serviceOrderQueueGroup } from "../service-orders/serviceOrderQueue.js";
 import CustomerModal from "../customers/CustomerModal.jsx";
 import ExtinguisherModal from "../extinguishers/ExtinguisherModal.jsx";
 import OrderModal from "../service-orders/OrderModal.jsx";
@@ -45,6 +47,106 @@ function DueFamilySummary({ summary, error, onRefresh, navigate }) {
   </>;
 }
 
+const ROUTINE_PERIODS = [
+  { id: "TODAY", label: "Hoje", minDays: 0, maxDays: 0 },
+  { id: "WEEK", label: "Próximos 7 dias", minDays: 1, maxDays: 7 },
+  { id: "MONTH", label: "Próximos 30 dias", minDays: 1, maxDays: 30 },
+];
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function dayNumber(value) {
+  if (!value) return null;
+  if (typeof value === "string") {
+    const dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (dateOnly) return Date.UTC(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3])) / DAY_MS;
+  }
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
+}
+
+function daysFromToday(value, today = new Date()) {
+  const day = dayNumber(value);
+  if (day == null) return null;
+  return day - dayNumber(today);
+}
+
+function RoutineList({ title, count, children, empty, action, className = "" }) {
+  return <section className={`routine-list ${className}`.trim()}>
+    <header className="routine-list-heading"><div><h3>{title}</h3><span>{count}</span></div>{action}</header>
+    {children || <p className="routine-empty">{empty}</p>}
+  </section>;
+}
+
+function RoutinePanel({ refreshKey, navigate }) {
+  const [periodId, setPeriodId] = useState("TODAY");
+  const [dueState, setDueState] = useState({ items: [], loading: true, error: "" });
+  const [orderState, setOrderState] = useState({ items: [], loading: true, error: "" });
+  const [refresh, setRefresh] = useState(0);
+  const [orderRefresh, setOrderRefresh] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setOrderState((current) => ({ ...current, loading: true, error: "" }));
+    api("/api/service-orders")
+      .then((result) => { if (active) setOrderState({ items: result || [], loading: false, error: "" }); })
+      .catch((error) => { if (active) setOrderState({ items: [], loading: false, error: error?.message || "Não foi possível carregar as ordens de serviço." }); });
+    return () => { active = false; };
+  }, [refreshKey, orderRefresh]);
+
+  useEffect(() => {
+    let active = true;
+    setDueState((current) => ({ ...current, loading: true, error: "" }));
+    api("/api/due-portfolio?status=DUE_SOON&page=0&size=100")
+      .then((result) => { if (active) setDueState({ items: result?.items || [], loading: false, error: "" }); })
+      .catch((error) => { if (active) setDueState({ items: [], loading: false, error: error?.message || "Não foi possível carregar os vencimentos." }); });
+    return () => { active = false; };
+  }, [refreshKey, refresh]);
+
+  const period = ROUTINE_PERIODS.find((item) => item.id === periodId) || ROUTINE_PERIODS[0];
+  const todayLabel = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(new Date());
+  const visibleOrders = orderState.items.filter((order) => {
+    const group = serviceOrderQueueGroup(order);
+    if (group === "COMPLETED" || group === "UNSCHEDULED") return false;
+    const days = daysFromToday(order.scheduledDate);
+    return days != null && days >= period.minDays && days <= period.maxDays;
+  }).sort((left, right) => String(left.scheduledDate || "").localeCompare(String(right.scheduledDate || "")));
+  const visibleDues = dueState.items.filter((item) => {
+    const days = daysFromToday(item.dueDate);
+    return days != null && days >= period.minDays && days <= period.maxDays;
+  }).sort((left, right) => String(left.dueDate || "").localeCompare(String(right.dueDate || "")));
+  const unscheduledCount = orderState.items.filter((order) => serviceOrderQueueGroup(order) === "UNSCHEDULED").length;
+
+  return <section className="surface routine-surface" aria-labelledby="routine-title">
+    <header className="routine-heading">
+      <div><span className="routine-eyebrow">PRÓXIMAS AÇÕES</span><h2 id="routine-title">Rotina da operação</h2><p>Janelas móveis a partir de {todayLabel}. Ordens e vencimentos são exibidos separadamente.</p></div>
+      <div className="routine-periods" role="group" aria-label="Período da rotina">
+        {ROUTINE_PERIODS.map((item) => <button key={item.id} type="button" aria-pressed={periodId === item.id} className={periodId === item.id ? "selected" : ""} onClick={() => setPeriodId(item.id)}>{item.label}</button>)}
+      </div>
+    </header>
+    <div className="routine-grid" aria-label={`${period.label} da rotina`}>
+      <RoutineList title="Ordens de serviço" count={orderState.loading ? "Carregando" : orderState.error ? "Indisponível" : `${visibleOrders.length} OS`} empty="Nenhuma ordem agendada neste período." action={<button className="subtle-link" type="button" onClick={() => navigate("service-orders")}>Abrir OS <ArrowRight size={13} /></button>}>
+        {orderState.loading ? <p className="routine-empty" role="status">Carregando ordens de serviço…</p> : orderState.error ? <div className="routine-error" role="alert"><span>{orderState.error}</span><Button type="button" variant="quiet" onClick={() => setOrderRefresh((value) => value + 1)}>Tentar novamente</Button></div> : visibleOrders.length > 0 && <ul className="routine-items">{visibleOrders.slice(0, 5).map((order) => <li key={order.id}>
+          <span className="routine-item-icon routine-item-icon--service"><Wrench size={15} aria-hidden="true" /></span>
+          <div><b>OS-{order.id} · {humanOrderType(order.type)}</b><small>{order.customerName || "Cliente não informado"}{order.technician ? ` · ${order.technician}` : ""}</small></div>
+          <time dateTime={order.scheduledDate || undefined}>{formatDate(order.scheduledDate)}</time>
+        </li>)}</ul>}
+        {!orderState.loading && !orderState.error && visibleOrders.length > 5 && <p className="routine-more">Mostrando 5 de {visibleOrders.length} OS neste período.</p>}
+      </RoutineList>
+
+      <RoutineList title="Vencimentos" count={dueState.loading ? "Carregando" : dueState.error ? "Indisponível" : visibleDues.length ? `${Math.min(visibleDues.length, 5)} exibidos` : "0 no período"} empty="Nenhum vencimento neste período." action={<button className="subtle-link" type="button" onClick={() => navigate("due-portfolio")}>Abrir carteira <ArrowRight size={13} /></button>}>
+        {dueState.loading ? <p className="routine-empty" role="status">Carregando vencimentos…</p> : dueState.error ? <div className="routine-error" role="alert"><span>{dueState.error}</span><Button type="button" variant="quiet" onClick={() => setRefresh((value) => value + 1)}>Tentar novamente</Button></div> : visibleDues.length > 0 && <ul className="routine-items">{visibleDues.slice(0, 5).map((item, index) => <li key={`${item.customerId}-${item.equipmentId}-${item.activityType}-${item.dueDate}-${index}`}>
+          <span className="routine-item-icon routine-item-icon--due"><CalendarClock size={15} aria-hidden="true" /></span>
+          <div><b>{item.displayLabel || `EQ-${item.equipmentId}`} · {familyLabel(item.family)}</b><small>{item.customerName || "Cliente não informado"} · {item.activityType || "Atividade não informada"}</small></div>
+          <time dateTime={item.dueDate || undefined}>{formatDate(item.dueDate)}</time>
+        </li>)}</ul>}
+        {!dueState.loading && !dueState.error && visibleDues.length > 5 && <p className="routine-more">Mostrando os 5 vencimentos mais próximos. Abra a carteira para filtrar e consultar a lista completa.</p>}
+      </RoutineList>
+    </div>
+    {!orderState.loading && !orderState.error && unscheduledCount > 0 && <div className="routine-unscheduled"><span><ClipboardList size={15} aria-hidden="true" /> {unscheduledCount} OS sem agendamento</span><small>Sem data, ficam fora dos períodos e não são marcadas como atrasadas.</small><button className="subtle-link" type="button" onClick={() => navigate("service-orders")}>Planejar na fila <ArrowRight size={13} /></button></div>}
+  </section>;
+}
+
 export default function Dashboard({ data, navigate, isAdmin = false, onSaved, onError, onSuccess }) {
   const [modal, setModal] = useState("");
   const summary = data.dashboard || {};
@@ -60,6 +162,8 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
       <Metric label="Ordens abertas" value={summary.openServiceOrders} note="aguardando atendimento" icon={ClipboardList} tone="violet" />
       <Metric label="Extintores vencidos ou próximos" value={Number(summary.overdueExtinguishers || 0) + Number(summary.dueSoonExtinguishers || 0)} note={<><b>{summary.overdueExtinguishers ?? 0}</b> vencidos · <b>{summary.dueSoonExtinguishers ?? 0}</b> próximos</>} icon={AlertTriangle} tone="red" warning />
     </div>
+
+    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />
 
     <section className="surface due-surface" aria-label="Resumo de vencimentos por família">
       <header className="surface-heading"><div><h2>Vencimentos por família</h2><p>Contagens multi-família com denominadores separados</p></div></header>

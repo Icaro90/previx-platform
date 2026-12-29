@@ -3822,5 +3822,173 @@
     "updatedAt": "2026-12-28T04:22:09.652Z",
     "claimedBy": "SESSION-T2-21C72ED0",
     "result": "sem mudança de arquitetura; contratos atuais conforme checkpoint; manter disabled-account e rate limits"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-7855A0C6",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "kind": "planning",
+    "title": "Planejar: Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-29T03:39:51.761Z",
+    "updatedAt": "2026-12-29T03:41:24.284Z",
+    "claimedBy": "SESSION-T1-FCE8A1EA",
+    "result": "Planejamento concluído; artefatos spec/plan/tasks registrados; handoff review_request persistido ao Designer T2; feature permanece Pendente de implementação."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-7855A0C6",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:39:51.761Z",
+    "updatedAt": "2026-12-29T03:43:09.430Z",
+    "claimedBy": "SESSION-T2-B967FB11",
+    "result": "Design_review_recorded; no UX architecture blocker for planning; keep product rules open before implementation"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-7855A0C6",
+    "title": "Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Implementar rotina no Dashboard",
+    "description": "Conectar demandas do dia, semana e mes reutilizando OS e vencimentos; seguir SDD e nao duplicar telas.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T03:57:34.163Z",
+    "updatedAt": "2026-12-29T04:11:43.549Z",
+    "claimedBy": "SESSION-T3-EFB68E0C",
+    "result": "Implementacao entregue, build aprovado e SDD atualizado; aguardando Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-7855A0C6",
+    "title": "Validar implementação: Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Implementar rotina no Dashboard",
+    "description": "Testar e validar independentemente a tarefa T3 (Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Implementar rotina no Dashboard) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-7855A0C6 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T03:57:34.174Z",
+    "updatedAt": "2026-12-29T04:08:28.556Z",
+    "claimedBy": "SESSION-T4-471936EE",
+    "result": "REPROVADO — correção 1/3 solicitada: \"A lista de OS interpreta orders=[] como vazia tanto durante o carregamento inicial quanto após falha do endpoint: Workspace monta orders=[] e refreshAll reporta falha apenas por Toast global; RoutinePanel exibe Nenhuma ordem agendada e omite sem agendamento. Corrigir loading/error/retry específico de OS sem bloquear vencimentos. Evidência e validações em .agent-ai-noventa/sdd/TASK-7855A0C6/t4-fixer-review.md; npm run build passou (1627 módulos), node --test src/themes/service-orders/serviceOrderQueue.test.js passou (3/3), git diff --check passou.\"",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-7855A0C6",
+    "title": "Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Registrar janelas da rotina",
+    "description": "Registrar a escolha do usuário para próximos 7 e próximos 30 dias antes do Builder fixar os filtros.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:59:52.221Z",
+    "updatedAt": "2026-12-29T04:01:05.986Z",
+    "claimedBy": "SESSION-T5-4799C6A3",
+    "result": "DECISÃO HUMANA: Janelas móveis: próximos 7 dias e próximos 30 dias",
+    "humanDecision": "Janelas móveis: próximos 7 dias e próximos 30 dias",
+    "decisionRecordedAt": "2026-12-29T04:01:05.986Z"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-7855A0C6",
+    "title": "Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Revisar a rotina operacional",
+    "description": "Validar critérios, estados de erro/vazio, responsividade, isolamento de tenant e limites das fontes depois do Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:02:47.137Z",
+    "updatedAt": "2026-12-29T04:13:22.246Z",
+    "claimedBy": "SESSION-T6-410ED864",
+    "result": "\"Supersedida; T8 já revalidou T7 e passou a implementação original T3. Nenhuma revalidação adicional é necessária.\""
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-7855A0C6",
+    "title": "Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Rotina operacional para pequenas e medias prestadoras; planejar uma v…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: \"A lista de OS interpreta orders=[] como vazia tanto durante o carregamento inicial quanto após falha do endpoint: Workspace monta orders=[] e refreshAll reporta falha apenas por Toast global; RoutinePanel exibe Nenhuma ordem agendada e omite sem agendamento. Corrigir loading/error/retry específico de OS sem bloquear vencimentos. Evidência e validações em .agent-ai-noventa/sdd/TASK-7855A0C6/t4-fixer-review.md; npm run build passou (1627 módulos), node --test src/themes/service-orders/serviceOrderQueue.test.js passou (3/3), git diff --check passou.\"\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:08:28.575Z",
+    "updatedAt": "2026-12-29T04:11:43.549Z",
+    "claimedBy": "SESSION-T7-4EE4564B",
+    "result": "Corrigido falso vazio de OS com consulta independente e estados loading/error/retry; npm run build passou (1627 módulos) e git diff --check passou. Aguardando revalidação T8."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-7855A0C6",
+    "title": "Validar implementação: Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T7 (Rotina operacional para pequenas e medias prestadoras; planejar uma v… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-7855A0C6 T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:08:28.588Z",
+    "updatedAt": "2026-12-29T04:11:43.549Z",
+    "claimedBy": "SESSION-T8-5E2BFE27",
+    "result": "APROVADO: \"T7 validada: a rotina usa consulta de OS independente com states próprios loading/error/retry. Erro de /api/service-orders exibe indisponível e retry, não lista vazia; faixa sem agendamento e estado vazio só aparecem após sucesso. Retry de OS e vencimentos altera refresh separado. Janelas 7/30 confirmadas, OS/vencimentos separados, limite de cinco com links, sem escopo fora do tenant via API existente. npm run build passou (1627 módulos), node --test passou (41/41), git diff --check passou (avisos LF/CRLF apenas). Nenhum arquivo temporário de validação criado; build output existente foi mantido. Evidência: .agent-ai-noventa/sdd/TASK-7855A0C6/t8-fixer-review.md. Revisão responsiva estática; sem teste visual manual.\"",
+    "reviewVerdict": "pass"
   }
 ]
