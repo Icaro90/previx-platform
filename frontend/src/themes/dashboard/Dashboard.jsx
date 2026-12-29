@@ -42,8 +42,10 @@ function DueFamilySummary({ summary, error, onRefresh, navigate }) {
         </tr>)}</tbody>
       </table>
     </div>
-    <p className="heading-description">Denominador: registros de vencimento desta família, não equipamentos únicos. Referência em {formatDate(summary.asOf)}; a janela “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga; não há total geral entre famílias.</p>
-    <button className="subtle-link" onClick={() => navigate("due-portfolio")} type="button">Abrir carteira de vencimentos <ArrowRight size={13} /></button>
+    <div className="due-family-footer">
+      <p className="due-family-note">Denominador: registros de vencimento desta família, não equipamentos únicos. Referência em {formatDate(summary.asOf)}; a janela “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga; não há total geral entre famílias.</p>
+      <button className="subtle-link due-family-action" onClick={() => navigate("due-portfolio")} type="button">Abrir carteira de vencimentos <ArrowRight size={13} /></button>
+    </div>
   </>;
 }
 
