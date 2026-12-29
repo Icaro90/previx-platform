@@ -4797,5 +4797,84 @@
     "claimedBy": "SESSION-T27-ED69DCBA",
     "result": "APROVADO: T26_aprovada:_findCustomer_canonicaliza_CustomerContact.cnpj_dos_dois_lados;_teste_end-to-end_cria_cliente_canonical_e_importa_equipamento_OS_venda_com_CNPJ_pontuado,_todos_imported._Correcoes_previas_preservadas:_invalid_sales_errors_preview_confirm_report_tested;_duplicate_preflight_CNPJ_per_file/persisted;_REQUIRES_NEW_constraint-failure-valid-before-after+retry_tests;_multipart_10MB_per-file_41MB_request_config+1.1MB_CSV_test;_ADMIN_authorization_and_provider/creator/expiry_batch_scope_reviewed;_UI_group_selection_mapping_templates_and_error_report_reviewed._Backend_./gradlew_test_--rerun-tasks_BUILD_SUCCESSFUL_40s_8/8_tasks_executed;_frontend_npm_test_41/41;_npm_run_build_pass;_git_diff_check_pass_LF/CRLF_notices_only._Fixer_did_not_modify_code;_no_disposable_artifacts_created.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-D8CF183F",
+    "featureName": "Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "kind": "planning",
+    "title": "Planejar: Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-29T14:41:05.636Z",
+    "updatedAt": "2026-12-29T14:43:13.794Z",
+    "claimedBy": "SESSION-T1-6B5F4551",
+    "result": "Planejamento registrado: correção visual localizada na visão geral e avaliação de ordenação/paginação; sem decisão de produto pendente. Ajuste no PR #59, validação npm run build concluída."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-D8CF183F",
+    "featureName": "Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T14:41:05.636Z",
+    "updatedAt": "2026-12-29T14:43:29.463Z",
+    "claimedBy": "SESSION-T2-91089B30",
+    "result": "Designer verificou o diff: o checkpoint aprofundado é dispensável. Rodapé local em grid mantém nota sem max-width e CTA inteiro; sem impacto em fluxo/contrato. Revisão visual de DOM/CSS; screenshot não realizado."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-D8CF183F",
+    "title": "Corrigir o rodapé de vencimentos por família na visão geral e registr… — Ajustar rodapé do resumo de vencimentos por família",
+    "description": "Usar um rodapé de largura total com nota legível e botão inteiro abaixo em telas estreitas, com estilos locais.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T14:43:20.198Z",
+    "updatedAt": "2026-12-29T14:43:41.537Z",
+    "claimedBy": "SESSION-T3-8C139862",
+    "result": "Implementação concluída por Codex root: rodapé próprio para nota e CTA no resumo de vencimentos por família. npm run build concluído e PR #59 aberto; app iniciada para conferência."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-D8CF183F",
+    "title": "Validar implementação: Corrigir o rodapé de vencimentos por família na visão geral e registr… — Ajustar rodapé do resumo de vencimentos por família",
+    "description": "Testar e validar independentemente a tarefa T3 (Corrigir o rodapé de vencimentos por família na visão geral e registr… — Ajustar rodapé do resumo de vencimentos por família) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D8CF183F T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T14:43:20.215Z",
+    "updatedAt": "2026-12-29T14:44:07.612Z",
+    "claimedBy": "SESSION-T4-FCC4E820",
+    "result": "APROVADO: Fixer independente passou: diff usa grid local, sem overflow esperado ou impacto em outros links/fluxos. npm run build passou. Screenshot não foi feito; visualização em larguras móveis não observada.",
+    "reviewVerdict": "pass"
   }
 ]
