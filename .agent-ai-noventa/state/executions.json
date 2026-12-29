@@ -547,6 +547,19 @@
     "updatedAt": "2026-12-28T04:22:09.661Z"
   },
   {
+    "id": "TASK-D5D5FBCF",
+    "request": "\"Registrar em documento as oito oportunidades de produto do Previx para aumentar retenção, priorizadas e preparadas para retomada futura; sem implementar funcionalidades.\"",
+    "featureName": "\"Registrar em documento as oito oportunidades de produto do Previx pa…",
+    "status": "completed",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-29T03:32:40.317Z",
+    "updatedAt": "2026-12-29T03:34:52.961Z"
+  },
+  {
     "id": "TASK-7855A0C6",
     "request": "Rotina operacional para pequenas e medias prestadoras; planejar uma visao de demandas hoje, semana e mes que conecte vencimentos, OS e pendencias, com foco em uso diario e retencao; sem implementar",
     "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",

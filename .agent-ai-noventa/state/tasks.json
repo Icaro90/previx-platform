@@ -3825,6 +3825,40 @@
   },
   {
     "id": "T1",
+    "executionId": "TASK-D5D5FBCF",
+    "featureName": "\"Registrar em documento as oito oportunidades de produto do Previx pa…",
+    "kind": "planning",
+    "title": "Planejar: \"Registrar em documento as oito oportunidades de produto do Previx pa…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-29T03:32:40.317Z",
+    "updatedAt": "2026-12-29T03:34:17.659Z",
+    "claimedBy": "SESSION-T1-FCB8F234",
+    "result": "\"Backlog de oito oportunidades e SDD preenchidos; documento registrado no catálogo. Designer T2 foi acionado para checkpoint proporcional.\""
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-D5D5FBCF",
+    "featureName": "\"Registrar em documento as oito oportunidades de produto do Previx pa…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: \"Registrar em documento as oito oportunidades de produto do Previx pa…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:32:40.317Z",
+    "updatedAt": "2026-12-29T03:34:52.955Z",
+    "claimedBy": "SESSION-T2-668888D2",
+    "result": "\"sem revisão de design necessária: backlog conceitual sem fluxo, contrato ou arquitetura implementados; #2 migração e #8 offline devem receber review específico antes de execução.\""
+  },
+  {
+    "id": "T1",
     "executionId": "TASK-7855A0C6",
     "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
     "kind": "planning",

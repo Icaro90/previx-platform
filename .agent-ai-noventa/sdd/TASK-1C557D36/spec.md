@@ -47,10 +47,10 @@ Evidências/anexos não fazem parte do catálogo inicial. Equipamentos, OS e ven
 
 ## Decisão humana registrada no Noventa
 
-**Pergunta:** quais grupos de dados devem estar disponíveis para migração?  
-**Opções registradas:** (A) ativos e vencimentos primeiro, histórico depois; (B) incluir OS/evidências desde a etapa inicial; (C) deixar a empresa escolher cada grupo, validando as dependências.  
-**Resposta confirmada:** C — deixar a empresa selecionar cada grupo de dados.  
-**Execução/tarefa:** `TASK-1C557D36` / `T1`.  
+**Pergunta:** quais grupos de dados devem estar disponíveis para migração?
+**Opções registradas:** (A) ativos e vencimentos primeiro, histórico depois; (B) incluir OS/evidências desde a etapa inicial; (C) deixar a empresa escolher cada grupo, validando as dependências.
+**Resposta confirmada:** C — deixar a empresa selecionar cada grupo de dados.
+**Execução/tarefa:** `TASK-1C557D36` / `T1`.
 **Implicação:** a interface precisa explicar dependências e permitir seleção/ordenação segura; o catálogo final de grupos continua pendente de inventário e revisão de design. Essa escolha não define formato, limites, prazo, tratamento de duplicados ou rollback.
 
 ## Decisões adicionais de produto (respostas diretas no chat)
@@ -63,10 +63,10 @@ Evidências/anexos não fazem parte do catálogo inicial. Equipamentos, OS e ven
 
 ## Decisão humana sobre a empresa assinante/tenant
 
-**Pergunta:** como representar cada empresa assinante no modelo de tenant?  
-**Resposta confirmada:** criar uma entidade própria para a prestadora assinante e manter `Customer` como carteira de clientes atendida.  
-**Execução/tarefa:** `TASK-1C557D36` / `T3`.  
-**Registro:** resposta do usuário registrada pelo Noventa após confirmação interativa `CONFIRM TASK-1C557D36 T3`.  
+**Pergunta:** como representar cada empresa assinante no modelo de tenant?
+**Resposta confirmada:** criar uma entidade própria para a prestadora assinante e manter `Customer` como carteira de clientes atendida.
+**Execução/tarefa:** `TASK-1C557D36` / `T3`.
+**Registro:** resposta do usuário registrada pelo Noventa após confirmação interativa `CONFIRM TASK-1C557D36 T3`.
 **Implicação:** futuras propostas de API, persistência e autorização devem derivar o tenant autenticado pela prestadora; `customerId` representa um cliente dessa carteira, não a fronteira da assinatura. Isso não autoriza implementação nem define a migração de dados existentes.
 
 ## Critérios de aceite da importação (submeter ao gate do Designer)

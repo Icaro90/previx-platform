@@ -48,4 +48,3 @@
 - T17 registra este checkpoint e fica concluída como review de design.
 - Builder só pode ser lançado depois da confirmação operacional Noventa das três respostas do chat.
 - Após confirmação, Planner deve abrir Builder backend/import batch e Builder frontend/import UX com dependência explícita frontend → contrato backend; Fixer independente cobre parsing, tenant, idempotência, prévia, erros e ausência de overwrite.
-
