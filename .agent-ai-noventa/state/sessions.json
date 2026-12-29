@@ -550,6 +550,36 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
   },
   {
+    "id": "SESSION-T1-BB1FB892",
+    "executionId": "TASK-80DD22C8",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-27T22:50:50.126Z",
+    "updatedAt": "2026-12-27T22:50:58.243Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\backend-architecture-review"
+  },
+  {
+    "id": "SESSION-T1-B8C489EC",
+    "executionId": "TASK-DD2A5022",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-27T23:19:30.705Z",
+    "updatedAt": "2026-12-27T23:19:36.211Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\jwt-token-docs"
+  },
+  {
+    "id": "SESSION-T1-2D12A5AA",
+    "executionId": "TASK-E41E4EBD",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-27T23:19:31.119Z",
+    "updatedAt": "2026-12-27T23:19:53.622Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\noventa-parallel-sessions"
+  },
+  {
     "id": "SESSION-T1-5D51DB2B",
     "executionId": "TASK-462BD8DE",
     "taskId": "T1",
@@ -558,6 +588,16 @@
     "createdAt": "2026-12-27T23:20:42.803Z",
     "updatedAt": "2026-12-27T23:22:16.859Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\backend-observability"
+  },
+  {
+    "id": "SESSION-T2-F72E898A",
+    "executionId": "TASK-E41E4EBD",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-27T23:23:03.652Z",
+    "updatedAt": "2026-12-27T23:23:14.135Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\noventa-parallel-sessions"
   },
   {
     "id": "SESSION-T3-C0AB0AAB",
@@ -610,46 +650,6 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\backend-observability"
   },
   {
-    "id": "SESSION-T1-2D12A5AA",
-    "executionId": "TASK-E41E4EBD",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2026-12-27T23:19:31.119Z",
-    "updatedAt": "2026-12-27T23:19:53.622Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\noventa-parallel-sessions"
-  },
-  {
-    "id": "SESSION-T2-F72E898A",
-    "executionId": "TASK-E41E4EBD",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2026-12-27T23:23:03.652Z",
-    "updatedAt": "2026-12-27T23:23:14.135Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\noventa-parallel-sessions"
-  },
-  {
-    "id": "SESSION-T1-B8C489EC",
-    "executionId": "TASK-DD2A5022",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "running",
-    "createdAt": "2026-12-27T23:19:30.705Z",
-    "updatedAt": "2026-12-27T23:19:36.211Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\jwt-token-docs"
-  },
-  {
-    "id": "SESSION-T1-BB1FB892",
-    "executionId": "TASK-80DD22C8",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "running",
-    "createdAt": "2026-12-27T22:50:50.126Z",
-    "updatedAt": "2026-12-27T22:50:58.243Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\backend-architecture-review"
-  },
-  {
     "id": "SESSION-T1-0FDBCD4B",
     "executionId": "TASK-FAE8487D",
     "taskId": "T1",
@@ -660,56 +660,6 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
   },
   {
-    "id": "SESSION-T2-B45AF273",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "prepared",
-    "createdAt": "2026-12-28T00:21:55.487Z",
-    "updatedAt": "2026-12-28T00:21:55.487Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
-  },
-  {
-    "id": "SESSION-T2-7114F886",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:22:02.322Z",
-    "updatedAt": "2026-12-28T00:22:46.432Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
-  },
-  {
-    "id": "SESSION-T3-58EAD7AC",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T3",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:35:53.858Z",
-    "updatedAt": "2026-12-28T00:48:29.175Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
-  },
-  {
-    "id": "SESSION-T4-D2C3E0B4",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T4",
-    "agent": "builder",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:51:25.955Z",
-    "updatedAt": "2026-12-28T00:57:08.354Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
-  },
-  {
-    "id": "SESSION-T5-8B60402B",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T5",
-    "agent": "fixer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:55:17.395Z",
-    "updatedAt": "2026-12-28T00:57:08.367Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
-  },
-  {
     "id": "SESSION-T1-8BAD244E",
     "executionId": "TASK-864C8BB4",
     "taskId": "T1",
@@ -717,66 +667,6 @@
     "status": "running",
     "createdAt": "2026-12-28T00:13:10.979Z",
     "updatedAt": "2026-12-28T00:13:19.136Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
-  },
-  {
-    "id": "SESSION-T5-A0AA4DA2",
-    "executionId": "TASK-864C8BB4",
-    "taskId": "T5",
-    "agent": "fixer",
-    "status": "prepared",
-    "createdAt": "2026-12-28T00:13:31.423Z",
-    "updatedAt": "2026-12-28T00:13:31.423Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
-  },
-  {
-    "id": "SESSION-T2-53308582",
-    "executionId": "TASK-864C8BB4",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "prepared",
-    "createdAt": "2026-12-28T00:22:10.002Z",
-    "updatedAt": "2026-12-28T00:22:10.002Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
-  },
-  {
-    "id": "SESSION-T6-52437C08",
-    "executionId": "TASK-864C8BB4",
-    "taskId": "T6",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:34:19.691Z",
-    "updatedAt": "2026-12-28T00:36:14.849Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
-  },
-  {
-    "id": "SESSION-T7-0BDE8197",
-    "executionId": "TASK-864C8BB4",
-    "taskId": "T7",
-    "agent": "builder",
-    "status": "prepared",
-    "createdAt": "2026-12-28T00:37:43.734Z",
-    "updatedAt": "2026-12-28T00:37:43.734Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
-  },
-  {
-    "id": "SESSION-T7-E825DFA7",
-    "executionId": "TASK-864C8BB4",
-    "taskId": "T7",
-    "agent": "builder",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:37:51.519Z",
-    "updatedAt": "2026-12-28T00:42:16.272Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
-  },
-  {
-    "id": "SESSION-T8-04B8B07D",
-    "executionId": "TASK-864C8BB4",
-    "taskId": "T8",
-    "agent": "fixer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:40:53.380Z",
-    "updatedAt": "2026-12-28T00:42:16.285Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
   },
   {
@@ -800,64 +690,24 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
   },
   {
-    "id": "SESSION-T2-74F144AF",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "prepared",
-    "createdAt": "2026-12-28T00:22:18.902Z",
-    "updatedAt": "2026-12-28T00:22:18.902Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
-  },
-  {
-    "id": "SESSION-T6-B7DF8305",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T6",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:34:49.889Z",
-    "updatedAt": "2026-12-28T00:36:17.713Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
-  },
-  {
-    "id": "SESSION-T7-833FB003",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T7",
-    "agent": "builder",
-    "status": "blocked",
-    "createdAt": "2026-12-28T00:39:34.358Z",
-    "updatedAt": "2026-12-28T00:41:34.354Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
-  },
-  {
-    "id": "SESSION-T10-8045CE96",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T10",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:42:22.569Z",
-    "updatedAt": "2026-12-28T00:53:03.610Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
-  },
-  {
-    "id": "SESSION-T11-91A547EB",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T11",
-    "agent": "builder",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:53:15.839Z",
-    "updatedAt": "2026-12-28T00:57:13.853Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
-  },
-  {
-    "id": "SESSION-T12-1AB89BDF",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T12",
+    "id": "SESSION-T5-A0AA4DA2",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T5",
     "agent": "fixer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:56:06.243Z",
-    "updatedAt": "2026-12-28T00:57:13.867Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:13:31.423Z",
+    "updatedAt": "2026-12-28T00:13:31.423Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
+    "id": "SESSION-T1-65AF3ECD",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2026-12-28T00:15:10.388Z",
+    "updatedAt": "2026-12-28T00:16:51.655Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
     "id": "SESSION-T1-CC8C0746",
@@ -880,6 +730,56 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
   },
   {
+    "id": "SESSION-T1-84975831",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:17:23.249Z",
+    "updatedAt": "2026-12-28T00:52:17.180Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
+  },
+  {
+    "id": "SESSION-T2-B45AF273",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:21:55.487Z",
+    "updatedAt": "2026-12-28T00:21:55.487Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
+  },
+  {
+    "id": "SESSION-T2-7114F886",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:22:02.322Z",
+    "updatedAt": "2026-12-28T00:22:46.432Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
+  },
+  {
+    "id": "SESSION-T2-53308582",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:22:10.002Z",
+    "updatedAt": "2026-12-28T00:22:10.002Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
+    "id": "SESSION-T2-74F144AF",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:22:18.902Z",
+    "updatedAt": "2026-12-28T00:22:18.902Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
     "id": "SESSION-T2-E70FD403",
     "executionId": "TASK-4BB69002",
     "taskId": "T2",
@@ -888,46 +788,6 @@
     "createdAt": "2026-12-28T00:24:51.104Z",
     "updatedAt": "2026-12-28T00:26:25.615Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
-  },
-  {
-    "id": "SESSION-T3-9989D6B3",
-    "executionId": "TASK-4BB69002",
-    "taskId": "T3",
-    "agent": "builder",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:32:25.214Z",
-    "updatedAt": "2026-12-28T00:37:44.181Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
-  },
-  {
-    "id": "SESSION-T4-E51603F9",
-    "executionId": "TASK-4BB69002",
-    "taskId": "T4",
-    "agent": "fixer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:35:31.887Z",
-    "updatedAt": "2026-12-28T00:37:44.196Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
-  },
-  {
-    "id": "SESSION-T5-36209761",
-    "executionId": "TASK-4BB69002",
-    "taskId": "T5",
-    "agent": "fixer",
-    "status": "cancelled",
-    "createdAt": "2026-12-28T00:38:31.005Z",
-    "updatedAt": "2026-12-28T00:38:37.421Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
-  },
-  {
-    "id": "SESSION-T1-65AF3ECD",
-    "executionId": "TASK-D4ACA922",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "running",
-    "createdAt": "2026-12-28T00:15:10.388Z",
-    "updatedAt": "2026-12-28T00:16:51.655Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
     "id": "SESSION-T2-311CB377",
@@ -940,6 +800,26 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
+    "id": "SESSION-T3-9989D6B3",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:32:25.214Z",
+    "updatedAt": "2026-12-28T00:37:44.181Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T6-52437C08",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T6",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:34:19.691Z",
+    "updatedAt": "2026-12-28T00:36:14.849Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
     "id": "SESSION-T3-00C52F4A",
     "executionId": "TASK-D4ACA922",
     "taskId": "T3",
@@ -948,6 +828,16 @@
     "createdAt": "2026-12-28T00:34:32.669Z",
     "updatedAt": "2026-12-28T00:34:32.669Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T6-B7DF8305",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T6",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:34:49.889Z",
+    "updatedAt": "2026-12-28T00:36:17.713Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
   },
   {
     "id": "SESSION-T3-6C42B828",
@@ -960,6 +850,66 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
+    "id": "SESSION-T4-E51603F9",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:35:31.887Z",
+    "updatedAt": "2026-12-28T00:37:44.196Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T3-58EAD7AC",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T3",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:35:53.858Z",
+    "updatedAt": "2026-12-28T00:48:29.175Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
+  },
+  {
+    "id": "SESSION-T7-0BDE8197",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "prepared",
+    "createdAt": "2026-12-28T00:37:43.734Z",
+    "updatedAt": "2026-12-28T00:37:43.734Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
+    "id": "SESSION-T7-E825DFA7",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:37:51.519Z",
+    "updatedAt": "2026-12-28T00:42:16.272Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
+    "id": "SESSION-T5-36209761",
+    "executionId": "TASK-4BB69002",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "cancelled",
+    "createdAt": "2026-12-28T00:38:31.005Z",
+    "updatedAt": "2026-12-28T00:38:37.421Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\due-counter"
+  },
+  {
+    "id": "SESSION-T7-833FB003",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "blocked",
+    "createdAt": "2026-12-28T00:39:34.358Z",
+    "updatedAt": "2026-12-28T00:41:34.354Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
     "id": "SESSION-T4-62516112",
     "executionId": "TASK-D4ACA922",
     "taskId": "T4",
@@ -970,6 +920,36 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
+    "id": "SESSION-T8-04B8B07D",
+    "executionId": "TASK-864C8BB4",
+    "taskId": "T8",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:40:53.380Z",
+    "updatedAt": "2026-12-28T00:42:16.285Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\disable-modal"
+  },
+  {
+    "id": "SESSION-T10-8045CE96",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T10",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:42:22.569Z",
+    "updatedAt": "2026-12-28T00:53:03.610Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T4-D2C3E0B4",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T4",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:51:25.955Z",
+    "updatedAt": "2026-12-28T00:57:08.354Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
+  },
+  {
     "id": "SESSION-T6-E3B33F04",
     "executionId": "TASK-D4ACA922",
     "taskId": "T6",
@@ -978,6 +958,46 @@
     "createdAt": "2026-12-28T00:51:50.224Z",
     "updatedAt": "2026-12-28T01:24:33.514Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T2-9255A363",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:52:30.035Z",
+    "updatedAt": "2026-12-28T01:01:30.881Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
+  },
+  {
+    "id": "SESSION-T11-91A547EB",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T11",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:53:15.839Z",
+    "updatedAt": "2026-12-28T00:57:13.853Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
+  },
+  {
+    "id": "SESSION-T5-8B60402B",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:55:17.395Z",
+    "updatedAt": "2026-12-28T00:57:08.367Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-brand"
+  },
+  {
+    "id": "SESSION-T12-1AB89BDF",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T12",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-28T00:56:06.243Z",
+    "updatedAt": "2026-12-28T00:57:13.867Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\order-table-layout"
   },
   {
     "id": "SESSION-T7-0EBB201B",
@@ -998,6 +1018,16 @@
     "createdAt": "2026-12-28T01:01:49.299Z",
     "updatedAt": "2026-12-28T01:24:33.527Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
+  },
+  {
+    "id": "SESSION-T3-503C714E",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-28T01:03:39.969Z",
+    "updatedAt": "2026-12-28T01:34:24.336Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
   },
   {
     "id": "SESSION-T9-795BC64C",
@@ -1030,46 +1060,6 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
-    "id": "SESSION-T1-686E2E46",
-    "executionId": "TASK-D4ACA922",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "prepared",
-    "createdAt": "2026-12-28T01:38:09.864Z",
-    "updatedAt": "2026-12-28T01:38:09.864Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
-  },
-  {
-    "id": "SESSION-T1-84975831",
-    "executionId": "TASK-C8A948E0",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:17:23.249Z",
-    "updatedAt": "2026-12-28T00:52:17.180Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
-  },
-  {
-    "id": "SESSION-T2-9255A363",
-    "executionId": "TASK-C8A948E0",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2026-12-28T00:52:30.035Z",
-    "updatedAt": "2026-12-28T01:01:30.881Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
-  },
-  {
-    "id": "SESSION-T3-503C714E",
-    "executionId": "TASK-C8A948E0",
-    "taskId": "T3",
-    "agent": "builder",
-    "status": "completed",
-    "createdAt": "2026-12-28T01:03:39.969Z",
-    "updatedAt": "2026-12-28T01:34:24.336Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
-  },
-  {
     "id": "SESSION-T4-DA43CE9E",
     "executionId": "TASK-C8A948E0",
     "taskId": "T4",
@@ -1078,6 +1068,16 @@
     "createdAt": "2026-12-28T01:29:59.045Z",
     "updatedAt": "2026-12-28T01:34:24.349Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\company-access-token"
+  },
+  {
+    "id": "SESSION-T1-686E2E46",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "prepared",
+    "createdAt": "2026-12-28T01:38:09.864Z",
+    "updatedAt": "2026-12-28T01:38:09.864Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\equipment-unification"
   },
   {
     "id": "SESSION-T1-04CA143F",
@@ -1100,6 +1100,26 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\auth-tests-aligned"
   },
   {
+    "id": "SESSION-T1-FCE8A1EA",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:40:04.598Z",
+    "updatedAt": "2026-12-29T03:41:24.297Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T1-9340E0EC",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:40:08.321Z",
+    "updatedAt": "2026-12-29T03:41:34.536Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
+  },
+  {
     "id": "SESSION-T1-E24D3FF3",
     "executionId": "TASK-1C557D36",
     "taskId": "T1",
@@ -1108,6 +1128,26 @@
     "createdAt": "2026-12-29T03:40:25.335Z",
     "updatedAt": "2026-12-29T03:42:36.463Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
+  },
+  {
+    "id": "SESSION-T2-B967FB11",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:42:09.134Z",
+    "updatedAt": "2026-12-29T03:43:09.440Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T2-D44F59D2",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:42:17.460Z",
+    "updatedAt": "2026-12-29T03:43:20.398Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
   },
   {
     "id": "SESSION-T2-DD1DE3A1",
@@ -1130,6 +1170,16 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
   },
   {
+    "id": "SESSION-T3-EFB68E0C",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:57:37.456Z",
+    "updatedAt": "2026-12-29T04:11:43.567Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
     "id": "SESSION-T4-1DA55A69",
     "executionId": "TASK-1C557D36",
     "taskId": "T4",
@@ -1148,6 +1198,86 @@
     "createdAt": "2026-12-29T03:58:11.695Z",
     "updatedAt": "2026-12-29T04:05:37.624Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
+  },
+  {
+    "id": "SESSION-T5-4799C6A3",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T5",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:59:55.503Z",
+    "updatedAt": "2026-12-29T04:01:05.999Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T6-7EC7182E",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T6",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-29T04:03:09.544Z",
+    "updatedAt": "2026-12-29T04:03:09.544Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T6-5D7EE245",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T6",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2026-12-29T04:03:12.597Z",
+    "updatedAt": "2026-12-29T04:03:12.597Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T4-471936EE",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:06:24.915Z",
+    "updatedAt": "2026-12-29T04:08:28.611Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T7-4EE4564B",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:09:21.971Z",
+    "updatedAt": "2026-12-29T04:11:43.572Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T8-5E2BFE27",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T8",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:11:00.416Z",
+    "updatedAt": "2026-12-29T04:11:43.576Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
+  },
+  {
+    "id": "SESSION-T3-8501EEA1",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:12:18.481Z",
+    "updatedAt": "2026-12-29T04:20:10.592Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
+  },
+  {
+    "id": "SESSION-T6-410ED864",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T6",
+    "agent": "fixer",
+    "status": "cancelled",
+    "createdAt": "2026-12-29T04:13:12.475Z",
+    "updatedAt": "2026-12-29T04:13:22.257Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-routine"
   },
   {
     "id": "SESSION-T8-C551F24E",
@@ -1170,6 +1300,16 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
   },
   {
+    "id": "SESSION-T4-28AF58C0",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:16:27.089Z",
+    "updatedAt": "2026-12-29T04:16:42.375Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
+  },
+  {
     "id": "SESSION-T6-0552A91F",
     "executionId": "TASK-1C557D36",
     "taskId": "T6",
@@ -1180,6 +1320,16 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
   },
   {
+    "id": "SESSION-T5-32F51EF7",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T5",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:17:41.845Z",
+    "updatedAt": "2026-12-29T04:20:10.596Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
+  },
+  {
     "id": "SESSION-T10-97C05D9E",
     "executionId": "TASK-1C557D36",
     "taskId": "T10",
@@ -1188,6 +1338,36 @@
     "createdAt": "2026-12-29T04:17:53.397Z",
     "updatedAt": "2026-12-29T04:55:22.157Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
+  },
+  {
+    "id": "SESSION-T6-98EA40F0",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T6",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:18:24.254Z",
+    "updatedAt": "2026-12-29T04:18:29.721Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
+  },
+  {
+    "id": "SESSION-T7-7DACBA65",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T7",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:19:16.541Z",
+    "updatedAt": "2026-12-29T04:20:10.601Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
+  },
+  {
+    "id": "SESSION-T8-E1E6D035",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T8",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2026-12-29T04:19:58.893Z",
+    "updatedAt": "2026-12-29T04:20:10.605Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-owner-summary"
   },
   {
     "id": "SESSION-T11-A5E7975B",

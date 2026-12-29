@@ -1,598 +1,308 @@
 [
   {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/spec.md",
+    "path": ".agent-ai-noventa/sdd/TASK-07ED49F8/plan.md",
     "owner": "planner",
     "version": 2,
-    "updatedAt": "2026-12-26T02:11:04.17Z",
+    "updatedAt": "2026-12-26T21:15:22.164Z",
     "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "0dbad58dc83b39e56ee16d7aeaf7eb1251399d6aeb40468a8ab85ef5b8d12a5d"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/execution-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T02:32:07.862Z",
-    "updatedBy": "builder",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-5A201312/spec.md",
-      ".agent-ai-noventa/sdd/TASK-5A201312/plan.md"
+      ".agent-ai-noventa/sdd/TASK-07ED49F8/spec.md"
     ],
-    "checksum": "f8e9d935cb4c2725674bd379c83c22948a6f4d81d78b80fb3528a3838929512f"
+    "checksum": "fbc12b680941ed0a69aab8833e1b6e0ef1524621480d324f1e0feabc54c3e55a"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/plan.md",
+    "path": ".agent-ai-noventa/sdd/TASK-07ED49F8/spec.md",
     "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T02:32:43.34Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-5A201312/spec.md"
-    ],
-    "checksum": "ef73b4e7a86798940c9048406ec40d4814d532462d60e6dc2ff7d6473f0838eb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/architecture.md",
-    "owner": "designer",
-    "version": 3,
-    "updatedAt": "2026-12-26T02:32:43.504Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md"
-    ],
-    "checksum": "f4161752c9b29a752ed741837bf33bebee2bc5b08e559f40a42a516c50722426"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md",
-    "owner": "designer",
     "version": 2,
-    "updatedAt": "2026-12-26T02:33:42.174Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-5A201312/spec.md"
-    ],
-    "checksum": "ff9923340f67cee9d0861fea8878bf92a192ce4b85fa662c4c6c876f3be1ab31"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/tasks.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2026-12-26T02:55:02.759Z",
+    "updatedAt": "2026-12-26T21:15:21.578Z",
     "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-5A201312/plan.md"
-    ],
-    "checksum": "a8f429d36a097b569d33c58225af1217c01cb76fce41d0851ba79484a4fbc913"
+    "dependsOn": [],
+    "checksum": "a11a2fd6714fffe5f05d0393f594b162224aa9b8cd3aa3fd3bc7c0b482f33aa6"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-5A201312/fix-report.md",
-    "owner": "fixer",
+    "path": ".agent-ai-noventa/sdd/TASK-07ED49F8/tasks.md",
+    "owner": "planner",
     "version": 2,
-    "updatedAt": "2026-12-26T03:02:57.831Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md"
-    ],
-    "checksum": "b4c657fe7f616971fad830a4272746ca6344499b2625d0ad668f212d9ebc9bbf"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:12:32.687Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "912cbc9798c6226d1d57725af8d8211b7628592534fab2de976cdd587e3c9beb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/plan.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:12:32.698Z",
+    "updatedAt": "2026-12-26T21:15:50.498Z",
     "updatedBy": "planner",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-ED92F9B2/spec.md"
+      ".agent-ai-noventa/sdd/TASK-07ED49F8/plan.md"
     ],
-    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+    "checksum": "7ca6dd3c59e9b020f65f0bb817e1c3ff2b0b1228571314867f40e5ab7d2c904e"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/tasks.md",
+    "path": ".agent-ai-noventa/sdd/TASK-08A1F1CE/tasks.md",
     "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:12:32.709Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-ED92F9B2/spec.md",
-      ".agent-ai-noventa/sdd/TASK-ED92F9B2/plan.md"
-    ],
-    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/fix-report.md",
-    "owner": "fixer",
-    "version": 4,
-    "updatedAt": "2026-12-26T03:30:05.754Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-ED92F9B2/auth-api-contract.md"
-    ],
-    "checksum": "1c2c41f6b5620aa4d8d7142beeff366982dfed9e85a83b468903fbb4ad70d1e9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:32:25.487Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "457cea6fe344681080ef7c4a26e0b39655bd49067730397ee7699d024e8b7203"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/plan.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:32:25.492Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md"
-    ],
-    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/tasks.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:32:25.496Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md",
-      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/plan.md"
-    ],
-    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/fix-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:43:01.261Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/auth-api-contract.md"
-    ],
-    "checksum": "c3d9c35912a41c10e5852a2987b1bcd5ab18930d65410c7d2e73b9d6fa565b04"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/backend-fix-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T03:51:50.799Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/auth-api-contract.md"
-    ],
-    "checksum": "9743ef9f72ffaf6991b8ca91050e21a5c16e6ce17b477f93d606045d6fbc56aa"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T04:35:58.006Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "86212bf2ceba81b0209f59c2c43af14509ca4ff7e70559dc18b66f818fe4feb1"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/plan.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T04:35:58.019Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md"
-    ],
-    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/tasks.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T04:35:58.029Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md",
-      ".agent-ai-noventa/sdd/TASK-2FE917E4/plan.md"
-    ],
-    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/fix-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T04:48:05.034Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-2FE917E4/field-contract.md"
-    ],
-    "checksum": "0842026a00f242064405d61733aa1ce592658e65a73f6e029799bf357a3d641c"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/frontend-fix-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T04:48:05.191Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-2FE917E4/field-contract.md"
-    ],
-    "checksum": "dfa8ddb57da4fd5c14e8b75229950a18e1502b30e4775572a28dadb7809ae201"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T05:02:24.785Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "e41b6101c5c0f39775c1e6f9e55156681bcb6939a4d57d8321ec6be8f8fbd807"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T05:02:24.924Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
-    ],
-    "checksum": "dc83693a0fdfdd1c58b9184e0fd281b36be7a49ffbe2ae2e617bfeed52c313ba"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
-    "owner": "designer",
-    "version": 3,
-    "updatedAt": "2026-12-26T05:02:25.21Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md"
-    ],
-    "checksum": "f701e13e09ae5ab26acfb09e2bd56aa4f75ba3ced4493a978f61417f737c30e8"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/frontend-delivery.md",
-    "owner": "builder",
     "version": 2,
-    "updatedAt": "2026-12-26T05:08:04.369Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
-    ],
-    "checksum": "8977f8197f3178d9cb6c27b8507982dc8066ca6cd3e128d8bb71f3fe4f344429"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/frontend-fix-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T05:09:08.189Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/frontend-delivery.md"
-    ],
-    "checksum": "5780a02aba52d0296723f6bfe6fd8f98a0a8f4dd103f39b8070708617c9150fb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/tasks.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2026-12-26T05:09:08.367Z",
+    "updatedAt": "2026-12-27T15:19:42.406Z",
     "updatedBy": "planner",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md"
+      ".agent-ai-noventa/sdd/TASK-08A1F1CE/plan.md"
     ],
-    "checksum": "0a4faf2a23787546e960133b3810623400e729cb244c4bf0664f41973faf2430"
+    "checksum": "026b2a2d98e0f539dfecfebe0595b17aaa484ba30c96606c358a3e204c45bf58"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/backend-implementation-report.md",
-    "owner": "builder",
-    "version": 3,
-    "updatedAt": "2026-12-26T05:32:59.43Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
-    ],
-    "checksum": "eeb14b3fc4b35676dee8955c5589778890b84983047d4b68f0333382d51b01f9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/backend-fix-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T05:38:17.84Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/backend-implementation-report.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
-      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
-    ],
-    "checksum": "6d2bca4005ca0248eebb1d3237716979aa66c5d6b99414fd9885ef22e5180a9b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/design-review.md",
-    "owner": "designer",
-    "version": 3,
-    "updatedAt": "2026-12-26T06:03:56.509Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-40049C00/spec.md",
-      ".agent-ai-noventa/sdd/TASK-40049C00/plan.md"
-    ],
-    "checksum": "7bc63496fac127a26498ac92a129fd3101e96f4ad4c14eeb5663adb5303a2c8e"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/spec.md",
-    "owner": "planner",
-    "version": 7,
-    "updatedAt": "2026-12-26T06:13:07.989Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "51996522d4ba486eccf0e6a849f26d7d6caa1787ffc0e3a1974579441463808e"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/plan.md",
-    "owner": "planner",
-    "version": 7,
-    "updatedAt": "2026-12-26T06:13:08.113Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-40049C00/spec.md"
-    ],
-    "checksum": "d9932dae28f611d91e6536507d5d1185329cc3258a008684b851207824e9a282"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/frontend-delivery-report.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/builder-tenant-foundation-report.md",
     "owner": "builder",
     "version": 4,
-    "updatedAt": "2026-12-26T06:24:52.015Z",
+    "updatedAt": "2026-12-29T04:54:07.119Z",
     "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md"
-    ],
-    "checksum": "f350fa19e4c687d97b92d22fb34326f5160ca526c6c34b173ebb0ef4016b0d26"
+    "dependsOn": [],
+    "checksum": "a1b9b4228203b378beb88b44c038d7c8d29b94e8b0607b4fdeab1288de3516f8"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/frontend-fix-report.md",
-    "owner": "fixer",
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-architecture.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:02:00.820Z",
+    "updatedBy": "designer",
+    "dependsOn": [],
+    "checksum": "8af39fb96832e63dc02988dd8144f912ef7c698c6e756084a99d6df2e53f0a18"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-import-flow.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T05:06:00.180Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
+      ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md"
+    ],
+    "checksum": "21da3e5aeac6efa4cfb0959de2f45bb46c0672180664904f0c99f43509ae4f6c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-revalidation-tenant-backfill.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:17:02.946Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1C557D36/designer-architecture.md"
+    ],
+    "checksum": "45fcbc8d2d0b46ad603f341eaa5b5172dead67e1cb1e436b5b9cd4479bc6439f"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-review.md",
+    "owner": "designer",
     "version": 2,
-    "updatedAt": "2026-12-26T06:27:07.415Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md"
-    ],
-    "checksum": "8581f5d9417c40b41504a5df405dc465eac94837e80116e8eec5e3cdbfc8399d"
+    "updatedAt": "2026-12-29T03:50:42.091Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "22080f77f4fc63dd76067003f4c911660c61e9df7f2ee2c94d3b5637d89c5ba4"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md",
     "owner": "planner",
     "version": 6,
-    "updatedAt": "2026-12-26T06:41:48.749Z",
-    "updatedBy": "builder",
+    "updatedAt": "2026-12-29T04:54:07.416Z",
+    "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "ddd210ca083ed0489adee18be7c35947717229dcd64c42157e574391f7021c09"
+    "checksum": "82a09a85a7c8f5c996fc44c9abc37c98dac26ae44389d086863d64a29a7ed067"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/backend-fix-report.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2026-12-29T04:54:07.550Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "1c4792318e8ac0a7e89dfeb9561df66a2c485eff418f1b33664d0759c58b77f9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t11-fixer-review.md",
     "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T06:47:55.525Z",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:45:30.676Z",
     "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md"
-    ],
-    "checksum": "b9aaf9e6b55fdf13dc64a36e66f6c1b7f128be032a326bc36db888c2910a7d5c"
+    "dependsOn": [],
+    "checksum": "cf0336885936eb007fb8aa9f5384489e25deb0b5577b217084d2fa78d8a14ec8"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-40049C00/tasks.md",
-    "owner": "planner",
-    "version": 12,
-    "updatedAt": "2026-12-26T06:48:08.413Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-40049C00/spec.md",
-      ".agent-ai-noventa/sdd/TASK-40049C00/plan.md"
-    ],
-    "checksum": "f739684ce8729c6b151628241f9269954e5de2b82a84a1fb34330a52f9b98e64"
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t13-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:50:23.105Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "037da807d4331e9f91bf2464e54e092036e91c33a1249ad15a7b47955f52b199"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/spec.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t15-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:55:31.907Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "11e614ab511959501ecea86fa830bd58b19852414ce9d1d0fca8e4a11c62e3d5"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t21-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:11:22.682Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "8d827d6833d8b4a27029bb326a38a92b9886cec7292ddb1da17f3fb471f6a4fc"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t23-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:18:38.905Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "e8943e92da1488b5897c9786ea9acd655d028fbaa14c8f702aa598354a0ea5eb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t25-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:23:51.338Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "ce16a7faa6cc8af2add97eebad6ab269f1902b9b08f0756c9d050ce18ccb34af"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t27-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:27:46.025Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "4f36b5377ca9f8baf4d8b3716a12f5771f1bc13eecd6fa97f0f017370226c963"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/tasks.md",
     "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T06:54:24.543Z",
+    "version": 5,
+    "updatedAt": "2026-12-29T04:54:07.267Z",
     "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "3f32a1b56d6de6e5acbe081637872aa2a7ced5aef3f34f03abfef1382312d35f"
+    "checksum": "88d9e16450c552a2827cb272da0dff5a2f89b18b8247cb2e53787da4e73019af"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/design-review.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md",
     "owner": "designer",
     "version": 2,
-    "updatedAt": "2026-12-26T06:55:51.708Z",
+    "updatedAt": "2026-12-26T16:20:45.444Z",
     "updatedBy": "designer",
-    "dependsOn": [],
-    "checksum": "2de875056bf00bd27d652cd670250a23d23e2059725f68ddbfe75d8dbaf5b7b0"
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md",
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/plan.md",
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/tasks.md",
+      ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md"
+    ],
+    "checksum": "98f55b452e0a1a3633a7bf99f4f076145b81d9b86a21d163f419a894e3c54d46"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/plan.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/plan.md",
     "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T06:56:15.078Z",
+    "version": 6,
+    "updatedAt": "2026-12-26T17:13:45.935Z",
     "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "0e8d07f4dcc9e5d0b47bcb3586e32b9246c31d429db1b13552927606bde23ea2"
+    "checksum": "eed6aba533451ed20eee682e543f644418af23e85f9beda3cedc3302281778b2"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/backend-implementation-report.md",
-    "owner": "builder",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:02:21.077Z",
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md",
+    "owner": "planner",
+    "version": 5,
+    "updatedAt": "2026-12-26T17:13:45.852Z",
     "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "4bb5e537a2183a246e27b62563b7a5d4e78dff97f2b281685571374286260ead"
+    "checksum": "e07ccaba9a18c2a0c3045bf00c37e6ce18123e1eb9d714fea5d6879cb2580cfa"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/backend-fix-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:02:21.14Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "1f170ed7bd29fbe3f7dae10fc62c69b6d2fdd382afd1fcbaa33b165161b5a0e7"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/frontend-delivery-report.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t3-builder-report.md",
     "owner": "builder",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:02:21.212Z",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:29:22.373Z",
     "updatedBy": "builder",
-    "dependsOn": [],
-    "checksum": "06eb9d721c0ba533e5c08440194e5db49ced34c17774023f007b11816486a293"
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md",
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/tasks.md",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/RateLimitSettings.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/LocalRequestRateLimiter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthenticationRateLimitFilter.java"
+    ],
+    "checksum": "bc777ecb81be3ff0c2bbd57341b527b36af69359f640ee02c6e2570d77b37647"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/frontend-fix-report.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t4-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:33:20.232Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md",
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/t3-builder-report.md"
+    ],
+    "checksum": "0981e76ab719a7091026599a516c0d1f9fbbb130113fb4be3cee8575d016f19c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t7-builder-report.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T17:17:27.324Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md",
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md"
+    ],
+    "checksum": "8b0e119e61d8b3f00e5689abd3a4ee8a9ca91a82eb2f0deadba924c303c2cf66"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t8-fixer-report.md",
     "owner": "fixer",
     "version": 2,
-    "updatedAt": "2026-12-26T07:02:21.273Z",
+    "updatedAt": "2026-12-26T17:21:27.216Z",
     "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "40ed30fa9ce1dfe1171d5e9b68c9aafdd6848c9ae4880e8675fdfa78086875b4"
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/t7-builder-report.md",
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md"
+    ],
+    "checksum": "3a57430e2fc9c783c20495b5c0923305283860506088c92a43c77d745f7d5ddc"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/tasks.md",
+    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/tasks.md",
     "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:02:47.675Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "d63cf23a9aadc5b5cc1f487d818bca0e4dbc66cd1b48caba063cbb46a307e6a4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/execution-report.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T07:02:47.738Z",
+    "version": 10,
+    "updatedAt": "2026-12-26T17:21:27.28Z",
     "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "70ee0988b0900af928f0f163ab0d218d084b07daf03f35f833cda8cf32fc7ba7"
+    "checksum": "97ebdde3c360bce3ec07d4c1d6f4a804632d1801aa1fde87c81a3759c0c1e5c2"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md",
+    "path": ".agent-ai-noventa/sdd/TASK-22638400/plan.md",
     "owner": "planner",
     "version": 2,
-    "updatedAt": "2026-12-26T07:24:35.629Z",
+    "updatedAt": "2026-12-26T21:32:35.353Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-22638400/spec.md"
+    ],
+    "checksum": "1bd926944d0d22801c6b90dcc9c0ff68ca08433297575e1e37dea58b4735a9a8"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-22638400/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T21:32:34.713Z",
     "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "af90a7890fc5f2d7a345f49cf936fb3dabe6b9e866d6065bc477c28cbc44cd88"
+    "checksum": "61b674142d34c506e863c6105b4028871674d5865263fc06304c49afa4bea765"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/plan.md",
+    "path": ".agent-ai-noventa/sdd/TASK-22638400/tasks.md",
     "owner": "planner",
     "version": 2,
-    "updatedAt": "2026-12-26T07:24:35.742Z",
+    "updatedAt": "2026-12-26T21:32:35.953Z",
     "updatedBy": "planner",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md"
+      ".agent-ai-noventa/sdd/TASK-22638400/plan.md"
     ],
-    "checksum": "c5f3f20fdc343c404a44385dfcf2d51925b9ced49df3bbdc1b8a05a8b563c6ab"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:24:35.866Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md",
-      ".agent-ai-noventa/sdd/TASK-4233C92A/plan.md"
-    ],
-    "checksum": "40cb277f2f42f0b0dd2ae3c31a74f52d26df5a85bfd61bca8cb7df1a4c1f1b23"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/execution-report.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T07:24:35.977Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md",
-      ".agent-ai-noventa/sdd/TASK-4233C92A/plan.md"
-    ],
-    "checksum": "3793bb94ab22c63a0a2d5ce37fa5aab67a03a83a0bcadbf0f71d33d8a17ee7a2"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T07:36:16.155Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "be4a87af9ec91ff3e7b653bf141a9eca9b0b34465e6953e8f681a01ce11633b6"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/plan.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T07:36:16.162Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md"
-    ],
-    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/tasks.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T07:36:16.169Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md",
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/plan.md"
-    ],
-    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:36:59.993Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "229f8176c640208fddc328ea7e7c1a61f569ce40f78165fbd90b2ab150441384"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:37:00.212Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md",
-      ".agent-ai-noventa/sdd/TASK-66287EFA/plan.md"
-    ],
-    "checksum": "70b5c922e5e8210c83c9b8187c894024407f7f44eff414630abb526cac850fb8"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/plan.md",
-    "owner": "planner",
-    "version": 4,
-    "updatedAt": "2026-12-26T07:37:36.398Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md"
-    ],
-    "checksum": "657fc936c28b134f27c014af32734e5c45a857988eadf24486ea8f10b5bd9a9e"
+    "checksum": "22907b578b24232916f855bb4b134e817b063996c823c13ecc886b12f088a4cb"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/design-review.md",
@@ -607,190 +317,72 @@
     "checksum": "e6e3a21399ef491f5420f76189cc84fd279ada703d108d05f947c3069e845c41"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
-    "owner": "planner",
-    "version": 4,
-    "updatedAt": "2026-12-26T07:39:40.4Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "81f5b5c21a426e16773b0a241e8bb72bb7280636572c609198159a7b09e7b68b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md",
+    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md",
     "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:41:51.521Z",
+    "version": 1,
+    "updatedAt": "2026-12-26T13:58:33.851Z",
     "updatedBy": "designer",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/plan.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/tasks.md"
-    ],
-    "checksum": "96d38f6dca3692c17bfa6d8578c7b9f715f8d919c1e2cea0b3c81fe1d59cc5bc"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/branding-delivery.md",
-    "owner": "builder",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:43:25.953Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
-    ],
-    "checksum": "38b1a7f60285704294ac87be3a888064336afe1f934d0f4a4e9bde9ed522775d"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/fix-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:45:02.195Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/branding-delivery.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
-    ],
-    "checksum": "19f34d3447eb7d413fed2dd9b6b3a8295346eeb4d76fbaabb61057464a634a10"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/tasks.md",
-    "owner": "planner",
-    "version": 8,
-    "updatedAt": "2026-12-26T07:47:28.839Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/plan.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
-    ],
-    "checksum": "f1aa9a385d4f78d3eb35a087382cf485b3870bbc185c1cf77ceafab0664807b1"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/plan.md",
-    "owner": "planner",
-    "version": 7,
-    "updatedAt": "2026-12-26T07:47:28.964Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
-      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
-    ],
-    "checksum": "ee3901c08fb80e3bde78e27090fd138d525b3f4451462f3ba0c56d7b40886bd1"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T07:47:29.086Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "d6969b7018f9db1c864c1086bf223616d8db625c991cae49e0b6c4486a78c756"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T07:47:29.207Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md"
-    ],
-    "checksum": "ef578b99a2ad7385daf8da9b18295768c0c776f0c2fcecc638839f4b4b2a6c8d"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
-    "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-26T07:53:09.251Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/plan.md"
-    ],
-    "checksum": "3b81ed9d174239ec2efc781fa4c598c2ba03ed7a6e6d4e3ec47c1e5721e1c500"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
-    "owner": "builder",
-    "version": 3,
-    "updatedAt": "2026-12-26T08:14:06.253Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md"
-    ],
-    "checksum": "63ff592ded832ba4b29e30c96e9f15c03f6d0d68e625aeb24f5721d746e53c55"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/fixer-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T08:20:09.475Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/frontend-delivery.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md"
-    ],
-    "checksum": "39da2e99b623b441b9690529d50220439f2cf29a668afb5272588568f9a2a50c"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/tasks.md",
-    "owner": "planner",
-    "version": 6,
-    "updatedAt": "2026-12-26T08:20:44.348Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/plan.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md"
-    ],
-    "checksum": "7b9f2e7bbdd18b25d97331a8dbb53d8c48ba5cb3b836e153819e88853f371507"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/frontend-delivery.md",
-    "owner": "builder",
-    "version": 3,
-    "updatedAt": "2026-12-26T08:20:44.436Z",
-    "updatedBy": "builder",
-    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
       ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/fixer-report.md"
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md",
+      ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md"
     ],
-    "checksum": "b08db2eb3cbd6422a099c8525b619dc470790382375d242efcf5621987cf6cf1"
+    "checksum": "d3350adeb8c2d303e9c639f89debedf7ba7120962bb1573ac383a6f4af326abb"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/backend-implementation-report.md",
-    "owner": "builder",
+    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/plan.md",
+    "owner": "planner",
     "version": 1,
-    "updatedAt": "2026-12-26T08:33:43.719Z",
+    "updatedAt": "2026-12-26T07:36:16.162Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T07:36:16.155Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "be4a87af9ec91ff3e7b653bf141a9eca9b0b34465e6953e8f681a01ce11633b6"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/t12-implementation-report.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T15:00:25.159Z",
     "updatedBy": "builder",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md"
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
     ],
-    "checksum": "6d5942ef974579c5d88e48ad8263693e2d4ba584f58b0d7f617a7815ce9b34e0"
+    "checksum": "e51aad79df5cbbd3b3b4a48ef6cae6a1d9c6eff89d9c16c669ab3323fbc1e05f"
   },
   {
-    "path": "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T10:16:40.178Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md"
-    ],
-    "checksum": "9f7c3e656a0e04413cb950ff5a7c79de762836efbb7413e6c7d2b62eb8cb6ed6"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/backend-fixer-report.md",
+    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/t13-alarm-light-fixer-review.md",
     "owner": "fixer",
     "version": 1,
-    "updatedAt": "2026-12-26T10:21:44.099Z",
+    "updatedAt": "2026-12-26T15:09:37.34Z",
     "updatedBy": "fixer",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md"
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
     ],
-    "checksum": "9a7bafba5daf2020955ac4bf68df303c83c1553fc3f37477d4e8e05d0add51bb"
+    "checksum": "3e8a3f54258890ee10bbf4f4e6b599a7f9d331f8324f9927ebe5f4856c8bbfc7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/tasks.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T07:36:16.169Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md",
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/plan.md"
+    ],
+    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/ui-builder-report.md",
@@ -816,37 +408,477 @@
     "checksum": "9c49b367c74e0403bbe030f7af974e88d5b5dc0e2ef8ad640726b4e93c52ebdd"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/frontend-implementation-report.md",
-    "owner": "builder",
+    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/designer-review.md",
+    "owner": "designer",
     "version": 2,
-    "updatedAt": "2026-12-26T10:23:15.132Z",
+    "updatedAt": "2026-12-28T00:36:17.407Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/plan.md",
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/tasks.md"
+    ],
+    "checksum": "f3a4ae8629bdc58235beed4207de59ce112a981ee477d9adcddfadad93a0c091"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-28T00:39:03.520Z",
     "updatedBy": "planner",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md"
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md"
     ],
-    "checksum": "015029b6edf97dd883a83be7ccf014cf67ae509230e878f24d0c582ad0dfb609"
+    "checksum": "c4a8a64971c08299f8639f2f4d5616b0925b937e8eabcad0ac1f3cf0e193d8b0"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/fixer-ui-review.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T10:23:15.243Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-66287EFA/frontend-implementation-report.md"
-    ],
-    "checksum": "c03ae73535af0cd0e2ae8c8d7b3600bfc874fb954d6ec87b5b2db87d76c48460"
+    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-28T00:46:19.129Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "4387f455c1ff89e2f8a1a5015a22357a225c02f3854f736597a7ed2c5eae78e2"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/ui-correction-report.md",
+    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/t7-builder-report.md",
     "owner": "builder",
     "version": 1,
-    "updatedAt": "2026-12-26T10:23:49.05Z",
+    "updatedAt": "2026-12-28T00:41:49.016Z",
     "updatedBy": "builder",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-66287EFA/fixer-ui-review.md"
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/designer-review.md"
     ],
-    "checksum": "4e3eec23ef800f3a33d36fbd2110851aa533cb7e562724cbdf0c2f91044026f1"
+    "checksum": "8735e34aa90fc512c9a85303a0dadba7d45228a0d98b82ba9b65698f266d2c42"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/tasks.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2026-12-28T00:39:03.701Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
+      ".agent-ai-noventa/sdd/TASK-24C8FC6E/plan.md"
+    ],
+    "checksum": "96b8f3dcaaa7d076c08f6bdf5d11dcf2fe02b7b0906892bf12714ddffe94d8ab"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/fix-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T04:48:05.034Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/field-contract.md"
+    ],
+    "checksum": "0842026a00f242064405d61733aa1ce592658e65a73f6e029799bf357a3d641c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/frontend-fix-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T04:48:05.191Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/field-contract.md"
+    ],
+    "checksum": "dfa8ddb57da4fd5c14e8b75229950a18e1502b30e4775572a28dadb7809ae201"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/plan.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T04:35:58.019Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T04:35:58.006Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "86212bf2ceba81b0209f59c2c43af14509ca4ff7e70559dc18b66f818fe4feb1"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-2FE917E4/tasks.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T04:35:58.029Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/spec.md",
+      ".agent-ai-noventa/sdd/TASK-2FE917E4/plan.md"
+    ],
+    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-3174F06E/plan.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:34:18.958Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-3174F06E/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-3174F06E/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:34:18.954Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "31bfe782b86fd52ed9c6dad7e39cb44d316b75b95d67aabd49e18264b23c1a5b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-3174F06E/tasks.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:34:18.962Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-3174F06E/spec.md",
+      ".agent-ai-noventa/sdd/TASK-3174F06E/plan.md"
+    ],
+    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2026-12-26T06:41:48.749Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "ddd210ca083ed0489adee18be7c35947717229dcd64c42157e574391f7021c09"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/backend-fix-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T06:47:55.525Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md"
+    ],
+    "checksum": "b9aaf9e6b55fdf13dc64a36e66f6c1b7f128be032a326bc36db888c2910a7d5c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/design-review.md",
+    "owner": "designer",
+    "version": 3,
+    "updatedAt": "2026-12-26T06:03:56.509Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-40049C00/spec.md",
+      ".agent-ai-noventa/sdd/TASK-40049C00/plan.md"
+    ],
+    "checksum": "7bc63496fac127a26498ac92a129fd3101e96f4ad4c14eeb5663adb5303a2c8e"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/frontend-delivery-report.md",
+    "owner": "builder",
+    "version": 4,
+    "updatedAt": "2026-12-26T06:24:52.015Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md"
+    ],
+    "checksum": "f350fa19e4c687d97b92d22fb34326f5160ca526c6c34b173ebb0ef4016b0d26"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/frontend-fix-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T06:27:07.415Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-40049C00/api-contract.md"
+    ],
+    "checksum": "8581f5d9417c40b41504a5df405dc465eac94837e80116e8eec5e3cdbfc8399d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/plan.md",
+    "owner": "planner",
+    "version": 7,
+    "updatedAt": "2026-12-26T06:13:08.113Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-40049C00/spec.md"
+    ],
+    "checksum": "d9932dae28f611d91e6536507d5d1185329cc3258a008684b851207824e9a282"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/spec.md",
+    "owner": "planner",
+    "version": 7,
+    "updatedAt": "2026-12-26T06:13:07.989Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "51996522d4ba486eccf0e6a849f26d7d6caa1787ffc0e3a1974579441463808e"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-40049C00/tasks.md",
+    "owner": "planner",
+    "version": 12,
+    "updatedAt": "2026-12-26T06:48:08.413Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-40049C00/spec.md",
+      ".agent-ai-noventa/sdd/TASK-40049C00/plan.md"
+    ],
+    "checksum": "f739684ce8729c6b151628241f9269954e5de2b82a84a1fb34330a52f9b98e64"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/execution-report.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T07:24:35.977Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4233C92A/plan.md"
+    ],
+    "checksum": "3793bb94ab22c63a0a2d5ce37fa5aab67a03a83a0bcadbf0f71d33d8a17ee7a2"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:24:35.742Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md"
+    ],
+    "checksum": "c5f3f20fdc343c404a44385dfcf2d51925b9ced49df3bbdc1b8a05a8b563c6ab"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:24:35.629Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "af90a7890fc5f2d7a345f49cf936fb3dabe6b9e866d6065bc477c28cbc44cd88"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4233C92A/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:24:35.866Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4233C92A/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4233C92A/plan.md"
+    ],
+    "checksum": "40cb277f2f42f0b0dd2ae3c31a74f52d26df5a85bfd61bca8cb7df1a4c1f1b23"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:21:56.755Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "09d803e91c5cb741e37c43eba5c2527287cbca1df74657043029d78ebb6458c1"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/report.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-27T23:37:19.567Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "0241756f2517ba834120c744c8b1ca0fedc0b385540e84c586d3a0536940c4e7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:21:53.43Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "e22bf6181dfe18d996b065f240b0f020f72381470b88a3b42795ea0f86ff6a1d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/tasks.md",
+    "owner": "planner",
+    "version": 4,
+    "updatedAt": "2026-12-27T23:37:16.02Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "ecec26e5dd884b8589f2b1957d9cd269336b5f8288687d1a29854ce1675d74ff"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-28T00:35:17.184Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md",
+      ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md"
+    ],
+    "checksum": "6023689afbdf6cb00e9a9743660aa38015fd9cf60e4db3e0f21dad71d2ad19ae"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-28T00:26:23.994Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md",
+      ".agent-ai-noventa/sdd/TASK-4BB69002/tasks.md"
+    ],
+    "checksum": "486907f9f083837405fde09a6c7610a55be765e9789e293105b2ebe6bdd4d5b0"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:15:59.463Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md"
+    ],
+    "checksum": "d05bceb4b6d56ec83178f7f94c397e84ebc47d3a8a80d6ef25786d43ac15b377"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:15:58.341Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "4ead52768fa399421ba27681903a21af99c700d6c8e784e99885021848784afb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:16:00.623Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md"
+    ],
+    "checksum": "257fcd7cbc3fbaeaae0c62e916d4e2a3f58abb4d06d52b51a9f765a3811ff1ee"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-582430EA/plan.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:14:47.363Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-582430EA/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-582430EA/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:14:47.354Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "fc046fd711affc04ecb71f0cbaa4209d54bff0499dce1aab2e7efa9b7fca0fbf"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-582430EA/tasks.md",
+    "owner": "planner",
+    "version": 4,
+    "updatedAt": "2026-12-26T16:22:29.297Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md"
+    ],
+    "checksum": "c3e8c4ce4d618a38c0dd5eb49eac897186ffddb7b5fda9803b2689ee3abc3fac"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md",
+    "owner": "designer",
+    "version": 2,
+    "updatedAt": "2026-12-26T02:33:42.174Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/spec.md"
+    ],
+    "checksum": "ff9923340f67cee9d0861fea8878bf92a192ce4b85fa662c4c6c876f3be1ab31"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/architecture.md",
+    "owner": "designer",
+    "version": 3,
+    "updatedAt": "2026-12-26T02:32:43.504Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md"
+    ],
+    "checksum": "f4161752c9b29a752ed741837bf33bebee2bc5b08e559f40a42a516c50722426"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/execution-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T02:32:07.862Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/spec.md",
+      ".agent-ai-noventa/sdd/TASK-5A201312/plan.md"
+    ],
+    "checksum": "f8e9d935cb4c2725674bd379c83c22948a6f4d81d78b80fb3528a3838929512f"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/fix-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T03:02:57.831Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/api-contract.md"
+    ],
+    "checksum": "b4c657fe7f616971fad830a4272746ca6344499b2625d0ad668f212d9ebc9bbf"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T02:32:43.34Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/spec.md"
+    ],
+    "checksum": "ef73b4e7a86798940c9048406ec40d4814d532462d60e6dc2ff7d6473f0838eb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T02:11:04.17Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "0dbad58dc83b39e56ee16d7aeaf7eb1251399d6aeb40468a8ab85ef5b8d12a5d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-5A201312/tasks.md",
+    "owner": "planner",
+    "version": 5,
+    "updatedAt": "2026-12-26T02:55:02.759Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-5A201312/plan.md"
+    ],
+    "checksum": "a8f429d36a097b569d33c58225af1217c01cb76fce41d0851ba79484a4fbc913"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-66287EFA/fixer-ui-revalidation.md",
@@ -861,95 +893,46 @@
     "checksum": "ec0bbe4a8c150c8f295dbb223ff4aa7956977d7b45db836fc1dafc13714dd99c"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/migration-decision.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-26T10:29:22.466Z",
-    "updatedBy": "designer",
+    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/fixer-ui-review.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T10:23:15.243Z",
+    "updatedBy": "fixer",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/backend-fixer-report.md"
+      ".agent-ai-noventa/sdd/TASK-66287EFA/frontend-implementation-report.md"
     ],
-    "checksum": "7a5bff044518ea857805640f9d1817bbd4f6ba5c7fdd5e21cb95e1a7022ee76c"
+    "checksum": "c03ae73535af0cd0e2ae8c8d7b3600bfc874fb954d6ec87b5b2db87d76c48460"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-26T13:58:33.851Z",
-    "updatedBy": "designer",
+    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/frontend-implementation-report.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T10:23:15.132Z",
+    "updatedBy": "planner",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/spec.md",
       ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md"
     ],
-    "checksum": "d3350adeb8c2d303e9c639f89debedf7ba7120962bb1573ac383a6f4af326abb"
+    "checksum": "015029b6edf97dd883a83be7ccf014cf67ae509230e878f24d0c582ad0dfb609"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t7-builder-correction-report.md",
-    "owner": "builder",
-    "version": 3,
-    "updatedAt": "2026-12-26T14:18:27.932Z",
-    "updatedBy": "builder",
+    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/plan.md",
+    "owner": "planner",
+    "version": 4,
+    "updatedAt": "2026-12-26T07:37:36.398Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md"
+    ],
+    "checksum": "657fc936c28b134f27c014af32734e5c45a857988eadf24486ea8f10b5bd9a9e"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:36:59.993Z",
+    "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "42bea498f49e3ea7fbdf609754815b0aaf5e5bb71adde4bd7f9d0bf36cb1ff38"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t10-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T14:26:17.535Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/t9-ui-integration-report.md",
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
-    ],
-    "checksum": "067e108d59bfc20f9f7762d8e992029adcecba981897d6b65d28327cf2287773"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t11-builder-correction-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T14:33:13.281Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/t10-fixer-report.md"
-    ],
-    "checksum": "decab5de889b55dfee6bb6c9fd43b62b0d218188f93a3368972f5be6db9c748a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t12-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T14:38:01.852Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "e277c6e401dba969b69a2411a907e389a48cd3e84a3952eb42f8a92dd3a55876"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t13-builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T14:39:24.081Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application/port/out/EquipmentFamilyExtensionPort.java"
-    ],
-    "checksum": "331b5d5aa57575eca4ed512c9a872ee70e1b03bdff07744d25693644e6b8cc8d"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t14-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T14:42:29.813Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/t13-builder-report.md",
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
-    ],
-    "checksum": "4321eef655cb2c2eade70a83e417fbf82f36e5c746e00ae83f7b8cefc0e87281"
+    "checksum": "229f8176c640208fddc328ea7e7c1a61f569ce40f78165fbd90b2ab150441384"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-66287EFA/t7-family-api-builder-report.md",
@@ -963,29 +946,6 @@
     "checksum": "2390263e0ced6d3ca0fa5151c32d41a5b667cd9e4e256f1b4c0117ee6c1e50de"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/t12-implementation-report.md",
-    "owner": "builder",
-    "version": 2,
-    "updatedAt": "2026-12-26T15:00:25.159Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
-    ],
-    "checksum": "e51aad79df5cbbd3b3b4a48ef6cae6a1d9c6eff89d9c16c669ab3323fbc1e05f"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t15-builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T15:00:47.196Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/persistence/SafeFlywayMigrationStrategy.java",
-      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/persistence/EquipmentSchemaMigrationTest.java"
-    ],
-    "checksum": "df24deba27e1e726d8efb84020cad27b8d012831a0a20ffd5b8cd29884becf41"
-  },
-  {
     "path": ".agent-ai-noventa/sdd/TASK-66287EFA/t8-family-api-fixer-review.md",
     "owner": "fixer",
     "version": 1,
@@ -997,80 +957,500 @@
     "checksum": "79096ff2445fe37e51f793c2b0f6e1312bd16a653b3c418c8394f39f4eaa8dc0"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-23DEDB0E/t13-alarm-light-fixer-review.md",
-    "owner": "fixer",
+    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:37:00.212Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-66287EFA/spec.md",
+      ".agent-ai-noventa/sdd/TASK-66287EFA/plan.md"
+    ],
+    "checksum": "70b5c922e5e8210c83c9b8187c894024407f7f44eff414630abb526cac850fb8"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-66287EFA/ui-correction-report.md",
+    "owner": "builder",
     "version": 1,
-    "updatedAt": "2026-12-26T15:09:37.34Z",
-    "updatedBy": "fixer",
+    "updatedAt": "2026-12-26T10:23:49.05Z",
+    "updatedBy": "builder",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
+      ".agent-ai-noventa/sdd/TASK-66287EFA/fixer-ui-review.md"
     ],
-    "checksum": "3e8a3f54258890ee10bbf4f4e6b599a7f9d331f8324f9927ebe5f4856c8bbfc7"
+    "checksum": "4e3eec23ef800f3a33d36fbd2110851aa533cb7e562724cbdf0c2f91044026f1"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t16-fixer-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T15:12:40.847Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D9E0945D/t15-builder-report.md"
-    ],
-    "checksum": "612bc95538dd327b75d1b23aa1764332f9199f248d66b13510fb999d2cd9645b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T15:23:36.139Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "0105bd7bea4972a04c2cb0bea520d8a5a238028e22f5137444e70cb0a764ce73"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T15:23:36.255Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-F3AA7F14/spec.md"
-    ],
-    "checksum": "1a15a796471e4d3157c2af382100180b98c6f768dec15011c0ceac585b9f355b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md",
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/designer-review.md",
     "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-26T15:26:11.173Z",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:43:05.890Z",
     "updatedBy": "designer",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-F3AA7F14/spec.md",
-      ".agent-ai-noventa/sdd/TASK-F3AA7F14/plan.md",
-      ".agent-ai-noventa/sdd/TASK-F3AA7F14/tasks.md"
+      ".agent-ai-noventa/sdd/TASK-7855A0C6/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7855A0C6/plan.md"
     ],
-    "checksum": "9ff7a7a66c7be00535ff56030060dd760b862abf4167aa7f81e36b3fcb84361b"
+    "checksum": "b4b2b04edcd6a55290ef24707c736374db4fbd2ed093da872190cba039cf4a9c"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-BA3427C3/spec.md",
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/plan.md",
     "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T15:36:12.761Z",
+    "version": 3,
+    "updatedAt": "2026-12-29T04:03:40.467Z",
     "updatedBy": "planner",
     "dependsOn": [],
-    "checksum": "ed53cecec0c43abc8676377c1382c01b0796c05d88681ee30a9feb978041d197"
+    "checksum": "4040df211d41e57de3efb837598540f3a900c84e5e88183d849b751cdcb5298a"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-BA3427C3/plan.md",
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/spec.md",
     "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-29T04:03:40.306Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "f0530d003d7cff8518512597aa06d3ff9c4930a143318ccc1be24ed5ec8c882b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/t3-builder-report.md",
+    "owner": "builder",
     "version": 2,
-    "updatedAt": "2026-12-26T15:36:12.887Z",
+    "updatedAt": "2026-12-29T04:10:39.339Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "1b3ee54d808af10f49bafb8333e3b2456769ec09f706254f4e4ebf598883c11f"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/t8-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:11:35.017Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7855A0C6/t3-builder-report.md"
+    ],
+    "checksum": "742b4996117404df008c8d9ce996e884334625c7aab2d1cd7af8ac99856a29e0"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/tasks.md",
+    "owner": "planner",
+    "version": 7,
+    "updatedAt": "2026-12-29T04:13:47.000Z",
     "updatedBy": "planner",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-BA3427C3/spec.md",
-      ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md"
+      ".agent-ai-noventa/sdd/TASK-7855A0C6/t8-fixer-review.md"
     ],
-    "checksum": "a2bb6061b51babd7dcc6ccff815d5131e3072750a5402a0b4a3870ff833c607a"
+    "checksum": "857c4e6f639c3cd92072e0473386ed0fa49d783850a8c7036727921efba467cc"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/branding-delivery.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:43:25.953Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
+    ],
+    "checksum": "38b1a7f60285704294ac87be3a888064336afe1f934d0f4a4e9bde9ed522775d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md",
+    "owner": "designer",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:41:51.521Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/plan.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/tasks.md"
+    ],
+    "checksum": "96d38f6dca3692c17bfa6d8578c7b9f715f8d919c1e2cea0b3c81fe1d59cc5bc"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/fix-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:45:02.195Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/branding-delivery.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
+    ],
+    "checksum": "19f34d3447eb7d413fed2dd9b6b3a8295346eeb4d76fbaabb61057464a634a10"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/plan.md",
+    "owner": "planner",
+    "version": 7,
+    "updatedAt": "2026-12-26T07:47:28.964Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
+    ],
+    "checksum": "ee3901c08fb80e3bde78e27090fd138d525b3f4451462f3ba0c56d7b40886bd1"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
+    "owner": "planner",
+    "version": 4,
+    "updatedAt": "2026-12-26T07:39:40.4Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "81f5b5c21a426e16773b0a241e8bb72bb7280636572c609198159a7b09e7b68b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7FBE3B95/tasks.md",
+    "owner": "planner",
+    "version": 8,
+    "updatedAt": "2026-12-26T07:47:28.839Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/plan.md",
+      ".agent-ai-noventa/sdd/TASK-7FBE3B95/design-review.md"
+    ],
+    "checksum": "f1aa9a385d4f78d3eb35a087382cf485b3870bbc185c1cf77ceafab0664807b1"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T22:50:38.629Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-80DD22C8/spec.md"
+    ],
+    "checksum": "1f91572ec6125a88761ec383f5140d1c6d07be670af882df4a965a05b9276a61"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/report.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T22:50:58.898Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-80DD22C8/spec.md"
+    ],
+    "checksum": "27895136bdfda70cbcb33c83220cda4fc37f32a9d95228a0d1e7e1a7e6b6e157"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T22:50:38.263Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "d3f6fa9123c5894edd9e496dc8510f0900abdc18b20f7b9a46a10383b8a5b18e"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T22:50:39.041Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-80DD22C8/plan.md"
+    ],
+    "checksum": "a367f89b96bae4f7bb4809f136cf8bbf242916c8f6d25162304c4ef634ba6bea"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-28T00:40:39.820Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md"
+    ],
+    "checksum": "edb17071def9f413d23abf925ece89e67655c6dd3fb778a55cd94cd24f45bdeb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-28T00:36:14.580Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/plan.md"
+    ],
+    "checksum": "3596426c0308dfbb90a49aed17bb0550f516a152bef56496222796385f2b9ef5"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/plan.md",
+    "owner": "planner",
+    "version": 4,
+    "updatedAt": "2026-12-28T00:37:03.732Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md"
+    ],
+    "checksum": "b4ce837d8280c63b60ee63b2006e235be358f60bbfd000b12aa1cb7956671da6"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-28T00:37:03.426Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "413ac05cdb1fe1cb2ff4a1e0d8913e0142d4e34f324627bded14161a7edfb80b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/tasks.md",
+    "owner": "planner",
+    "version": 4,
+    "updatedAt": "2026-12-28T00:37:04.038Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
+      ".agent-ai-noventa/sdd/TASK-864C8BB4/plan.md"
+    ],
+    "checksum": "cdbf2c06cc0e50b6e0109be3ed2d1b6245c78d2c5a4c1ec555c1e618cb4e0675"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-27T14:50:57.168Z",
+    "updatedBy": "designer",
+    "dependsOn": [],
+    "checksum": "7f3bf08f77ea3322e1e2983da806b9ec517442904b3c555d671d522b404860ae"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-27T15:10:36.809Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "7345e0ab3819335a131811f9a8cd45b174cbb557826d4fd4ffdb1a994133307a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-27T14:50:57.339Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "ec104064b77f44717737244097310ef3e5009f1e438f4d13db1bb68ac2b2b0be"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/t10-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-27T14:50:57.259Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "bdea0cc3a6714632f779ef9f5cef7d1547730b4a502970b89a32b112fdb4fb95"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/t13-fixer-revalidation-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-27T15:09:12.809Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "d8a56aaf000410ffad11a37e8ee46d44c65ac7e3f6eacc0264591e6d5187dc4a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/t7-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-27T15:03:33.244Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "ef8a25f231e4c1458118a7f1ef0dd7667f39ce3f81081125745a7594a41cae2b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T15:10:17.357Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "c9bff70367d37da6c72343f4ff6e1a5a714a179e09533491424b33487ac9bf93"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md",
+    "owner": "designer",
+    "version": 3,
+    "updatedAt": "2026-12-26T17:07:11.472Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/plan.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md"
+    ],
+    "checksum": "3dbc4cc59ebdc49e4e86630414238f7eff04b444fd169515a758e68f2a21cb02"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T16:58:05.815Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "a49003bfb2bf148ac262683d1075403a438c4330b08baa033edf00a259747dd9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T16:58:05.743Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "d7dbe110a5e5b522921b52418e5eec4cc0dc3e2c12c44b9cc149038c1031c5c0"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t4-builder-report.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T17:06:34.448Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md"
+    ],
+    "checksum": "e88a041788432c1342a8b5f398bd586a7865fc0194a804c0accd14e22cff288b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t5-fixer-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T17:11:58.456Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/t4-builder-report.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md"
+    ],
+    "checksum": "ac4f57bc3827781bc1e38161b525ee36d59a58f6dfc724e661aff3071de11f7b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t6-builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T17:00:12.631Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/plan.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md"
+    ],
+    "checksum": "dafbe80f90306b91e376a90b1273aa9a72a74565a6cf3feeee1d0d67ea2fab48"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t7-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T17:03:39.474Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md",
+      ".agent-ai-noventa/sdd/TASK-AA1FDA84/t6-builder-report.md"
+    ],
+    "checksum": "9b17a528a8585f3ee2152f4a8c3368378c87c45bbc5718cc6a35d829ffa7b5d2"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md",
+    "owner": "planner",
+    "version": 7,
+    "updatedAt": "2026-12-26T17:11:58.391Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "d041efdf9248453a65b4f5ea7e607c46c890e6215a7e6910c6a88327a20dc8e6"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/backend-fix-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:51:50.799Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/auth-api-contract.md"
+    ],
+    "checksum": "9743ef9f72ffaf6991b8ca91050e21a5c16e6ce17b477f93d606045d6fbc56aa"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/fix-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:43:01.261Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/auth-api-contract.md"
+    ],
+    "checksum": "c3d9c35912a41c10e5852a2987b1bcd5ab18930d65410c7d2e73b9d6fa565b04"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/plan.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:32:25.492Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:32:25.487Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "457cea6fe344681080ef7c4a26e0b39655bd49067730397ee7699d024e8b7203"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-AC5B5A3F/tasks.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:32:25.496Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/spec.md",
+      ".agent-ai-noventa/sdd/TASK-AC5B5A3F/plan.md"
+    ],
+    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-B6466253/architecture-review.md",
+    "owner": "designer",
+    "version": 2,
+    "updatedAt": "2026-12-28T04:29:17.477Z",
+    "updatedBy": "designer",
+    "dependsOn": [],
+    "checksum": "a6483347abc79e10223eb5e1cfa513a7b7350c8a1b394756361ea1e46a6d82a5"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-B6466253/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-28T04:28:44.780Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "7db09e7e7f62219cc773a4b1234b8e65a247a780b2be0814d4a61f034e25d9f9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-B6466253/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T04:20:01.188Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "903600feca53143978667e030912d6f289de1360dc2354839b278c154c1dfe2c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-B6466253/tasks.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-28T04:28:45.170Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "b6075a843ff2cd8e2acbacf1874842482c8b58b0477667ab03e82a3ef1aa1da0"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-BA3427C3/designer-review.md",
@@ -1085,6 +1465,27 @@
       ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md"
     ],
     "checksum": "1565e47b5d9fde59bce03d9dae43e5785483cc68919001fe5ddeb04301a96e81"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-BA3427C3/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T15:36:12.887Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-BA3427C3/spec.md",
+      ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md"
+    ],
+    "checksum": "a2bb6061b51babd7dcc6ccff815d5131e3072750a5402a0b4a3870ff833c607a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-BA3427C3/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T15:36:12.761Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "ed53cecec0c43abc8676377c1382c01b0796c05d88681ee30a9feb978041d197"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-BA3427C3/t3-builder-report.md",
@@ -1153,6 +1554,760 @@
     "checksum": "79255dbbfad7e19482e37b06125eef636ab63543d103f39514eb158db2bbce61"
   },
   {
+    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-28T01:01:30.597Z",
+    "updatedBy": "designer",
+    "dependsOn": [],
+    "checksum": "52d9451a421dcbf21eaa0917ef7bcb2e88af7b57032686d9b86c2eb38b057b3a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-28T01:34:24.030Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md",
+      ".agent-ai-noventa/sdd/TASK-C8A948E0/plan.md",
+      ".agent-ai-noventa/sdd/TASK-C8A948E0/t3-implementation-report.md"
+    ],
+    "checksum": "5d0dec831bc9fed28e7bbc1e948f3a5050b4f9a2278eaf1cc1895828edd94282"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:17:17.402Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md"
+    ],
+    "checksum": "5a03dc1b17264ab7c4b3c9b4229cf453a15ce2b56004c22fbe36e8396a16dc1d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:17:17.162Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "99cd16215af8e5c193d92c880a912d23e5d5bc4e78680d569cd9b1751a602e3c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:17:17.631Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md",
+      ".agent-ai-noventa/sdd/TASK-C8A948E0/plan.md"
+    ],
+    "checksum": "be5ff68f1690916b2887aff5ffcbe2d4889e24a8a39f3eaabf468a1f99841708"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/backend-fix-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:02:21.14Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "1f170ed7bd29fbe3f7dae10fc62c69b6d2fdd382afd1fcbaa33b165161b5a0e7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/backend-implementation-report.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:02:21.077Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "4bb5e537a2183a246e27b62563b7a5d4e78dff97f2b281685571374286260ead"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/design-review.md",
+    "owner": "designer",
+    "version": 2,
+    "updatedAt": "2026-12-26T06:55:51.708Z",
+    "updatedBy": "designer",
+    "dependsOn": [],
+    "checksum": "2de875056bf00bd27d652cd670250a23d23e2059725f68ddbfe75d8dbaf5b7b0"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/execution-report.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T07:02:47.738Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "70ee0988b0900af928f0f163ab0d218d084b07daf03f35f833cda8cf32fc7ba7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/frontend-delivery-report.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:02:21.212Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "06eb9d721c0ba533e5c08440194e5db49ced34c17774023f007b11816486a293"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/frontend-fix-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:02:21.273Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "40ed30fa9ce1dfe1171d5e9b68c9aafdd6848c9ae4880e8675fdfa78086875b4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T06:56:15.078Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "0e8d07f4dcc9e5d0b47bcb3586e32b9246c31d429db1b13552927606bde23ea2"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T06:54:24.543Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "3f32a1b56d6de6e5acbe081637872aa2a7ced5aef3f34f03abfef1382312d35f"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CBB5FE4C/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:02:47.675Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "d63cf23a9aadc5b5cc1f487d818bca0e4dbc66cd1b48caba063cbb46a307e6a4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/builder-t3-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:45:52.326Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "76c1482af930cdad37b5e7aa3432ded24d861953ee558cd323f3e8367a4143f6"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:38:43.692Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/plan.md",
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/tasks.md"
+    ],
+    "checksum": "e1cdb03f5144c16f478ea0f3971396d98fb2ff30b4a2c8c0766fa3615d007305"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T16:39:39.565Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/designer-review.md"
+    ],
+    "checksum": "9b584bfea5c12fca1fc0657c2d872f56cafa52fefe9ec2eee1e565d244f44f28"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T16:39:39.507Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "ba410b7b128fe44a9727194365f65e0be8aba4b299693c322dcfd8330934f3fa"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/t4-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:50:01.126Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/builder-t3-report.md"
+    ],
+    "checksum": "dbb0482ff77901caaf6ce79b142986ab92c13d6dd1b9c72e5002891d44e48216"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/tasks.md",
+    "owner": "planner",
+    "version": 5,
+    "updatedAt": "2026-12-26T16:46:51.589Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/plan.md",
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/designer-review.md",
+      ".agent-ai-noventa/sdd/TASK-CF2ABB17/builder-t3-report.md"
+    ],
+    "checksum": "a74d60908aec6057939b8cb24904ccdd8ceaf01932072c84789739214f2ac9f4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-28T00:57:49.154Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "30c7ba785e8918910a616d0cf2f246e72c4ed2f9ac0fd5cd475f070be16fbdf2"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/designer-review.md",
+    "owner": "designer",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:43:28.741Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D4ACA922/spec.md",
+      ".agent-ai-noventa/sdd/TASK-D4ACA922/plan.md"
+    ],
+    "checksum": "4c262c310fea52bfec9e7e7b050337a2b16c9647a4d970c6cc34c40bc3baed84"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-28T00:51:35.942Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "ac0e1299c78dc277052ec4ab55a59a3a3339228a1610a704268983708f6aa78b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:16:43.070Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "54d519db879aa8c4cc51d7abbc7120ddb6d805ebf2996fd8a9e5b32bbcee0aff"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/t10-correction-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-28T01:14:09.440Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "4a9fe3ff42b2f9275ea73c88a60de5ddc19e0e68d0556e5a55e985e93ac6574a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/t8-correction-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-28T01:05:46.638Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D4ACA922/tasks.md"
+    ],
+    "checksum": "654ec67e37b655af667f7c91d7ed9d9cea9090585a035effdd287161c7311274"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/tasks.md",
+    "owner": "planner",
+    "version": 5,
+    "updatedAt": "2026-12-28T00:51:36.155Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "8be72b62dc626d25aa32ad52c91f97aa7f98b80c373cdf30e1686f5606dbae55"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
+    "owner": "builder",
+    "version": 3,
+    "updatedAt": "2026-12-26T08:14:06.253Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md"
+    ],
+    "checksum": "63ff592ded832ba4b29e30c96e9f15c03f6d0d68e625aeb24f5721d746e53c55"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
+    "owner": "designer",
+    "version": 2,
+    "updatedAt": "2026-12-26T07:53:09.251Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/plan.md"
+    ],
+    "checksum": "3b81ed9d174239ec2efc781fa4c598c2ba03ed7a6e6d4e3ec47c1e5721e1c500"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/backend-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T10:21:44.099Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md"
+    ],
+    "checksum": "9a7bafba5daf2020955ac4bf68df303c83c1553fc3f37477d4e8e05d0add51bb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/backend-implementation-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T08:33:43.719Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md"
+    ],
+    "checksum": "6d5942ef974579c5d88e48ad8263693e2d4ba584f58b0d7f617a7815ce9b34e0"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/fixer-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T08:20:09.475Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/frontend-delivery.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md"
+    ],
+    "checksum": "39da2e99b623b441b9690529d50220439f2cf29a668afb5272588568f9a2a50c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/frontend-delivery.md",
+    "owner": "builder",
+    "version": 3,
+    "updatedAt": "2026-12-26T08:20:44.436Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/fixer-report.md"
+    ],
+    "checksum": "b08db2eb3cbd6422a099c8525b619dc470790382375d242efcf5621987cf6cf1"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/migration-decision.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-26T10:29:22.466Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/backend-fixer-report.md"
+    ],
+    "checksum": "7a5bff044518ea857805640f9d1817bbd4f6ba5c7fdd5e21cb95e1a7022ee76c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T07:47:29.207Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md"
+    ],
+    "checksum": "ef578b99a2ad7385daf8da9b18295768c0c776f0c2fcecc638839f4b4b2a6c8d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T07:47:29.086Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "d6969b7018f9db1c864c1086bf223616d8db625c991cae49e0b6c4486a78c756"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t10-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T14:26:17.535Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/t9-ui-integration-report.md",
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
+    ],
+    "checksum": "067e108d59bfc20f9f7762d8e992029adcecba981897d6b65d28327cf2287773"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t11-builder-correction-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T14:33:13.281Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/t10-fixer-report.md"
+    ],
+    "checksum": "decab5de889b55dfee6bb6c9fd43b62b0d218188f93a3368972f5be6db9c748a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t12-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T14:38:01.852Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "e277c6e401dba969b69a2411a907e389a48cd3e84a3952eb42f8a92dd3a55876"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t13-builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T14:39:24.081Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/application/port/out/EquipmentFamilyExtensionPort.java"
+    ],
+    "checksum": "331b5d5aa57575eca4ed512c9a872ee70e1b03bdff07744d25693644e6b8cc8d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t14-fixer-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T14:42:29.813Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/t13-builder-report.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md",
+      ".agent-ai-noventa/sdd/TASK-23DEDB0E/family-api-design.md"
+    ],
+    "checksum": "4321eef655cb2c2eade70a83e417fbf82f36e5c746e00ae83f7b8cefc0e87281"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t15-builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T15:00:47.196Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/out/persistence/SafeFlywayMigrationStrategy.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/persistence/EquipmentSchemaMigrationTest.java"
+    ],
+    "checksum": "df24deba27e1e726d8efb84020cad27b8d012831a0a20ffd5b8cd29884becf41"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t16-fixer-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T15:12:40.847Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/t15-builder-report.md"
+    ],
+    "checksum": "612bc95538dd327b75d1b23aa1764332f9199f248d66b13510fb999d2cd9645b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/t7-builder-correction-report.md",
+    "owner": "builder",
+    "version": 3,
+    "updatedAt": "2026-12-26T14:18:27.932Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "42bea498f49e3ea7fbdf609754815b0aaf5e5bb71adde4bd7f9d0bf36cb1ff38"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D9E0945D/tasks.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2026-12-26T08:20:44.348Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/spec.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/plan.md",
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/architecture.md"
+    ],
+    "checksum": "7b9f2e7bbdd18b25d97331a8dbb53d8c48ba5cb3b836e153819e88853f371507"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/backend-fix-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T05:38:17.84Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/backend-implementation-report.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
+    ],
+    "checksum": "6d2bca4005ca0248eebb1d3237716979aa66c5d6b99414fd9885ef22e5180a9b"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/backend-implementation-report.md",
+    "owner": "builder",
+    "version": 3,
+    "updatedAt": "2026-12-26T05:32:59.43Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
+    ],
+    "checksum": "eeb14b3fc4b35676dee8955c5589778890b84983047d4b68f0333382d51b01f9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
+    "owner": "designer",
+    "version": 3,
+    "updatedAt": "2026-12-26T05:02:25.21Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md"
+    ],
+    "checksum": "f701e13e09ae5ab26acfb09e2bd56aa4f75ba3ced4493a978f61417f737c30e8"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/frontend-delivery.md",
+    "owner": "builder",
+    "version": 2,
+    "updatedAt": "2026-12-26T05:08:04.369Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
+    ],
+    "checksum": "8977f8197f3178d9cb6c27b8507982dc8066ca6cd3e128d8bb71f3fe4f344429"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/frontend-fix-report.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-26T05:09:08.189Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/design-review.md",
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/frontend-delivery.md"
+    ],
+    "checksum": "5780a02aba52d0296723f6bfe6fd8f98a0a8f4dd103f39b8070708617c9150fb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T05:02:24.924Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md"
+    ],
+    "checksum": "dc83693a0fdfdd1c58b9184e0fd281b36be7a49ffbe2ae2e617bfeed52c313ba"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/spec.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-26T05:02:24.785Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "e41b6101c5c0f39775c1e6f9e55156681bcb6939a4d57d8321ec6be8f8fbd807"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DA2D9DAD/tasks.md",
+    "owner": "planner",
+    "version": 5,
+    "updatedAt": "2026-12-26T05:09:08.367Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-DA2D9DAD/plan.md"
+    ],
+    "checksum": "0a4faf2a23787546e960133b3810623400e729cb244c4bf0664f41973faf2430"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:19:07.334Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "6d5f4dbbda8d102d76aa1683a802470869a094a735262339b033d5e0b0304888"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/report.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-27T23:19:07.565Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "72ca1d656f47582928817cfe5b4f6fe33f568a148b08ef3eed5d6ed2f92ef4b3"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:19:07.212Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "e75a9b0cca3998d33edda689ac65e7fb75a536e530ddd12225459f5e4443c0d8"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:19:07.454Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "2da29abce5f428c7c477499cbc93afda8dbfce299cff557513cb10a071b7057e"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-27T23:22:45.526Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/report.md"
+    ],
+    "checksum": "d530ecc537ab52cd263f1fee4033dd9420731a78f8da2b16f8be3dbe96498628"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:19:53.2Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md"
+    ],
+    "checksum": "3a820817dc51429eea3e2e2484bd3771c5383e649c282b88d7e7d2abd04062b7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/report.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-27T23:19:53.474Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md",
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/plan.md",
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/tasks.md"
+    ],
+    "checksum": "a26351f1dc28cb1bce5501fc003a497813e8695952ac1726368440159bedc319"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:19:53.065Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "06bc044e8c89d87205340164ed4e85cb1ab3159e004a0c345405a81d25231994"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-27T23:19:53.336Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md",
+      ".agent-ai-noventa/sdd/TASK-E41E4EBD/plan.md"
+    ],
+    "checksum": "df8bb59357c3b38e018ff426245ce9c58f68341659957c20c4d599f4d435e967"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E8C8C71C/builder-implementation.md",
+    "owner": "builder",
+    "version": 3,
+    "updatedAt": "2026-12-29T04:19:35.793Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-E8C8C71C/spec.md",
+      ".agent-ai-noventa/sdd/TASK-E8C8C71C/designer-review.md"
+    ],
+    "checksum": "29de5fed4b089bbe2323e26392221878a5f3c34fd4c459887be7bd38c26ade05"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E8C8C71C/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:43:52.419Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-E8C8C71C/spec.md",
+      ".agent-ai-noventa/sdd/TASK-E8C8C71C/plan.md"
+    ],
+    "checksum": "34af86ff30ef4380e08f41681d4ac02b87ce61c44e9ea5f8852a194b484946fa"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E8C8C71C/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-29T03:41:28.893Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "9ed0d0cf66eda81d08ae933bf1c15fb58eefed79abc3534bd84d68a2b0347061"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E8C8C71C/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-29T03:41:26.178Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "4bb82eb8935893cefd101ae33db0891e897e8a5d375bfb39907b3c09f609bbcb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-E8C8C71C/tasks.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-29T03:41:31.561Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "b4b2e252b8b7426761e435cd833d154633ad26b04e40e7c03a4204d87dd25d75"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/fix-report.md",
+    "owner": "fixer",
+    "version": 4,
+    "updatedAt": "2026-12-26T03:30:05.754Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-ED92F9B2/auth-api-contract.md"
+    ],
+    "checksum": "1c2c41f6b5620aa4d8d7142beeff366982dfed9e85a83b468903fbb4ad70d1e9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/plan.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:12:32.698Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-ED92F9B2/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:12:32.687Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "912cbc9798c6226d1d57725af8d8211b7628592534fab2de976cdd587e3c9beb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-ED92F9B2/tasks.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-26T03:12:32.709Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-ED92F9B2/spec.md",
+      ".agent-ai-noventa/sdd/TASK-ED92F9B2/plan.md"
+    ],
+    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
+  },
+  {
     "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/designer-review.md",
     "owner": "designer",
     "version": 2,
@@ -1165,39 +2320,6 @@
       ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md"
     ],
     "checksum": "7d03c04b7125e3e630c3b210bce7c0f2d20cfddb83b1e8573b4522678799e2a2"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t3-builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:01:06.528Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/spec.md",
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/tasks.md",
-      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/JwtAccessTokenAdapterTest.java"
-    ],
-    "checksum": "5d4ea60562ad9910b0c2151723b465362bf6c3047384c47e495ab1afc6a40cec"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T16:03:31.827Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "e2b6c32f39da609196cf42b6bb9dd7e95aee54b1c80a20560cee81258e71428a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t4-fixer-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T16:06:18.62Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/t3-builder-report.md"
-    ],
-    "checksum": "5b6ffb60753e685377d43019bd44fcdca5b331caf9d6b0db38642709c8f73d34"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/plan.md",
@@ -1214,20 +2336,51 @@
     "checksum": "07fb726a52aab507423ec173804613775f5ff5ee4d9c368db0c645deadc587b5"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/tasks.md",
+    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/spec.md",
     "owner": "planner",
-    "version": 8,
-    "updatedAt": "2026-12-26T16:10:50.469Z",
+    "version": 3,
+    "updatedAt": "2026-12-26T16:03:31.827Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "e2b6c32f39da609196cf42b6bb9dd7e95aee54b1c80a20560cee81258e71428a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t3-builder-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-26T16:01:06.528Z",
+    "updatedBy": "builder",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/spec.md",
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/tasks.md",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/out/security/JwtAccessTokenAdapterTest.java"
+    ],
+    "checksum": "5d4ea60562ad9910b0c2151723b465362bf6c3047384c47e495ab1afc6a40cec"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t4-fixer-report.md",
+    "owner": "fixer",
+    "version": 2,
+    "updatedAt": "2026-12-26T16:06:18.62Z",
+    "updatedBy": "fixer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/t3-builder-report.md"
+    ],
+    "checksum": "5b6ffb60753e685377d43019bd44fcdca5b331caf9d6b0db38642709c8f73d34"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t5-designer-issuer-review.md",
+    "owner": "designer",
+    "version": 3,
+    "updatedAt": "2026-12-26T16:13:17.082Z",
     "updatedBy": "planner",
     "dependsOn": [
       ".agent-ai-noventa/sdd/TASK-F0B39B26/spec.md",
       ".agent-ai-noventa/sdd/TASK-F0B39B26/plan.md",
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/designer-review.md",
       ".agent-ai-noventa/sdd/TASK-F0B39B26/t3-builder-report.md",
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/t4-fixer-report.md",
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/t5-designer-issuer-review.md"
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/t4-fixer-report.md"
     ],
-    "checksum": "ea86d68ed0389c6b5161e865c799da900d6a01928e1ba4135815f3f1e00551d7"
+    "checksum": "6721fb2014e7b501541bbeb6ff12dbfc6af3f00e14b35ef3fd4660ea12d00111"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t6-builder-issuer-report.md",
@@ -1255,331 +2408,44 @@
     "checksum": "c8034e9db0c5b0f94685002150e956c941f4e85f5b2360630460d42ad64023c7"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/t5-designer-issuer-review.md",
-    "owner": "designer",
-    "version": 3,
-    "updatedAt": "2026-12-26T16:13:17.082Z",
+    "path": ".agent-ai-noventa/sdd/TASK-F0B39B26/tasks.md",
+    "owner": "planner",
+    "version": 8,
+    "updatedAt": "2026-12-26T16:10:50.469Z",
     "updatedBy": "planner",
     "dependsOn": [
       ".agent-ai-noventa/sdd/TASK-F0B39B26/spec.md",
       ".agent-ai-noventa/sdd/TASK-F0B39B26/plan.md",
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/designer-review.md",
       ".agent-ai-noventa/sdd/TASK-F0B39B26/t3-builder-report.md",
-      ".agent-ai-noventa/sdd/TASK-F0B39B26/t4-fixer-report.md"
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/t4-fixer-report.md",
+      ".agent-ai-noventa/sdd/TASK-F0B39B26/t5-designer-issuer-review.md"
     ],
-    "checksum": "6721fb2014e7b501541bbeb6ff12dbfc6af3f00e14b35ef3fd4660ea12d00111"
+    "checksum": "ea86d68ed0389c6b5161e865c799da900d6a01928e1ba4135815f3f1e00551d7"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-582430EA/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:14:47.354Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "fc046fd711affc04ecb71f0cbaa4209d54bff0499dce1aab2e7efa9b7fca0fbf"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-582430EA/plan.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:14:47.363Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-582430EA/spec.md"
-    ],
-    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md",
+    "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md",
     "owner": "designer",
     "version": 2,
-    "updatedAt": "2026-12-26T16:20:45.444Z",
+    "updatedAt": "2026-12-26T15:26:11.173Z",
     "updatedBy": "designer",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md",
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/plan.md",
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/tasks.md",
-      ".agent-ai-noventa/sdd/TASK-F3AA7F14/designer-review.md"
+      ".agent-ai-noventa/sdd/TASK-F3AA7F14/spec.md",
+      ".agent-ai-noventa/sdd/TASK-F3AA7F14/plan.md",
+      ".agent-ai-noventa/sdd/TASK-F3AA7F14/tasks.md"
     ],
-    "checksum": "98f55b452e0a1a3633a7bf99f4f076145b81d9b86a21d163f419a894e3c54d46"
+    "checksum": "9ff7a7a66c7be00535ff56030060dd760b862abf4167aa7f81e36b3fcb84361b"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-582430EA/tasks.md",
+    "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/plan.md",
     "owner": "planner",
-    "version": 4,
-    "updatedAt": "2026-12-26T16:22:29.297Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md"
-    ],
-    "checksum": "c3e8c4ce4d618a38c0dd5eb49eac897186ffddb7b5fda9803b2689ee3abc3fac"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t3-builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:29:22.373Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md",
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/tasks.md",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/RateLimitSettings.java",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/LocalRequestRateLimiter.java",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/adapter/config/AuthenticationRateLimitFilter.java"
-    ],
-    "checksum": "bc777ecb81be3ff0c2bbd57341b527b36af69359f640ee02c6e2570d77b37647"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t4-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:33:20.232Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md",
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/t3-builder-report.md"
-    ],
-    "checksum": "0981e76ab719a7091026599a516c0d1f9fbbb130113fb4be3cee8575d016f19c"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-3174F06E/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:34:18.954Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "31bfe782b86fd52ed9c6dad7e39cb44d316b75b95d67aabd49e18264b23c1a5b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-3174F06E/plan.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:34:18.958Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-3174F06E/spec.md"
-    ],
-    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-3174F06E/tasks.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:34:18.962Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-3174F06E/spec.md",
-      ".agent-ai-noventa/sdd/TASK-3174F06E/plan.md"
-    ],
-    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/designer-review.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:38:43.692Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/plan.md",
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/tasks.md"
-    ],
-    "checksum": "e1cdb03f5144c16f478ea0f3971396d98fb2ff30b4a2c8c0766fa3615d007305"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T16:39:39.507Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "ba410b7b128fe44a9727194365f65e0be8aba4b299693c322dcfd8330934f3fa"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T16:39:39.565Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/designer-review.md"
-    ],
-    "checksum": "9b584bfea5c12fca1fc0657c2d872f56cafa52fefe9ec2eee1e565d244f44f28"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/builder-t3-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:45:52.326Z",
-    "updatedBy": "builder",
-    "dependsOn": [],
-    "checksum": "76c1482af930cdad37b5e7aa3432ded24d861953ee558cd323f3e8367a4143f6"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/tasks.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2026-12-26T16:46:51.589Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/spec.md",
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/plan.md",
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/designer-review.md",
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/builder-t3-report.md"
-    ],
-    "checksum": "a74d60908aec6057939b8cb24904ccdd8ceaf01932072c84789739214f2ac9f4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-CF2ABB17/t4-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T16:50:01.126Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-CF2ABB17/builder-t3-report.md"
-    ],
-    "checksum": "dbb0482ff77901caaf6ce79b142986ab92c13d6dd1b9c72e5002891d44e48216"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T16:58:05.743Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "d7dbe110a5e5b522921b52418e5eec4cc0dc3e2c12c44b9cc149038c1031c5c0"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-26T16:58:05.815Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "a49003bfb2bf148ac262683d1075403a438c4330b08baa033edf00a259747dd9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t6-builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-26T17:00:12.631Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/plan.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md"
-    ],
-    "checksum": "dafbe80f90306b91e376a90b1273aa9a72a74565a6cf3feeee1d0d67ea2fab48"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t7-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-26T17:03:39.474Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/t6-builder-report.md"
-    ],
-    "checksum": "9b17a528a8585f3ee2152f4a8c3368378c87c45bbc5718cc6a35d829ffa7b5d2"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t4-builder-report.md",
-    "owner": "builder",
     "version": 2,
-    "updatedAt": "2026-12-26T17:06:34.448Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md"
-    ],
-    "checksum": "e88a041788432c1342a8b5f398bd586a7865fc0194a804c0accd14e22cff288b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md",
-    "owner": "designer",
-    "version": 3,
-    "updatedAt": "2026-12-26T17:07:11.472Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/spec.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/plan.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md"
-    ],
-    "checksum": "3dbc4cc59ebdc49e4e86630414238f7eff04b444fd169515a758e68f2a21cb02"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/tasks.md",
-    "owner": "planner",
-    "version": 7,
-    "updatedAt": "2026-12-26T17:11:58.391Z",
+    "updatedAt": "2026-12-26T15:23:36.255Z",
     "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "d041efdf9248453a65b4f5ea7e607c46c890e6215a7e6910c6a88327a20dc8e6"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-AA1FDA84/t5-fixer-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T17:11:58.456Z",
-    "updatedBy": "fixer",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/t4-builder-report.md",
-      ".agent-ai-noventa/sdd/TASK-AA1FDA84/designer-review.md"
+      ".agent-ai-noventa/sdd/TASK-F3AA7F14/spec.md"
     ],
-    "checksum": "ac4f57bc3827781bc1e38161b525ee36d59a58f6dfc724e661aff3071de11f7b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2026-12-26T17:13:45.852Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "e07ccaba9a18c2a0c3045bf00c37e6ce18123e1eb9d714fea5d6879cb2580cfa"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/plan.md",
-    "owner": "planner",
-    "version": 6,
-    "updatedAt": "2026-12-26T17:13:45.935Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "eed6aba533451ed20eee682e543f644418af23e85f9beda3cedc3302281778b2"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t7-builder-report.md",
-    "owner": "builder",
-    "version": 2,
-    "updatedAt": "2026-12-26T17:17:27.324Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md",
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/spec.md"
-    ],
-    "checksum": "8b0e119e61d8b3f00e5689abd3a4ee8a9ca91a82eb2f0deadba924c303c2cf66"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/t8-fixer-report.md",
-    "owner": "fixer",
-    "version": 2,
-    "updatedAt": "2026-12-26T17:21:27.216Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/t7-builder-report.md",
-      ".agent-ai-noventa/sdd/TASK-1EEA81E9/designer-review.md"
-    ],
-    "checksum": "3a57430e2fc9c783c20495b5c0923305283860506088c92a43c77d745f7d5ddc"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1EEA81E9/tasks.md",
-    "owner": "planner",
-    "version": 10,
-    "updatedAt": "2026-12-26T17:21:27.28Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "97ebdde3c360bce3ec07d4c1d6f4a804632d1801aa1fde87c81a3759c0c1e5c2"
+    "checksum": "1a15a796471e4d3157c2af382100180b98c6f768dec15011c0ceac585b9f355b"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/security-progress.md",
@@ -1595,6 +2461,15 @@
     "checksum": "d925991babc60849248a6f51eaa149c65c9995783127144fc3d645ec666b4fe9"
   },
   {
+    "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-26T15:23:36.139Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "0105bd7bea4972a04c2cb0bea520d8a5a238028e22f5137444e70cb0a764ce73"
+  },
+  {
     "path": ".agent-ai-noventa/sdd/TASK-F3AA7F14/tasks.md",
     "owner": "planner",
     "version": 5,
@@ -1604,321 +2479,6 @@
       ".agent-ai-noventa/sdd/TASK-F3AA7F14/security-progress.md"
     ],
     "checksum": "f0b1084e4f3019a113a31a3459d5f861faaa20192f5ae4bba90ebd955e6ab249"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-07ED49F8/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T21:15:21.578Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "a11a2fd6714fffe5f05d0393f594b162224aa9b8cd3aa3fd3bc7c0b482f33aa6"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-07ED49F8/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T21:15:22.164Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-07ED49F8/spec.md"
-    ],
-    "checksum": "fbc12b680941ed0a69aab8833e1b6e0ef1524621480d324f1e0feabc54c3e55a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-07ED49F8/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T21:15:50.498Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-07ED49F8/plan.md"
-    ],
-    "checksum": "7ca6dd3c59e9b020f65f0bb817e1c3ff2b0b1228571314867f40e5ab7d2c904e"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-22638400/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T21:32:34.713Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "61b674142d34c506e863c6105b4028871674d5865263fc06304c49afa4bea765"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-22638400/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T21:32:35.353Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-22638400/spec.md"
-    ],
-    "checksum": "1bd926944d0d22801c6b90dcc9c0ff68ca08433297575e1e37dea58b4735a9a8"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-22638400/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-26T21:32:35.953Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-22638400/plan.md"
-    ],
-    "checksum": "22907b578b24232916f855bb4b134e817b063996c823c13ecc886b12f088a4cb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/designer-review.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-27T14:50:57.168Z",
-    "updatedBy": "designer",
-    "dependsOn": [],
-    "checksum": "7f3bf08f77ea3322e1e2983da806b9ec517442904b3c555d671d522b404860ae"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/t10-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-27T14:50:57.259Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "bdea0cc3a6714632f779ef9f5cef7d1547730b4a502970b89a32b112fdb4fb95"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/spec.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-27T14:50:57.339Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "ec104064b77f44717737244097310ef3e5009f1e438f4d13db1bb68ac2b2b0be"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/t7-fixer-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-27T15:03:33.244Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "ef8a25f231e4c1458118a7f1ef0dd7667f39ce3f81081125745a7594a41cae2b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/t13-fixer-revalidation-report.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-27T15:09:12.809Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "d8a56aaf000410ffad11a37e8ee46d44c65ac7e3f6eacc0264591e6d5187dc4a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T15:10:17.357Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "c9bff70367d37da6c72343f4ff6e1a5a714a179e09533491424b33487ac9bf93"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-8AEEFBF6/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-27T15:10:36.809Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "7345e0ab3819335a131811f9a8cd45b174cbb557826d4fd4ffdb1a994133307a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-08A1F1CE/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T15:19:42.406Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-08A1F1CE/plan.md"
-    ],
-    "checksum": "026b2a2d98e0f539dfecfebe0595b17aaa484ba30c96606c358a3e204c45bf58"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:21:53.43Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "e22bf6181dfe18d996b065f240b0f020f72381470b88a3b42795ea0f86ff6a1d"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:21:56.755Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "09d803e91c5cb741e37c43eba5c2527287cbca1df74657043029d78ebb6458c1"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/tasks.md",
-    "owner": "planner",
-    "version": 4,
-    "updatedAt": "2026-12-27T23:37:16.02Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "ecec26e5dd884b8589f2b1957d9cd269336b5f8288687d1a29854ce1675d74ff"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-462BD8DE/report.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-27T23:37:19.567Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "0241756f2517ba834120c744c8b1ca0fedc0b385540e84c586d3a0536940c4e7"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:19:53.065Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "06bc044e8c89d87205340164ed4e85cb1ab3159e004a0c345405a81d25231994"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:19:53.2Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md"
-    ],
-    "checksum": "3a820817dc51429eea3e2e2484bd3771c5383e649c282b88d7e7d2abd04062b7"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:19:53.336Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md",
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/plan.md"
-    ],
-    "checksum": "df8bb59357c3b38e018ff426245ce9c58f68341659957c20c4d599f4d435e967"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/report.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-27T23:19:53.474Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/spec.md",
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/plan.md",
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/tasks.md"
-    ],
-    "checksum": "a26351f1dc28cb1bce5501fc003a497813e8695952ac1726368440159bedc319"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-E41E4EBD/designer-review.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-27T23:22:45.526Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-E41E4EBD/report.md"
-    ],
-    "checksum": "d530ecc537ab52cd263f1fee4033dd9420731a78f8da2b16f8be3dbe96498628"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:19:07.212Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "e75a9b0cca3998d33edda689ac65e7fb75a536e530ddd12225459f5e4443c0d8"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:19:07.334Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "6d5f4dbbda8d102d76aa1683a802470869a094a735262339b033d5e0b0304888"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T23:19:07.454Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "2da29abce5f428c7c477499cbc93afda8dbfce299cff557513cb10a071b7057e"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-DD2A5022/report.md",
-    "owner": "planner",
-    "version": 1,
-    "updatedAt": "2026-12-27T23:19:07.565Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "72ca1d656f47582928817cfe5b4f6fe33f568a148b08ef3eed5d6ed2f92ef4b3"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T22:50:38.263Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "d3f6fa9123c5894edd9e496dc8510f0900abdc18b20f7b9a46a10383b8a5b18e"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T22:50:38.629Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-80DD22C8/spec.md"
-    ],
-    "checksum": "1f91572ec6125a88761ec383f5140d1c6d07be670af882df4a965a05b9276a61"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T22:50:39.041Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-80DD22C8/plan.md"
-    ],
-    "checksum": "a367f89b96bae4f7bb4809f136cf8bbf242916c8f6d25162304c4ef634ba6bea"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-80DD22C8/report.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-27T22:50:58.898Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-80DD22C8/spec.md"
-    ],
-    "checksum": "27895136bdfda70cbcb33c83220cda4fc37f32a9d95228a0d1e7e1a7e6b6e157"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:12:55.304Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "fc4a80df53f76fb14af08483180b9414a81519f5d73adefaf03a4e9943684f8e"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/designer-review.md",
@@ -1934,6 +2494,15 @@
     "checksum": "7c9193c4e08cce97aeaaa559bad43d653a76d6c0bc5707e0dabcf41ab26711c5"
   },
   {
+    "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/implementation-report.md",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2026-12-28T00:54:56.895Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "acdaedce24e8b75e92ca12ac2116af0f41d8e9026875562ef2c7408885b8e322"
+  },
+  {
     "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/plan.md",
     "owner": "planner",
     "version": 3,
@@ -1943,6 +2512,15 @@
       ".agent-ai-noventa/sdd/TASK-FAE8487D/spec.md"
     ],
     "checksum": "9fc25845860e4edc6c022ca2a1d6b4501e4d9000b975631bb1b1a1b3550058b6"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-28T00:12:55.304Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "fc4a80df53f76fb14af08483180b9414a81519f5d73adefaf03a4e9943684f8e"
   },
   {
     "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/tasks.md",
@@ -1957,480 +2535,14 @@
     "checksum": "2441ff57cb5897e380a7525035c9617ce0fa6f0be29343253ca3934ac186c692"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-FAE8487D/implementation-report.md",
+    "path": "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
     "owner": "builder",
     "version": 1,
-    "updatedAt": "2026-12-28T00:54:56.895Z",
-    "updatedBy": "builder",
-    "dependsOn": [],
-    "checksum": "acdaedce24e8b75e92ca12ac2116af0f41d8e9026875562ef2c7408885b8e322"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-28T00:36:14.580Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/plan.md"
-    ],
-    "checksum": "3596426c0308dfbb90a49aed17bb0550f516a152bef56496222796385f2b9ef5"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-28T00:37:03.426Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "413ac05cdb1fe1cb2ff4a1e0d8913e0142d4e34f324627bded14161a7edfb80b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/plan.md",
-    "owner": "planner",
-    "version": 4,
-    "updatedAt": "2026-12-28T00:37:03.732Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md"
-    ],
-    "checksum": "b4ce837d8280c63b60ee63b2006e235be358f60bbfd000b12aa1cb7956671da6"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/tasks.md",
-    "owner": "planner",
-    "version": 4,
-    "updatedAt": "2026-12-28T00:37:04.038Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/plan.md"
-    ],
-    "checksum": "cdbf2c06cc0e50b6e0109be3ed2d1b6245c78d2c5a4c1ec555c1e618cb4e0675"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-864C8BB4/builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-28T00:40:39.820Z",
+    "updatedAt": "2026-12-26T10:16:40.178Z",
     "updatedBy": "builder",
     "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/spec.md",
-      ".agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md"
+      ".agent-ai-noventa/sdd/TASK-D9E0945D/api-contract.md"
     ],
-    "checksum": "edb17071def9f413d23abf925ece89e67655c6dd3fb778a55cd94cd24f45bdeb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/designer-review.md",
-    "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:36:17.407Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/plan.md",
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/tasks.md"
-    ],
-    "checksum": "f3a4ae8629bdc58235beed4207de59ce112a981ee477d9adcddfadad93a0c091"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-28T00:39:03.520Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md"
-    ],
-    "checksum": "c4a8a64971c08299f8639f2f4d5616b0925b937e8eabcad0ac1f3cf0e193d8b0"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/tasks.md",
-    "owner": "planner",
-    "version": 6,
-    "updatedAt": "2026-12-28T00:39:03.701Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/plan.md"
-    ],
-    "checksum": "96b8f3dcaaa7d076c08f6bdf5d11dcf2fe02b7b0906892bf12714ddffe94d8ab"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/t7-builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-28T00:41:49.016Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
-      ".agent-ai-noventa/sdd/TASK-24C8FC6E/designer-review.md"
-    ],
-    "checksum": "8735e34aa90fc512c9a85303a0dadba7d45228a0d98b82ba9b65698f266d2c42"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-28T00:46:19.129Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "4387f455c1ff89e2f8a1a5015a22357a225c02f3854f736597a7ed2c5eae78e2"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:15:58.341Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "4ead52768fa399421ba27681903a21af99c700d6c8e784e99885021848784afb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:15:59.463Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md"
-    ],
-    "checksum": "d05bceb4b6d56ec83178f7f94c397e84ebc47d3a8a80d6ef25786d43ac15b377"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:16:00.623Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md",
-      ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md"
-    ],
-    "checksum": "257fcd7cbc3fbaeaae0c62e916d4e2a3f58abb4d06d52b51a9f765a3811ff1ee"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-28T00:26:23.994Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4BB69002/spec.md",
-      ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md",
-      ".agent-ai-noventa/sdd/TASK-4BB69002/tasks.md"
-    ],
-    "checksum": "486907f9f083837405fde09a6c7610a55be765e9789e293105b2ebe6bdd4d5b0"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-4BB69002/builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-28T00:35:17.184Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md",
-      ".agent-ai-noventa/sdd/TASK-4BB69002/plan.md"
-    ],
-    "checksum": "6023689afbdf6cb00e9a9743660aa38015fd9cf60e4db3e0f21dad71d2ad19ae"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:16:43.070Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "54d519db879aa8c4cc51d7abbc7120ddb6d805ebf2996fd8a9e5b32bbcee0aff"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/designer-review.md",
-    "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:43:28.741Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D4ACA922/spec.md",
-      ".agent-ai-noventa/sdd/TASK-D4ACA922/plan.md"
-    ],
-    "checksum": "4c262c310fea52bfec9e7e7b050337a2b16c9647a4d970c6cc34c40bc3baed84"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-28T00:51:35.942Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "ac0e1299c78dc277052ec4ab55a59a3a3339228a1610a704268983708f6aa78b"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/tasks.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2026-12-28T00:51:36.155Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "8be72b62dc626d25aa32ad52c91f97aa7f98b80c373cdf30e1686f5606dbae55"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/builder-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-28T00:57:49.154Z",
-    "updatedBy": "builder",
-    "dependsOn": [],
-    "checksum": "30c7ba785e8918910a616d0cf2f246e72c4ed2f9ac0fd5cd475f070be16fbdf2"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/t8-correction-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-28T01:05:46.638Z",
-    "updatedBy": "builder",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-D4ACA922/tasks.md"
-    ],
-    "checksum": "654ec67e37b655af667f7c91d7ed9d9cea9090585a035effdd287161c7311274"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-D4ACA922/t10-correction-report.md",
-    "owner": "builder",
-    "version": 1,
-    "updatedAt": "2026-12-28T01:14:09.440Z",
-    "updatedBy": "builder",
-    "dependsOn": [],
-    "checksum": "4a9fe3ff42b2f9275ea73c88a60de5ddc19e0e68d0556e5a55e985e93ac6574a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:17:17.162Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "99cd16215af8e5c193d92c880a912d23e5d5bc4e78680d569cd9b1751a602e3c"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/plan.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:17:17.402Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md"
-    ],
-    "checksum": "5a03dc1b17264ab7c4b3c9b4229cf453a15ce2b56004c22fbe36e8396a16dc1d"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/tasks.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T00:17:17.631Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md",
-      ".agent-ai-noventa/sdd/TASK-C8A948E0/plan.md"
-    ],
-    "checksum": "be5ff68f1690916b2887aff5ffcbe2d4889e24a8a39f3eaabf468a1f99841708"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/designer-review.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-28T01:01:30.597Z",
-    "updatedBy": "designer",
-    "dependsOn": [],
-    "checksum": "52d9451a421dcbf21eaa0917ef7bcb2e88af7b57032686d9b86c2eb38b057b3a"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-C8A948E0/fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-28T01:34:24.030Z",
-    "updatedBy": "fixer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-C8A948E0/spec.md",
-      ".agent-ai-noventa/sdd/TASK-C8A948E0/plan.md",
-      ".agent-ai-noventa/sdd/TASK-C8A948E0/t3-implementation-report.md"
-    ],
-    "checksum": "5d0dec831bc9fed28e7bbc1e948f3a5050b4f9a2278eaf1cc1895828edd94282"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-B6466253/spec.md",
-    "owner": "planner",
-    "version": 2,
-    "updatedAt": "2026-12-28T04:20:01.188Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "903600feca53143978667e030912d6f289de1360dc2354839b278c154c1dfe2c"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-B6466253/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-28T04:28:44.780Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "7db09e7e7f62219cc773a4b1234b8e65a247a780b2be0814d4a61f034e25d9f9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-B6466253/tasks.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-28T04:28:45.170Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "b6075a843ff2cd8e2acbacf1874842482c8b58b0477667ab03e82a3ef1aa1da0"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-B6466253/architecture-review.md",
-    "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-28T04:29:17.477Z",
-    "updatedBy": "designer",
-    "dependsOn": [],
-    "checksum": "a6483347abc79e10223eb5e1cfa513a7b7350c8a1b394756361ea1e46a6d82a5"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-review.md",
-    "owner": "designer",
-    "version": 2,
-    "updatedAt": "2026-12-29T03:50:42.091Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "22080f77f4fc63dd76067003f4c911660c61e9df7f2ee2c94d3b5637d89c5ba4"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-architecture.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-29T04:02:00.820Z",
-    "updatedBy": "designer",
-    "dependsOn": [],
-    "checksum": "8af39fb96832e63dc02988dd8144f912ef7c698c6e756084a99d6df2e53f0a18"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-revalidation-tenant-backfill.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-29T04:17:02.946Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1C557D36/designer-architecture.md"
-    ],
-    "checksum": "45fcbc8d2d0b46ad603f341eaa5b5172dead67e1cb1e436b5b9cd4479bc6439f"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t11-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T04:45:30.676Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "cf0336885936eb007fb8aa9f5384489e25deb0b5577b217084d2fa78d8a14ec8"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t13-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T04:50:23.105Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "037da807d4331e9f91bf2464e54e092036e91c33a1249ad15a7b47955f52b199"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/builder-tenant-foundation-report.md",
-    "owner": "builder",
-    "version": 4,
-    "updatedAt": "2026-12-29T04:54:07.119Z",
-    "updatedBy": "builder",
-    "dependsOn": [],
-    "checksum": "a1b9b4228203b378beb88b44c038d7c8d29b94e8b0607b4fdeab1288de3516f8"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/tasks.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2026-12-29T04:54:07.267Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "88d9e16450c552a2827cb272da0dff5a2f89b18b8247cb2e53787da4e73019af"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md",
-    "owner": "planner",
-    "version": 6,
-    "updatedAt": "2026-12-29T04:54:07.416Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "82a09a85a7c8f5c996fc44c9abc37c98dac26ae44389d086863d64a29a7ed067"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
-    "owner": "planner",
-    "version": 6,
-    "updatedAt": "2026-12-29T04:54:07.550Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "1c4792318e8ac0a7e89dfeb9561df66a2c485eff418f1b33664d0759c58b77f9"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t15-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T04:55:31.907Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "11e614ab511959501ecea86fa830bd58b19852414ce9d1d0fca8e4a11c62e3d5"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-import-flow.md",
-    "owner": "designer",
-    "version": 1,
-    "updatedAt": "2026-12-29T05:06:00.180Z",
-    "updatedBy": "designer",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
-      ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md"
-    ],
-    "checksum": "21da3e5aeac6efa4cfb0959de2f45bb46c0672180664904f0c99f43509ae4f6c"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t21-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T10:11:22.682Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "8d827d6833d8b4a27029bb326a38a92b9886cec7292ddb1da17f3fb471f6a4fc"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t23-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T10:18:38.905Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "e8943e92da1488b5897c9786ea9acd655d028fbaa14c8f702aa598354a0ea5eb"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t25-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T10:23:51.338Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "ce16a7faa6cc8af2add97eebad6ab269f1902b9b08f0756c9d050ce18ccb34af"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t27-fixer-review.md",
-    "owner": "fixer",
-    "version": 1,
-    "updatedAt": "2026-12-29T10:27:46.025Z",
-    "updatedBy": "fixer",
-    "dependsOn": [],
-    "checksum": "4f36b5377ca9f8baf4d8b3716a12f5771f1bc13eecd6fa97f0f017370226c963"
+    "checksum": "9f7c3e656a0e04413cb950ff5a7c79de762836efbb7413e6c7d2b62eb8cb6ed6"
   }
 ]
