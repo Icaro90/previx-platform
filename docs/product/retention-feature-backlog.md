@@ -36,7 +36,7 @@ O repositório tem Dashboard, telas próprias para Ordens de serviço e Vencimen
 | Item | Status da feature | Planejamento |
 |---|---|---|
 | 1. Rotina hoje, semana e mês | Implementada; PR #55 aberto | Concluído; janela móvel de 7 e 30 dias confirmada |
-| 2. Implantação guiada e migração faseada | Em implementação: base tenant/backfill; importação pendente | Concluído; seleção por grupo e decisão de tenant registradas. Formato, catálogo e conflito ainda aguardam definição |
+| 2. Implantação guiada e migração faseada | Implementada; PR #57 aberto | Concluído; Excel/CSV, grupos selecionáveis e prévia sem sobrescrita confirmados |
 | 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |
 | 4. Resumo do dono | Implementada; PR #56 aberto | Concluído; revisão independente aprovada |
 | 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |
@@ -131,4 +131,4 @@ O objetivo final é retenção. Para conectar cada iniciativa a esse resultado, 
 
 ## Próxima retomada
 
-Os itens #1 e #4 têm implementação revisada em PRs abertos. A base tenant/backfill do item #2 está em implementação; concluir a importação após definir formato, catálogo e tratamento de conflitos. Os demais itens permanecem pendentes.
+Os itens #1, #2 e #4 têm implementação revisada em PRs abertos. Os demais itens permanecem pendentes.
