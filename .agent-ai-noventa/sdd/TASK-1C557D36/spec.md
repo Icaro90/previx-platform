@@ -1,0 +1,82 @@
+# Specification — Migração faseada
+
+## Objetivo
+
+Planejar uma entrada guiada e uma migração progressiva para que prestadoras pequenas e médias obtenham valor no Previx sem precisar cadastrar todo o histórico antes de começar. A feature visa reduzir esforço de implantação e apoiar retenção; não há garantia de impacto até ser validada.
+
+**Status da feature:** Pendente de implementação.  
+**Status do planejamento:** Planner e Designer concluídos; decisão de tenant e detalhes de migração ficam para antes da implementação.
+
+## Contexto confirmado pelo usuário
+
+- Público pretendido: prestadoras pequenas e médias, idealmente com baixa maturidade digital, sem excluir empresas mais maduras.
+- Barreiras percebidas: preço, falta de tempo e dificuldade com tecnologia.
+- Hoje, empresas podem usar planilhas, papel e WhatsApp.
+- O valor inicial deve chegar cedo; o usuário considera importante trabalhar primeiro com dados novos e definir prazo/caminho para migração do histórico.
+- Decisão humana registrada no Noventa após confirmação operacional: a empresa deve poder selecionar cada grupo de dados.
+
+## Evidência observada no repositório
+
+- Não foram encontrados fluxos ou rotas de importação existentes nos diretórios `frontend/src` e `backend/src/main`.
+- Há CRUD REST para clientes e equipamentos, com campos específicos por família de equipamento; ordens de serviço, vendas e evidências também são entidades persistidas.
+- O contexto autenticado é exposto pela porta `TenantScopePort` como usuário, papel de admin e `customerId`. A conta JPA se associa a um `CustomerJpaEntity`; equipamentos e ordens também se relacionam a clientes.
+- A API de equipamentos aceita `customerId` como parâmetro/campo; qualquer fluxo de importação deverá resolver escopo e autorização no backend, não confiar no valor enviado pelo arquivo ou pelo cliente web.
+
+Esses fatos descrevem a estrutura encontrada, não aprovam um contrato de importação. O significado de “cliente” no fluxo de importação e o escopo da carteira de uma prestadora precisam ser verificados com Designer/root antes de implementação.
+
+## Requisitos para planejamento
+
+1. Um caminho de início rápido deve permitir usar o sistema com dados novos/prioritários antes de migrar todo o histórico.
+2. A empresa deve poder selecionar grupos de dados para migração; o conjunto exato de grupos e suas dependências ficam pendentes de confirmação Noventa.
+3. O fluxo proposto deve prever orientação de configuração, prévia, validação, relatório de erros por linha, detecção de duplicados, progresso e retomada.
+4. O caminho histórico deve ter prazo/etapa visíveis, mas a duração e o que acontece ao fim desse prazo ainda não foram definidos.
+5. Operações repetidas/reiniciadas precisam ter comportamento seguro, com idempotência, prevenção de registros duplicados e possibilidade clara de recuperação/desfazimento a avaliar.
+6. A importação deve manter isolamento por empresa e as regras atuais de autorização; o backend deve derivar o escopo autenticado e validar os vínculos de cada grupo.
+7. CSV/XLSX são formatos candidatos, não requisito confirmado. O formato e os limites devem ser validados com clientes.
+8. Não inventar regras regulatórias, periodicidade técnica ou transformação de dados que o usuário não aprovou.
+
+## Grupos candidatos, sem decisão de escopo
+
+- Clientes e contatos da carteira.
+- Equipamentos e detalhes específicos por tipo.
+- Datas/itens de vencimento associados aos equipamentos.
+- Ordens de serviço e histórico de resultados.
+- Evidências/anexos e vendas.
+
+Dependências entre grupos devem ser explicadas para a empresa. Ex.: histórico de OS pode exigir clientes e equipamentos previamente mapeados. Não definir ainda quais grupos são obrigatórios ou opcionais.
+
+## Decisão humana registrada no Noventa
+
+**Pergunta:** quais grupos de dados devem estar disponíveis para migração?  
+**Opções registradas:** (A) ativos e vencimentos primeiro, histórico depois; (B) incluir OS/evidências desde a etapa inicial; (C) deixar a empresa escolher cada grupo, validando as dependências.  
+**Resposta confirmada:** C — deixar a empresa selecionar cada grupo de dados.  
+**Execução/tarefa:** `TASK-1C557D36` / `T1`.  
+**Implicação:** a interface precisa explicar dependências e permitir seleção/ordenação segura; o catálogo final de grupos continua pendente de inventário e revisão de design. Essa escolha não define formato, limites, prazo, tratamento de duplicados ou rollback.
+
+## Critérios de aceite futuros (a refinar após o gate)
+
+- Uma empresa consegue começar a usar o Previx com um conjunto inicial de dados sem concluir a migração de todo o histórico.
+- A empresa entende quais grupos selecionou, o que depende de outro grupo e qual parte está pendente.
+- A prévia sinaliza erros e duplicados antes de gravar dados; a execução oferece resultado rastreável e retomável.
+- Repetir uma etapa não cria registros duplicados nem mistura dados entre escopos.
+- Falhas deixam claro o que foi importado, o que não foi e como recuperar ou corrigir.
+- Há um prazo de migração histórico visível, cuja semântica (lembrete, suporte, encerramento ou outro efeito) será decidida antes da implementação.
+
+## Métricas propostas
+
+Definir baseline antes do rollout. Candidatas: tempo até primeiro valor; taxa de configuração iniciada/concluída; grupos importados com sucesso; erros e duplicados por lote; retomada após erro; retorno semanal por empresa; retenção por coorte em 30/60/90 dias. São métricas propostas, não telemetria já confirmada no produto.
+
+## Riscos e perguntas em aberto
+
+- Quais registros/grupos compõem o catálogo, e o que conta como “dado novo”, “ativo” e “histórico”? A seleção por grupo foi decidida, mas o catálogo ainda não.
+- Qual entidade representa a empresa que executa a migração e qual escopo deve ser aplicado? O modelo atual usa `Customer` como vínculo de dados e como vínculo de conta; o Designer deve avaliar o contrato multiempresa antes de propor endpoints.
+- Como associar linhas importadas a clientes/equipamentos existentes sem matching silencioso? Recomendar prévia e resolução explícita de conflitos.
+- Arquivo, tamanho/linhas, codificação, datas e formatos variáveis; retenção ou descarte de arquivo original.
+- Atomicidade por lote versus importação parcial, rollback, idempotency key e recuperação de um lote parcialmente aplicado.
+- Proteção de dados pessoais, fórmulas maliciosas em exportação de erros, parsing de arquivo e rate/size limits.
+- O significado do prazo de migração e quem recebe lembretes/suporte após a data limite.
+- A entidade que representa a prestadora assinante como tenant ainda não está explícita no modelo atual; resolver antes de definir contratos ou iniciar implementação.
+
+## Fora do escopo desta execução
+
+Não criar telas, APIs, parsers, persistência, jobs, telemetria ou mudanças em banco. Não iniciar implementação nem escolher formatos/limites finais. O produto continua com a feature pendente.

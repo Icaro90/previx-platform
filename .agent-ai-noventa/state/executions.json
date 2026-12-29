@@ -545,5 +545,18 @@
     ],
     "createdAt": "2026-12-28T04:18:33.169Z",
     "updatedAt": "2026-12-28T04:22:09.661Z"
+  },
+  {
+    "id": "TASK-1C557D36",
+    "request": "Planejar migração faseada com onboarding e migração incremental; manter apenas planejamento, sem implementar funcionalidades.",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "completed",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-29T03:40:10.953Z",
+    "updatedAt": "2026-12-29T03:45:20.614Z"
   }
 ]

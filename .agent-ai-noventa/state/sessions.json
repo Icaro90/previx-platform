@@ -1098,5 +1098,25 @@
     "createdAt": "2026-12-28T04:21:49.516Z",
     "updatedAt": "2026-12-28T04:22:09.667Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\auth-tests-aligned"
+  },
+  {
+    "id": "SESSION-T1-E24D3FF3",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:40:25.335Z",
+    "updatedAt": "2026-12-29T03:42:36.463Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
+  },
+  {
+    "id": "SESSION-T2-DD1DE3A1",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-29T03:44:02.831Z",
+    "updatedAt": "2026-12-29T03:45:20.618Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\retention-migration"
   }
 ]
