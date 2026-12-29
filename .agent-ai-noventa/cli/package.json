@@ -17,7 +17,7 @@
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
   },
-  "files": ["dist", "agents", "config", "docs", "templates", "AGENTS.md"],
+  "files": ["dist", "agents", "skills", "config", "docs", "templates", "AGENTS.md"],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } }

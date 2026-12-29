@@ -5,4 +5,7 @@ export * from "./collaboration/communication-hub.js";
 export * from "./orchestration/dispatcher.js";
 export * from "./sdd/artifact-manager.js";
 export * from "./runtime/agent-runtime.js";
+export * from "./runtime/execution-profile.js";
 export * from "./workspace/prompt-builder.js";
+export * from "./skills/catalog.js";
+export * from "./skills/loader.js";

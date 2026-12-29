@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { copyFile, lstat, mkdir, readFile, rm, unlink, writeFile } from "node:fs/promises";
+import { copyFile, lstat, mkdir, readFile, rm, stat, unlink, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createInterface } from "node:readline/promises";
@@ -13,22 +13,29 @@ import { JsonStore } from "../persistence/json-store.js";
 import { ArtifactManager } from "../sdd/artifact-manager.js";
 import { buildAgentPrompt } from "../workspace/prompt-builder.js";
 import { ManualAgentRuntime } from "../runtime/agent-runtime.js";
+import { SKILLS } from "../skills/catalog.js";
+import { resolveExecutionProfile } from "../runtime/execution-profile.js";
 import { resolveManagedPath, upgradeProject } from "./project-upgrade.js";
 
 const cwd = process.cwd();
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const base = join(cwd, ".agent-ai-noventa");
-const [command, ...args] = process.argv.slice(2);
+let [command, ...args] = process.argv.slice(2);
 function configuredLimits(): { maxParallel: number; maxCorrectionCycles: number } {
   const configPath = join(base, "config.json");
-  if (!existsSync(configPath)) return { maxParallel: 10, maxCorrectionCycles: 3 };
+  if (!existsSync(configPath)) return { maxParallel: 4, maxCorrectionCycles: 3 };
   try {
     const config = JSON.parse(readFileSync(configPath, "utf8")) as Partial<ProjectConfig>;
     return {
-      maxParallel: Number.isInteger(config.maxParallelSessions) && (config.maxParallelSessions ?? 0) > 0 ? config.maxParallelSessions! : 10,
+      maxParallel: Number.isInteger(config.maxParallelSessions) && (config.maxParallelSessions ?? 0) > 0 ? config.maxParallelSessions! : 4,
       maxCorrectionCycles: Number.isInteger(config.maxCorrectionCycles) && (config.maxCorrectionCycles ?? -1) >= 0 ? config.maxCorrectionCycles! : 3
     };
-  } catch { return { maxParallel: 10, maxCorrectionCycles: 3 }; }
+  } catch { return { maxParallel: 4, maxCorrectionCycles: 3 }; }
+}
+function parseListOption(options: string[], name: "criteria" | "verify"): string[] {
+  const prefix = `--${name}=`;
+  const raw = options.find(value => value.startsWith(prefix))?.slice(prefix.length) ?? "";
+  return raw.split("|").map(item => item.trim()).filter(Boolean);
 }
 const executions = new JsonStore<TaskExecution[]>(join(base, "state", "executions.json"), []);
 const tasks = new JsonStore<import("../domain/types.js").AgentTask[]>(join(base, "state", "tasks.json"), []);
@@ -64,8 +71,13 @@ Comandos:
   noventa run "<solicitação>"
   noventa status
   noventa show <TASK-ID>
-  noventa prompt <TASK-ID> <planner|designer|builder|fixer> [TASK-ITEM-ID]
-  noventa task add <TASK-ID> <agent> "<título>" "<descrição>" [--depends T1,T2] [--files a.ts,b.ts] [--kind architecture-review]
+  noventa prompt <TASK-ID> <planner|designer|builder|fixer> [TASK-ITEM-ID] [--workspace=path] [--executor=manual|codex-desktop] [--format=text|json] [--new-attempt]
+  noventa next <TASK-ID> [--workspace=path] [--executor=manual|codex-desktop] [--format=text|json]
+  noventa handoff report <SESSION-ID> <report.json>
+  noventa handoff show <SESSION-ID>
+  noventa handoff mark <SESSION-ID> <handed-off|waiting-input|failed|cancelled>
+  noventa handoff retry <SESSION-ID> "<motivo da retomada>"
+  noventa task add <TASK-ID> <agent> "<título>" "<descrição>" [--depends T1,T2] [--files a.ts,b.ts] [--criteria=aceite1|aceite2] [--verify=comando1|comando2] [--kind branch-review]
   noventa task list <TASK-ID>
   noventa task claim <EXECUTION-ID> <TASK-ITEM-ID> <SESSION-ID>
   noventa task update <EXECUTION-ID> <TASK-ITEM-ID> <status> "<resultado>"
@@ -85,11 +97,17 @@ Esta versão prepara o núcleo e os handoffs locais. Não executa modelos de IA 
 async function init(): Promise<void> {
   if (existsSync(base)) throw new Error(`${base} já existe. Preserve os dados existentes; não há sobrescrita automática.`);
   await mkdir(base, { recursive: true });
-  for (const folder of ["agents", "sdd", "communication", "context", "state", "sessions", "reports"]) await mkdir(join(base, folder), { recursive: true });
+  for (const folder of ["agents", "skills", "sdd", "communication", "context", "state", "sessions", "reports"]) await mkdir(join(base, folder), { recursive: true });
   for (const agent of Object.keys(AGENTS)) await copyFile(join(packageRoot, "agents", `${agent}.md`), join(base, "agents", `${agent}.md`));
+  for (const skill of SKILLS) {
+    const target = join(base, "skills", skill.id);
+    await mkdir(target, { recursive: true });
+    await copyFile(join(packageRoot, "skills", skill.id, "SKILL.md"), join(target, "SKILL.md"));
+  }
   await copyFile(join(packageRoot, "templates", "noventa", "AGENT_AI_NOVENTA_PROTOCOL.md"), join(base, "AGENT_AI_NOVENTA_PROTOCOL.md"));
+  await copyFile(join(packageRoot, "templates", "noventa", "HANDOFF_REPORT.schema.json"), join(base, "HANDOFF_REPORT.schema.json"));
   await copyFile(join(packageRoot, "templates", "noventa", "SDD_GUIDE.md"), join(base, "sdd", "SDD_GUIDE.md"));
-  const config: ProjectConfig = { version: "1.0.0", maxParallelSessions: 10, maxCorrectionCycles: 3, maxCommunicationDepth: 5, maxMessagesPerAgent: 10, requireIsolatedWorkspacesForParallelWrites: true };
+  const config: ProjectConfig = { version: "1.0.0", maxParallelSessions: 4, maxCorrectionCycles: 3, maxCommunicationDepth: 5, maxMessagesPerAgent: 10, requireIsolatedWorkspacesForParallelWrites: true };
   await writeFile(join(base, "config.json"), `${JSON.stringify(config, null, 2)}\n`);
   const markerStart = "<!-- AGENT AI NOVENTA START -->"; const markerEnd = "<!-- AGENT AI NOVENTA END -->";
   const instructions = `${markerStart}\nFollow the collaboration protocol in .agent-ai-noventa/AGENT_AI_NOVENTA_PROTOCOL.md. Agent definitions are in .agent-ai-noventa/agents/. Use SDD artifacts under .agent-ai-noventa/sdd/. Communicate directly through the Noventa message log/CLI and never overwrite another agent's work.\n${markerEnd}\n`;
@@ -97,7 +115,7 @@ async function init(): Promise<void> {
   if (!existsSync(agentsFile)) await writeFile(agentsFile, `# Project instructions\n\n${instructions}`);
   else { const existing = await readFile(agentsFile, "utf8"); if (!existing.includes(markerStart)) await writeFile(agentsFile, `${existing.trimEnd()}\n\n${instructions}`); }
   await writeFile(join(base, "context", "project-context.md"), `# Project context\n\nPreencha com stack, comandos, convenções e arquitetura observados no repositório. Não invente informações.\n`);
-  const managedPaths = ["config.json", "AGENT_AI_NOVENTA_PROTOCOL.md", "sdd/SDD_GUIDE.md", "context/project-context.md", ...Object.keys(AGENTS).map(agent => `agents/${agent}.md`)];
+  const managedPaths = ["config.json", "AGENT_AI_NOVENTA_PROTOCOL.md", "HANDOFF_REPORT.schema.json", "sdd/SDD_GUIDE.md", "context/project-context.md", ...Object.keys(AGENTS).map(agent => `agents/${agent}.md`), ...SKILLS.map(skill => `skills/${skill.id}/SKILL.md`)];
   const manifest: Record<string, string> = {};
   for (const relative of managedPaths) manifest[relative] = createHash("sha256").update(await readFile(join(base, relative))).digest("hex");
   await writeFile(join(base, "managed-files.json"), `${JSON.stringify(manifest, null, 2)}\n`);
@@ -110,13 +128,13 @@ async function main(): Promise<void> {
   if (!existsSync(base)) throw new Error("Agent AI Noventa não inicializado. Execute noventa init.");
   if (command !== "uninstall" && command !== "upgrade") await dispatcher.reconcile();
   if (command === "upgrade") {
-    const report = await upgradeProject(cwd, packageRoot, Object.keys(AGENTS));
+    const report = await upgradeProject(cwd, packageRoot, Object.keys(AGENTS), SKILLS.map(skill => skill.id));
     console.log(JSON.stringify(report, null, 2)); return;
   }
   if (command === "run") {
     const request = args.join(" "); const execution = await dispatcher.create(request);
     const paths = await artifacts.createExecutionArtifacts(execution.id, execution.request);
-    console.log(JSON.stringify({ execution, artifacts: paths, next: `noventa prompt ${execution.id} planner`, note: "A sessão do Planner está preparada para execução no ambiente de IA escolhido pelo usuário. Nenhum modelo foi iniciado por esta versão." }, null, 2)); return;
+    console.log(JSON.stringify({ execution, artifacts: paths, next: `noventa next ${execution.id} --executor=codex-desktop`, note: "O handoff será preparado para a sessão principal do Codex. O CLI não inicia Codex nem subagents." }, null, 2)); return;
   }
   if (command === "status") {
     const pendingHumanQuestions = (await hub.list()).filter(message => message.to === "user" && message.type === "human_question" && message.status === "pending");
@@ -126,9 +144,108 @@ async function main(): Promise<void> {
   if (command === "prompt") {
     const id = args[0]; const agent = args[1]; if (!id || !agent || !isAgentId(agent)) throw new Error("Uso: noventa prompt <TASK-ID> <planner|designer|builder|fixer>");
     const execution = await dispatcher.getExecution(id); if (!execution) throw new Error("Execução não encontrada.");
-    const taskId = args[2]; const task = (await dispatcher.listTasks(id)).find(item => taskId ? item.id === taskId && item.assignedTo === agent : item.assignedTo === agent && item.status !== "completed"); if (!task) throw new Error(`Nenhuma tarefa pendente para ${agent}.`);
-    const session = await runtime.prepareSession(task, cwd);
-    console.log(JSON.stringify({ session, prompt: await buildAgentPrompt(cwd, agent, execution, task, await hub.list(id), await dispatcher.listTasks(id)) }, null, 2)); return;
+    const taskId = args.slice(2).find(value => !value.startsWith("--"));
+    const workspaceArg = args.find(value => value.startsWith("--workspace="))?.slice("--workspace=".length) ?? (args.includes("--workspace") ? args[args.indexOf("--workspace") + 1] : undefined);
+    const workspace = workspaceArg ? resolve(cwd, workspaceArg) : cwd;
+    const workspaceInfo = await stat(workspace).catch(() => undefined);
+    if (!workspaceInfo?.isDirectory()) throw new Error(`Workspace não encontrado ou não é um diretório: ${workspace}`);
+    const allTasks = await dispatcher.listTasks(id);
+    const task = allTasks.find(item => taskId ? item.id === taskId && item.assignedTo === agent && ["ready", "running"].includes(item.status) : item.assignedTo === agent && item.status === "ready"); if (!task) throw new Error(`Nenhuma tarefa pronta para ${agent}. Consulte noventa show ${id}.`);
+    const activeSession = (await sessions.read()).find(item => item.executionId === id && item.taskId === task.id && ["prepared", "handed-off", "running", "waiting-input"].includes(item.status));
+    if (activeSession && !args.includes("--new-attempt")) throw new Error(`A tarefa já tem a sessão ${activeSession.id} (${activeSession.status}). Use noventa handoff show ${activeSession.id} para retomá-la ou --new-attempt para iniciar outra tentativa.`);
+    const executionProfile = resolveExecutionProfile(args.find(value => value.startsWith("--executor="))?.slice("--executor=".length) ?? "manual");
+    const format = args.find(value => value.startsWith("--format="))?.slice("--format=".length) ?? "json";
+    if (format !== "json" && format !== "text") throw new Error("Use --format=text ou --format=json.");
+    const session = await runtime.prepareSession(task, workspace);
+    const prompt = await buildAgentPrompt(cwd, agent, execution, task, await hub.list(id), allTasks, workspace, executionProfile);
+    const promptPath = join(base, "sessions", `${session.id}.md`);
+    await writeFile(promptPath, `${prompt}\n`);
+    const savedSession = { ...session, promptPath };
+    await sessions.update(items => ({ value: items.map(item => item.id === session.id ? savedSession : item), result: undefined }));
+    if (format === "text") console.log(`Handoff preparado\nSessão: ${session.id} (tentativa ${session.attempt})\nAgente: ${agent}\nTarefa: ${task.id} — ${task.title}\nWorkspace: ${workspace}\nPrompt salvo: ${promptPath}\nPróximo passo após iniciar o agente: noventa task claim ${id} ${task.id} ${session.id}\n\n${prompt}`);
+    else console.log(JSON.stringify({ session: savedSession, prompt, next: `noventa task claim ${id} ${task.id} ${session.id}` }, null, 2));
+    return;
+  }
+  if (command === "next") {
+    const id = args[0]; if (!id) throw new Error("Uso: noventa next <TASK-ID> [--workspace=path] [--executor=manual|codex-desktop] [--format=text|json]");
+    const allTasksForExecution = await dispatcher.listTasks(id);
+    const pendingQuestions = (await hub.list(id)).filter(message => message.to === "user" && message.type === "human_question" && message.status === "pending");
+    if (pendingQuestions.length) { console.log(JSON.stringify({ executionId: id, nextHandoff: null, requiresImmediateAttention: true, pendingHumanQuestions: pendingQuestions, note: "Há uma decisão humana pendente. Não inicie novos handoffs até a resposta ser registrada." }, null, 2)); return; }
+    const activeTaskCount = allTasksForExecution.filter(task => task.status === "running").length;
+    if (activeTaskCount >= limits.maxParallel) { console.log(JSON.stringify({ executionId: id, nextHandoff: null, activeTaskCount, maxParallel: limits.maxParallel, note: "O limite de tarefas ativas foi atingido. Aguarde uma conclusão ou ajuste maxParallelSessions." }, null, 2)); return; }
+    const allSessions = await sessions.read();
+    const candidates = allTasksForExecution.filter(task => task.status === "ready" && !allSessions.some(session => session.executionId === id && session.taskId === task.id && ["prepared", "handed-off", "running", "waiting-input"].includes(session.status)));
+    if (!candidates.length) { console.log(JSON.stringify({ executionId: id, nextHandoff: null, note: "Não há tarefa pronta. Consulte noventa show para ver dependências, sessões e decisões pendentes." }, null, 2)); return; }
+    const selected = candidates[0]!;
+    const forwarded = [id, selected.assignedTo, selected.id, ...args.slice(1)];
+    command = "prompt"; args = forwarded;
+    return main();
+  }
+  if (command === "handoff" && args[0] === "report") {
+    const sessionId = args[1]; const reportPath = args[2];
+    if (!sessionId || !reportPath) throw new Error("Uso: noventa handoff report <SESSION-ID> <report.json>");
+    const report = JSON.parse(await readFile(resolve(cwd, reportPath), "utf8")) as import("../domain/types.js").AgentHandoffReport;
+    if (!report.summary?.trim() || !Array.isArray(report.changedFiles) || !Array.isArray(report.contextEvidence) || !Array.isArray(report.acceptanceCriteria) || !Array.isArray(report.verifications) || !Array.isArray(report.updatedArtifacts) || !Array.isArray(report.blockers) || typeof report.humanDecisionRequired !== "boolean" || !report.nextAction?.trim()) throw new Error("Relatório inválido: preencha os campos definidos em HANDOFF_REPORT.schema.json, incluindo humanDecisionRequired.");
+    const session = (await sessions.read()).find(item => item.id === sessionId);
+    if (!session) throw new Error(`Sessão não encontrada: ${sessionId}`);
+    const claimedTask = await dispatcher.getTask(session.executionId, session.taskId);
+    if (session.status !== "running" || claimedTask?.claimedBy !== sessionId || claimedTask.status !== "running") throw new Error("O agente precisa ter reivindicado a tarefa e estar running antes de importar o relatório.");
+    if (report.contextEvidence.some(item => !item.claim?.trim() || !item.source?.trim() || !["direct", "inferred"].includes(item.sourceType) || (item.confidence !== undefined && !["high", "medium", "low"].includes(item.confidence))) || report.acceptanceCriteria.some(item => !item.criterion?.trim() || !item.evidence?.trim() || !["met", "not-met", "not-applicable"].includes(item.status)) || report.verifications.some(item => !item.command?.trim() || !item.output || !["passed", "failed", "not-run"].includes(item.status))) throw new Error("Relatório inválido: cada evidência, critério e verificação precisa conter os campos e status definidos em HANDOFF_REPORT.schema.json.");
+    if (report.humanDecisionRequired && !report.blockers.length) throw new Error("humanDecisionRequired=true exige ao menos um blocker explícito.");
+    await runtime.recordHandoff(sessionId, report, report.blockers.length ? "waiting-input" : "completed");
+    await artifacts.createOrUpdate({ path: `.agent-ai-noventa/sdd/${session.executionId}/handoff-reports/${sessionId}.json`, content: JSON.stringify(report, null, 2), owner: session.agent, updatedBy: session.agent });
+    if (report.blockers.length) {
+      const canAskDirectly = report.humanDecisionRequired && ["planner", "designer"].includes(session.agent);
+      if (!canAskDirectly) {
+        await dispatcher.updateStatus(session.executionId, session.taskId, "blocked", `Handoff pausado. ${report.blockers.join("; ")}`);
+        await dispatcher.refreshExecution(session.executionId);
+        await runtime.updateSessionStatus(sessionId, "blocked");
+      }
+      let escalation: { recipient: string; command?: string; messageId?: string };
+      if (canAskDirectly) {
+        escalation = { recipient: "user", command: `noventa task ask ${session.executionId} ${session.taskId} "${report.blockers.join("; ")}"` };
+      } else {
+        const message = await hub.send({ executionId: session.executionId, taskId: session.taskId, from: session.agent, to: "planner", type: "escalation", content: `HANDOFF BLOQUEADO. ${report.humanDecisionRequired ? "Decisão humana necessária. " : "Requer avaliação do Planner. "}Bloqueios: ${report.blockers.join("; ")} Próxima ação reportada: ${report.nextAction}` });
+        escalation = { recipient: "planner", command: `noventa message list ${session.executionId}`, messageId: message.id };
+      }
+      console.log(JSON.stringify({ sessionId, status: canAskDirectly ? "waiting-input" : "blocked", requiresImmediateAttention: true, escalation, report }, null, 2)); return;
+    }
+    console.log(JSON.stringify({ sessionId, status: "completed", requiresImmediateAttention: false, report }, null, 2)); return;
+  }
+  if (command === "handoff" && args[0] === "mark") {
+    const sessionId = args[1]; const status = args[2];
+    if (!sessionId || !["handed-off", "waiting-input", "failed", "cancelled"].includes(status ?? "")) throw new Error("Uso: noventa handoff mark <SESSION-ID> <handed-off|waiting-input|failed|cancelled>");
+    const session = (await sessions.read()).find(item => item.id === sessionId); if (!session) throw new Error(`Sessão não encontrada: ${sessionId}`);
+    await runtime.updateSessionStatus(sessionId, status as import("../domain/types.js").AgentSession["status"]);
+    if (["waiting-input", "failed"].includes(status!)) {
+      const task = await dispatcher.getTask(session.executionId, session.taskId);
+      if (task && ["ready", "running"].includes(task.status)) await dispatcher.updateStatus(session.executionId, session.taskId, "blocked", `Sessão ${sessionId} marcou handoff como ${status}.`);
+      await dispatcher.refreshExecution(session.executionId);
+    }
+    const recommendedCommand = status === "failed"
+      ? `noventa handoff retry ${sessionId} "<causa resolvida e ação de retomada>"`
+      : status === "waiting-input" && ["planner", "designer"].includes(session.agent)
+        ? `noventa task ask ${session.executionId} ${session.taskId} "<pergunta, opções, impactos e recomendação>"`
+        : status === "waiting-input"
+          ? `noventa message send ${session.executionId} ${session.agent} planner escalation "<bloqueio, evidência e decisão necessária>"`
+          : undefined;
+    console.log(JSON.stringify({ sessionId, status, requiresImmediateAttention: ["waiting-input", "failed"].includes(status!), recommendedCommand }, null, 2)); return;
+  }
+  if (command === "handoff" && args[0] === "retry") {
+    const sessionId = args[1]; const reason = args.slice(2).join(" ").trim();
+    if (!sessionId || !reason) throw new Error('Uso: noventa handoff retry <SESSION-ID> "<motivo da retomada>"');
+    const session = (await sessions.read()).find(item => item.id === sessionId); if (!session) throw new Error(`Sessão não encontrada: ${sessionId}`);
+    const pendingQuestion = (await hub.list(session.executionId)).some(message => message.to === "user" && message.type === "human_question" && message.status === "pending");
+    if (pendingQuestion) throw new Error("Há uma decisão humana pendente nesta execução. Registre primeiro a resposta com noventa task decision.");
+    const task = await dispatcher.retryBlockedTask(session.executionId, session.taskId, reason);
+    await dispatcher.refreshExecution(session.executionId);
+    console.log(JSON.stringify({ sessionId, task, nextHandoff: `noventa next ${session.executionId}` }, null, 2)); return;
+  }
+  if (command === "handoff" && args[0] === "show") {
+    const sessionId = args[1]; if (!sessionId) throw new Error("Uso: noventa handoff show <SESSION-ID>");
+    const session = (await sessions.read()).find(item => item.id === sessionId); if (!session) throw new Error(`Sessão não encontrada: ${sessionId}`);
+    const prompt = session.promptPath ? await readFile(session.promptPath, "utf8").catch(() => undefined) : undefined;
+    console.log(JSON.stringify({ session, promptAvailable: Boolean(prompt), prompt }, null, 2)); return;
   }
   if (command === "task") {
     const subcommand = args[0];
@@ -139,12 +256,14 @@ async function main(): Promise<void> {
       const dependsArg = options.find(value => value.startsWith("--depends="))?.slice(10) ?? (options.includes("--depends") ? options[options.indexOf("--depends") + 1] : "");
       const filesArg = options.find(value => value.startsWith("--files="))?.slice(8) ?? (options.includes("--files") ? options[options.indexOf("--files") + 1] : "");
       const kindArg = options.find(value => value.startsWith("--kind="))?.slice(7) ?? (options.includes("--kind") ? options[options.indexOf("--kind") + 1] : undefined);
-      const allowedKinds = ["planning", "architecture-review", "design", "implementation", "validation", "correction", "repair"];
+      const allowedKinds = ["planning", "architecture-review", "design", "implementation", "validation", "branch-review", "correction", "repair"];
       if (kindArg && !allowedKinds.includes(kindArg)) throw new Error(`Tipo de tarefa inválido: ${kindArg}`);
-      const task = await dispatcher.addTask(executionId, { title, description, assignedTo: agent, dependsOn: dependsArg ? dependsArg.split(",").filter(Boolean) : [], files: filesArg ? filesArg.split(",").filter(Boolean) : [], kind: kindArg as import("../domain/types.js").TaskKind | undefined });
+      if (kindArg === "branch-review" && agent !== "fixer") throw new Error("A revisão final da branch deve ser atribuída ao Fixer.");
+      const task = await dispatcher.addTask(executionId, { title, description, assignedTo: agent, dependsOn: dependsArg ? dependsArg.split(",").filter(Boolean) : [], files: filesArg ? filesArg.split(",").filter(Boolean) : [], acceptanceCriteria: parseListOption(options, "criteria"), verificationSteps: parseListOption(options, "verify"), kind: kindArg as import("../domain/types.js").TaskKind | undefined });
       if (task.assignedTo === "designer" && task.kind === "architecture-review") {
         await hub.send({ executionId, taskId: task.id, from: "planner", to: "designer", type: "architecture_question", content: `Revisão arquitetural reaberta para ${task.featureName ?? task.title}. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.`, artifactRefs: [task.id] });
       }
+      await dispatcher.refreshExecution(executionId);
       console.log(JSON.stringify(task, null, 2)); return;
     }
     if (subcommand === "claim") {
@@ -153,7 +272,7 @@ async function main(): Promise<void> {
       if (!session || session.executionId !== executionId || session.taskId !== taskId) throw new Error("Sessão não encontrada ou não pertence à execução e tarefa informadas.");
       const task = await dispatcher.getTask(executionId, taskId);
       if (!task || session.agent !== task.assignedTo) throw new Error("A sessão não pertence ao agente atribuído à tarefa.");
-      if (session.status !== "prepared") throw new Error("Somente uma sessão preparada pode reivindicar a tarefa.");
+      if (!["prepared", "handed-off"].includes(session.status)) throw new Error("Somente uma sessão preparada ou entregue pode reivindicar a tarefa.");
       const claimed = await dispatcher.claim(executionId, taskId, sessionId);
       await runtime.updateSessionStatus(sessionId, "running");
       console.log(JSON.stringify(claimed, null, 2)); return;
@@ -177,7 +296,7 @@ async function main(): Promise<void> {
       if (!executionId || !taskId || !["blocked", "review", "completed", "cancelled"].includes(status ?? "")) throw new Error("Uso: noventa task update <EXECUTION-ID> <TASK-ITEM-ID> <blocked|review|completed|cancelled> <resultado>. Use task claim para iniciar uma tarefa.");
       const current = await dispatcher.getTask(executionId, taskId); if (!current) throw new Error(`Tarefa não encontrada: ${executionId}/${taskId}`);
       if (status === "completed" && (current.status !== "running" || !current.claimedBy)) throw new Error(`A tarefa precisa estar reivindicada/em execução antes de ser concluída. Para decisão humana pendente, use noventa task decision ${executionId} <DESIGNER-TASK-ID> \"<decisão>\".`);
-      if (current.assignedTo === "fixer" && current.kind === "validation" && status === "completed") throw new Error(`Registre a validação independente com: noventa task review ${executionId} ${taskId} pass|fail "<evidência>"`);
+      if (current.assignedTo === "fixer" && ["validation", "branch-review"].includes(current.kind ?? "") && status === "completed") throw new Error(`Registre a validação independente com: noventa task review ${executionId} ${taskId} pass|fail "<evidência>"`);
       if (current.assignedTo === "planner" && current.kind === "planning" && status === "completed") {
         const requested = (await hub.list(current.executionId)).some(message => message.from === "planner" && message.to === "designer" && ["architecture_question", "review_request"].includes(message.type));
         if (!requested) throw new Error(`Antes de concluir o planejamento, peça ao Designer uma avaliação arquitetural: noventa message send ${current.executionId} planner designer architecture_question "Revise a feature, o plano e as tarefas; indique ajustes, riscos e decisões humanas necessários."`);
@@ -190,28 +309,30 @@ async function main(): Promise<void> {
       const updated = await dispatcher.updateStatus(executionId, taskId, status as import("../domain/types.js").TaskStatus, result.join(" "));
       await dispatcher.refreshExecution(updated.executionId);
       if (updated.claimedBy && ["completed", "blocked", "cancelled", "running"].includes(status!)) await runtime.updateSessionStatus(updated.claimedBy, status as import("../domain/types.js").AgentSession["status"]);
-      console.log(JSON.stringify(updated, null, 2)); return;
+      const currentSessions = await sessions.read();
+      const ready = status === "completed" ? (await dispatcher.listTasks(executionId)).find(item => item.status === "ready" && !currentSessions.some(session => session.executionId === executionId && session.taskId === item.id && ["prepared", "handed-off", "running", "waiting-input"].includes(session.status))) : undefined;
+      console.log(JSON.stringify({ task: updated, nextHandoff: ready ? { taskId: ready.id, agent: ready.assignedTo, command: `noventa next ${executionId}` } : undefined }, null, 2)); return;
     }
     if (subcommand === "review") {
       const [_, executionId, taskId, verdict, ...evidence] = args;
       if (!executionId || !taskId || !["pass", "fail"].includes(verdict ?? "") || !evidence.join(" ").trim()) throw new Error('Uso: noventa task review <EXECUTION-ID> <FIXER-TASK-ID> <pass|fail> "<evidência ou achados>"');
       const result = await dispatcher.recordFixerReview(executionId, taskId, verdict as "pass" | "fail", evidence.join(" "));
       if (verdict === "fail") {
+        const plannerFollowUp = result.branchReviewFailed ? await dispatcher.addTask(executionId, {
+          title: "Planejar correções da revisão final",
+          description: `Decompor os achados da revisão final ${result.review.id} em correções Builder, preservar os critérios de aceite e determinar as verificações para cada correção. Achados: ${evidence.join(" ")}`,
+          assignedTo: "planner", kind: "planning", dependsOn: [result.review.id],
+          acceptanceCriteria: ["Cada achado tem correção ou justificativa explícita", "As correções têm critérios e verificações registradas"]
+        }) : undefined;
         const recipient = result.correction ? "builder" : "planner";
         const content = result.correction
           ? `Validação reprovada. Corrija ${result.correction.id} e solicite nova validação. Evidência: ${evidence.join(" ")}`
-          : `Validação reprovada e limite de correções esgotado. É necessária decisão/intervenção humana. Evidência: ${evidence.join(" ")}`;
-        await hub.send({ executionId: result.review.executionId, taskId: result.correction?.id ?? result.review.id, from: "fixer", to: recipient, type: result.correction ? "correction_request" : "escalation", content, artifactRefs: [result.review.id, ...(result.correction ? [result.correction.id] : [])] });
+          : result.branchReviewFailed
+            ? `Revisão final da branch reprovada. Planeje as correções na tarefa ${plannerFollowUp?.id}; aguarde as validações do Fixer e solicite uma nova revisão da branch. Evidência: ${evidence.join(" ")}`
+            : `Validação reprovada e limite de correções esgotado. É necessária decisão/intervenção humana. Evidência: ${evidence.join(" ")}`;
+        await hub.send({ executionId: result.review.executionId, taskId: result.correction?.id ?? plannerFollowUp?.id ?? result.review.id, from: "fixer", to: recipient, type: result.correction ? "correction_request" : "escalation", content, artifactRefs: [result.review.id, ...(result.correction ? [result.correction.id] : []), ...(plannerFollowUp ? [plannerFollowUp.id] : [])] });
       }
       await dispatcher.refreshExecution(result.review.executionId);
-      if (verdict === "pass" && result.review.reviewOfTaskId) {
-        for (const task of await dispatcher.listTasks(executionId)) {
-          if (task.assignedTo === "builder" && task.claimedBy && task.status === "completed" &&
-              task.updatedAt === result.review.updatedAt && (task.reviewOfTaskId ?? task.id) === result.review.reviewOfTaskId) {
-            await runtime.updateSessionStatus(task.claimedBy, "completed");
-          }
-        }
-      }
       if (result.review.claimedBy) await runtime.updateSessionStatus(result.review.claimedBy, result.review.status === "blocked" ? "blocked" : "completed");
       console.log(JSON.stringify(result, null, 2)); return;
     }
@@ -259,8 +380,13 @@ async function main(): Promise<void> {
     const id = args[0]; if (!id) throw new Error("Informe o TASK-ID."); const execution = await dispatcher.getExecution(id); if (!execution) throw new Error("Execução não encontrada.");
     const pending = (await dispatcher.listTasks(id)).filter(task => task.status !== "completed" && task.status !== "cancelled");
     const pendingHumanQuestions = (await hub.list(id)).filter(message => message.to === "user" && message.type === "human_question" && message.status === "pending");
-    const nextPrompts = pending.filter(task => !pendingHumanQuestions.some(question => question.taskId === task.id)).map(task => `noventa prompt ${id} ${task.assignedTo} ${task.id}`);
-    console.log(JSON.stringify({ execution, pendingTasks: pending, pendingHumanQuestions, nextPrompts }, null, 2)); return;
+    const taskIdsWithActiveSessions = new Set((await sessions.read()).filter(session => session.executionId === id && ["prepared", "handed-off", "running", "waiting-input"].includes(session.status)).map(session => session.taskId));
+    const readyTasks = pendingHumanQuestions.length ? [] : pending.filter(task => task.status === "ready" && !taskIdsWithActiveSessions.has(task.id));
+    const activeSessions = (await sessions.read()).filter(session => session.executionId === id && ["prepared", "handed-off", "running", "waiting-input"].includes(session.status));
+    const now = Date.now();
+    const staleSessions = activeSessions.filter(session => now - Date.parse(session.updatedAt) >= 30 * 60 * 1000).map(session => ({ sessionId: session.id, taskId: session.taskId, agent: session.agent, status: session.status, ageMinutes: Math.floor((now - Date.parse(session.updatedAt)) / 60_000), nextAction: "Confirme se o agente ainda está ativo; se não, marque falha ou registre a entrada pendente." }));
+    const nextPrompts = readyTasks.map(task => `noventa prompt ${id} ${task.assignedTo} ${task.id}`);
+    console.log(JSON.stringify({ execution, pendingTasks: pending, pendingHumanQuestions, activeSessions, staleSessions, requiresImmediateAttention: pendingHumanQuestions.length > 0 || staleSessions.length > 0, readyTasks, nextPrompts, nextCommand: readyTasks[0] ? `noventa next ${id}` : undefined }, null, 2)); return;
   }
   if (command === "uninstall") {
     const baseInfo = await lstat(base);
