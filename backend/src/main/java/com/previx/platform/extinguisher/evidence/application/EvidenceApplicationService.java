@@ -88,7 +88,7 @@ public class EvidenceApplicationService {
 
     private TenantScope authorize(Long orderId, Long itemId) {
         TenantScope scope = tenantScope.currentScope();
-        Long customerId = itemOwnership.findCustomerId(orderId, itemId).orElseThrow(EvidenceNotFoundException::new);
+        Long customerId = itemOwnership.findCustomerId(orderId, itemId, scope.providerId().value()).orElseThrow(EvidenceNotFoundException::new);
         if (!scope.admin() && (scope.customerId() == null || !scope.customerId().equals(customerId))) {
             throw new EvidenceNotFoundException();
         }

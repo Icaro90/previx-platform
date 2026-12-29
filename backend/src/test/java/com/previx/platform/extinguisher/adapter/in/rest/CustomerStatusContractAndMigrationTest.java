@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.previx.platform.extinguisher.application.dto.MvpData.CustomerView;
 import com.previx.platform.extinguisher.application.port.in.MvpUseCases;
 import com.previx.platform.extinguisher.adapter.out.persistence.entity.CustomerJpaEntity;
+import com.previx.platform.extinguisher.adapter.out.persistence.entity.ServiceProviderJpaEntity;
 import jakarta.validation.constraints.NotNull;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -27,8 +28,10 @@ class CustomerStatusContractAndMigrationTest {
         String url = "jdbc:h2:mem:customer-migration-" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1";
         try (var connection = DriverManager.getConnection(url, "sa", "");
              Statement statement = connection.createStatement()) {
-            statement.execute("create table customers (id bigint primary key, company_name varchar(180) not null)");
-            statement.execute("insert into customers (id, company_name) values (1, 'Cliente legado')");
+            statement.execute("create table service_providers (id bigint primary key, name varchar(180) not null)");
+            statement.execute("insert into service_providers (id,name) values (1,'Prestadora legada')");
+            statement.execute("create table customers (id bigint primary key, company_name varchar(180) not null, provider_id bigint not null)");
+            statement.execute("insert into customers (id, company_name, provider_id) values (1, 'Cliente legado', 1)");
         }
 
         var activeColumn = CustomerJpaEntity.class.getDeclaredField("active")
@@ -48,6 +51,7 @@ class CustomerStatusContractAndMigrationTest {
                 .build();
         try (SessionFactory ignored = new MetadataSources(registry)
                 .addAnnotatedClass(CustomerJpaEntity.class)
+                .addAnnotatedClass(ServiceProviderJpaEntity.class)
                 .buildMetadata()
                 .buildSessionFactory()) {
             // Building the SessionFactory applies Hibernate's real schema update to the legacy H2 table.

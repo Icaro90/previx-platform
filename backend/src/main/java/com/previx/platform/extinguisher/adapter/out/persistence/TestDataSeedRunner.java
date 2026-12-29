@@ -37,12 +37,20 @@ public class TestDataSeedRunner implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        ensureLegacyProvider();
         repairDemoWorkflowModes();
         List<CustomerFixture> customers = seedCustomers();
         List<EquipmentFixture> equipment = seedEquipment(customers);
         seedGroups(customers, equipment);
         seedServiceOrders(customers, equipment);
         seedSales(customers);
+    }
+
+    private void ensureLegacyProvider() {
+        Integer providerCount = jdbc.queryForObject("SELECT COUNT(*) FROM service_providers", Integer.class);
+        if (providerCount != null && providerCount == 0) {
+            jdbc.update("INSERT INTO service_providers(name) VALUES ('Prestadora legada')");
+        }
     }
 
     /** Repairs only clearly identified demo rows from earlier versions of this seed. */
@@ -62,6 +70,7 @@ public class TestDataSeedRunner implements ApplicationRunner {
 
     private List<CustomerFixture> seedCustomers() {
         List<CustomerFixture> customers = new ArrayList<>();
+        long providerId = Objects.requireNonNull(jdbc.queryForObject("SELECT MIN(id) FROM service_providers", Long.class));
         for (int number = 1; number <= 20; number++) {
             String name = String.format("%s Empresa %03d", PREFIX, number);
             String document = customerDocument(number);
@@ -72,13 +81,13 @@ public class TestDataSeedRunner implements ApplicationRunner {
                     throw collision("cliente", name, "documento DEMO já pertence a outra linha");
                 }
                 boolean active = number % 5 != 0;
-                jdbc.update("INSERT INTO customers (company_name, document, contact_name, phone, email, address, active) "
-                                + "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                jdbc.update("INSERT INTO customers (company_name, document, contact_name, phone, email, address, active, provider_id) "
+                                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                         name, document,
                         number % 3 == 0 ? null : "Contato demonstração " + number,
                         number % 4 == 1 ? null : String.format("+55 11 90000-%04d", number),
                         number % 5 == 0 ? null : String.format("demo-%03d@example.test", number),
-                        number % 4 == 2 ? null : "Endereço fictício " + number + ", São Paulo - SP", active);
+                        number % 4 == 2 ? null : "Endereço fictício " + number + ", São Paulo - SP", active, providerId);
                 id = requireId("SELECT id FROM customers WHERE company_name = ?", name);
             } else {
                 String actualDocument = jdbc.queryForObject("SELECT document FROM customers WHERE id = ?", String.class, id);

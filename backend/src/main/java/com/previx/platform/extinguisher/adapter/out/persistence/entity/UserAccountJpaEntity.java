@@ -26,6 +26,9 @@ public class UserAccountJpaEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", unique = true)
     private CustomerJpaEntity customer;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "provider_id", nullable = false)
+    private ServiceProviderJpaEntity provider;
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean firstAccessPending;
     @Column(nullable = false, columnDefinition = "boolean default false")
@@ -40,8 +43,19 @@ public class UserAccountJpaEntity {
         this.passwordHash = passwordHash;
         this.role = role;
     }
+    public UserAccountJpaEntity(String username, String passwordHash, String role, ServiceProviderJpaEntity provider) {
+        this(username, passwordHash, role);
+        this.provider = provider;
+    }
     public UserAccountJpaEntity(String username, String passwordHash, String role, CustomerJpaEntity customer, boolean firstAccessPending) {
         this(username, passwordHash, role);
+        this.customer = customer;
+        this.provider = customer == null ? null : customer.getProvider();
+        this.firstAccessPending = firstAccessPending;
+    }
+    public UserAccountJpaEntity(String username, String passwordHash, String role, ServiceProviderJpaEntity provider,
+                                CustomerJpaEntity customer, boolean firstAccessPending) {
+        this(username, passwordHash, role, provider);
         this.customer = customer;
         this.firstAccessPending = firstAccessPending;
     }
@@ -50,9 +64,19 @@ public class UserAccountJpaEntity {
     public String getPasswordHash() { return passwordHash; }
     public String getRole() { return role; }
     public CustomerJpaEntity getCustomer() { return customer; }
+    public ServiceProviderJpaEntity getProvider() { return provider; }
     public boolean isFirstAccessPending() { return firstAccessPending; }
     public boolean isMustChangePassword() { return mustChangePassword; }
     public int getCredentialVersion() { return credentialVersion; }
+    public void configureBootstrap(ServiceProviderJpaEntity provider, String passwordHash) {
+        this.provider = provider;
+        this.customer = null;
+        this.role = "ADMIN";
+        this.passwordHash = passwordHash;
+        this.firstAccessPending = false;
+        this.mustChangePassword = false;
+        this.credentialVersion++;
+    }
     public void setUsername(String username) {
         this.username = username;
         this.usernameNormalized = username.trim().toLowerCase(java.util.Locale.ROOT);

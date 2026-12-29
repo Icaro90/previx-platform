@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.previx.platform.extinguisher.application.port.out.TenantScopePort;
+import com.previx.platform.extinguisher.domain.ProviderId;
 import com.previx.platform.extinguisher.evidence.adapter.in.rest.EvidenceExceptionHandler;
 import com.previx.platform.extinguisher.evidence.adapter.in.rest.ServiceOrderEvidenceController;
 import com.previx.platform.extinguisher.evidence.application.port.out.EvidenceBinaryStorePort;
@@ -34,7 +35,7 @@ class EvidenceApplicationServiceTest {
     @Test
     void hidesEvidenceWhenItemBelongsToAnotherTenant() {
         Fixture fixture = new Fixture(7L, true, 1024);
-        fixture.tenant = new TenantScopePort.TenantScope("other-company", false, 8L);
+        fixture.tenant = new TenantScopePort.TenantScope("other-company", false, new ProviderId(1), 8L);
 
         assertThrows(EvidenceNotFoundException.class, () -> fixture.service.capability(20L, 30L));
         assertEquals(0, fixture.catalog.entries.size());
@@ -86,7 +87,7 @@ class EvidenceApplicationServiceTest {
     }
 
     private static final class Fixture {
-        private TenantScopePort.TenantScope tenant = new TenantScopePort.TenantScope("tenant", false, 7L);
+        private TenantScopePort.TenantScope tenant = new TenantScopePort.TenantScope("tenant", false, new ProviderId(1), 7L);
         private final FakeCatalog catalog = new FakeCatalog();
         private final Map<String, byte[]> blobs = new HashMap<>();
         private final EvidenceApplicationService service;
@@ -100,7 +101,8 @@ class EvidenceApplicationServiceTest {
                     return content == null ? Optional.empty() : Optional.of(content.clone());
                 }
             };
-            ServiceOrderItemOwnershipPort ownership = (orderId, itemId) -> Optional.ofNullable(ownerCustomerId);
+            ServiceOrderItemOwnershipPort ownership = (orderId, itemId, providerId) -> providerId == 1
+                    ? Optional.ofNullable(ownerCustomerId) : Optional.empty();
             TenantScopePort tenantScope = () -> tenant;
             service = new EvidenceApplicationService(catalog, binaryStore, readiness, ownership,
                     tenantScope, maxBytes, CLOCK);

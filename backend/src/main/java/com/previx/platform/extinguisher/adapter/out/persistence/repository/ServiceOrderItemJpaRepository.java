@@ -12,6 +12,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface ServiceOrderItemJpaRepository extends JpaRepository<ServiceOrderItemJpaEntity, Long> {
     List<ServiceOrderItemJpaEntity> findByServiceOrder_IdOrderByIdAsc(Long serviceOrderId);
+    java.util.Optional<ServiceOrderItemJpaEntity> findByIdAndServiceOrder_IdAndServiceOrder_Customer_Provider_Id(Long id, Long serviceOrderId, long providerId);
     List<ServiceOrderItemJpaEntity> findByEquipment_IdAndStatusOrderByCompletedAtDesc(Long equipmentId,
                                                                                         ServiceOrderStatus status);
 
@@ -39,6 +40,7 @@ public interface ServiceOrderItemJpaRepository extends JpaRepository<ServiceOrde
               and i.nextDate is not null
               and e.family <> com.previx.platform.extinguisher.domain.EquipmentFamily.EXTINGUISHER
               and o.customer.id = c.id
+              and c.provider.id = :providerId
               and (:customerId is null or c.id = :customerId)
               and (:family is null or e.family = :family)
               and not exists (
@@ -52,6 +54,6 @@ public interface ServiceOrderItemJpaRepository extends JpaRepository<ServiceOrde
               )
             order by i.completedAt desc, i.id desc
             """)
-    List<DueProjection> findLatestDueVisible(@Param("customerId") Long customerId,
+    List<DueProjection> findLatestDueVisible(@Param("providerId") long providerId, @Param("customerId") Long customerId,
                                              @Param("family") EquipmentFamily family);
 }

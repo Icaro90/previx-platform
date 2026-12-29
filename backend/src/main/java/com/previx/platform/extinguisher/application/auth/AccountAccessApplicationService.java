@@ -3,6 +3,7 @@ package com.previx.platform.extinguisher.application.auth;
 import com.previx.platform.extinguisher.application.port.in.AccountAccessUseCases;
 import com.previx.platform.extinguisher.application.port.out.AccountAccessStore;
 import com.previx.platform.extinguisher.application.port.out.PasswordHashPort;
+import com.previx.platform.extinguisher.application.port.out.TenantScopePort;
 import java.util.List;
 import java.util.Locale;
 
@@ -10,10 +11,12 @@ import java.util.Locale;
 public final class AccountAccessApplicationService implements AccountAccessUseCases {
     private final AccountAccessStore accounts;
     private final PasswordHashPort passwords;
+    private final TenantScopePort tenantScope;
 
-    public AccountAccessApplicationService(AccountAccessStore accounts, PasswordHashPort passwords) {
+    public AccountAccessApplicationService(AccountAccessStore accounts, PasswordHashPort passwords, TenantScopePort tenantScope) {
         this.accounts = accounts;
         this.passwords = passwords;
+        this.tenantScope = tenantScope;
     }
 
     @Override
@@ -21,7 +24,7 @@ public final class AccountAccessApplicationService implements AccountAccessUseCa
         String normalized = normalize(username);
         if (customerId < 1 || normalized.isBlank() || normalized.length() > 120) throw new InvalidAccountAccessRequestException();
         String initialPassword = passwords.hash(java.util.UUID.randomUUID().toString());
-        var user = accounts.provisionForCustomer(customerId, username.trim(), initialPassword);
+        var user = accounts.provisionForCustomer(customerId, tenantScope.currentScope().providerId().value(), username.trim(), initialPassword);
         return new ProvisionedAccount(user.id(), user.username());
     }
 
@@ -35,14 +38,14 @@ public final class AccountAccessApplicationService implements AccountAccessUseCa
 
     @Override
     public List<CustomerAccountAccess> customerAccounts() {
-        return accounts.customerAccounts().stream().map(item -> new CustomerAccountAccess(item.customerId(),
+        return accounts.customerAccounts(tenantScope.currentScope().providerId().value()).stream().map(item -> new CustomerAccountAccess(item.customerId(),
                 item.accountId(), item.username(), item.firstAccessPending(), item.mustChangePassword())).toList();
     }
 
     @Override
     public CustomerAccountAccess requirePasswordChangeForCustomer(long customerId) {
         if (customerId < 1) throw new InvalidAccountAccessRequestException();
-        var account = accounts.requirePasswordChangeForCustomer(customerId)
+        var account = accounts.requirePasswordChangeForCustomer(customerId, tenantScope.currentScope().providerId().value())
                 .orElseThrow(InvalidAccountAccessRequestException::new);
         return new CustomerAccountAccess(account.customerId(), account.accountId(), account.username(),
                 account.firstAccessPending(), account.mustChangePassword());

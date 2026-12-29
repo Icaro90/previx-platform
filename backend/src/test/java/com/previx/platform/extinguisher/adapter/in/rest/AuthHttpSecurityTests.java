@@ -19,7 +19,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "app.auth.username=test-operator",
+        "app.auth.password=test-only-password",
+        "app.auth.jwt-secret=test-only-jwt-secret-not-for-production-32-bytes",
+        "app.auth.expiration-seconds=1800"
+})
 @AutoConfigureMockMvc
 class AuthHttpSecurityTests {
     @Autowired private MockMvc mockMvc;

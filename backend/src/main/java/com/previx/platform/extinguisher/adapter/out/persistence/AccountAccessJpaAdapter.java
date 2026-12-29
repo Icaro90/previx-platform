@@ -28,12 +28,12 @@ public class AccountAccessJpaAdapter implements AccountAccessStore {
     }
 
     @Override
-    public ProvisionedUser provisionForCustomer(long customerId, String username, String initialPasswordHash) {
-        var customer = customers.findById(customerId).orElseThrow(InvalidAccountAccessRequestException::new);
+    public ProvisionedUser provisionForCustomer(long customerId, long providerId, String username, String initialPasswordHash) {
+        var customer = customers.findByIdAndProvider_Id(customerId, providerId).orElseThrow(InvalidAccountAccessRequestException::new);
         String normalized = normalize(username);
         if (settings.username().equalsIgnoreCase(username) || users.existsByUsernameNormalized(normalized)
                 || users.existsByCustomer_Id(customerId)) throw new UsernameConflictException();
-        UserAccountJpaEntity user = new UserAccountJpaEntity(username, initialPasswordHash, "USER", customer, true);
+        UserAccountJpaEntity user = new UserAccountJpaEntity(username, initialPasswordHash, "USER", customer.getProvider(), customer, true);
         try {
             user = users.saveAndFlush(user);
         } catch (DataIntegrityViolationException conflict) {
@@ -53,16 +53,16 @@ public class AccountAccessJpaAdapter implements AccountAccessStore {
 
     @Override
     @Transactional(readOnly = true)
-    public List<CustomerAccount> customerAccounts() {
-        return users.findAllByCustomer_IdIsNotNullOrderByUsernameNormalizedAsc().stream()
+    public List<CustomerAccount> customerAccounts(long providerId) {
+        return users.findAllByProvider_IdAndCustomer_IdIsNotNullOrderByUsernameNormalizedAsc(providerId).stream()
                 .map(user -> new CustomerAccount(user.getCustomer().getId(), user.getId(), user.getUsername(),
                         user.isFirstAccessPending(), user.isMustChangePassword()))
                 .toList();
     }
 
     @Override
-    public Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId) {
-        var user = users.findByCustomerIdForUpdate(customerId).orElse(null);
+    public Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId, long providerId) {
+        var user = users.findByCustomerIdAndProviderIdForUpdate(customerId, providerId).orElse(null);
         if (user == null || user.isFirstAccessPending()) return Optional.empty();
         user.requirePasswordChange();
         users.save(user);
@@ -73,7 +73,8 @@ public class AccountAccessJpaAdapter implements AccountAccessStore {
     @Override
     public boolean completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String passwordHash) {
         var user = users.findByIdForUpdate(accountId).orElse(null);
-        if (user == null || user.isFirstAccessPending() || user.getCustomer() == null || !user.getCustomer().isActive()
+        if (user == null || user.getProvider() == null || user.isFirstAccessPending()
+                || user.getCustomer() != null && !user.getCustomer().isActive()
                 || !user.isMustChangePassword() || user.getCredentialVersion() != expectedCredentialVersion) return false;
         user.completeRequiredPasswordChange(passwordHash);
         users.save(user);

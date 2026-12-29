@@ -24,21 +24,23 @@ public class EquipmentGroupJpaAdapter implements EquipmentGroupStore {
 
     @Override
     @Transactional(readOnly = true)
-    public List<EquipmentGroup> findByCustomerId(long customerId) {
-        return groups.findByCustomer_IdOrderByNameAscIdAsc(customerId).stream().map(JpaMapper::equipmentGroup).toList();
+    public List<EquipmentGroup> findByCustomerId(long customerId, long providerId) {
+        return groups.findByCustomer_IdAndCustomer_Provider_IdOrderByNameAscIdAsc(customerId, providerId).stream().map(JpaMapper::equipmentGroup).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<EquipmentGroup> findById(long id) {
-        return groups.findById(id).map(JpaMapper::equipmentGroup);
+    public Optional<EquipmentGroup> findById(long id, long providerId) {
+        return groups.findByIdAndCustomer_Provider_Id(id, providerId).map(JpaMapper::equipmentGroup);
     }
 
     @Override
-    public EquipmentGroup save(EquipmentGroup group) {
+    public EquipmentGroup save(EquipmentGroup group, long providerId) {
         EquipmentGroupJpaEntity entity = group.id() == null ? new EquipmentGroupJpaEntity()
-                : groups.findById(group.id()).orElseGet(EquipmentGroupJpaEntity::new);
-        entity.update(customers.getReferenceById(group.customer().id()), group.name(), group.kind(),
+                : groups.findByIdAndCustomer_Provider_Id(group.id(), providerId).orElseThrow(() -> new IllegalArgumentException("Group is outside the authenticated provider."));
+        var customer = customers.findByIdAndProvider_Id(group.customer().id(), providerId)
+                .orElseThrow(() -> new IllegalArgumentException("Customer is outside the authenticated provider."));
+        entity.update(customer, group.name(), group.kind(),
                 new LinkedHashSet<>(group.equipmentIds().stream().map(id -> id.value()).toList()));
         return JpaMapper.equipmentGroup(groups.save(entity));
     }
