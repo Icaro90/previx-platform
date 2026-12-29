@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ClipboardList, Plus, Search } from "lucide-react";
 import { formatDate } from "../../shared/lib/formatters.js";
 import { Button, EmptyState, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import { SortableHeader, TablePagination, useTableControls } from "../../shared/ui/TableControls.jsx";
 import CompleteOrderModal from "./CompleteOrderModal.jsx";
 import OrderModal from "./OrderModal.jsx";
 import OrderReceipt from "./OrderReceipt.jsx";
@@ -103,6 +104,11 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
     if (groupDifference) return groupDifference;
     return String(a.order.scheduledDate || "9999-12-31").localeCompare(String(b.order.scheduledDate || "9999-12-31"));
   });
+  const table = useTableControls(rows, {
+    customer: (row) => row.order.customerName,
+    schedule: (row) => row.order.scheduledDate,
+    status: (row) => row.order.status,
+  }, `${query}|${filter}|${progress}|${queueGroup}`);
 
   return <section className="theme-service-orders">
     <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={
@@ -127,7 +133,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
           <option value="PARTIAL">Conclusão parcial</option>
           <option value="ALL">Todos os itens concluídos</option>
         </select>
-        <span className="count-label" aria-live="polite">{rows.length} {rows.length === 1 ? "ordem" : "ordens"}</span>
+        <span className="count-label" aria-live="polite">{table.total} {table.total === 1 ? "ordem" : "ordens"}</span>
       </div>
       <nav className="service-order-queue" aria-label="Filtrar fila de ordens de serviço">
         {serviceOrderQueueGroups.map(({ id, label }) => <button
@@ -142,8 +148,8 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
       </nav>
       {orders.length ? <div className="table-scroll" role="region" aria-label="Tabela de ordens de serviço; navegue para consultar as colunas" tabIndex={0}>
         <table className="service-orders-table">
-          <thead><tr><th scope="col">Ordem / cliente</th><th scope="col">Agendamento / técnico</th><th scope="col">Status</th><th scope="col">Resumo operacional</th><th scope="col">Equipamentos e serviços</th></tr></thead>
-          <tbody>{rows.map(({ order, items, count }) => {
+          <thead><tr><SortableHeader label="Ordem / cliente" column="customer" {...table} onSort={table.requestSort} /><SortableHeader label="Agendamento / técnico" column="schedule" {...table} onSort={table.requestSort} /><SortableHeader label="Status" column="status" {...table} onSort={table.requestSort} /><th scope="col">Resumo operacional</th><th scope="col">Equipamentos e serviços</th></tr></thead>
+          <tbody>{table.pageRows.map(({ order, items, count }) => {
             const flow = workflowSummary(items);
             const actions = orderActionSummary(items);
             const group = serviceOrderQueueGroup(order, today);
@@ -177,6 +183,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
         </table>
         {!rows.length && <div className="no-results">Nenhuma ordem corresponde aos filtros.</div>}
       </div> : <EmptyState icon={ClipboardList} title="Nenhuma ordem encontrada" description="Abra uma ordem para planejar o próximo atendimento." action={<Button onClick={() => setOpen(true)}>Criar primeira ordem</Button>} />}
+      {orders.length > 0 && <TablePagination table={table} label="ordens de serviço" />}
     </section>
     <OrderModal open={open} onClose={() => setOpen(false)} customers={data.customers} equipment={data.equipment} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
     <CompleteOrderModal selection={complete} onClose={() => setComplete(null)} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />

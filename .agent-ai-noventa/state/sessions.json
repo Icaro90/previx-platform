@@ -1608,5 +1608,41 @@
     "createdAt": "2026-12-29T14:44:07.348Z",
     "updatedAt": "2026-12-29T14:44:07.642Z",
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform"
+  },
+  {
+    "id": "SESSION-T1-7BF60B70",
+    "executionId": "TASK-988D04F7",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2026-12-29T15:20:18.924Z",
+    "updatedAt": "2026-12-29T15:20:28.089Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T1-7BF60B70.md"
+  },
+  {
+    "id": "SESSION-T2-521D5E0A",
+    "executionId": "TASK-988D04F7",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2026-12-29T15:59:21.429Z",
+    "updatedAt": "2026-12-29T15:59:29.208Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T2-521D5E0A.md"
+  },
+  {
+    "id": "SESSION-T3-1A2BAB61",
+    "executionId": "TASK-988D04F7",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2026-12-29T15:59:42.500Z",
+    "updatedAt": "2026-12-29T15:59:46.454Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T3-1A2BAB61.md"
   }
 ]

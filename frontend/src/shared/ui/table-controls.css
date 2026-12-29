@@ -1,0 +1,64 @@
+.table-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.table-sort-button:focus-visible,
+.table-pagination button:focus-visible,
+.table-page-size select:focus-visible {
+  outline: 2px solid var(--color-primary, #d8542d);
+  outline-offset: 3px;
+}
+
+.table-sort-indicator {
+  color: var(--color-primary, #d8542d);
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--border-subtle, #e4e7ec);
+  color: var(--text-muted, #667085);
+  font-size: 0.82rem;
+}
+
+.table-page-size,
+.table-pagination-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.table-page-size select,
+.table-pagination button {
+  min-height: 2rem;
+  border: 1px solid var(--border-subtle, #d0d5dd);
+  border-radius: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  color: var(--text-primary, #344054);
+  background: var(--surface, #fff);
+  font: inherit;
+}
+
+.table-pagination button { cursor: pointer; }
+.table-pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .table-pagination { align-items: flex-start; }
+  .table-pagination-actions { width: 100%; justify-content: space-between; }
+}

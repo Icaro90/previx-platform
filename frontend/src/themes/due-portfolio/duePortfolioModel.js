@@ -69,8 +69,10 @@ export function matchesEquipmentIdentity(due, equipment) {
   return String(due.family || "").toUpperCase() === String(equipment.family || "").toUpperCase();
 }
 
-export function duePortfolioQuery({ customerId = "", family = "", status = "", page = 0, size = PAGE_SIZE } = {}) {
+export function duePortfolioQuery({ customerId = "", family = "", status = "", page = 0, size = PAGE_SIZE, sortBy = "dueDate", sortDirection = "asc" } = {}) {
   const params = new URLSearchParams({ page: String(page), size: String(size) });
+  if (sortBy) params.set("sortBy", sortBy);
+  if (sortDirection) params.set("sortDirection", sortDirection);
   if (customerId) params.set("customerId", customerId);
   if (family) params.set("family", family);
   if (status) params.set("status", status);

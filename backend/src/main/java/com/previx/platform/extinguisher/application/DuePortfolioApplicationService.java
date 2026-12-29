@@ -42,8 +42,15 @@ public class DuePortfolioApplicationService implements DuePortfolioUseCase {
 
     @Override
     public DuePortfolioPage list(Long customerId, EquipmentFamily family, String requestedStatus, int page, int size) {
+        return list(customerId, family, requestedStatus, page, size, "dueDate", "asc");
+    }
+
+    @Override
+    public DuePortfolioPage list(Long customerId, EquipmentFamily family, String requestedStatus, int page,
+                                 int size, String requestedSortBy, String requestedSortDirection) {
         if (page < 0) throw new IllegalArgumentException("page must be zero or greater");
         if (size < 1 || size > MAX_PAGE_SIZE) throw new IllegalArgumentException("size must be between 1 and 100");
+        Comparator<DuePortfolioEntry> sort = sortComparator(requestedSortBy, requestedSortDirection);
         String statusFilter = normalizeStatus(requestedStatus);
         TenantScopePort.TenantScope scope = tenantScope.currentScope();
         if (!scope.admin() && scope.customerId() == null) return empty(page, size);
@@ -54,7 +61,7 @@ public class DuePortfolioApplicationService implements DuePortfolioUseCase {
                 .filter(entry -> statusFilter == null || "ALL".equals(statusFilter)
                         || ("DEFAULT".equals(statusFilter) && !"FUTURE".equals(entry.status()))
                         || statusFilter.equals(entry.status()))
-                .sorted(Comparator.comparing(DuePortfolioEntry::dueDate)
+                .sorted(sort.thenComparing(DuePortfolioEntry::dueDate)
                         .thenComparing(DuePortfolioEntry::customerName, String.CASE_INSENSITIVE_ORDER)
                         .thenComparingLong(DuePortfolioEntry::equipmentId)
                         .thenComparing(DuePortfolioEntry::activityType))
@@ -65,6 +72,38 @@ public class DuePortfolioApplicationService implements DuePortfolioUseCase {
         int to = (int) Math.min(total, (long) from + size);
         return new DuePortfolioPage(visible.subList(from, to), page, size, total,
                 total == 0 ? 0 : (int) ((total + size - 1) / size));
+    }
+
+    private Comparator<DuePortfolioEntry> sortComparator(String requestedSortBy, String requestedSortDirection) {
+        String field = requestedSortBy == null || requestedSortBy.isBlank() ? "dueDate" : requestedSortBy;
+        String direction = requestedSortDirection == null ? "asc" : requestedSortDirection;
+        if (!"asc".equals(direction) && !"desc".equals(direction)) {
+            throw new IllegalArgumentException("Unsupported sort direction");
+        }
+        Comparator<String> stringOrder = "desc".equals(direction)
+                ? String.CASE_INSENSITIVE_ORDER.reversed() : String.CASE_INSENSITIVE_ORDER;
+        Comparator<LocalDate> dateOrder = "desc".equals(direction)
+                ? Comparator.reverseOrder() : Comparator.naturalOrder();
+        Comparator<DuePortfolioEntry> comparator = switch (field) {
+            case "equipment" -> Comparator.comparing(DuePortfolioEntry::displayLabel,
+                    Comparator.nullsLast(stringOrder)).thenComparingLong(DuePortfolioEntry::equipmentId);
+            case "family" -> Comparator.comparing(DuePortfolioEntry::family,
+                    Comparator.nullsLast(stringOrder));
+            case "customer" -> Comparator.comparing(DuePortfolioEntry::customerName,
+                    Comparator.nullsLast(stringOrder));
+            case "location" -> Comparator.comparing(DuePortfolioEntry::location,
+                    Comparator.nullsLast(stringOrder));
+            case "dueDate" -> Comparator.comparing(DuePortfolioEntry::dueDate,
+                    Comparator.nullsLast(dateOrder));
+            case "status" -> Comparator.comparing(DuePortfolioEntry::status,
+                    Comparator.nullsLast(stringOrder));
+            case "outcome" -> Comparator.comparing(DuePortfolioEntry::outcome,
+                    Comparator.nullsLast(stringOrder));
+            case "origin" -> Comparator.comparing(DuePortfolioEntry::origin,
+                    Comparator.nullsLast(stringOrder));
+            default -> throw new IllegalArgumentException("Unsupported due portfolio sort field");
+        };
+        return comparator;
     }
 
     @Override
