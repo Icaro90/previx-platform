@@ -5,10 +5,10 @@ import java.util.List;
 
 /** Persistence boundary for account provisioning and mandatory password changes. */
 public interface AccountAccessStore {
-    ProvisionedUser provisionForCustomer(long customerId, String username, String initialPasswordHash);
+    ProvisionedUser provisionForCustomer(long customerId, long providerId, String username, String initialPasswordHash);
     boolean completeFirstAccess(String normalizedUsername, String passwordHash);
-    List<CustomerAccount> customerAccounts();
-    Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId);
+    List<CustomerAccount> customerAccounts(long providerId);
+    Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId, long providerId);
     boolean completeRequiredPasswordChange(long accountId, int expectedCredentialVersion, String passwordHash);
 
     record ProvisionedUser(long id, String username) {}

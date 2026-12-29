@@ -16,7 +16,8 @@ public interface EquipmentJpaRepository extends JpaRepository<EquipmentJpaEntity
     @Query("""
             select e from EquipmentJpaEntity e
             join e.customer c left join e.extinguisherDetails x
-            where (:customerId is null or c.id = :customerId)
+            where c.provider.id = :providerId
+              and (:customerId is null or c.id = :customerId)
               and (:family is null or e.family = :family)
               and (:status is null or e.status = :status)
               and (:search = ''
@@ -26,13 +27,19 @@ public interface EquipmentJpaRepository extends JpaRepository<EquipmentJpaEntity
                    or locate(lower(:search), lower(cast(e.family as string))) > 0)
             order by e.id asc
             """)
-    Page<EquipmentJpaEntity> findPage(@Param("customerId") Long customerId, @Param("family") EquipmentFamily family,
+    Page<EquipmentJpaEntity> findPage(@Param("providerId") long providerId, @Param("customerId") Long customerId, @Param("family") EquipmentFamily family,
                                       @Param("status") EquipmentStatus status, @Param("search") String search,
                                       Pageable pageable);
 
     List<EquipmentJpaEntity> findAllByOrderByIdAsc();
-    @Query("select e from EquipmentJpaEntity e where (:customerId is null or e.customer.id = :customerId) "
+    @Query("select e from EquipmentJpaEntity e where e.customer.provider.id = :providerId "
+            + "and (:customerId is null or e.customer.id = :customerId) "
             + "and (:family is null or e.family = :family) and (:status is null or e.status = :status) order by e.id asc")
-    List<EquipmentJpaEntity> findScoped(@Param("customerId") Long customerId, @Param("family") EquipmentFamily family,
+    List<EquipmentJpaEntity> findScoped(@Param("providerId") long providerId, @Param("customerId") Long customerId, @Param("family") EquipmentFamily family,
                                         @Param("status") EquipmentStatus status);
+
+    @EntityGraph(attributePaths = {"customer", "extinguisherDetails"})
+    List<EquipmentJpaEntity> findAllByIdInAndCustomer_Provider_Id(List<Long> ids, long providerId);
+    @EntityGraph(attributePaths = {"customer", "extinguisherDetails"})
+    java.util.Optional<EquipmentJpaEntity> findByIdAndCustomer_Provider_Id(long id, long providerId);
 }

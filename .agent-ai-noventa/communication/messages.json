@@ -2593,5 +2593,97 @@
     "correlationId": "42984afd-befe-4c0d-b6ee-0b9b655db5c3",
     "responseTo": "21c3fb57-7592-4235-ae8a-85eda19d29ad",
     "createdAt": "2026-12-29T03:50:03.303Z"
+  },
+  {
+    "id": "8a628333-fda1-4ea0-a0b8-8f55f89f1d34",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T4",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T4"
+    ],
+    "status": "pending",
+    "correlationId": "3e57fd73-f7ad-49f3-833d-a898a8f98c7a",
+    "createdAt": "2026-12-29T03:57:58.340Z"
+  },
+  {
+    "id": "883b2e1f-d3d5-46ce-946b-91b36c8573d5",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T5",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T5"
+    ],
+    "status": "pending",
+    "correlationId": "46ab69df-d95c-45d9-bf38-936da45c8d26",
+    "createdAt": "2026-12-29T03:58:08.750Z"
+  },
+  {
+    "id": "f1b087e6-5a69-4744-b56e-2fee4a07c68b",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T8",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T8"
+    ],
+    "status": "pending",
+    "correlationId": "619f3c7c-3526-4c90-a928-2c9a78b4d38c",
+    "createdAt": "2026-12-29T04:16:05.015Z"
+  },
+  {
+    "id": "ac9efea5-262f-40e2-9bc4-7db64779413e",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T9",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T9"
+    ],
+    "status": "pending",
+    "correlationId": "351205d1-8bf3-4489-82c6-3f1e246767e0",
+    "createdAt": "2026-12-29T04:16:22.369Z"
+  },
+  {
+    "id": "878d8210-66c3-445e-bd0f-0ea78c6a1bca",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T12",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T12 e solicite nova validação. Evidência: USER_cross_provider_test_missing:ApiAuthorizationMatrixTests.java:318-358_creates_secondProviderUser_but_never_uses_token;required_by_designer-architecture.md:45_to_attempt_foreign_customer_and_resource_access_as_USER;independent_rerun:gradlew.bat_test_-x_buildFrontend_--rerun-tasks_BUILD_SUCCESSFUL",
+    "artifactRefs": [
+      "T11",
+      "T12"
+    ],
+    "status": "pending",
+    "correlationId": "5eb29196-f4cc-475b-a9d8-a439f73533e8",
+    "createdAt": "2026-12-29T04:45:10.192Z"
+  },
+  {
+    "id": "494ebed1-0dcd-494e-a55d-190454001ffb",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T14",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T14 e solicite nova validação. Evidência: T12_adds_USER_cross_customer_equipment_and_order_checks_but_misses_sales_and_evidence;Designer_architecture.md:45_requires_sales_and_evidence_cross_provider_validation;routes_missing_in_test:GET_POST_/api/sales_and_GET_/api/service-orders/{orderId}/items/{itemId}/evidences/capability,_GET_list,_POST_upload,_GET_/{evidenceId}/content;independent_ApiAuthorizationMatrixTests_rerun_BUILD_SUCCESSFUL;git_diff_check_passed",
+    "artifactRefs": [
+      "T13",
+      "T14"
+    ],
+    "status": "pending",
+    "correlationId": "23c092a4-ce83-4ef6-aceb-ed615fcd9c63",
+    "createdAt": "2026-12-29T04:50:10.555Z"
   }
 ]

@@ -27,37 +27,39 @@ public class EquipmentJpaAdapter implements EquipmentStore {
 
     @Override
     @Transactional(readOnly = true)
-    public List<Equipment> findAll(Long customerId, EquipmentFamily family, EquipmentStatus status) {
-        return equipment.findScoped(customerId, family, status).stream().map(JpaMapper::equipment).toList();
+    public List<Equipment> findAll(long providerId, Long customerId, EquipmentFamily family, EquipmentStatus status) {
+        return equipment.findScoped(providerId, customerId, family, status).stream().map(JpaMapper::equipment).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Matches findPage(Long customerId, EquipmentFamily family, EquipmentStatus status,
+    public Matches findPage(long providerId, Long customerId, EquipmentFamily family, EquipmentStatus status,
                             String search, int page, int size) {
-        var result = equipment.findPage(customerId, family, status, search, PageRequest.of(page, size));
+        var result = equipment.findPage(providerId, customerId, family, status, search, PageRequest.of(page, size));
         return new Matches(result.getContent().stream().map(JpaMapper::equipment).toList(), result.getTotalElements());
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<Equipment> findById(EquipmentId id) {
-        return equipment.findById(id.value()).map(JpaMapper::equipment);
+    public Optional<Equipment> findById(EquipmentId id, long providerId) {
+        return equipment.findByIdAndCustomer_Provider_Id(id.value(), providerId).map(JpaMapper::equipment);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Equipment> findByIds(List<EquipmentId> ids) {
+    public List<Equipment> findByIds(List<EquipmentId> ids, long providerId) {
         if (ids == null || ids.isEmpty()) return List.of();
-        return equipment.findAllById(ids.stream().map(EquipmentId::value).toList()).stream()
+        return equipment.findAllByIdInAndCustomer_Provider_Id(ids.stream().map(EquipmentId::value).toList(), providerId).stream()
                 .map(JpaMapper::equipment).toList();
     }
 
     @Override
-    public Equipment save(Equipment item) {
+    public Equipment save(Equipment item, long providerId) {
         EquipmentJpaEntity entity = item.id() == null ? new EquipmentJpaEntity()
-                : equipment.findById(item.id().value()).orElseGet(EquipmentJpaEntity::new);
-        entity.update(customers.getReferenceById(item.customer().id()), item.family(), item.locationDescription(),
+                : equipment.findByIdAndCustomer_Provider_Id(item.id().value(), providerId).orElseThrow(() -> new IllegalArgumentException("Equipment is outside the authenticated provider."));
+        var customer = customers.findByIdAndProvider_Id(item.customer().id(), providerId)
+                .orElseThrow(() -> new IllegalArgumentException("Customer is outside the authenticated provider."));
+        entity.update(customer, item.family(), item.locationDescription(),
                 item.status(), item.displayLabel());
         return JpaMapper.equipment(equipment.save(entity));
     }

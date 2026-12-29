@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -23,15 +24,30 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.mock.web.MockMultipartFile;
 import com.previx.platform.extinguisher.adapter.out.persistence.entity.UserAccountJpaEntity;
 import com.previx.platform.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
+import com.previx.platform.extinguisher.adapter.out.persistence.repository.ServiceProviderJpaRepository;
+import com.previx.platform.extinguisher.evidence.adapter.out.persistence.ServiceOrderEvidenceJpaEntity;
+import com.previx.platform.extinguisher.evidence.adapter.out.persistence.ServiceOrderEvidenceJpaRepository;
+import com.previx.platform.extinguisher.evidence.domain.EvidenceMetadata;
+import com.previx.platform.extinguisher.evidence.domain.EvidenceType;
 import com.previx.platform.extinguisher.application.port.out.AuthenticatedUserPort;
+import org.springframework.jdbc.core.JdbcTemplate;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "app.auth.username=test-operator",
+        "app.auth.password=test-only-password",
+        "app.auth.jwt-secret=test-only-jwt-secret-not-for-production-32-bytes",
+        "app.auth.expiration-seconds=1800"
+})
 @AutoConfigureMockMvc
 class ApiAuthorizationMatrixTests {
     @Autowired private MockMvc mockMvc;
     @Autowired private UserAccountJpaRepository users;
+    @Autowired private ServiceProviderJpaRepository providers;
+    @Autowired private ServiceOrderEvidenceJpaRepository evidence;
+    @Autowired private JdbcTemplate jdbc;
     @Autowired private PasswordEncoder passwordEncoder;
     @Autowired private AuthenticatedUserPort authenticatedUsers;
 
@@ -293,7 +309,8 @@ class ApiAuthorizationMatrixTests {
 
         String username = "invite-" + UUID.randomUUID().toString().substring(0, 8);
         String password = "invite-password-123";
-        users.save(new UserAccountJpaEntity(username, passwordEncoder.encode(password), "USER"));
+        var provider = users.findByUsernameNormalizedWithCustomer("test-operator").orElseThrow().getProvider();
+        users.save(new UserAccountJpaEntity(username, passwordEncoder.encode(password), "USER", provider));
         String unlinkedToken = loginToken(username, password);
         MvcResult list = mockMvc.perform(withToken(get("/api/extinguishers"), unlinkedToken)).andReturn();
         assertEquals(200, list.getResponse().getStatus(), list.getResponse().getContentAsString());
@@ -301,7 +318,135 @@ class ApiAuthorizationMatrixTests {
         assertEquals(404, mockMvc.perform(withToken(get("/api/extinguishers?customerId=" + tenant.customerId()), unlinkedToken))
                 .andReturn().getResponse().getStatus());
         assertTrue(mockMvc.perform(withToken(get("/api/extinguishers"), adminToken)).andReturn()
-                .getResponse().getContentAsString().contains(serial), "ADMIN retains global extinguisher access");
+                .getResponse().getContentAsString().contains(serial), "ADMIN retains provider-scoped extinguisher access");
+    }
+
+    @Test
+    void adminsAndUsersCannotCrossServiceProviderBoundaries() throws Exception {
+        String firstAdminToken = loginToken("test-operator", "test-only-password");
+        String firstCustomerMarker = "FirstProviderCustomer-" + UUID.randomUUID().toString().substring(0, 8);
+        long firstCustomerId = createCustomer(firstAdminToken, firstCustomerMarker);
+        String firstEquipmentMarker = "FIRST-PROVIDER-EQUIPMENT-" + UUID.randomUUID().toString().substring(0, 8);
+        MvcResult firstEquipment = mockMvc.perform(withToken(post("/api/equipment").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"family\":\"HYDRANT\",\"displayLabel\":\"%s\",\"details\":{}}"
+                                .formatted(firstCustomerId, firstEquipmentMarker)), firstAdminToken)).andReturn();
+        assertEquals(201, firstEquipment.getResponse().getStatus(), firstEquipment.getResponse().getContentAsString());
+        long firstEquipmentId = numberField(firstEquipment, "id");
+        MvcResult firstOrder = mockMvc.perform(withToken(post("/api/service-orders").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"items\":[{\"equipmentId\":%d,\"activityType\":\"INSPECTION\"}]}"
+                                .formatted(firstCustomerId, firstEquipmentId)), firstAdminToken)).andReturn();
+        assertEquals(201, firstOrder.getResponse().getStatus(), firstOrder.getResponse().getContentAsString());
+        long firstOrderId = numberField(firstOrder, "id");
+        long firstOrderItemId = jdbc.queryForObject(
+                "SELECT id FROM service_order_items WHERE service_order_id = ? ORDER BY id LIMIT 1", Long.class, firstOrderId);
+        String firstSaleMarker = "FIRST-PROVIDER-SALE-" + UUID.randomUUID().toString().substring(0, 8);
+        MvcResult firstSale = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"equipmentType\":\"HYDRANT\",\"quantity\":1,\"unitPrice\":123.45,\"saleDate\":\"2026-01-01\",\"notes\":\"%s\"}"
+                                .formatted(firstCustomerId, firstSaleMarker)), firstAdminToken)).andReturn();
+        assertEquals(201, firstSale.getResponse().getStatus(), firstSale.getResponse().getContentAsString());
+        String secondProviderName = "Provider-" + UUID.randomUUID();
+        jdbc.update("INSERT INTO service_providers(name) VALUES (?)", secondProviderName);
+        long secondProviderId = jdbc.queryForObject("SELECT id FROM service_providers WHERE name = ?", Long.class, secondProviderName);
+        String secondAdminUsername = "provider-admin-" + UUID.randomUUID().toString().substring(0, 8);
+        String secondAdminPassword = "provider-admin-password";
+        users.saveAndFlush(new UserAccountJpaEntity(secondAdminUsername, passwordEncoder.encode(secondAdminPassword), "ADMIN",
+                providers.getReferenceById(secondProviderId)));
+        String secondAdminToken = loginToken(secondAdminUsername, secondAdminPassword);
+
+        String secondCustomerMarker = "SecondProviderCustomer-" + UUID.randomUUID().toString().substring(0, 8);
+        long secondCustomerId = createCustomer(secondAdminToken, secondCustomerMarker);
+        MvcResult secondEquipment = mockMvc.perform(withToken(post("/api/equipment").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"family\":\"HYDRANT\",\"displayLabel\":\"SECOND-PROVIDER-EQUIPMENT\",\"details\":{}}"
+                                .formatted(secondCustomerId)), secondAdminToken)).andReturn();
+        assertEquals(201, secondEquipment.getResponse().getStatus(), secondEquipment.getResponse().getContentAsString());
+        long secondEquipmentId = numberField(secondEquipment, "id");
+
+        MvcResult firstProviderCustomers = mockMvc.perform(withToken(get("/api/customers"), firstAdminToken)).andReturn();
+        assertEquals(200, firstProviderCustomers.getResponse().getStatus(), firstProviderCustomers.getResponse().getContentAsString());
+        assertFalse(firstProviderCustomers.getResponse().getContentAsString().contains(secondCustomerMarker));
+        assertEquals(404, mockMvc.perform(withToken(get("/api/equipment/" + secondEquipmentId), firstAdminToken))
+                .andReturn().getResponse().getStatus());
+
+        MvcResult secondProviderCustomers = mockMvc.perform(withToken(get("/api/customers"), secondAdminToken)).andReturn();
+        assertEquals(200, secondProviderCustomers.getResponse().getStatus(), secondProviderCustomers.getResponse().getContentAsString());
+        assertTrue(secondProviderCustomers.getResponse().getContentAsString().contains(secondCustomerMarker));
+        assertFalse(secondProviderCustomers.getResponse().getContentAsString().contains(firstCustomerMarker));
+        assertEquals(200, mockMvc.perform(withToken(get("/api/equipment/" + secondEquipmentId), secondAdminToken))
+                .andReturn().getResponse().getStatus());
+
+        TenantUser secondProviderUser = createTenantUser(secondAdminToken, "SecondProviderUser-" + UUID.randomUUID().toString().substring(0, 8));
+        assertTrue(users.findAllByProvider_IdAndCustomer_IdIsNotNullOrderByUsernameNormalizedAsc(secondProviderId)
+                .stream().anyMatch(account -> account.getCustomer().getId().equals(secondProviderUser.customerId())
+                        && account.getProvider().getId().equals(secondProviderId)));
+        assertEquals(secondProviderId, jdbc.queryForObject("SELECT provider_id FROM customers WHERE id = ?", Long.class,
+                secondProviderUser.customerId()));
+
+        MvcResult secondUserCustomers = mockMvc.perform(withToken(get("/api/customers"), secondProviderUser.token())).andReturn();
+        assertEquals(200, secondUserCustomers.getResponse().getStatus(), secondUserCustomers.getResponse().getContentAsString());
+        assertFalse(secondUserCustomers.getResponse().getContentAsString().contains(firstCustomerMarker),
+                "a USER in another provider must not see the legacy provider's customer list");
+        assertEquals(404, mockMvc.perform(withToken(get("/api/equipment?customerId=" + firstCustomerId), secondProviderUser.token()))
+                .andReturn().getResponse().getStatus(), "customerId from another provider must be rejected");
+        MvcResult hiddenEquipment = mockMvc.perform(withToken(get("/api/equipment/" + firstEquipmentId), secondProviderUser.token()))
+                .andReturn();
+        assertEquals(404, hiddenEquipment.getResponse().getStatus(), hiddenEquipment.getResponse().getContentAsString());
+        assertFalse(hiddenEquipment.getResponse().getContentAsString().contains(firstEquipmentMarker));
+
+        MvcResult equipmentMutation = mockMvc.perform(withToken(put("/api/equipment/" + firstEquipmentId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"family\":\"HYDRANT\",\"displayLabel\":\"CROSS-TENANT-UPDATE\",\"details\":{}}"
+                                .formatted(firstCustomerId)), secondProviderUser.token())).andReturn();
+        assertEquals(404, equipmentMutation.getResponse().getStatus(), equipmentMutation.getResponse().getContentAsString());
+        MvcResult hiddenOrders = mockMvc.perform(withToken(get("/api/service-orders"), secondProviderUser.token())).andReturn();
+        assertEquals(200, hiddenOrders.getResponse().getStatus(), hiddenOrders.getResponse().getContentAsString());
+        assertFalse(hiddenOrders.getResponse().getContentAsString().contains(firstEquipmentMarker));
+        MvcResult orderMutation = mockMvc.perform(withToken(post("/api/service-orders/%d/complete".formatted(firstOrderId))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"result\":\"cross tenant\",\"completedAt\":\"2026-01-01\"}"), secondProviderUser.token()))
+                .andReturn();
+        assertEquals(404, orderMutation.getResponse().getStatus(), orderMutation.getResponse().getContentAsString());
+        MvcResult customerMutation = mockMvc.perform(withToken(patch("/api/customers/%d/status".formatted(firstCustomerId))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"active\":false}"), secondProviderUser.token()))
+                .andReturn();
+        assertEquals(404, customerMutation.getResponse().getStatus(), customerMutation.getResponse().getContentAsString());
+
+        MvcResult hiddenSales = mockMvc.perform(withToken(get("/api/sales"), secondProviderUser.token())).andReturn();
+        assertEquals(200, hiddenSales.getResponse().getStatus(), hiddenSales.getResponse().getContentAsString());
+        assertFalse(hiddenSales.getResponse().getContentAsString().contains(firstSaleMarker),
+                "a USER in another provider must not see the legacy provider's sales");
+        String deniedSaleMarker = "CROSS-PROVIDER-SALE-" + UUID.randomUUID().toString().substring(0, 8);
+        MvcResult deniedSale = mockMvc.perform(withToken(post("/api/sales").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerId\":%d,\"equipmentType\":\"HYDRANT\",\"quantity\":1,\"unitPrice\":1,\"saleDate\":\"2026-01-01\",\"notes\":\"%s\"}"
+                                .formatted(firstCustomerId, deniedSaleMarker)), secondProviderUser.token())).andReturn();
+        assertEquals(404, deniedSale.getResponse().getStatus(), deniedSale.getResponse().getContentAsString());
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM sales WHERE notes = ?", Integer.class, deniedSaleMarker),
+                "a denied cross-provider sale must not be persisted");
+
+        String evidenceRoute = "/api/service-orders/%d/items/%d/evidences".formatted(firstOrderId, firstOrderItemId);
+        String evidenceMarker = "FIRST-PROVIDER-EVIDENCE-" + UUID.randomUUID().toString().substring(0, 8);
+        String evidenceStorageKey = UUID.randomUUID().toString();
+        evidence.saveAndFlush(new ServiceOrderEvidenceJpaEntity(new EvidenceMetadata(null,
+                firstOrderItemId, "test-operator", java.time.Instant.now(), evidenceMarker, EvidenceType.PDF,
+                32, evidenceMarker + ".pdf", evidenceStorageKey)));
+        long persistedEvidenceId = jdbc.queryForObject("SELECT id FROM service_order_item_evidence WHERE storage_key = ?",
+                Long.class, evidenceStorageKey);
+        MvcResult evidenceCapability = mockMvc.perform(withToken(get(evidenceRoute + "/capability"), secondProviderUser.token())).andReturn();
+        assertEquals(404, evidenceCapability.getResponse().getStatus(), evidenceCapability.getResponse().getContentAsString());
+        assertFalse(evidenceCapability.getResponse().getContentAsString().contains("uploadAvailable"));
+        MvcResult evidenceList = mockMvc.perform(withToken(get(evidenceRoute), secondProviderUser.token())).andReturn();
+        assertEquals(404, evidenceList.getResponse().getStatus(), evidenceList.getResponse().getContentAsString());
+        assertFalse(evidenceList.getResponse().getContentAsString().contains(evidenceMarker));
+        MockMultipartFile foreignEvidence = new MockMultipartFile("file", "foreign.pdf", "application/pdf",
+                "%PDF-1.4\nforeign tenant content".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult evidenceUpload = mockMvc.perform(multipart(evidenceRoute).file(foreignEvidence)
+                        .param("description", "cross-provider upload")
+                        .header("Authorization", "Bearer " + secondProviderUser.token())).andReturn();
+        assertEquals(404, evidenceUpload.getResponse().getStatus(), evidenceUpload.getResponse().getContentAsString());
+        assertFalse(evidenceUpload.getResponse().getContentAsString().contains("foreign.pdf"));
+        MvcResult evidenceContent = mockMvc.perform(withToken(get(evidenceRoute + "/" + persistedEvidenceId + "/content"), secondProviderUser.token()))
+                .andReturn();
+        assertEquals(404, evidenceContent.getResponse().getStatus(), evidenceContent.getResponse().getContentAsString());
+        assertFalse(evidenceContent.getResponse().getContentAsString().contains("foreign tenant content"));
     }
 
     @Test
@@ -403,6 +548,12 @@ class ApiAuthorizationMatrixTests {
     private record TenantUser(String token, long customerId) {}
 
     private String loginToken(String username, String password) throws Exception {
+        if (username.equals("test-operator")) {
+            var bootstrap = users.findByUsernameNormalizedWithCustomer("test-operator").orElse(null);
+            assertTrue(bootstrap != null, "bootstrap ADMIN row must be initialized before tests");
+            assertEquals("ADMIN", bootstrap.getRole());
+            assertTrue(passwordEncoder.matches(password, bootstrap.getPasswordHash()), "configured password must be persisted");
+        }
         MvcResult login = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"%s\",\"password\":\"%s\"}".formatted(username, password)))
                 .andReturn();

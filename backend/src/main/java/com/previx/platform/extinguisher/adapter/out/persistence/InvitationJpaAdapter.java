@@ -5,6 +5,7 @@ import com.previx.platform.extinguisher.adapter.out.persistence.entity.Invitatio
 import com.previx.platform.extinguisher.adapter.out.persistence.entity.UserAccountJpaEntity;
 import com.previx.platform.extinguisher.adapter.out.persistence.repository.InvitationJpaRepository;
 import com.previx.platform.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
+import com.previx.platform.extinguisher.adapter.out.persistence.repository.ServiceProviderJpaRepository;
 import com.previx.platform.extinguisher.application.port.out.InvitationStore;
 import java.time.Instant;
 import java.util.Locale;
@@ -17,11 +18,14 @@ public class InvitationJpaAdapter implements InvitationStore {
     private final InvitationJpaRepository invitations;
     private final UserAccountJpaRepository users;
     private final AuthSettings settings;
+    private final ServiceProviderJpaRepository providers;
 
-    public InvitationJpaAdapter(InvitationJpaRepository invitations, UserAccountJpaRepository users, AuthSettings settings) {
+    public InvitationJpaAdapter(InvitationJpaRepository invitations, UserAccountJpaRepository users, AuthSettings settings,
+                                ServiceProviderJpaRepository providers) {
         this.invitations = invitations;
         this.users = users;
         this.settings = settings;
+        this.providers = providers;
     }
 
     @Override
@@ -32,8 +36,9 @@ public class InvitationJpaAdapter implements InvitationStore {
     @Override public boolean activeInvitationExists(String username, Instant now) { return invitations.existsActiveForUsername(username, now); }
 
     @Override
-    public void create(String username, String codeHash, Instant expiresAt) {
-        invitations.save(new InvitationJpaEntity(username, codeHash, expiresAt));
+    public void create(long providerId, String username, String codeHash, Instant expiresAt) {
+        var provider = providers.findById(providerId).orElseThrow(() -> new IllegalArgumentException("Unknown provider."));
+        invitations.save(new InvitationJpaEntity(username, codeHash, expiresAt, provider));
     }
 
     @Override
@@ -43,7 +48,7 @@ public class InvitationJpaAdapter implements InvitationStore {
         if (invitation == null || invitation.getConsumedAt() != null || !invitation.getExpiresAt().isAfter(now)) return Optional.empty();
         String usernameNormalized = normalize(invitation.getUsername());
         if (settings.username().equalsIgnoreCase(invitation.getUsername()) || users.existsByUsernameNormalized(usernameNormalized)) return Optional.empty();
-        users.save(new UserAccountJpaEntity(invitation.getUsername(), passwordHash, "USER"));
+        users.save(new UserAccountJpaEntity(invitation.getUsername(), passwordHash, "USER", invitation.getProvider()));
         invitation.consume(now);
         invitations.save(invitation);
         return Optional.of(invitation.getUsername());

@@ -8,14 +8,11 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ServiceOrderStore {
-    List<ServiceOrder> findAll();
-    default List<ServiceOrder> findByCustomerId(long customerId) {
-        return findAll().stream().filter(order -> order.customer().id().equals(customerId)).toList();
-    }
-    List<ServiceOrder> findCompletedByExtinguisherId(long extinguisherId);
-    Optional<ServiceOrder> findById(long id);
-    ServiceOrder save(ServiceOrder serviceOrder);
-    long countByStatus(ServiceOrderStatus status);
+    List<ServiceOrder> findAll(long providerId);
+    List<ServiceOrder> findByCustomerId(long customerId, long providerId);
+    List<ServiceOrder> findCompletedByExtinguisherId(long extinguisherId, long providerId);
+    Optional<ServiceOrder> findById(long id, long providerId);
+    ServiceOrder save(ServiceOrder serviceOrder, long providerId);
     List<RecentOrderView> findRecentVisible(TenantScope scope, int limit);
     long countVisibleByStatus(TenantScope scope, ServiceOrderStatus status);
 }

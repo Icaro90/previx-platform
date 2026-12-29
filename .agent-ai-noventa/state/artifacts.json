@@ -2294,33 +2294,6 @@
     "checksum": "a6483347abc79e10223eb5e1cfa513a7b7350c8a1b394756361ea1e46a6d82a5"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-29T03:50:41.534Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "407c916c870116cb3127a89da51ac34cc4f03dd421b0ff750bf9961b08dd8f7e"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-29T03:50:41.702Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "b85edd9e6f66332c7adb660c7833c7207c4f372450f3005a8dd3610fc0e19435"
-  },
-  {
-    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/tasks.md",
-    "owner": "planner",
-    "version": 3,
-    "updatedAt": "2026-12-29T03:50:41.899Z",
-    "updatedBy": "planner",
-    "dependsOn": [],
-    "checksum": "86b6b57f06089094164acc6d5fb30915294bc8f837763cf88c6e4b2cab4842ae"
-  },
-  {
     "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-review.md",
     "owner": "designer",
     "version": 2,
@@ -2328,5 +2301,88 @@
     "updatedBy": "planner",
     "dependsOn": [],
     "checksum": "22080f77f4fc63dd76067003f4c911660c61e9df7f2ee2c94d3b5637d89c5ba4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-architecture.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:02:00.820Z",
+    "updatedBy": "designer",
+    "dependsOn": [],
+    "checksum": "8af39fb96832e63dc02988dd8144f912ef7c698c6e756084a99d6df2e53f0a18"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-revalidation-tenant-backfill.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:17:02.946Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1C557D36/designer-architecture.md"
+    ],
+    "checksum": "45fcbc8d2d0b46ad603f341eaa5b5172dead67e1cb1e436b5b9cd4479bc6439f"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t11-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:45:30.676Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "cf0336885936eb007fb8aa9f5384489e25deb0b5577b217084d2fa78d8a14ec8"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t13-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:50:23.105Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "037da807d4331e9f91bf2464e54e092036e91c33a1249ad15a7b47955f52b199"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/builder-tenant-foundation-report.md",
+    "owner": "builder",
+    "version": 4,
+    "updatedAt": "2026-12-29T04:54:07.119Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "a1b9b4228203b378beb88b44c038d7c8d29b94e8b0607b4fdeab1288de3516f8"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/tasks.md",
+    "owner": "planner",
+    "version": 5,
+    "updatedAt": "2026-12-29T04:54:07.267Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "88d9e16450c552a2827cb272da0dff5a2f89b18b8247cb2e53787da4e73019af"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2026-12-29T04:54:07.416Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "82a09a85a7c8f5c996fc44c9abc37c98dac26ae44389d086863d64a29a7ed067"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2026-12-29T04:54:07.550Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "1c4792318e8ac0a7e89dfeb9561df66a2c485eff418f1b33664d0759c58b77f9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t15-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T04:55:31.907Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "11e614ab511959501ecea86fa830bd58b19852414ce9d1d0fca8e4a11c62e3d5"
   }
 ]

@@ -3878,5 +3878,275 @@
     "result": "DECISÃO HUMANA: Criar entidade própria da prestadora e manter Clientes como carteira",
     "humanDecision": "Criar entidade própria da prestadora e manter Clientes como carteira",
     "decisionRecordedAt": "2026-12-29T03:50:03.311Z"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Revalidar arquitetura do tenant",
+    "description": "Detalhar a transição para entidade própria da prestadora assinante, mantendo Customer como carteira, com migração de contas/dados, isolamento e critérios antes do Builder.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:57:58.331Z",
+    "updatedAt": "2026-12-29T04:02:06.734Z",
+    "claimedBy": "SESSION-T4-1DA55A69",
+    "result": "Architecture_validada;_builder_pode_iniciar_tenant_scoped_sem_superadmin_global_com_backfill_do_tenant_legado; ver designer-architecture.md"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Validar transicao da arquitetura de tenant",
+    "description": "Detalhar a entidade prestadora assinante, transicao de customerId e contas, isolamento e modelo de dados antes de qualquer Builder.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:58:08.740Z",
+    "updatedAt": "2026-12-29T04:05:37.613Z",
+    "claimedBy": "SESSION-T5-F16090C1",
+    "result": "Duplicate de T4, cuja revisão arquitetural foi concluída; encerra tarefa órfã do subagent interrompido."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Implementar tenant e backfill",
+    "description": "Criar entidade ServiceProvider/ProviderId, escopo tenant para ADMIN e USER, backfill do tenant legado, vínculo do admin bootstrap e filtros de todas as portas/repositórios. Não implementar provisionamento self-service nem assumir formato de importação.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "pending",
+    "dependsOn": [
+      "T4",
+      "T5"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:05:04.079Z",
+    "updatedAt": "2026-12-29T04:05:04.079Z"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-1C557D36",
+    "title": "Validar implementação: Planejar migração faseada com onboarding e migração incremental; mant… — Implementar tenant e backfill",
+    "description": "Testar e validar independentemente a tarefa T6 (Planejar migração faseada com onboarding e migração incremental; mant… — Implementar tenant e backfill) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1C557D36 T6 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:05:04.092Z",
+    "updatedAt": "2026-12-29T04:05:04.092Z"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — \"Revalidar",
+    "description": "gate",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T04:16:05.003Z",
+    "updatedAt": "2026-12-29T04:16:18.082Z",
+    "claimedBy": "SESSION-T8-C551F24E",
+    "result": "task_text_was_split_by_windows_shell; use_followup_gate"
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Revalidar_gate_tenant_backfill",
+    "description": "Confirmar_escopo_tenant_scoped_backfill_sem_provisionamento_self_service_e_corrigir_dependencia_orfa",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T04:16:22.359Z",
+    "updatedAt": "2026-12-29T04:16:29.735Z",
+    "claimedBy": "SESSION-T9-5AA69042",
+    "result": "Confirmed_tenant_backfill_scope_is_safe_and_implementable_without_self_service_provisioning; T6_stale_cancelled_T5_dependency_remains_unsuitable_for_claiming; create_fresh_builder_task_after_this_gate"
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Implementar_tenant_e_backfill",
+    "description": "Isolar_ADMIN_USER_por_ProviderId_migrar_instalacao_existente_vincular_bootstrap_sem_provisionamento_self_service",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "completed",
+    "dependsOn": [
+      "T9"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:16:43.735Z",
+    "updatedAt": "2026-12-29T04:55:22.123Z",
+    "claimedBy": "SESSION-T10-97C05D9E",
+    "result": "Implemented provider tenant scope and legacy backfill. Backend suite: 114 tests, 0 failures/errors; compileJava, compileTestJava, git diff --check passed. buildFrontend skipped: Vite/node_modules unavailable in worktree. Await independent Fixer T11."
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-1C557D36",
+    "title": "Validar implementação: Planejar migração faseada com onboarding e migração incremental; mant… — Implementar_tenant_e_backfill",
+    "description": "Testar e validar independentemente a tarefa T10 (Planejar migração faseada com onboarding e migração incremental; mant… — Implementar_tenant_e_backfill) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1C557D36 T10 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "reviewOfTaskId": "T10",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T10"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:16:43.748Z",
+    "updatedAt": "2026-12-29T04:45:10.148Z",
+    "claimedBy": "SESSION-T11-A5E7975B",
+    "result": "REPROVADO — correção 1/3 solicitada: USER_cross_provider_test_missing:ApiAuthorizationMatrixTests.java:318-358_creates_secondProviderUser_but_never_uses_token;required_by_designer-architecture.md:45_to_attempt_foreign_customer_and_resource_access_as_USER;independent_rerun:gradlew.bat_test_-x_buildFrontend_--rerun-tasks_BUILD_SUCCESSFUL",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Planejar migração faseada com onboarding e migração incremental; mant…\" com base nos achados do Fixer.\n\nTarefa Builder original: T10\nAchados/evidências: USER_cross_provider_test_missing:ApiAuthorizationMatrixTests.java:318-358_creates_secondProviderUser_but_never_uses_token;required_by_designer-architecture.md:45_to_attempt_foreign_customer_and_resource_access_as_USER;independent_rerun:gradlew.bat_test_-x_buildFrontend_--rerun-tasks_BUILD_SUCCESSFUL\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "reviewOfTaskId": "T10",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T11",
+      "T9"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:45:10.167Z",
+    "updatedAt": "2026-12-29T04:55:22.123Z",
+    "claimedBy": "SESSION-T12-D4369563",
+    "result": "Added authenticated second-provider USER attempts against legacy-provider customer/equipment/OS: foreign customerId query, equipment detail/update, OS list/complete, customer status mutation. 404/absence-of-marker assertions. Focused ApiAuthorizationMatrixTests and full backend suite passed, 114 tests, 0 failures/errors. No evidence REST controller exists; no route invented."
+  },
+  {
+    "id": "T13",
+    "executionId": "TASK-1C557D36",
+    "title": "Validar implementação: Planejar migração faseada com onboarding e migração incremental; mant… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T12 (Planejar migração faseada com onboarding e migração incremental; mant… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1C557D36 T12 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "reviewOfTaskId": "T10",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T12"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:45:10.180Z",
+    "updatedAt": "2026-12-29T04:50:10.508Z",
+    "claimedBy": "SESSION-T13-67671E88",
+    "result": "REPROVADO — correção 2/3 solicitada: T12_adds_USER_cross_customer_equipment_and_order_checks_but_misses_sales_and_evidence;Designer_architecture.md:45_requires_sales_and_evidence_cross_provider_validation;routes_missing_in_test:GET_POST_/api/sales_and_GET_/api/service-orders/{orderId}/items/{itemId}/evidences/capability,_GET_list,_POST_upload,_GET_/{evidenceId}/content;independent_ApiAuthorizationMatrixTests_rerun_BUILD_SUCCESSFUL;git_diff_check_passed",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T14",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Planejar migração faseada com onboarding e migração incremental; mant…\" com base nos achados do Fixer.\n\nTarefa Builder original: T10\nAchados/evidências: T12_adds_USER_cross_customer_equipment_and_order_checks_but_misses_sales_and_evidence;Designer_architecture.md:45_requires_sales_and_evidence_cross_provider_validation;routes_missing_in_test:GET_POST_/api/sales_and_GET_/api/service-orders/{orderId}/items/{itemId}/evidences/capability,_GET_list,_POST_upload,_GET_/{evidenceId}/content;independent_ApiAuthorizationMatrixTests_rerun_BUILD_SUCCESSFUL;git_diff_check_passed\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "reviewOfTaskId": "T10",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T13",
+      "T9"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:50:10.530Z",
+    "updatedAt": "2026-12-29T04:55:22.123Z",
+    "claimedBy": "SESSION-T14-32AADEA4",
+    "result": "T14 adds USER cross-provider coverage for real legacy-provider sales and evidence. Asserts GET sales omits marker; POST sales with foreign customerId is 404 and not persisted. Creates real legacy service-order item and evidence metadata; capability/list/multipart POST/content with the foreign USER are 404 with no metadata or content exposure. Focused authorization test and full backend suite passed (114 tests, 0 failures/errors); diff check passed."
+  },
+  {
+    "id": "T15",
+    "executionId": "TASK-1C557D36",
+    "title": "Validar implementação: Planejar migração faseada com onboarding e migração incremental; mant… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T14 (Planejar migração faseada com onboarding e migração incremental; mant… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-1C557D36 T14 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "reviewOfTaskId": "T10",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T14"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/domain",
+      "backend/src/main/java/com/previx/platform/extinguisher/application",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
+      "backend/src/main/resources/db/migration"
+    ],
+    "createdAt": "2026-12-29T04:50:10.543Z",
+    "updatedAt": "2026-12-29T04:55:22.123Z",
+    "claimedBy": "SESSION-T15-14A581FF",
+    "result": "APROVADO: independent_gradlew_bat_test_x_buildFrontend_rerun_tasks_BUILD_SUCCESSFUL;ApiAuthorizationMatrixTests_asserts_sales_GET_marker_absent_and_POST_foreign_customer_404_plus_SQL_count_zero;Evidence_controller_capability_list_multipart_upload_content_all_404_without_metadata_or_bytes;git_diff_check_passed_LF_CRLF_warnings_only",
+    "reviewVerdict": "pass"
   }
 ]

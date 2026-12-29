@@ -17,8 +17,8 @@ public class EvidenceItemOwnershipJpaAdapter implements ServiceOrderItemOwnershi
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<Long> findCustomerId(Long orderId, Long itemId) {
-        return items.findById(itemId)
+    public Optional<Long> findCustomerId(Long orderId, Long itemId, long providerId) {
+        return items.findByIdAndServiceOrder_IdAndServiceOrder_Customer_Provider_Id(itemId, orderId, providerId)
                 .filter(item -> item.getServiceOrder().getId().equals(orderId))
                 .map(ServiceOrderItemJpaEntity::getServiceOrder)
                 .map(order -> order.getCustomer().getId());

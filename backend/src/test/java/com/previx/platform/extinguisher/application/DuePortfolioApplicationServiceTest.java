@@ -10,6 +10,7 @@ import com.previx.platform.extinguisher.application.dto.DuePortfolioData.DueDate
 import com.previx.platform.extinguisher.application.port.out.DuePortfolioStore;
 import com.previx.platform.extinguisher.application.port.out.TenantScopePort;
 import com.previx.platform.extinguisher.domain.EquipmentFamily;
+import com.previx.platform.extinguisher.domain.ProviderId;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -33,8 +34,9 @@ class DuePortfolioApplicationServiceTest {
 
     @Test
     void defaultShowsOnlyOverdueAndNextThirtyDaysAndKeepsOutcomeAndOrigin() {
-        when(tenantScope.currentScope()).thenReturn(new TenantScopePort.TenantScope("tenant", false, 7L));
-        when(store.findVisible(new TenantScopePort.TenantScope("tenant", false, 7L), null, null)).thenReturn(List.of(
+        var scope = new TenantScopePort.TenantScope("tenant", false, new ProviderId(1), 7L);
+        when(tenantScope.currentScope()).thenReturn(scope);
+        when(store.findVisible(scope, null, null)).thenReturn(List.of(
                 due(1, 7, "Hidrante", "2026-05-09", "FAILED", "SERVICE_ORDER_ITEM:10"),
                 due(2, 7, "Hidrante", "2026-06-09", "APPROVED", "SERVICE_ORDER_ITEM:11"),
                 due(3, 7, "Hidrante", "2026-06-10", "APPROVED", "SERVICE_ORDER_ITEM:12")));
@@ -45,12 +47,12 @@ class DuePortfolioApplicationServiceTest {
         assertEquals(List.of("OVERDUE", "DUE_SOON"), result.items().stream().map(item -> item.status()).toList());
         assertEquals("FAILED", result.items().get(0).outcome());
         assertEquals("SERVICE_ORDER_ITEM:10", result.items().get(0).origin());
-        verify(store).findVisible(new TenantScopePort.TenantScope("tenant", false, 7L), null, null);
+        verify(store).findVisible(scope, null, null);
     }
 
     @Test
     void companyCannotUseCustomerFilterToReadAnotherTenant() {
-        when(tenantScope.currentScope()).thenReturn(new TenantScopePort.TenantScope("tenant", false, 7L));
+        when(tenantScope.currentScope()).thenReturn(new TenantScopePort.TenantScope("tenant", false, new ProviderId(1), 7L));
 
         var result = service.list(8L, null, "ALL", 0, 10);
 
@@ -61,8 +63,9 @@ class DuePortfolioApplicationServiceTest {
 
     @Test
     void acceptsFutureModeAndPaginatesOnlyAfterVisibleDataIsLoaded() {
-        when(tenantScope.currentScope()).thenReturn(TenantScopePort.TenantScope.admin("admin"));
-        when(store.findVisible(TenantScopePort.TenantScope.admin("admin"), null, EquipmentFamily.EXTINGUISHER))
+        var scope = TenantScopePort.TenantScope.admin("admin", new ProviderId(1));
+        when(tenantScope.currentScope()).thenReturn(scope);
+        when(store.findVisible(scope, null, EquipmentFamily.EXTINGUISHER))
                 .thenReturn(List.of(
                         new DueDateSource(1, 7, "Alpha", EquipmentFamily.EXTINGUISHER, "A", "Hall", "INSPECTION",
                                 java.time.LocalDate.parse("2026-08-10"), null, "EXTINGUISHER.nextInspectionDate"),

@@ -20,6 +20,7 @@ import com.previx.platform.extinguisher.domain.EquipmentFamily;
 import com.previx.platform.extinguisher.domain.EquipmentId;
 import com.previx.platform.extinguisher.domain.EquipmentStatus;
 import com.previx.platform.extinguisher.domain.InvalidOperationException;
+import com.previx.platform.extinguisher.domain.ProviderId;
 import com.previx.platform.extinguisher.equipment.hydrants.adapter.out.persistence.FireHoseFamilyExtensionAdapter;
 import com.previx.platform.extinguisher.equipment.hydrants.adapter.out.persistence.HydrantFamilyExtensionAdapter;
 import com.previx.platform.extinguisher.equipment.hydrants.adapter.out.persistence.ValveFamilyExtensionAdapter;
@@ -91,7 +92,7 @@ class EquipmentFamilyExtensionTest {
                 proxy(ServiceOrderStore.class, (method, args) -> defaultValue(method.getReturnType())),
                 proxy(SaleStore.class, (method, args) -> defaultValue(method.getReturnType())), equipment,
                 proxy(EquipmentGroupStore.class, (method, args) -> defaultValue(method.getReturnType())), familyExtensions,
-                () -> TenantScopePort.TenantScope.admin("admin"));
+                () -> TenantScopePort.TenantScope.admin("admin", new ProviderId(1)));
     }
 
     @SuppressWarnings("unchecked")

@@ -26,6 +26,8 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import com.previx.platform.extinguisher.adapter.out.persistence.ServiceOrderJpaAdapter;
 import com.previx.platform.extinguisher.domain.ServiceOrder;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 
 @SpringBootTest(properties = {
@@ -142,7 +144,7 @@ class ServiceOrderWorkflowApiTest {
                 }
             }
             return result;
-        }).when(serviceOrderStore).findById(orderId);
+        }).when(serviceOrderStore).findById(eq(orderId), anyLong());
 
         CountDownLatch ready = new CountDownLatch(2);
         var executor = Executors.newFixedThreadPool(2);

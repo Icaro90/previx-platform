@@ -97,13 +97,11 @@ public class SecurityConfiguration {
 
     private boolean hasValidAccountState(Jwt jwt, UserAccountJpaRepository users) {
         Object rawAccountId = jwt.getClaims().get("account_id");
-        if (rawAccountId == null) {
-            return "ADMIN".equalsIgnoreCase(jwt.getClaimAsString("role"));
-        }
+        if (rawAccountId == null) return false;
         if (!(rawAccountId instanceof Number accountIdValue)) return false;
         long accountId = accountIdValue.longValue();
         var account = users.findByIdWithCustomer(accountId).orElse(null);
-        if (account == null) return false;
+        if (account == null || account.getProvider() == null) return false;
         if (account.getCustomer() != null && !account.getCustomer().isActive()) return false;
         Object rawVersion = jwt.getClaims().get("credential_version");
         if (!(rawVersion instanceof Number versionValue) || versionValue.intValue() != account.getCredentialVersion()
@@ -129,7 +127,8 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    AccountAccessUseCases accountAccessUseCases(AccountAccessStore store, PasswordHashPort passwords) {
-        return new AccountAccessApplicationService(store, passwords);
+    AccountAccessUseCases accountAccessUseCases(AccountAccessStore store, PasswordHashPort passwords,
+                                                com.previx.platform.extinguisher.application.port.out.TenantScopePort tenantScope) {
+        return new AccountAccessApplicationService(store, passwords, tenantScope);
     }
 }

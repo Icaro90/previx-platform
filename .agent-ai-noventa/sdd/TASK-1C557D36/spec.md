@@ -4,8 +4,8 @@
 
 Planejar uma entrada guiada e uma migração progressiva para que prestadoras pequenas e médias obtenham valor no Previx sem precisar cadastrar todo o histórico antes de começar. A feature visa reduzir esforço de implantação e apoiar retenção; não há garantia de impacto até ser validada.
 
-**Status da feature:** Pendente de implementação.  
-**Status do planejamento:** Planner e Designer concluídos; a decisão sobre o tenant foi registrada. Detalhes operacionais da migração continuam para antes da implementação.
+**Status da feature:** Parcialmente implementada; T14 aguarda revalidação independente de Fixer (T15).
+**Status do planejamento:** Planner e checkpoints de Designer concluídos. T10 implementou a fundação tenant-scoped/backfill e T12/T14 adicionaram cobertura USER cross-provider dentro dos limites em `designer-architecture.md`; catálogo e fluxos de importação continuam pendentes.
 
 ## Contexto confirmado pelo usuário
 
@@ -15,14 +15,14 @@ Planejar uma entrada guiada e uma migração progressiva para que prestadoras pe
 - O valor inicial deve chegar cedo; o usuário considera importante trabalhar primeiro com dados novos e definir prazo/caminho para migração do histórico.
 - Decisão humana registrada no Noventa após confirmação operacional: a empresa deve poder selecionar cada grupo de dados.
 
-## Evidência observada no repositório
+## Evidência observada no repositório antes de T10
 
 - Não foram encontrados fluxos ou rotas de importação existentes nos diretórios `frontend/src` e `backend/src/main`.
 - Há CRUD REST para clientes e equipamentos, com campos específicos por família de equipamento; ordens de serviço, vendas e evidências também são entidades persistidas.
 - O contexto autenticado é exposto pela porta `TenantScopePort` como usuário, papel de admin e `customerId`. A conta JPA se associa a um `CustomerJpaEntity`; equipamentos e ordens também se relacionam a clientes.
 - A API de equipamentos aceita `customerId` como parâmetro/campo; qualquer fluxo de importação deverá resolver escopo e autorização no backend, não confiar no valor enviado pelo arquivo ou pelo cliente web.
 
-Esses fatos descrevem a estrutura encontrada, não aprovam um contrato de importação. O significado de “cliente” no fluxo de importação e o escopo da carteira de uma prestadora precisam ser verificados com Designer/root antes de implementação.
+Esses fatos descrevem a estrutura encontrada antes da implementação. A fronteira de tenant foi decidida pelo usuário e revalidada pelo Designer; contratos de importação continuam sem aprovação.
 
 ## Requisitos para planejamento
 
@@ -85,6 +85,6 @@ Definir baseline antes do rollout. Candidatas: tempo até primeiro valor; taxa d
 - O significado do prazo de migração e quem recebe lembretes/suporte após a data limite.
 - A entidade própria da prestadora assinante não está explícita no modelo atual; planejar a transição de `customerId`, vínculos de conta e dados existentes antes de definir contratos ou iniciar implementação.
 
-## Fora do escopo desta execução
+## Fora do escopo da implementação autorizada
 
-Não criar telas, APIs, parsers, persistência, jobs, telemetria ou mudanças em banco. Não iniciar implementação nem escolher formatos/limites finais. O produto continua com a feature pendente.
+Cadastro público, cobrança/assinatura, provisionamento self-service de novos tenants, acesso de superadmin global e importação de grupos sem dependências resolvidas ficam fora desta etapa. Formatos/limites finais, merge de duplicados, efeito do prazo e política de rollback não podem ser inventados. A fundação tenant-scoped/backfill de T10 está em review; a feature de migração continua parcial até os fluxos de migração serem especificados, implementados e revisados.

@@ -27,23 +27,26 @@ public class ExtinguisherJpaAdapter implements ExtinguisherStore {
     }
 
     @Override @Transactional(readOnly = true)
-    public List<Extinguisher> findAll() { return extinguishers.findAllByOrderBySerialNumberAsc().stream().map(JpaMapper::extinguisher).toList(); }
+    public List<Extinguisher> findAll(long providerId) { return extinguishers.findByCustomer_Provider_IdOrderBySerialNumberAsc(providerId).stream().map(JpaMapper::extinguisher).toList(); }
     @Override @Transactional(readOnly = true)
-    public List<Extinguisher> findByCustomerId(long customerId) {
+    public List<Extinguisher> findByCustomerId(long customerId, long providerId) {
         return extinguishers.findByCustomer_IdOrderBySerialNumberAsc(customerId).stream().map(JpaMapper::extinguisher).toList();
     }
     @Override @Transactional(readOnly = true)
-    public Optional<Extinguisher> findById(long id) { return extinguishers.findById(id).map(JpaMapper::extinguisher); }
+    public Optional<Extinguisher> findById(long id, long providerId) { return extinguishers.findByIdAndCustomer_Provider_Id(id, providerId).map(JpaMapper::extinguisher); }
     @Override
-    public Extinguisher save(Extinguisher extinguisher) {
-        var customer = customers.getReferenceById(extinguisher.customer().id());
+    public Extinguisher save(Extinguisher extinguisher, long providerId) {
+        var customer = customers.findByIdAndProvider_Id(extinguisher.customer().id(), providerId)
+                .orElseThrow(() -> new IllegalArgumentException("Customer is outside the authenticated provider."));
         EquipmentJpaEntity equipmentEntity = extinguisher.id() == null ? new EquipmentJpaEntity()
-                : equipment.findById(extinguisher.id()).orElseGet(EquipmentJpaEntity::new);
+                : equipment.findByIdAndCustomer_Provider_Id(extinguisher.id(), providerId)
+                        .orElseThrow(() -> new IllegalArgumentException("Equipment is outside the authenticated provider."));
         equipmentEntity.update(customer, EquipmentFamily.EXTINGUISHER, extinguisher.location(),
                 EquipmentStatus.fromExtinguisherStatus(extinguisher.status()), extinguisher.serialNumber());
         equipmentEntity = equipment.save(equipmentEntity);
         ExtinguisherJpaEntity entity = extinguisher.id() == null ? new ExtinguisherJpaEntity()
-                : extinguishers.findById(extinguisher.id()).orElseGet(ExtinguisherJpaEntity::new);
+                : extinguishers.findByIdAndCustomer_Provider_Id(extinguisher.id(), providerId)
+                        .orElseThrow(() -> new IllegalArgumentException("Extinguisher is outside the authenticated provider."));
         entity.update(equipmentEntity, extinguisher.serialNumber(), extinguisher.equipmentType(), extinguisher.capacityKg(),
                 extinguisher.manufacturer(), customer,
                 extinguisher.location(), extinguisher.status(), extinguisher.lastInspectionDate(),
@@ -51,7 +54,7 @@ public class ExtinguisherJpaAdapter implements ExtinguisherStore {
         return JpaMapper.extinguisher(extinguishers.save(entity));
     }
     @Override @Transactional(readOnly = true)
-    public long count() { return extinguishers.count(); }
+    public long count(long providerId) { return extinguishers.countByCustomer_Provider_Id(providerId); }
     @Override @Transactional(readOnly = true)
-    public long countByCustomerId(long customerId) { return extinguishers.countByCustomer_Id(customerId); }
+    public long countByCustomerId(long customerId, long providerId) { return extinguishers.findByCustomer_IdAndCustomer_Provider_IdOrderBySerialNumberAsc(customerId, providerId).size(); }
 }

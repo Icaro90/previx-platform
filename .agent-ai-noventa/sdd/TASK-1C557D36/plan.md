@@ -2,7 +2,7 @@
 
 ## Estado
 
-Planejamento do produto e checkpoint do Designer concluídos. A feature permanece **Pendente de implementação**. Esta execução não autoriza implementação.
+Planejamento do produto e checkpoints de Designer concluídos. A fundação tenant-scoped/backfill foi implementada por T10; T12/T14 acrescentaram cobertura API USER cross-provider após findings de Fixer. T14 aguarda revalidação independente T15. A feature de migração permanece **parcialmente implementada**: importação por grupos e fluxos de usuário não fazem parte desta etapa.
 
 ## Estratégia
 
@@ -38,14 +38,15 @@ Planejamento do produto e checkpoint do Designer concluídos. A feature permanec
 ## Checkpoints e limites
 
 - Designer obrigatório nesta etapa pelo impacto em UX, importação de dados, segurança e isolamento.
-- Não iniciar Builder/Fixer enquanto o usuário pediu apenas planejamento. Depois de autorizada implementação, detalhar tarefas de implementação e chamar Fixer independente; migração é área de dados/safety material.
+- O usuário autorizou a implementação da fundação tenant-scoped/backfill. T14 aguarda revalidação independente T15; migração de dados de usuários continua sendo trabalho futuro.
 - Não definir prazo numérico, formato CSV/XLSX, tamanho do arquivo, importação atômica/parcial, merge de conflitos ou eliminação automática sem evidência e aprovação de produto.
 - No momento, a decisão sobre seleção por grupo está registrada. Não há outras decisões bloqueando a etapa Planner; as demais questões devem permanecer explicitamente como dependências/decisões futuras.
 - Designer identifica uma decisão arquitetural/produto necessária antes da implementação: entidade/identidade da prestadora assinante como tenant, distinta ou não da entidade `Customer`.
 - Designer recomenda seleção explícita com dependências visíveis, prévia por grupo, estado/progresso recuperável e prazo sem efeito automático até decisão de produto.
 
-## Decisão registrada depois do checkpoint
+## Decisões e revalidação arquitetural concluída
 
 - O usuário escolheu criar uma entidade própria para a prestadora assinante e manter `Customer` como carteira atendida (Noventa `TASK-1C557D36`/`T3`).
-- Antes de qualquer Builder, Designer deve detalhar a transição do modelo atual de `customerId`/contas para tenant de prestadora, incluindo dados existentes, autorização e relações entre clientes, equipamentos, OS e evidências.
-- A feature continua **Pendente de implementação**. Catálogo e dependências dos grupos, formatos, prazo, limites, rollback/idempotência e estratégia de transição seguem em aberto.
+- Decisão de isolamento já confirmada pelo usuário no histórico do produto: contas normais só veem o tenant próprio. ADMIN e USER serão tenant-scoped; não haverá bypass global ou superadmin de aplicação neste feature.
+- Designer T4 detalhou estratégia e limites em `designer-architecture.md`; Builder pode começar. O tenant legado deve ser atribuído aos registros atuais, ADMIN bootstrap deve ser associado a esse tenant e todo acesso por Customer/Equipment/OS/Evidence deve ser validado pelo provider do autenticado.
+- T10 implementou a fundação tenant-scoped/backfill; confira `builder-tenant-foundation-report.md`. A feature de migração continua parcial: catálogo/dependências dos grupos, formatos, prazo, limites, rollback/idempotência e onboarding de novas prestadoras permanecem em aberto/fora do escopo desta etapa.
