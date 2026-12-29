@@ -2292,5 +2292,46 @@
     "updatedBy": "designer",
     "dependsOn": [],
     "checksum": "a6483347abc79e10223eb5e1cfa513a7b7350c8a1b394756361ea1e46a6d82a5"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D5D5FBCF/spec.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:32:40.331Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "e8cc24df4a94101307db985088a3cb7bd1ebe1f8414a57957ec289a1d97cbffb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D5D5FBCF/plan.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:32:40.340Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D5D5FBCF/spec.md"
+    ],
+    "checksum": "b0f3203bfabf7869efd379224dfa641facbbeb707513937e5672e326475a3ef9"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-D5D5FBCF/tasks.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:32:40.346Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-D5D5FBCF/spec.md",
+      ".agent-ai-noventa/sdd/TASK-D5D5FBCF/plan.md"
+    ],
+    "checksum": "bb3e88ee7aa5760c6805bd67bd1ee55f05f414eaf2e1d500ef6354fecb0aeef4"
+  },
+  {
+    "path": "docs/product/retention-feature-backlog.md",
+    "owner": "planner",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:34:12.115Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "d8bc2e0f0cead07c0eabc947bb375ccf9204f929d343852e4e362f73040468b4"
   }
 ]
