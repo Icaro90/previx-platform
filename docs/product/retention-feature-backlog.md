@@ -1,6 +1,6 @@
 # Backlog de oportunidades para retenção
 
-Este documento guarda oito oportunidades de produto para priorização e descoberta futuras. Ele registra hipóteses; não autoriza nem descreve implementação já iniciada.
+Este documento acompanha oito oportunidades de produto, suas hipóteses e o estado atual de implementação. Os itens com PR aberto já têm implementação e revisão concluídas, mas ainda aguardam integração à `main`.
 
 ## Contexto confirmado
 
@@ -35,10 +35,10 @@ O repositório tem Dashboard, telas próprias para Ordens de serviço e Vencimen
 
 | Item | Status da feature | Planejamento |
 |---|---|---|
-| 1. Rotina hoje, semana e mês | Pendente de implementação | Concluído |
-| 2. Implantação guiada e migração faseada | Pendente de implementação | Concluído; decisão de tenant registrada |
+| 1. Rotina hoje, semana e mês | Implementada; PR #55 aberto | Concluído; janela móvel de 7 e 30 dias confirmada |
+| 2. Implantação guiada e migração faseada | Em implementação: base tenant/backfill; importação pendente | Concluído; seleção por grupo e decisão de tenant registradas. Formato, catálogo e conflito ainda aguardam definição |
 | 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |
-| 4. Resumo do dono | Pendente de implementação | Concluído |
+| 4. Resumo do dono | Implementada; PR #56 aberto | Concluído; revisão independente aprovada |
 | 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |
 | 6. Orientação curta no fluxo | Pendente de implementação | Não iniciado |
 | 7. Serviços recorrentes e renovação | Pendente de implementação | Não iniciado |
@@ -131,4 +131,4 @@ O objetivo final é retenção. Para conectar cada iniciativa a esse resultado, 
 
 ## Próxima retomada
 
-Começar com descoberta/protótipo da oportunidade #1 e mapear os dados já disponíveis; validar a migração #2 com empresas antes de definir formatos e prazos. Não iniciar implementação deste backlog sem priorização específica e critérios de aceite da feature escolhida.
+Os itens #1 e #4 têm implementação revisada em PRs abertos. A base tenant/backfill do item #2 está em implementação; concluir a importação após definir formato, catálogo e tratamento de conflitos. Os demais itens permanecem pendentes.
