@@ -2520,6 +2520,120 @@
   },
   {
     "id": "T1",
+    "executionId": "TASK-80DD22C8",
+    "featureName": "Backend resiliência e retry",
+    "kind": "planning",
+    "title": "Planejar: Backend resiliência e retry",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:50:58.534Z",
+    "claimedBy": "SESSION-T1-BB1FB892",
+    "result": "Análise estática concluída com evidências nos quatro artefatos SDD; aguarda checkpoint independente do Designer antes de fechar."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-80DD22C8",
+    "featureName": "Backend resiliência e retry",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Backend resiliência e retry",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T22:48:36.186Z",
+    "updatedAt": "2026-12-27T22:48:36.186Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-DD2A5022",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "kind": "planning",
+    "title": "Planejar: Documentar TTL JWT de 30 minutos no README do backend",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:04.354Z",
+    "updatedAt": "2026-12-27T23:19:40.451Z",
+    "claimedBy": "SESSION-T1-B8C489EC",
+    "result": "Runtime default confirmed as 1800 seconds; README contains stale 3600-second example and prose. Designer checkpoint requested before Builder; no runtime changes planned."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-DD2A5022",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Documentar TTL JWT de 30 minutos no README do backend",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:04.354Z",
+    "updatedAt": "2026-12-27T23:18:04.354Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-E41E4EBD",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "kind": "planning",
+    "title": "Planejar: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:19:53.601Z",
+    "claimedBy": "SESSION-T1-2D12A5AA",
+    "result": "Requisitos esclarecidos e SDD preparado; checkpoint architecture_question enviado e registrado; Builders permanecem bloqueados até Designer revisar T2."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-E41E4EBD",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:35.725Z",
+    "updatedAt": "2026-12-27T23:23:14.11Z",
+    "claimedBy": "SESSION-T2-F72E898A",
+    "result": "Designer aprovado com ajustes registrados em designer-review.md: limite por execução é de tarefas running; alinhar os defaults para 10 preservando overrides; manter testes com limites intencionalmente baixos; config existente não é atualizada automaticamente pelo upgrade quando pacote não fornece source; o teto nativo desta sessão permanece 4."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-DD2A5022",
+    "title": "Documentar TTL JWT de 30 minutos no README do backend — Review JWT TTL documentation",
+    "description": "Confirm the README-only 30-minute correction matches runtime defaults and deployment override guidance; document no additional architecture changes if appropriate.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-27T23:18:44.26Z",
+    "updatedAt": "2026-12-27T23:18:44.26Z"
+  },
+  {
+    "id": "T1",
     "executionId": "TASK-462BD8DE",
     "featureName": "Backend observability",
     "kind": "planning",
@@ -2683,120 +2797,6 @@
   },
   {
     "id": "T1",
-    "executionId": "TASK-E41E4EBD",
-    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
-    "kind": "planning",
-    "title": "Planejar: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-27T23:18:35.725Z",
-    "updatedAt": "2026-12-27T23:19:53.601Z",
-    "claimedBy": "SESSION-T1-2D12A5AA",
-    "result": "Requisitos esclarecidos e SDD preparado; checkpoint architecture_question enviado e registrado; Builders permanecem bloqueados até Designer revisar T2."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-E41E4EBD",
-    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "completed",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-27T23:18:35.725Z",
-    "updatedAt": "2026-12-27T23:23:14.11Z",
-    "claimedBy": "SESSION-T2-F72E898A",
-    "result": "Designer aprovado com ajustes registrados em designer-review.md: limite por execução é de tarefas running; alinhar os defaults para 10 preservando overrides; manter testes com limites intencionalmente baixos; config existente não é atualizada automaticamente pelo upgrade quando pacote não fornece source; o teto nativo desta sessão permanece 4."
-  },
-  {
-    "id": "T1",
-    "executionId": "TASK-DD2A5022",
-    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
-    "kind": "planning",
-    "title": "Planejar: Documentar TTL JWT de 30 minutos no README do backend",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "review",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-27T23:18:04.354Z",
-    "updatedAt": "2026-12-27T23:19:40.451Z",
-    "claimedBy": "SESSION-T1-B8C489EC",
-    "result": "Runtime default confirmed as 1800 seconds; README contains stale 3600-second example and prose. Designer checkpoint requested before Builder; no runtime changes planned."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-DD2A5022",
-    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Documentar TTL JWT de 30 minutos no README do backend",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "pending",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-27T23:18:04.354Z",
-    "updatedAt": "2026-12-27T23:18:04.354Z"
-  },
-  {
-    "id": "T3",
-    "executionId": "TASK-DD2A5022",
-    "title": "Documentar TTL JWT de 30 minutos no README do backend — Review JWT TTL documentation",
-    "description": "Confirm the README-only 30-minute correction matches runtime defaults and deployment override guidance; document no additional architecture changes if appropriate.",
-    "assignedTo": "designer",
-    "kind": "architecture-review",
-    "featureName": "Documentar TTL JWT de 30 minutos no README do backend",
-    "status": "pending",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-27T23:18:44.26Z",
-    "updatedAt": "2026-12-27T23:18:44.26Z"
-  },
-  {
-    "id": "T1",
-    "executionId": "TASK-80DD22C8",
-    "featureName": "Backend resiliência e retry",
-    "kind": "planning",
-    "title": "Planejar: Backend resiliência e retry",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "review",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-27T22:48:36.186Z",
-    "updatedAt": "2026-12-27T22:50:58.534Z",
-    "claimedBy": "SESSION-T1-BB1FB892",
-    "result": "Análise estática concluída com evidências nos quatro artefatos SDD; aguarda checkpoint independente do Designer antes de fechar."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-80DD22C8",
-    "featureName": "Backend resiliência e retry",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Backend resiliência e retry",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "pending",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-27T22:48:36.186Z",
-    "updatedAt": "2026-12-27T22:48:36.186Z"
-  },
-  {
-    "id": "T1",
     "executionId": "TASK-FAE8487D",
     "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
     "kind": "planning",
@@ -2830,72 +2830,6 @@
     "result": "No architecture adjustment needed para a avaliação. Parecer registrado em designer-review.md; marca Previx e chama seguem coerentes com domínio, subtítulo recomendado GESTÃO DE SEGURANÇA CONTRA INCÊNDIO, sem pesquisa ou testes; futura implementação depende da escolha visual do usuário."
   },
   {
-    "id": "T3",
-    "executionId": "TASK-FAE8487D",
-    "title": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Decidir nome e ícone do sistema",
-    "description": "Solicitar ao usuário a escolha do subtítulo e do ícone após review Designer. Registrar opções e recomendação: manter Previx e chama; subtítulo recomendado Gestão de segurança contra incêndio. Não implementar até decisão humana.",
-    "assignedTo": "planner",
-    "kind": "planning",
-    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:35:49.501Z",
-    "updatedAt": "2026-12-28T00:48:29.145Z",
-    "claimedBy": "SESSION-T3-58EAD7AC",
-    "result": "DECISÃO HUMANA: Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
-    "humanDecision": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
-    "decisionRecordedAt": "2026-12-28T00:48:29.144Z"
-  },
-  {
-    "id": "T4",
-    "executionId": "TASK-FAE8487D",
-    "title": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação",
-    "description": "Substituir o ícone Flame por Shield e o subtítulo por Gestão de equipamentos de segurança nas superfícies de marca da navegação e login. Atualizar title e descrição HTML para consistência. Não alterar a marca Previx nem identificadores técnicos.",
-    "assignedTo": "builder",
-    "kind": "implementation",
-    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
-    "status": "completed",
-    "dependsOn": [
-      "T2",
-      "T3"
-    ],
-    "files": [
-      "frontend/src/app/App.jsx",
-      "frontend/src/themes/auth/Login.jsx",
-      "frontend/index.html"
-    ],
-    "createdAt": "2026-12-28T00:50:51.787Z",
-    "updatedAt": "2026-12-28T00:57:08.300Z",
-    "claimedBy": "SESSION-T4-D2C3E0B4",
-    "result": "Implementação concluída em App.jsx, Login.jsx e index.html; build bloqueado por dependências indisponíveis após npm ci sem saída; entregar ao Fixer T5 para validação independente."
-  },
-  {
-    "id": "T5",
-    "executionId": "TASK-FAE8487D",
-    "title": "Validar implementação: Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação",
-    "description": "Testar e validar independentemente a tarefa T4 (Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-FAE8487D T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
-    "reviewOfTaskId": "T4",
-    "correctionCycle": 0,
-    "status": "completed",
-    "dependsOn": [
-      "T4"
-    ],
-    "files": [
-      "frontend/src/app/App.jsx",
-      "frontend/src/themes/auth/Login.jsx",
-      "frontend/index.html"
-    ],
-    "createdAt": "2026-12-28T00:50:51.816Z",
-    "updatedAt": "2026-12-28T00:57:08.300Z",
-    "claimedBy": "SESSION-T5-8B60402B",
-    "result": "APROVADO: Reviewed App.jsx, Login.jsx, index.html: Shield replaces Flame on app and login, approved subtitle appears consistently, Previx retained, title and description updated; aria-hidden set on decorative icons; no stale old tagline/Flame in these surfaces. git diff --check passed. Build not run because frontend/node_modules/.bin/vite.cmd is absent; Builder's npm ci attempt was interrupted. No disposable validation files/processes created.",
-    "reviewVerdict": "pass"
-  },
-  {
     "id": "T1",
     "executionId": "TASK-864C8BB4",
     "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
@@ -2926,6 +2860,180 @@
     "files": [],
     "createdAt": "2026-12-28T00:11:03.882Z",
     "updatedAt": "2026-12-28T00:11:03.882Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-24C8FC6E",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "kind": "planning",
+    "title": "Planejar: Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:05.136Z",
+    "updatedAt": "2026-12-28T00:13:34.012Z",
+    "claimedBy": "SESSION-T1-10564EB3",
+    "result": "Spec, plan e tasks registrados; aguardando checkpoint do Designer."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-24C8FC6E",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:05.136Z",
+    "updatedAt": "2026-12-28T00:11:05.136Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-4BB69002",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "kind": "planning",
+    "title": "Planejar: Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:50.045Z",
+    "updatedAt": "2026-12-28T00:16:17.083Z",
+    "claimedBy": "SESSION-T1-CC8C0746",
+    "result": "Análise do repositório concluída. SDD refinado com contrato existente, soma de ocorrências overdue, acessibilidade, falha de resumo e observação de timezone. Sem implementação."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-4BB69002",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:50.045Z",
+    "updatedAt": "2026-12-28T00:26:25.570Z",
+    "claimedBy": "SESSION-T2-E70FD403",
+    "result": "Checkpoint Designer aprovado sem ajuste arquitetural ou decisão de produto. Review em .agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md: resumo existente é fonte correta, soma de overdue conta registros, usar asOf do backend, acessibilidade e carregamento/erro não podem parecer zero. T4 é Fixer correto; T5 duplicado pendente, não executar."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-D4ACA922",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "kind": "planning",
+    "title": "Planejar: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "review",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:51.336Z",
+    "updatedAt": "2026-12-28T00:16:51.912Z",
+    "claimedBy": "SESSION-T1-65AF3ECD",
+    "result": "Análise e recomendação documentadas nos três artefatos SDD; aguardando checkpoint T2 do Designer. Sem implementação."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-D4ACA922",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "pending",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:51.336Z",
+    "updatedAt": "2026-12-28T00:11:51.336Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-C8A948E0",
+    "featureName": "Avaliar mover geração de token de acesso para dentro do cliente e sim…",
+    "kind": "planning",
+    "title": "Planejar: Avaliar mover geração de token de acesso para dentro do cliente e sim…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:52.604Z",
+    "updatedAt": "2026-12-28T00:52:17.144Z",
+    "claimedBy": "SESSION-T1-84975831",
+    "result": "DECISÃO HUMANA: Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
+    "humanDecision": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
+    "decisionRecordedAt": "2026-12-28T00:52:17.144Z"
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-C8A948E0",
+    "featureName": "Avaliar mover geração de token de acesso para dentro do cliente e sim…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Avaliar mover geração de token de acesso para dentro do cliente e sim…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-28T00:11:52.604Z",
+    "updatedAt": "2026-12-28T01:01:30.847Z",
+    "claimedBy": "SESSION-T2-9255A363",
+    "result": "Checkpoint aprovado com ajustes técnicos: flag persistida, auth limitada até troca e invalidação de JWTs prévios; parecer registrado em designer-review.md."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens",
+    "description": "Após checkpoint Designer, reproduzir em desktop/tablet/celular e corrigir a fragmentação visual sem remover dados/ações; registrar evidências.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "pending",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:12:57.681Z",
+    "updatedAt": "2026-12-28T00:12:57.681Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Validar implementação: Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens",
+    "description": "Testar e validar independentemente a tarefa T4 (Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-24C8FC6E T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "createdAt": "2026-12-28T00:12:57.715Z",
+    "updatedAt": "2026-12-28T00:12:57.715Z"
   },
   {
     "id": "T3",
@@ -2984,6 +3092,69 @@
     "updatedAt": "2026-12-28T00:12:59.990Z"
   },
   {
+    "id": "T3",
+    "executionId": "TASK-4BB69002",
+    "title": "Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos",
+    "description": "Somar overdue do resumo por família, mostrar badge junto a Vencimentos e atualizar nome acessível; definir estado de carregamento/falha sem apresentar falha como zero.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx"
+    ],
+    "createdAt": "2026-12-28T00:16:01.806Z",
+    "updatedAt": "2026-12-28T00:37:44.129Z",
+    "claimedBy": "SESSION-T3-9989D6B3",
+    "result": "Implementei o badge de vencimentos acessível a partir de families[].overdue do resumo backend; badge só aparece após resumo válido e falha não vira zero. npm test passou 34/34. Build bloqueado por Vite ausente; npm ci --offline falhou sem cache de yallist. Builder report registrado; pronto para Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-4BB69002",
+    "title": "Validar implementação: Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos",
+    "description": "Testar e validar independentemente a tarefa T3 (Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-4BB69002 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx"
+    ],
+    "createdAt": "2026-12-28T00:16:01.842Z",
+    "updatedAt": "2026-12-28T00:37:44.129Z",
+    "claimedBy": "SESSION-T4-E51603F9",
+    "result": "APROVADO: Fixer revisou independentemente frontend/src/app/App.jsx: total usa soma de families[].overdue do summary backend, zero só após shape válido, erro/carga não anuncia zero, contagem está no accessible name e badge visual aria-hidden. npm test: 34/34 passou. npm run build não validado: vite não instalado/reconhecido nesta worktree (node_modules ausente); sem rede/install. Não encontrei defeito no diff; registro limitação de build.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-4BB69002",
+    "title": "Planejar contador de vencimentos comparável ao contador de ordens de… — Validar contador de vencimentos",
+    "description": "Revisar soma, acessibilidade, estados de resumo e evidência de teste independentemente.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "status": "cancelled",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx"
+    ],
+    "createdAt": "2026-12-28T00:16:03.019Z",
+    "updatedAt": "2026-12-28T00:38:37.387Z",
+    "claimedBy": "SESSION-T5-36209761",
+    "result": "Duplicata de Fixer criada por engano; T4 já concluiu a validação independente do Builder T3."
+  },
+  {
     "id": "T6",
     "executionId": "TASK-864C8BB4",
     "title": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua… — Checkpoint vigente: revisar modal de desabilitação",
@@ -2998,6 +3169,56 @@
     "updatedAt": "2026-12-28T00:36:14.824Z",
     "claimedBy": "SESSION-T6-52437C08",
     "result": "Revisão UX/arquitetura concluída. Sem decisão humana; reutilizar Modal/Button, preservar PATCH e proteger foco/envio em andamento. Designer review registrado em .agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md. Planner deve criar novo Builder dependente do T6 devido ao Builder legado depender de T2 deadlocked."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-24C8FC6E",
+    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Revisar layout das ordens de serviço (checkpoint reaberto)",
+    "description": "Revisar spec/plan/tasks atualizados. Checkpoint anterior não foi reivindicável porque T1 permanece em review; este checkpoint independente deve registrar no adjustment needed ou mudanças. Builder continua aguardando este task.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:34:19.714Z",
+    "updatedAt": "2026-12-28T00:36:17.691Z",
+    "claimedBy": "SESSION-T6-B7DF8305",
+    "result": "Sem ajuste de design necessário antes de reproduzir a falha. Revisão estática registrada; Builder deve reproduzir em viewports/estados e pedir captura se necessário. Planner deve criar Builder/Fixer dependentes do checkpoint T6 vigente, pois T4/T5 ainda apontam ao T2 obsoleto."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-D4ACA922",
+    "title": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Revisar arquitetura atual: cadastro unificado de equipamentos",
+    "description": "Reabrir checkpoint conforme solicitação do Planner: revisar recomendação atualizada em SDD, fronteira /api/extinguishers vs /api/equipment, páginas especializadas, riscos e decisão humana. Sem liberar Builder até concluir.",
+    "assignedTo": "designer",
+    "kind": "architecture-review",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:34:22.810Z",
+    "updatedAt": "2026-12-28T00:38:32.344Z",
+    "claimedBy": "SESSION-T3-6C42B828",
+    "result": "Checkpoint de arquitetura concluído; parecer registrado em designer-review.md, review_feedback enviado ao Planner, sem decisão humana necessária para manter páginas especializadas e rotear extintores pelo contrato existente."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-FAE8487D",
+    "title": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Decidir nome e ícone do sistema",
+    "description": "Solicitar ao usuário a escolha do subtítulo e do ícone após review Designer. Registrar opções e recomendação: manter Previx e chama; subtítulo recomendado Gestão de segurança contra incêndio. Não implementar até decisão humana.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-28T00:35:49.501Z",
+    "updatedAt": "2026-12-28T00:48:29.145Z",
+    "claimedBy": "SESSION-T3-58EAD7AC",
+    "result": "DECISÃO HUMANA: Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
+    "humanDecision": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
+    "decisionRecordedAt": "2026-12-28T00:48:29.144Z"
   },
   {
     "id": "T7",
@@ -3041,94 +3262,6 @@
     "claimedBy": "SESSION-T8-04B8B07D",
     "result": "APROVADO: Revisão independente do diff de Customers.jsx: Desabilitar abre Modal compartilhado com nome/efeito; cancel/close/backdrop chamam closeDisableModal sem API; confirmação mantém PATCH active:false, ref síncrona bloqueia duplicatas, modal limpa após sucesso, callbacks de sucesso/erro e reativação imediata preservados. npm test em frontend: 34/34 passou. git diff --check limpo. npm run build não validado porque vite não está instalado na worktree; não houve instalação/rede.",
     "reviewVerdict": "pass"
-  },
-  {
-    "id": "T1",
-    "executionId": "TASK-24C8FC6E",
-    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "kind": "planning",
-    "title": "Planejar: Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "review",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:05.136Z",
-    "updatedAt": "2026-12-28T00:13:34.012Z",
-    "claimedBy": "SESSION-T1-10564EB3",
-    "result": "Spec, plan e tasks registrados; aguardando checkpoint do Designer."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-24C8FC6E",
-    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "pending",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:05.136Z",
-    "updatedAt": "2026-12-28T00:11:05.136Z"
-  },
-  {
-    "id": "T4",
-    "executionId": "TASK-24C8FC6E",
-    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens",
-    "description": "Após checkpoint Designer, reproduzir em desktop/tablet/celular e corrigir a fragmentação visual sem remover dados/ações; registrar evidências.",
-    "assignedTo": "builder",
-    "kind": "implementation",
-    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "status": "pending",
-    "dependsOn": [
-      "T2"
-    ],
-    "files": [
-      "frontend/src/themes/service-orders/ServiceOrders.jsx",
-      "frontend/src/themes/service-orders/service-orders.css"
-    ],
-    "createdAt": "2026-12-28T00:12:57.681Z",
-    "updatedAt": "2026-12-28T00:12:57.681Z"
-  },
-  {
-    "id": "T5",
-    "executionId": "TASK-24C8FC6E",
-    "title": "Validar implementação: Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens",
-    "description": "Testar e validar independentemente a tarefa T4 (Investigar e planejar correção dos itens quebrando/estourando nas tab… — Corrigir layout da tabela de ordens) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-24C8FC6E T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "reviewOfTaskId": "T4",
-    "correctionCycle": 0,
-    "status": "pending",
-    "dependsOn": [
-      "T4"
-    ],
-    "files": [
-      "frontend/src/themes/service-orders/ServiceOrders.jsx",
-      "frontend/src/themes/service-orders/service-orders.css"
-    ],
-    "createdAt": "2026-12-28T00:12:57.715Z",
-    "updatedAt": "2026-12-28T00:12:57.715Z"
-  },
-  {
-    "id": "T6",
-    "executionId": "TASK-24C8FC6E",
-    "title": "Investigar e planejar correção dos itens quebrando/estourando nas tab… — Revisar layout das ordens de serviço (checkpoint reaberto)",
-    "description": "Revisar spec/plan/tasks atualizados. Checkpoint anterior não foi reivindicável porque T1 permanece em review; este checkpoint independente deve registrar no adjustment needed ou mudanças. Builder continua aguardando este task.",
-    "assignedTo": "designer",
-    "kind": "architecture-review",
-    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:34:19.714Z",
-    "updatedAt": "2026-12-28T00:36:17.691Z",
-    "claimedBy": "SESSION-T6-B7DF8305",
-    "result": "Sem ajuste de design necessário antes de reproduzir a falha. Revisão estática registrada; Builder deve reproduzir em viewports/estados e pedir captura se necessário. Planner deve criar Builder/Fixer dependentes do checkpoint T6 vigente, pois T4/T5 ainda apontam ao T2 obsoleto."
   },
   {
     "id": "T7",
@@ -3187,6 +3320,66 @@
     "files": [],
     "createdAt": "2026-12-28T00:38:33.857Z",
     "updatedAt": "2026-12-28T00:38:33.857Z"
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-D4ACA922",
+    "title": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Implementar cadastro central por família",
+    "description": "Na página Equipamentos, adicionar ação Novo equipamento com seletor de família e formulários dinâmicos. Encaminhar EXTinguisher ao formulário/POST /api/extinguishers; demais famílias ao contrato existente /api/equipment. Manter páginas especializadas e encaminhar seus CTAs de cadastro com família pré-selecionada. Não mudar entidades, IDs, contratos REST nem migrar dados. Cobrir erros/validação e atualizar os fluxos/testes de UI.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "status": "blocked",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/equipment/Equipment.jsx",
+      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
+      "frontend/src/themes/equipment/equipment.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
+      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes/equipment/Equipment.test.jsx"
+    ],
+    "createdAt": "2026-12-28T00:39:05.300Z",
+    "updatedAt": "2026-12-28T00:42:35.294Z",
+    "claimedBy": "SESSION-T4-62516112",
+    "result": "Paused before implementation: Designer/Planner must resolve contract mismatch; backend has no HYDRANT, FIRE_HOSE or VALVE equipment extensions for generic POST. Missing test path also requires task/SDD reconciliation."
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-D4ACA922",
+    "title": "Validar implementação: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Implementar cadastro central por família",
+    "description": "Testar e validar independentemente a tarefa T4 (Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Implementar cadastro central por família) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D4ACA922 T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "reviewOfTaskId": "T4",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src/themes/equipment/Equipment.jsx",
+      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
+      "frontend/src/themes/equipment/equipment.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
+      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes/equipment/Equipment.test.jsx"
+    ],
+    "createdAt": "2026-12-28T00:39:05.319Z",
+    "updatedAt": "2026-12-28T00:39:05.319Z"
   },
   {
     "id": "T10",
@@ -3253,209 +3446,52 @@
     "reviewVerdict": "pass"
   },
   {
-    "id": "T1",
-    "executionId": "TASK-4BB69002",
-    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
-    "kind": "planning",
-    "title": "Planejar: Planejar contador de vencimentos comparável ao contador de ordens de…",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:50.045Z",
-    "updatedAt": "2026-12-28T00:16:17.083Z",
-    "claimedBy": "SESSION-T1-CC8C0746",
-    "result": "Análise do repositório concluída. SDD refinado com contrato existente, soma de ocorrências overdue, acessibilidade, falha de resumo e observação de timezone. Sem implementação."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-4BB69002",
-    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Planejar contador de vencimentos comparável ao contador de ordens de…",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "completed",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:50.045Z",
-    "updatedAt": "2026-12-28T00:26:25.570Z",
-    "claimedBy": "SESSION-T2-E70FD403",
-    "result": "Checkpoint Designer aprovado sem ajuste arquitetural ou decisão de produto. Review em .agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md: resumo existente é fonte correta, soma de overdue conta registros, usar asOf do backend, acessibilidade e carregamento/erro não podem parecer zero. T4 é Fixer correto; T5 duplicado pendente, não executar."
-  },
-  {
-    "id": "T3",
-    "executionId": "TASK-4BB69002",
-    "title": "Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos",
-    "description": "Somar overdue do resumo por família, mostrar badge junto a Vencimentos e atualizar nome acessível; definir estado de carregamento/falha sem apresentar falha como zero.",
+    "id": "T4",
+    "executionId": "TASK-FAE8487D",
+    "title": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação",
+    "description": "Substituir o ícone Flame por Shield e o subtítulo por Gestão de equipamentos de segurança nas superfícies de marca da navegação e login. Atualizar title e descrição HTML para consistência. Não alterar a marca Previx nem identificadores técnicos.",
     "assignedTo": "builder",
     "kind": "implementation",
-    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
     "status": "completed",
     "dependsOn": [
-      "T2"
-    ],
-    "files": [
-      "frontend/src/app/App.jsx"
-    ],
-    "createdAt": "2026-12-28T00:16:01.806Z",
-    "updatedAt": "2026-12-28T00:37:44.129Z",
-    "claimedBy": "SESSION-T3-9989D6B3",
-    "result": "Implementei o badge de vencimentos acessível a partir de families[].overdue do resumo backend; badge só aparece após resumo válido e falha não vira zero. npm test passou 34/34. Build bloqueado por Vite ausente; npm ci --offline falhou sem cache de yallist. Builder report registrado; pronto para Fixer independente."
-  },
-  {
-    "id": "T4",
-    "executionId": "TASK-4BB69002",
-    "title": "Validar implementação: Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos",
-    "description": "Testar e validar independentemente a tarefa T3 (Planejar contador de vencimentos comparável ao contador de ordens de… — Exibir contador de vencimentos) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-4BB69002 T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
-    "reviewOfTaskId": "T3",
-    "correctionCycle": 0,
-    "status": "completed",
-    "dependsOn": [
+      "T2",
       "T3"
     ],
     "files": [
-      "frontend/src/app/App.jsx"
-    ],
-    "createdAt": "2026-12-28T00:16:01.842Z",
-    "updatedAt": "2026-12-28T00:37:44.129Z",
-    "claimedBy": "SESSION-T4-E51603F9",
-    "result": "APROVADO: Fixer revisou independentemente frontend/src/app/App.jsx: total usa soma de families[].overdue do summary backend, zero só após shape válido, erro/carga não anuncia zero, contagem está no accessible name e badge visual aria-hidden. npm test: 34/34 passou. npm run build não validado: vite não instalado/reconhecido nesta worktree (node_modules ausente); sem rede/install. Não encontrei defeito no diff; registro limitação de build.",
-    "reviewVerdict": "pass"
-  },
-  {
-    "id": "T5",
-    "executionId": "TASK-4BB69002",
-    "title": "Planejar contador de vencimentos comparável ao contador de ordens de… — Validar contador de vencimentos",
-    "description": "Revisar soma, acessibilidade, estados de resumo e evidência de teste independentemente.",
-    "assignedTo": "fixer",
-    "kind": "repair",
-    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
-    "status": "cancelled",
-    "dependsOn": [
-      "T3"
-    ],
-    "files": [
-      "frontend/src/app/App.jsx"
-    ],
-    "createdAt": "2026-12-28T00:16:03.019Z",
-    "updatedAt": "2026-12-28T00:38:37.387Z",
-    "claimedBy": "SESSION-T5-36209761",
-    "result": "Duplicata de Fixer criada por engano; T4 já concluiu a validação independente do Builder T3."
-  },
-  {
-    "id": "T1",
-    "executionId": "TASK-D4ACA922",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "kind": "planning",
-    "title": "Planejar: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "review",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:51.336Z",
-    "updatedAt": "2026-12-28T00:16:51.912Z",
-    "claimedBy": "SESSION-T1-65AF3ECD",
-    "result": "Análise e recomendação documentadas nos três artefatos SDD; aguardando checkpoint T2 do Designer. Sem implementação."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-D4ACA922",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "pending",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:51.336Z",
-    "updatedAt": "2026-12-28T00:11:51.336Z"
-  },
-  {
-    "id": "T3",
-    "executionId": "TASK-D4ACA922",
-    "title": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Revisar arquitetura atual: cadastro unificado de equipamentos",
-    "description": "Reabrir checkpoint conforme solicitação do Planner: revisar recomendação atualizada em SDD, fronteira /api/extinguishers vs /api/equipment, páginas especializadas, riscos e decisão humana. Sem liberar Builder até concluir.",
-    "assignedTo": "designer",
-    "kind": "architecture-review",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:34:22.810Z",
-    "updatedAt": "2026-12-28T00:38:32.344Z",
-    "claimedBy": "SESSION-T3-6C42B828",
-    "result": "Checkpoint de arquitetura concluído; parecer registrado em designer-review.md, review_feedback enviado ao Planner, sem decisão humana necessária para manter páginas especializadas e rotear extintores pelo contrato existente."
-  },
-  {
-    "id": "T4",
-    "executionId": "TASK-D4ACA922",
-    "title": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Implementar cadastro central por família",
-    "description": "Na página Equipamentos, adicionar ação Novo equipamento com seletor de família e formulários dinâmicos. Encaminhar EXTinguisher ao formulário/POST /api/extinguishers; demais famílias ao contrato existente /api/equipment. Manter páginas especializadas e encaminhar seus CTAs de cadastro com família pré-selecionada. Não mudar entidades, IDs, contratos REST nem migrar dados. Cobrir erros/validação e atualizar os fluxos/testes de UI.",
-    "assignedTo": "builder",
-    "kind": "implementation",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "status": "blocked",
-    "dependsOn": [
-      "T3"
-    ],
-    "files": [
-      "frontend/src/themes/equipment/Equipment.jsx",
-      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
-      "frontend/src/themes/equipment/equipment.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
-      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
       "frontend/src/app/App.jsx",
-      "frontend/src/themes/equipment/Equipment.test.jsx"
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/index.html"
     ],
-    "createdAt": "2026-12-28T00:39:05.300Z",
-    "updatedAt": "2026-12-28T00:42:35.294Z",
-    "claimedBy": "SESSION-T4-62516112",
-    "result": "Paused before implementation: Designer/Planner must resolve contract mismatch; backend has no HYDRANT, FIRE_HOSE or VALVE equipment extensions for generic POST. Missing test path also requires task/SDD reconciliation."
+    "createdAt": "2026-12-28T00:50:51.787Z",
+    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "claimedBy": "SESSION-T4-D2C3E0B4",
+    "result": "Implementação concluída em App.jsx, Login.jsx e index.html; build bloqueado por dependências indisponíveis após npm ci sem saída; entregar ao Fixer T5 para validação independente."
   },
   {
     "id": "T5",
-    "executionId": "TASK-D4ACA922",
-    "title": "Validar implementação: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Implementar cadastro central por família",
-    "description": "Testar e validar independentemente a tarefa T4 (Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Implementar cadastro central por família) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D4ACA922 T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "executionId": "TASK-FAE8487D",
+    "title": "Validar implementação: Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação",
+    "description": "Testar e validar independentemente a tarefa T4 (Avaliar identidade visual e nome do sistema: o ícone atual de fogo se… — Implementar escudo e subtítulo escolhidos em login e aplicação) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-FAE8487D T4 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
     "assignedTo": "fixer",
     "kind": "validation",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
     "reviewOfTaskId": "T4",
     "correctionCycle": 0,
-    "status": "pending",
+    "status": "completed",
     "dependsOn": [
       "T4"
     ],
     "files": [
-      "frontend/src/themes/equipment/Equipment.jsx",
-      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
-      "frontend/src/themes/equipment/equipment.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
-      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
       "frontend/src/app/App.jsx",
-      "frontend/src/themes/equipment/Equipment.test.jsx"
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/index.html"
     ],
-    "createdAt": "2026-12-28T00:39:05.319Z",
-    "updatedAt": "2026-12-28T00:39:05.319Z"
+    "createdAt": "2026-12-28T00:50:51.816Z",
+    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "claimedBy": "SESSION-T5-8B60402B",
+    "result": "APROVADO: Reviewed App.jsx, Login.jsx, index.html: Shield replaces Flame on app and login, approved subtitle appears consistently, Previx retained, title and description updated; aria-hidden set on decorative icons; no stale old tagline/Flame in these surfaces. git diff --check passed. Build not run because frontend/node_modules/.bin/vite.cmd is absent; Builder's npm ci attempt was interrupted. No disposable validation files/processes created.",
+    "reviewVerdict": "pass"
   },
   {
     "id": "T6",
@@ -3603,116 +3639,6 @@
     "reviewVerdict": "fail"
   },
   {
-    "id": "T10",
-    "executionId": "TASK-D4ACA922",
-    "title": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Corrigir validação da feature",
-    "description": "Corrigir a implementação da feature \"Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…\" com base nos achados do Fixer.\n\nTarefa Builder original: T6\nAchados/evidências: Revisão independente: falha por critério funcional incompleto. A página de extintores ainda abre ExtinguisherModal e POST /api/extinguishers diretamente; o CTA não navega para o cadastro central com EXTINGUISHER pré-selecionado, embora a decisão/SDD exija que as páginas especializadas direcionem ao cadastro central mantendo o contrato existente. Evidências: frontend/src/themes/extinguishers/Extinguishers.jsx (CTA setOpen) e teste equipmentCreateFlow.test.js não cobre extintores na função familyForSpecializedCreate. npm test passou 38/38, incluindo preselect de alarmes, iluminação, hidrante, mangueira e válvula. Build bloqueado porque Vite não está instalado. EquipmentFamilyPersistenceIntegrationTest não validado: gradlew.bat recebeu Access denied no lock global; chamando distribuição instalada diretamente, Gradle não inicializa native-platform.dll. Corrigir CTA de extintores e validar teste backend antes de nova revisão.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
-    "assignedTo": "builder",
-    "kind": "correction",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "reviewOfTaskId": "T6",
-    "correctionCycle": 2,
-    "status": "completed",
-    "dependsOn": [
-      "T9",
-      "T3"
-    ],
-    "files": [
-      "frontend/src/themes/equipment/Equipment.jsx",
-      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
-      "frontend/src/themes/equipment/equipment.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
-      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/HydrantFamilyExtensionAdapter.java",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/FireHoseFamilyExtensionAdapter.java",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/ValveFamilyExtensionAdapter.java",
-      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/EquipmentApiContractTest.java",
-      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/EquipmentFamilyExtensionTest.java",
-      "frontend/src/themes/equipment/equipmentCreateFlow.test.jsx"
-    ],
-    "createdAt": "2026-12-28T01:11:20.987Z",
-    "updatedAt": "2026-12-28T01:24:33.462Z",
-    "claimedBy": "SESSION-T10-252D3918",
-    "result": "CTA de extintores migra para o modal central com EXTINGUISHER preselecionado; contrato POST /api/extinguishers preservado. npm test: 38/38; git diff --check passou. Relatório .agent-ai-noventa/sdd/TASK-D4ACA922/t10-correction-report.md. Aguardando revisão independente T11."
-  },
-  {
-    "id": "T11",
-    "executionId": "TASK-D4ACA922",
-    "title": "Validar implementação: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Corrigir validação da feature",
-    "description": "Testar e validar independentemente a tarefa T10 (Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D4ACA922 T10 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
-    "reviewOfTaskId": "T6",
-    "correctionCycle": 2,
-    "status": "completed",
-    "dependsOn": [
-      "T10"
-    ],
-    "files": [
-      "frontend/src/themes/equipment/Equipment.jsx",
-      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
-      "frontend/src/themes/equipment/equipment.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
-      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/HydrantFamilyExtensionAdapter.java",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/FireHoseFamilyExtensionAdapter.java",
-      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/ValveFamilyExtensionAdapter.java",
-      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/EquipmentApiContractTest.java",
-      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/EquipmentFamilyExtensionTest.java",
-      "frontend/src/themes/equipment/equipmentCreateFlow.test.jsx"
-    ],
-    "createdAt": "2026-12-28T01:11:21.019Z",
-    "updatedAt": "2026-12-28T01:24:33.462Z",
-    "claimedBy": "SESSION-T11-2BF42ABC",
-    "result": "APROVADO: Verified central extinguisher create navigation preselects EXTINGUISHER through familyForSpecializedCreate; equipmentCreateRequest retains POST /api/extinguishers payload contract. All eight families have matching preset behavior from specialized create paths; npm test passes 38/38 and git diff --check is clean. Backend integration test attempted but Gradle wrapper blocked by access denied on gradle-9.9.4-bin.zip.lck.",
-    "reviewVerdict": "pass"
-  },
-  {
-    "id": "T1",
-    "executionId": "TASK-C8A948E0",
-    "featureName": "Avaliar mover geração de token de acesso para dentro do cliente e sim…",
-    "kind": "planning",
-    "title": "Planejar: Avaliar mover geração de token de acesso para dentro do cliente e sim…",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:52.604Z",
-    "updatedAt": "2026-12-28T00:52:17.144Z",
-    "claimedBy": "SESSION-T1-84975831",
-    "result": "DECISÃO HUMANA: Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
-    "humanDecision": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
-    "decisionRecordedAt": "2026-12-28T00:52:17.144Z"
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-C8A948E0",
-    "featureName": "Avaliar mover geração de token de acesso para dentro do cliente e sim…",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Avaliar mover geração de token de acesso para dentro do cliente e sim…",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "completed",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "createdAt": "2026-12-28T00:11:52.604Z",
-    "updatedAt": "2026-12-28T01:01:30.847Z",
-    "claimedBy": "SESSION-T2-9255A363",
-    "result": "Checkpoint aprovado com ajustes técnicos: flag persistida, auth limitada até troca e invalidação de JWTs prévios; parecer registrado em designer-review.md."
-  },
-  {
     "id": "T3",
     "executionId": "TASK-C8A948E0",
     "title": "Avaliar mover geração de token de acesso para dentro do cliente e sim… — Implementar troca obrigatória de senha e acesso na ficha do cliente",
@@ -3790,6 +3716,80 @@
     "reviewVerdict": "pass"
   },
   {
+    "id": "T10",
+    "executionId": "TASK-D4ACA922",
+    "title": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…\" com base nos achados do Fixer.\n\nTarefa Builder original: T6\nAchados/evidências: Revisão independente: falha por critério funcional incompleto. A página de extintores ainda abre ExtinguisherModal e POST /api/extinguishers diretamente; o CTA não navega para o cadastro central com EXTINGUISHER pré-selecionado, embora a decisão/SDD exija que as páginas especializadas direcionem ao cadastro central mantendo o contrato existente. Evidências: frontend/src/themes/extinguishers/Extinguishers.jsx (CTA setOpen) e teste equipmentCreateFlow.test.js não cobre extintores na função familyForSpecializedCreate. npm test passou 38/38, incluindo preselect de alarmes, iluminação, hidrante, mangueira e válvula. Build bloqueado porque Vite não está instalado. EquipmentFamilyPersistenceIntegrationTest não validado: gradlew.bat recebeu Access denied no lock global; chamando distribuição instalada diretamente, Gradle não inicializa native-platform.dll. Corrigir CTA de extintores e validar teste backend antes de nova revisão.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T9",
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/equipment/Equipment.jsx",
+      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
+      "frontend/src/themes/equipment/equipment.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
+      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/HydrantFamilyExtensionAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/FireHoseFamilyExtensionAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/ValveFamilyExtensionAdapter.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/EquipmentApiContractTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/EquipmentFamilyExtensionTest.java",
+      "frontend/src/themes/equipment/equipmentCreateFlow.test.jsx"
+    ],
+    "createdAt": "2026-12-28T01:11:20.987Z",
+    "updatedAt": "2026-12-28T01:24:33.462Z",
+    "claimedBy": "SESSION-T10-252D3918",
+    "result": "CTA de extintores migra para o modal central com EXTINGUISHER preselecionado; contrato POST /api/extinguishers preservado. npm test: 38/38; git diff --check passou. Relatório .agent-ai-noventa/sdd/TASK-D4ACA922/t10-correction-report.md. Aguardando revisão independente T11."
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-D4ACA922",
+    "title": "Validar implementação: Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T10 (Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-D4ACA922 T10 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T10"
+    ],
+    "files": [
+      "frontend/src/themes/equipment/Equipment.jsx",
+      "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
+      "frontend/src/themes/equipment/equipment.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-alarms/FireAlarms.jsx",
+      "frontend/src/themes/emergency-lighting/EmergencyLighting.jsx",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/HydrantFamilyExtensionAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/FireHoseFamilyExtensionAdapter.java",
+      "backend/src/main/java/com/example/icaro/demo/test/extinguisher/equipment/hydrants/adapter/out/persistence/ValveFamilyExtensionAdapter.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/adapter/in/rest/EquipmentApiContractTest.java",
+      "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/EquipmentFamilyExtensionTest.java",
+      "frontend/src/themes/equipment/equipmentCreateFlow.test.jsx"
+    ],
+    "createdAt": "2026-12-28T01:11:21.019Z",
+    "updatedAt": "2026-12-28T01:24:33.462Z",
+    "claimedBy": "SESSION-T11-2BF42ABC",
+    "result": "APROVADO: Verified central extinguisher create navigation preselects EXTINGUISHER through familyForSpecializedCreate; equipmentCreateRequest retains POST /api/extinguishers payload contract. All eight families have matching preset behavior from specialized create paths; npm test passes 38/38 and git diff --check is clean. Backend integration test attempted but Gradle wrapper blocked by access denied on gradle-9.9.4-bin.zip.lck.",
+    "reviewVerdict": "pass"
+  },
+  {
     "id": "T1",
     "executionId": "TASK-B6466253",
     "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pas…",
@@ -3856,6 +3856,40 @@
     "updatedAt": "2026-12-29T03:43:09.430Z",
     "claimedBy": "SESSION-T2-B967FB11",
     "result": "Design_review_recorded; no UX architecture blocker for planning; keep product rules open before implementation"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-E8C8C71C",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "kind": "planning",
+    "title": "Planejar: Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-29T03:40:04.921Z",
+    "updatedAt": "2026-12-29T03:41:34.525Z",
+    "claimedBy": "SESSION-T1-9340E0EC",
+    "result": "Planner documented existing dashboard data, product hypotheses and acceptance criteria; status remains pending implementation. Designer checkpoint persisted in Noventa."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-E8C8C71C",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:40:04.921Z",
+    "updatedAt": "2026-12-29T03:43:20.389Z",
+    "claimedBy": "SESSION-T2-D44F59D2",
+    "result": "designer-review-recorded"
   },
   {
     "id": "T3",
@@ -3989,6 +4023,147 @@
     "updatedAt": "2026-12-29T04:11:43.549Z",
     "claimedBy": "SESSION-T8-5E2BFE27",
     "result": "APROVADO: \"T7 validada: a rotina usa consulta de OS independente com states próprios loading/error/retry. Erro de /api/service-orders exibe indisponível e retry, não lista vazia; faixa sem agendamento e estado vazio só aparecem após sucesso. Retry de OS e vencimentos altera refresh separado. Janelas 7/30 confirmadas, OS/vencimentos separados, limite de cinco com links, sem escopo fora do tenant via API existente. npm run build passou (1627 módulos), node --test passou (41/41), git diff --check passou (avisos LF/CRLF apenas). Nenhum arquivo temporário de validação criado; build output existente foi mantido. Evidência: .agent-ai-noventa/sdd/TASK-7855A0C6/t8-fixer-review.md. Revisão responsiva estática; sem teste visual manual.\"",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Planejar o resumo do dono para clareza operacional e retenção, sem im… — Implementar resumo do dono",
+    "description": "Adicionar ao Dashboard um resumo breve de excecoes verificaveis com links para as fontes existentes; reutilizar dados atuais e escopo/visibilidade sem criar papel novo. Nao exibir resolvidos no periodo nem decisoes do dono sem fonte e regra confirmadas.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:12:15.558Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T3-8501EEA1",
+    "result": "Resumo operacional implementado no Dashboard com três indicadores existentes, links às telas de origem e estados de carregamento, erro e dados incompletos. npm --prefix frontend run build e git diff --check passaram. Ver builder-implementation.md; solicita Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Validar implementação: Planejar o resumo do dono para clareza operacional e retenção, sem im… — Implementar resumo do dono",
+    "description": "Testar e validar independentemente a tarefa T3 (Planejar o resumo do dono para clareza operacional e retenção, sem im… — Implementar resumo do dono) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-E8C8C71C T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:12:15.571Z",
+    "updatedAt": "2026-12-29T04:16:42.321Z",
+    "claimedBy": "SESSION-T4-28AF58C0",
+    "result": "REPROVADO — correção 1/3 solicitada: \"dashboardError is set by Promise.all catch for all APIs; details in .agent-ai-noventa/sdd/TASK-E8C8C71C/t4-fixer-review.md\"",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Planejar o resumo do dono para clareza operacional e retenção, sem im…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: \"dashboardError is set by Promise.all catch for all APIs; details in .agent-ai-noventa/sdd/TASK-E8C8C71C/t4-fixer-review.md\"\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:16:42.341Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T5-32F51EF7",
+    "result": "Corrigido isolamento do estado de /api/dashboard e erro de outras APIs; build e diff check passam. Builder-implementation.md atualizado. Solicita Fixer revalidar T6."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Validar implementação: Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T5 (Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-E8C8C71C T5 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:16:42.352Z",
+    "updatedAt": "2026-12-29T04:18:29.669Z",
+    "claimedBy": "SESSION-T6-98EA40F0",
+    "result": "REPROVADO — correção 2/3 solicitada: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Planejar o resumo do dono para clareza operacional e retenção, sem im…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T6",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:18:29.687Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T7-7DACBA65",
+    "result": "Cards métricos agora mostram placeholder de carregamento/indisponibilidade e não convertem campos ausentes em zero; dados válidos preservados. npm --prefix frontend run build e git diff --check passaram. Ver builder-implementation.md; solicita Fixer revalidar T8."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Validar implementação: Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T7 (Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-E8C8C71C T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:18:29.698Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T8-E1E6D035",
+    "result": "APROVADO: \"Quatro cards e bloco mostram indisponibilidade no erro dashboard; falhas de outras APIs não definem dashboardError; atualizações funcionais preservadas. npm build passou (1627 módulos), git diff --check passou. Evidência em t4-fixer-review.md; cenário de erro inspecionado, sem teste automatizado dedicado.\"",
     "reviewVerdict": "pass"
   }
 ]

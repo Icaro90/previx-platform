@@ -84,13 +84,24 @@ function Workspace({ session, onLogout }) {
   const [page, setPage] = useState("dashboard");
   const [equipmentCreateRequest, setEquipmentCreateRequest] = useState({ family: "", key: 0 });
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [data, setData] = useState({ dashboard: null, dueSummary: null, dueSummaryError: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
+  const [data, setData] = useState({ dashboard: null, dashboardError: null, dashboardLoading: true, dueSummary: null, dueSummaryError: null, customers: [], extinguishers: [], equipment: [], orders: [], sales: [] });
   const [notice, setNotice] = useState(null);
 
   const refreshAll = useCallback(async () => {
+    setData((current) => ({ ...current, dashboardLoading: true, dashboardError: null }));
+    const dashboardRequest = api("/api/dashboard")
+      .then((dashboard) => {
+        setData((current) => ({ ...current, dashboard, dashboardError: null, dashboardLoading: false }));
+        return { dashboard, dashboardError: null };
+      })
+      .catch((error) => {
+        const dashboardError = error.message || "Não foi possível carregar os indicadores do Dashboard.";
+        setData((current) => ({ ...current, dashboard: null, dashboardError, dashboardLoading: false }));
+        return { dashboard: null, dashboardError };
+      });
     try {
-      const [dashboard, customers, extinguishers, equipment, orders, sales, dueSummaryResult] = await Promise.all([
-        api("/api/dashboard"), api("/api/customers"), api("/api/extinguishers"), api("/api/equipment"), api("/api/service-orders"), api("/api/sales"),
+      const [dashboardResult, customers, extinguishers, equipment, orders, sales, dueSummaryResult] = await Promise.all([
+        dashboardRequest, api("/api/customers"), api("/api/extinguishers"), api("/api/equipment"), api("/api/service-orders"), api("/api/sales"),
         api("/api/due-portfolio/summary")
           .then((summary) => ({ summary, error: null }))
           .catch((error) => ({ summary: null, error: error.message || "Não foi possível carregar o resumo multi-família." })),
@@ -98,7 +109,7 @@ function Workspace({ session, onLogout }) {
       const equipmentWithDetails = (equipment ?? []).map((item) =>
         item.details == null ? { ...item, details: {} } : item
       );
-      setData({ dashboard, dueSummary: dueSummaryResult.summary, dueSummaryError: dueSummaryResult.error, customers: customers || [], extinguishers: extinguishers || [], equipment: equipmentWithDetails, orders: orders || [], sales: sales || [] });
+      setData((current) => ({ ...current, dashboard: dashboardResult.dashboard, dashboardError: dashboardResult.dashboardError, dashboardLoading: false, dueSummary: dueSummaryResult.summary, dueSummaryError: dueSummaryResult.error, customers: customers || [], extinguishers: extinguishers || [], equipment: equipmentWithDetails, orders: orders || [], sales: sales || [] }));
       return true;
     } catch (error) {
       setNotice({ kind: "error", message: error.message || "Não foi possível carregar os dados." });
