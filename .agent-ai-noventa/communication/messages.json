@@ -2529,5 +2529,37 @@
     "status": "pending",
     "correlationId": "ce4a3c36-6b14-4072-972a-379951f3d3d0",
     "createdAt": "2026-12-29T03:43:59.702Z"
+  },
+  {
+    "id": "c6645b39-eabf-406e-b7bd-48e71fd000fa",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T5",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T5 e solicite nova validação. Evidência: \"dashboardError is set by Promise.all catch for all APIs; details in .agent-ai-noventa/sdd/TASK-E8C8C71C/t4-fixer-review.md\"",
+    "artifactRefs": [
+      "T4",
+      "T5"
+    ],
+    "status": "pending",
+    "correlationId": "415d65f2-3496-4cb5-b2cd-68b89aa39518",
+    "createdAt": "2026-12-29T04:16:42.362Z"
+  },
+  {
+    "id": "f8bf4f1d-2d23-43d4-8433-14809f55ca41",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T7",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T7 e solicite nova validação. Evidência: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"",
+    "artifactRefs": [
+      "T6",
+      "T7"
+    ],
+    "status": "pending",
+    "correlationId": "d028ae6a-d7b5-4de0-ac61-0423a1f1b5c6",
+    "createdAt": "2026-12-29T04:18:29.708Z"
   }
 ]

@@ -3856,5 +3856,146 @@
     "updatedAt": "2026-12-29T03:43:20.389Z",
     "claimedBy": "SESSION-T2-D44F59D2",
     "result": "designer-review-recorded"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Planejar o resumo do dono para clareza operacional e retenção, sem im… — Implementar resumo do dono",
+    "description": "Adicionar ao Dashboard um resumo breve de excecoes verificaveis com links para as fontes existentes; reutilizar dados atuais e escopo/visibilidade sem criar papel novo. Nao exibir resolvidos no periodo nem decisoes do dono sem fonte e regra confirmadas.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:12:15.558Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T3-8501EEA1",
+    "result": "Resumo operacional implementado no Dashboard com três indicadores existentes, links às telas de origem e estados de carregamento, erro e dados incompletos. npm --prefix frontend run build e git diff --check passaram. Ver builder-implementation.md; solicita Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Validar implementação: Planejar o resumo do dono para clareza operacional e retenção, sem im… — Implementar resumo do dono",
+    "description": "Testar e validar independentemente a tarefa T3 (Planejar o resumo do dono para clareza operacional e retenção, sem im… — Implementar resumo do dono) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-E8C8C71C T3 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:12:15.571Z",
+    "updatedAt": "2026-12-29T04:16:42.321Z",
+    "claimedBy": "SESSION-T4-28AF58C0",
+    "result": "REPROVADO — correção 1/3 solicitada: \"dashboardError is set by Promise.all catch for all APIs; details in .agent-ai-noventa/sdd/TASK-E8C8C71C/t4-fixer-review.md\"",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Planejar o resumo do dono para clareza operacional e retenção, sem im…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: \"dashboardError is set by Promise.all catch for all APIs; details in .agent-ai-noventa/sdd/TASK-E8C8C71C/t4-fixer-review.md\"\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:16:42.341Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T5-32F51EF7",
+    "result": "Corrigido isolamento do estado de /api/dashboard e erro de outras APIs; build e diff check passam. Builder-implementation.md atualizado. Solicita Fixer revalidar T6."
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Validar implementação: Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T5 (Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-E8C8C71C T5 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:16:42.352Z",
+    "updatedAt": "2026-12-29T04:18:29.669Z",
+    "claimedBy": "SESSION-T6-98EA40F0",
+    "result": "REPROVADO — correção 2/3 solicitada: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Planejar o resumo do dono para clareza operacional e retenção, sem im…\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T6",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:18:29.687Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T7-7DACBA65",
+    "result": "Cards métricos agora mostram placeholder de carregamento/indisponibilidade e não convertem campos ausentes em zero; dados válidos preservados. npm --prefix frontend run build e git diff --check passaram. Ver builder-implementation.md; solicita Fixer revalidar T8."
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-E8C8C71C",
+    "title": "Validar implementação: Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T7 (Planejar o resumo do dono para clareza operacional e retenção, sem im… — Corrigir validação da feature) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review TASK-E8C8C71C T7 fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 2,
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "createdAt": "2026-12-29T04:18:29.698Z",
+    "updatedAt": "2026-12-29T04:20:10.572Z",
+    "claimedBy": "SESSION-T8-E1E6D035",
+    "result": "APROVADO: \"Quatro cards e bloco mostram indisponibilidade no erro dashboard; falhas de outras APIs não definem dashboardError; atualizações funcionais preservadas. npm build passou (1627 módulos), git diff --check passou. Evidência em t4-fixer-review.md; cenário de erro inspecionado, sem teste automatizado dedicado.\"",
+    "reviewVerdict": "pass"
   }
 ]
