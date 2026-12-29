@@ -3,6 +3,7 @@ import { Activity, ClipboardList, History, Search } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { formatDate } from "../../shared/lib/formatters.js";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
+import { SortableHeader, TablePagination, useTableControls } from "../../shared/ui/TableControls.jsx";
 import { familyForSpecializedCreate } from "../equipment/equipmentCreateFlow.js";
 import "./family-equipment.css";
 
@@ -44,6 +45,13 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
     return !query.trim() || [item.displayLabel, item.id, item.locationDescription, customer, item.family, details.serialNumber, details.componentType, details.systemName]
       .some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query.trim().toLocaleLowerCase("pt-BR")));
   }), [allowedFamilies, customerId, data.customers, data.equipment, query, status]);
+  const hasFamilyRows = data.equipment?.some((item) => allowedFamilies.includes(String(item.family || "").toUpperCase()));
+  const table = useTableControls(rows, {
+    equipment: (item) => item.displayLabel || `EQ-${item.id}`,
+    type: (item) => item.details?.componentType || item.details?.solutionType || item.family,
+    customer: (item) => item.customerName || data.customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName,
+    status: (item) => label(STATUS_LABELS, item.status || "ACTIVE"),
+  }, `${query}|${customerId}|${status}|${family}`);
 
   const selectedHistory = historyItem ? equipmentHistory(data.orders, historyItem.id) : [];
   const pageTitle = alarm ? "Alarmes de incêndio" : "Iluminação de emergência";
@@ -93,9 +101,9 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
         <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar identificação, série, cliente, local ou sistema" aria-label={`Buscar itens de ${pageTitle} por identificação, série, cliente, local ou sistema`} /></label>
         <select className="toolbar-select" value={customerId} onChange={(event) => setCustomerId(event.target.value)} aria-label="Filtrar por cliente"><option value="">Todos os clientes</option>{data.customers.map((item) => <option value={item.id} key={item.id}>{item.companyName}</option>)}</select>
         <select className="toolbar-select" value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="ACTIVE">Ativos</option><option value="IN_SERVICE">Em atendimento</option><option value="RETIRED">Baixados</option></select>
-        <span className="count-label">{rows.length} {rows.length === 1 ? "item" : "itens"}</span>
+        <span className="count-label">{table.total} {table.total === 1 ? "item" : "itens"}</span>
       </div>
-      {rows.length > 0 && <div className="family-mobile-cards" role="list" aria-label={`${pageTitle} em cartões`}>{rows.map((item) => {
+      {table.pageRows.length > 0 && <div className="family-mobile-cards" role="list" aria-label={`${pageTitle} em cartões`}>{table.pageRows.map((item) => {
         const customer = item.customerName || data.customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName || "—";
         const details = item.details || {};
         const type = details.componentType || details.solutionType || ({ FIRE_ALARM_DETECTOR: "Detector", FIRE_ALARM_SENSOR: "Sensor", FIRE_ALARM_PANEL: "Central", EMERGENCY_LIGHT: "Luminária / bloco" })[String(item.family).toUpperCase()] || item.family;
@@ -107,13 +115,14 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
           <div className="family-mobile-card-actions"><button className="row-action" type="button" onClick={() => setSelected(item)}>Detalhes</button><button className="row-action" type="button" aria-label={`Histórico de ${itemLabel}: ${historyCount} itens`} onClick={() => setHistoryItem(item)}><History size={15} aria-hidden="true" /> Histórico <span className="history-count">{historyCount}</span></button><button className="row-action" type="button" onClick={() => openOrder(item)}><ClipboardList size={15} aria-hidden="true" /> Nova OS</button></div>
         </article>;
       })}</div>}
-      {rows.length ? <div className="table-scroll" role="region" aria-label={`Tabela de ${pageTitle}; deslize horizontalmente para consultar as colunas`} tabIndex={0}><table><thead><tr><th scope="col">Equipamento</th><th scope="col">Tipo</th><th scope="col">Cliente</th><th scope="col">Local / agrupamento</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>{rows.map((item) => {
+      {table.pageRows.length ? <div className="table-scroll" role="region" aria-label={`Tabela de ${pageTitle}; deslize horizontalmente para consultar as colunas`} tabIndex={0}><table><thead><tr><SortableHeader label="Equipamento" column="equipment" {...table} onSort={table.requestSort} /><SortableHeader label="Tipo" column="type" {...table} onSort={table.requestSort} /><SortableHeader label="Cliente" column="customer" {...table} onSort={table.requestSort} /><th scope="col">Local / agrupamento</th><SortableHeader label="Situação" column="status" {...table} onSort={table.requestSort} /><th scope="col">Ações</th></tr></thead><tbody>{table.pageRows.map((item) => {
         const customer = item.customerName || data.customers.find((candidate) => String(candidate.id) === String(item.customerId))?.companyName || "—";
         const details = item.details || {};
         const type = details.componentType || details.solutionType || ({ FIRE_ALARM_DETECTOR: "Detector", FIRE_ALARM_SENSOR: "Sensor", FIRE_ALARM_PANEL: "Central", EMERGENCY_LIGHT: "Luminária / bloco" })[String(item.family).toUpperCase()] || item.family;
         const historyCount = equipmentHistory(data.orders, item.id).length;
         return <tr key={item.id}><td><b className="cell-main">{item.displayLabel || `EQ-${item.id}`}</b><small className="cell-sub">ID {item.id}</small></td><td>{type || "—"}</td><td>{customer}</td><td>{[item.locationDescription, details.systemName, item.groupName].filter(Boolean).join(" · ") || "—"}</td><td><StatusBadge status={item.status || "ACTIVE"} label={label(STATUS_LABELS, item.status || "ACTIVE")} /></td><td><div className="family-row-actions"><button className="row-action" type="button" onClick={() => setSelected(item)}>Detalhes</button><button className="row-action" type="button" aria-label={`Histórico de ${item.displayLabel || `EQ-${item.id}`}: ${historyCount} itens`} onClick={() => setHistoryItem(item)}><History size={13} aria-hidden="true" /> Histórico <span className="history-count">{historyCount}</span></button><button className="row-action" type="button" onClick={() => openOrder(item)}><ClipboardList size={13} aria-hidden="true" /> Nova OS</button></div></td></tr>;
       })}</tbody></table></div> : <EmptyState icon={Activity} title={data.equipment?.some((item) => allowedFamilies.includes(String(item.family).toUpperCase())) ? "Nenhum item corresponde aos filtros" : `Nenhum item de ${pageTitle.toLocaleLowerCase("pt-BR")} cadastrado`} description={data.equipment?.some((item) => allowedFamilies.includes(String(item.family).toUpperCase())) ? "Ajuste os filtros para consultar outros equipamentos." : "Quando os itens desta família estiverem cadastrados, eles aparecerão aqui. Você pode acompanhar a carteira e abrir ordens de serviço a partir desta tela."} />}
+      {hasFamilyRows && <TablePagination table={table} label="equipamentos desta família" />}
     </section>
 
     <Modal open={Boolean(selected)} onClose={() => setSelected(null)} eyebrow="FICHA DO EQUIPAMENTO" title={selected?.displayLabel || `EQ-${selected?.id || ""}`} description={`${pageTitle} · ${selected?.locationDescription || "Localização não informada"}`}>

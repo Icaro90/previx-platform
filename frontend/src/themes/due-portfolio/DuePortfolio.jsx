@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { CalendarClock, ChevronLeft, ChevronRight, ClipboardList, History, RefreshCw, X } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { Button, EmptyState, Modal, PageHeading } from "../../shared/ui/Primitives.jsx";
+import { SortableHeader } from "../../shared/ui/TableControls.jsx";
 import { formatDate } from "../../shared/lib/formatters.js";
 import HistoryModal from "../extinguishers/HistoryModal.jsx";
 import OrderModal from "../service-orders/OrderModal.jsx";
@@ -55,6 +56,9 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
   const [customerId, setCustomerId] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(0);
+  const [size, setSize] = useState(25);
+  const [sortBy, setSortBy] = useState("dueDate");
+  const [sortDirection, setSortDirection] = useState("asc");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -68,17 +72,27 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
     let active = true;
     setLoading(true);
     setError("");
-    const query = duePortfolioQuery({ family, customerId, status, page });
+    const query = duePortfolioQuery({ family, customerId, status, page, size, sortBy, sortDirection });
     api(`/api/due-portfolio?${query}`)
       .then((response) => { if (active) setResult(response); })
       .catch((cause) => { if (active) setError(cause?.message || "Não foi possível carregar a carteira de vencimentos."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [family, customerId, status, page, refresh]);
+  }, [family, customerId, status, page, size, sortBy, sortDirection, refresh]);
 
   const rows = result?.items || [];
   const total = Number(result?.totalElements || 0);
   const totalPages = Number(result?.totalPages || 0);
+  useEffect(() => {
+    if (loading) return;
+    if (totalPages === 0 && page !== 0) setPage(0);
+    else if (totalPages > 0 && page >= totalPages) setPage(totalPages - 1);
+  }, [loading, page, totalPages]);
+  const requestSort = (column) => {
+    if (sortBy === column) setSortDirection((value) => value === "asc" ? "desc" : "asc");
+    else { setSortBy(column); setSortDirection("asc"); }
+    setPage(0);
+  };
   const updateFilter = (setter) => (event) => {
     setter(event.target.value);
     setPage(0);
@@ -161,7 +175,7 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
       /> : loading ? <div className="due-portfolio-loading" role="status"><span className="due-portfolio-spinner" />Carregando carteira…</div>
         : rows.length ? <div className="table-scroll due-portfolio-table-wrap">
           <table className="due-portfolio-table">
-            <thead><tr><th>Selecionar para OS</th><th>Equipamento</th><th>Família e atividade</th><th>Cliente</th><th>Localização</th><th>Data registrada</th><th>Situação</th><th>Resultado técnico</th><th>Origem</th><th>Ações</th></tr></thead>
+            <thead><tr><th scope="col">Selecionar para OS</th><SortableHeader label="Equipamento" column="equipment" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Família e atividade" column="family" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Cliente" column="customer" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Localização" column="location" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Data registrada" column="dueDate" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Situação" column="status" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Resultado técnico" column="outcome" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><SortableHeader label="Origem" column="origin" sortBy={sortBy} direction={sortDirection} onSort={requestSort} /><th scope="col">Ações</th></tr></thead>
             <tbody>{rows.map((item) => {
               const verifiedEquipment = equipment.find((candidate) => matchesEquipmentIdentity(item, candidate));
               const extinguisher = String(item.family || "").toUpperCase() === "EXTINGUISHER"
@@ -201,9 +215,11 @@ export default function DuePortfolio({ customers = EMPTY_LIST, equipment = EMPTY
           description={total ? "Volte para uma página anterior ou altere os filtros." : "As datas explicitamente registradas aparecerão aqui. Datas não informadas não são estimadas."}
         />}
 
-      {!error && totalPages > 1 && <nav className="due-portfolio-pagination" aria-label="Paginação da carteira de vencimentos">
-        <span>Página {page + 1} de {totalPages} · {total} registros</span>
-        <div>
+      {!error && !loading && <nav className="due-portfolio-pagination" aria-label="Paginação da carteira de vencimentos">
+        <span>{total === 0 ? "0–0 de 0" : `${page * size + 1}–${Math.min(total, (page + 1) * size)} de ${total}`}</span>
+        <div className="table-pagination-actions">
+          <label className="table-page-size">Itens por página <select value={size} onChange={(event) => { setSize(Number(event.target.value)); setPage(0); }} aria-label="Itens por página: carteira de vencimentos"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></label>
+          <span>Página {total === 0 ? 0 : page + 1} de {totalPages}</span>
           <Button type="button" variant="quiet" disabled={loading || page === 0} onClick={() => setPage((value) => Math.max(0, value - 1))}><ChevronLeft size={15} /> Anterior</Button>
           <Button type="button" variant="quiet" disabled={loading || page + 1 >= totalPages} onClick={() => setPage((value) => Math.min(totalPages - 1, value + 1))}>Próxima <ChevronRight size={15} /></Button>
         </div>

@@ -5,6 +5,7 @@ import CustomerModal from "./CustomerModal.jsx";
 import { formatCnpj, formatPhone } from "../../shared/forms/contactFields.js";
 import { filterCustomersByStatus, isActiveCustomer } from "../../shared/customers/customerStatus.js";
 import { api } from "../../shared/api/client.js";
+import { SortableHeader, TablePagination, useTableControls } from "../../shared/ui/TableControls.jsx";
 import "./customers.css";
 
 export default function Customers({ data, isAdmin = false, onSaved, onError, onSuccess }) {
@@ -16,6 +17,11 @@ export default function Customers({ data, isAdmin = false, onSaved, onError, onS
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const rows = useMemo(() => filterCustomersByStatus(data.customers, statusFilter).filter((item) => [item.companyName, item.contactName, item.document, item.email].some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")))), [data.customers, query, statusFilter]);
+  const table = useTableControls(rows, {
+    company: (item) => item.companyName,
+    contact: (item) => item.contactName,
+    status: (item) => isActiveCustomer(item) ? "Ativo" : "Inativo",
+  }, `${query}|${statusFilter}`);
 
   function openCreate() {
     if (!isAdmin) return;
@@ -56,11 +62,12 @@ export default function Customers({ data, isAdmin = false, onSaved, onError, onS
   return <section className="theme-customers">
     <PageHeading eyebrow="CARTEIRA COMERCIAL" title="Clientes" description="Empresas e contatos atendidos pela sua operação." action={isAdmin ? <Button onClick={openCreate}><Plus size={16} aria-hidden="true" /> Novo cliente</Button> : null} />
     <section className="surface data-surface">
-      <div className="list-toolbar"><label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar empresa ou contato" aria-label="Buscar clientes" /></label><select className="toolbar-select" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar clientes por status"><option value="ALL">Todos</option><option value="ACTIVE">Ativos</option><option value="INACTIVE">Inativos</option></select><span className="count-label">{rows.length} {rows.length === 1 ? "cliente" : "clientes"}</span></div>
-      {data.customers.length ? <div className="table-scroll" role="region" tabIndex="0" aria-label="Tabela de clientes; deslize horizontalmente para consultar todas as colunas"><table><thead><tr><th scope="col">Empresa</th><th scope="col">Contato</th><th scope="col">Telefone</th><th scope="col">E-mail</th><th scope="col">Endereço / unidade</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead><tbody>{rows.map((item) => {
+      <div className="list-toolbar"><label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar empresa ou contato" aria-label="Buscar clientes" /></label><select className="toolbar-select" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar clientes por status"><option value="ALL">Todos</option><option value="ACTIVE">Ativos</option><option value="INACTIVE">Inativos</option></select><span className="count-label">{table.total} {table.total === 1 ? "cliente" : "clientes"}</span></div>
+      {data.customers.length ? <div className="table-scroll" role="region" tabIndex="0" aria-label="Tabela de clientes; deslize horizontalmente para consultar todas as colunas"><table><thead><tr><SortableHeader label="Empresa" column="company" {...table} onSort={table.requestSort} /><SortableHeader label="Contato" column="contact" {...table} onSort={table.requestSort} /><th scope="col">Telefone</th><th scope="col">E-mail</th><th scope="col">Endereço / unidade</th><SortableHeader label="Status" column="status" {...table} onSort={table.requestSort} /><th scope="col">Ações</th></tr></thead><tbody>{table.pageRows.map((item) => {
         const active = isActiveCustomer(item);
         return <tr key={item.id} className={active ? "" : "customer-inactive-row"}><td><b className="cell-main">{item.companyName}</b>{item.document && <small className="cell-sub">{formatCnpj(item.document)}</small>}</td><td>{item.contactName || "—"}</td><td>{item.phone ? formatPhone(item.phone) : "—"}</td><td>{item.email || "—"}</td><td>{item.address || "—"}</td><td><StatusBadge status={active ? "ACTIVE" : "INACTIVE"} label={active ? "Ativo" : "Inativo"} /></td><td><div className="customer-row-actions"><button className="row-action" type="button" onClick={() => { setEditingCustomer(item); setModalOpen(true); }} aria-label={`Editar ${item.companyName}`}><Pencil size={14} aria-hidden="true" /> Editar</button><button className="row-action" type="button" onClick={() => changeStatus(item)} aria-label={`${active ? "Desabilitar" : "Reativar"} ${item.companyName}`}>{active ? <><UserX size={14} aria-hidden="true" /> Desabilitar</> : <><UserCheck size={14} aria-hidden="true" /> Reativar</>}</button></div></td></tr>;
       })}</tbody></table>{!rows.length && <div className="no-results">Nenhum cliente corresponde aos filtros.</div>}</div> : <EmptyState icon={Building2} title="Nenhum cliente cadastrado" description="Cadastre uma empresa para começar a organizar sua carteira." action={isAdmin ? <Button onClick={openCreate}>Cadastrar primeiro cliente</Button> : null} />}
+      {data.customers.length > 0 && <TablePagination table={table} label="clientes" />}
     </section>
     <CustomerModal open={modalOpen} customer={editingCustomer} isAdmin={isAdmin} onClose={() => setModalOpen(false)} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
     <Modal

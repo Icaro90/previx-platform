@@ -12,13 +12,13 @@
       "T5"
     ],
     "createdAt": "2026-12-26T02:04:33.821Z",
-    "updatedAt": "2026-12-26T06:54:41.107Z"
+    "updatedAt": "2026-12-29T16:56:39.799Z"
   },
   {
     "id": "TASK-ED92F9B2",
     "request": "Implementar autenticação JWT no backend Spring e frontend React: login por usuário configurado, proteção das rotas /api, token bearer, logout e sessão no frontend; preservar arquitetura hexagonal e registrar decisões e validação.",
     "status": "completed",
-    "mode": "parallel",
+    "mode": "hybrid",
     "taskIds": [
       "T6",
       "T7",
@@ -26,7 +26,7 @@
       "T9"
     ],
     "createdAt": "2026-12-26T03:12:32.667Z",
-    "updatedAt": "2026-12-26T03:30:05.625Z"
+    "updatedAt": "2026-12-29T16:56:39.806Z"
   },
   {
     "id": "TASK-AC5B5A3F",
@@ -41,7 +41,7 @@
       "T14"
     ],
     "createdAt": "2026-12-26T03:32:25.461Z",
-    "updatedAt": "2026-12-26T03:52:10.921Z"
+    "updatedAt": "2026-12-29T16:56:39.813Z"
   },
   {
     "id": "TASK-2FE917E4",
@@ -56,7 +56,7 @@
       "T19"
     ],
     "createdAt": "2026-12-26T04:35:57.986Z",
-    "updatedAt": "2026-12-26T04:48:04.887Z"
+    "updatedAt": "2026-12-29T16:56:39.820Z"
   },
   {
     "id": "TASK-DA2D9DAD",
@@ -72,7 +72,7 @@
       "T6"
     ],
     "createdAt": "2026-12-26T04:55:49.051Z",
-    "updatedAt": "2026-12-26T05:39:00Z"
+    "updatedAt": "2026-12-29T16:56:39.825Z"
   },
   {
     "id": "TASK-40049C00",
@@ -90,13 +90,13 @@
       "T27"
     ],
     "createdAt": "2026-12-26T05:59:05.935Z",
-    "updatedAt": "2026-12-26T06:47:55.459Z"
+    "updatedAt": "2026-12-29T16:56:39.831Z"
   },
   {
     "id": "TASK-CBB5FE4C",
     "request": "Débito técnico: reorganizar estrutura de diretórios backend/ (preservar arquitetura hexagonal, dependências domínio/aplicação/adapters) e frontend/ (módulos por tema e compartilhados), manter comportamento/contratos. Escopo incremental e simples; Planner deve registrar spec/plan/tasks, obter Designer checkpoint antes de Builders, executar backend/frontend em paralelo em áreas próprias, Fixer independente por entrega.",
     "status": "completed",
-    "mode": "parallel",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2",
@@ -106,20 +106,20 @@
       "T6"
     ],
     "createdAt": "2026-12-26T06:53:46.106Z",
-    "updatedAt": "2026-12-26T07:02:47.784Z"
+    "updatedAt": "2026-12-29T16:56:39.837Z"
   },
   {
     "id": "TASK-4233C92A",
     "request": "Analisar novas features para o sistema Brasa de gestão de extintores com pesquisa em fontes oficiais e comparação de produtos do setor; registrar recomendações no SDD sem implementação.",
     "featureName": "Analisar novas features para o sistema Brasa de gestão de extintores…",
     "status": "completed",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-26T07:21:48.543Z",
-    "updatedAt": "2026-12-26T07:24:52.959Z"
+    "updatedAt": "2026-12-29T16:56:39.843Z"
   },
   {
     "id": "TASK-7FBE3B95",
@@ -136,7 +136,7 @@
       "T6"
     ],
     "createdAt": "2026-12-26T07:31:49.818Z",
-    "updatedAt": "2026-12-26T07:46:33.416Z"
+    "updatedAt": "2026-12-29T16:56:39.849Z"
   },
   {
     "id": "TASK-66287EFA",
@@ -155,7 +155,7 @@
       "T8"
     ],
     "createdAt": "2026-12-26T07:35:51.608Z",
-    "updatedAt": "2026-12-26T15:04:58.837Z"
+    "updatedAt": "2026-12-29T16:56:39.855Z"
   },
   {
     "id": "TASK-23DEDB0E",
@@ -179,7 +179,7 @@
       "T13"
     ],
     "createdAt": "2026-12-26T07:36:16.139Z",
-    "updatedAt": "2026-12-26T15:13:24.015Z"
+    "updatedAt": "2026-12-29T16:56:39.861Z"
   },
   {
     "id": "TASK-D9E0945D",
@@ -206,20 +206,20 @@
       "T16"
     ],
     "createdAt": "2026-12-26T07:42:11.333Z",
-    "updatedAt": "2026-12-26T15:13:23.189Z"
+    "updatedAt": "2026-12-29T16:56:39.868Z"
   },
   {
     "id": "TASK-F3AA7F14",
     "request": "Débito técnico Previx: threat modeling e melhorias de segurança para backend Spring Boot/Java e frontend React; revisar JWT/autorização/reset, CORS/CSRF, validação, SQL/JPA, segredos, rate limiting, headers/CSP, dependências/SBOM, logging/PII, erros, migrations/backups e scripts. Discovery + priorização primeiro, pesquisa oficial atual, Designer antes de Builders, preserve compatibilidade login/JWT e não assuma multi-tenant/infra externa.",
     "featureName": "Segurança da aplicação",
     "status": "completed",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-26T15:21:09.531Z",
-    "updatedAt": "2026-12-26T15:25:10.457Z"
+    "updatedAt": "2026-12-29T16:56:39.874Z"
   },
   {
     "id": "TASK-BA3427C3",
@@ -236,7 +236,7 @@
       "T6"
     ],
     "createdAt": "2026-12-26T15:33:33.814Z",
-    "updatedAt": "2026-12-26T15:51:54.934Z"
+    "updatedAt": "2026-12-29T16:56:39.880Z"
   },
   {
     "id": "TASK-F0B39B26",
@@ -254,7 +254,7 @@
       "T7"
     ],
     "createdAt": "2026-12-26T15:53:49.055Z",
-    "updatedAt": "2026-12-26T16:13:02.525Z"
+    "updatedAt": "2026-12-29T16:56:39.885Z"
   },
   {
     "id": "TASK-1EEA81E9",
@@ -273,33 +273,33 @@
       "T8"
     ],
     "createdAt": "2026-12-26T16:14:23.46Z",
-    "updatedAt": "2026-12-26T17:21:27.151Z"
+    "updatedAt": "2026-12-29T16:56:39.891Z"
   },
   {
     "id": "TASK-582430EA",
     "request": "Segurança da aplicação: P1 limites locais por instalação para login, pedidos de reset e operações sensíveis, com 429, proteção contra brute force/spam, memória limitada e testes determinísticos. Sem serviço externo ou rate limit distribuído; configurar limites e janela; preservar resposta genérica de reset e contrato JWT.",
     "featureName": "Segurança da aplicação",
     "status": "planning",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-26T16:14:47.336Z",
-    "updatedAt": "2026-12-26T16:14:47.336Z"
+    "updatedAt": "2026-12-29T16:56:39.897Z"
   },
   {
     "id": "TASK-3174F06E",
     "request": "Segurança da aplicação: P1 validar todos os DTOs e limites de payload/coleções, reduzir mass assignment e garantir respostas de erro sem stack, SQL, segredo ou PII excessiva. Confirmar findings no código, preservar contratos válidos e adicionar testes negativos/positivos; evitar alterações JWT/CORS e regras de negócio.",
     "featureName": "Segurança da aplicação",
     "status": "planning",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-26T16:34:18.943Z",
-    "updatedAt": "2026-12-26T16:34:18.943Z"
+    "updatedAt": "2026-12-29T16:56:39.904Z"
   },
   {
     "id": "TASK-CF2ABB17",
@@ -314,7 +314,7 @@
       "T4"
     ],
     "createdAt": "2026-12-26T16:34:50.028Z",
-    "updatedAt": "2026-12-26T16:50:01.069Z"
+    "updatedAt": "2026-12-29T16:56:39.909Z"
   },
   {
     "id": "TASK-AA1FDA84",
@@ -332,7 +332,7 @@
       "T7"
     ],
     "createdAt": "2026-12-26T16:51:32.365Z",
-    "updatedAt": "2026-12-26T17:12:06.703Z"
+    "updatedAt": "2026-12-29T16:56:39.915Z"
   },
   {
     "id": "TASK-07ED49F8",
@@ -347,7 +347,7 @@
       "T4"
     ],
     "createdAt": "2026-12-26T21:11:43.758Z",
-    "updatedAt": "2026-12-26T21:15:34.623Z"
+    "updatedAt": "2026-12-29T16:56:39.921Z"
   },
   {
     "id": "TASK-22638400",
@@ -362,20 +362,20 @@
       "T4"
     ],
     "createdAt": "2026-12-26T21:24:28.932Z",
-    "updatedAt": "2026-12-26T21:32:27.669Z"
+    "updatedAt": "2026-12-29T16:56:39.926Z"
   },
   {
     "id": "TASK-80DD22C8",
     "request": "Backend resiliência e retry",
     "featureName": "Backend resiliência e retry",
     "status": "active",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-27T22:48:36.186Z",
-    "updatedAt": "2026-12-27T22:50:58.547Z"
+    "updatedAt": "2026-12-29T16:56:39.931Z"
   },
   {
     "id": "TASK-DD2A5022",
@@ -389,20 +389,20 @@
       "T3"
     ],
     "createdAt": "2026-12-27T23:18:04.354Z",
-    "updatedAt": "2026-12-27T23:19:40.464Z"
+    "updatedAt": "2026-12-29T16:56:39.936Z"
   },
   {
     "id": "TASK-E41E4EBD",
     "request": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em configuração e defaults",
     "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
     "status": "completed",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-27T23:18:35.725Z",
-    "updatedAt": "2026-12-27T23:23:14.125Z"
+    "updatedAt": "2026-12-29T16:56:39.942Z"
   },
   {
     "id": "TASK-462BD8DE",
@@ -421,7 +421,7 @@
       "T8"
     ],
     "createdAt": "2026-12-27T23:18:46.547Z",
-    "updatedAt": "2026-12-27T23:25:11.437Z"
+    "updatedAt": "2026-12-29T16:56:39.947Z"
   },
   {
     "id": "TASK-FAE8487D",
@@ -437,7 +437,7 @@
       "T5"
     ],
     "createdAt": "2026-12-28T00:11:02.545Z",
-    "updatedAt": "2026-12-28T00:57:08.336Z"
+    "updatedAt": "2026-12-29T16:56:39.951Z"
   },
   {
     "id": "TASK-864C8BB4",
@@ -456,7 +456,7 @@
       "T8"
     ],
     "createdAt": "2026-12-28T00:11:03.882Z",
-    "updatedAt": "2026-12-28T00:42:16.255Z"
+    "updatedAt": "2026-12-29T16:56:39.957Z"
   },
   {
     "id": "TASK-24C8FC6E",
@@ -478,7 +478,7 @@
       "T12"
     ],
     "createdAt": "2026-12-28T00:11:05.136Z",
-    "updatedAt": "2026-12-28T00:57:13.838Z"
+    "updatedAt": "2026-12-29T16:56:39.961Z"
   },
   {
     "id": "TASK-4BB69002",
@@ -494,7 +494,7 @@
       "T5"
     ],
     "createdAt": "2026-12-28T00:11:50.045Z",
-    "updatedAt": "2026-12-28T00:38:37.406Z"
+    "updatedAt": "2026-12-29T16:56:39.966Z"
   },
   {
     "id": "TASK-D4ACA922",
@@ -516,7 +516,7 @@
       "T11"
     ],
     "createdAt": "2026-12-28T00:11:51.336Z",
-    "updatedAt": "2026-12-28T01:24:33.498Z"
+    "updatedAt": "2026-12-29T16:56:39.971Z"
   },
   {
     "id": "TASK-C8A948E0",
@@ -531,33 +531,33 @@
       "T4"
     ],
     "createdAt": "2026-12-28T00:11:52.604Z",
-    "updatedAt": "2026-12-28T01:34:24.316Z"
+    "updatedAt": "2026-12-29T16:56:39.976Z"
   },
   {
     "id": "TASK-B6466253",
     "request": "alinhar testes backend ao contrato atual primeiro acesso username password sem tokens e reset exige troca",
     "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pas…",
     "status": "completed",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-28T04:18:33.169Z",
-    "updatedAt": "2026-12-28T04:22:09.661Z"
+    "updatedAt": "2026-12-29T16:56:39.982Z"
   },
   {
     "id": "TASK-D5D5FBCF",
     "request": "\"Registrar em documento as oito oportunidades de produto do Previx para aumentar retenção, priorizadas e preparadas para retomada futura; sem implementar funcionalidades.\"",
     "featureName": "\"Registrar em documento as oito oportunidades de produto do Previx pa…",
     "status": "completed",
-    "mode": "sequential",
+    "mode": "hybrid",
     "taskIds": [
       "T1",
       "T2"
     ],
     "createdAt": "2026-12-29T03:32:40.317Z",
-    "updatedAt": "2026-12-29T03:34:52.961Z"
+    "updatedAt": "2026-12-29T16:56:39.988Z"
   },
   {
     "id": "TASK-7855A0C6",
@@ -576,7 +576,7 @@
       "T8"
     ],
     "createdAt": "2026-12-29T03:39:51.761Z",
-    "updatedAt": "2026-12-29T04:13:22.253Z"
+    "updatedAt": "2026-12-29T16:56:39.993Z"
   },
   {
     "id": "TASK-E8C8C71C",
@@ -595,7 +595,7 @@
       "T8"
     ],
     "createdAt": "2026-12-29T03:40:04.921Z",
-    "updatedAt": "2026-12-29T04:20:10.587Z"
+    "updatedAt": "2026-12-29T16:56:39.999Z"
   },
   {
     "id": "TASK-1C557D36",
@@ -633,7 +633,7 @@
       "T27"
     ],
     "createdAt": "2026-12-29T03:40:10.953Z",
-    "updatedAt": "2026-12-29T10:27:33.395Z"
+    "updatedAt": "2026-12-29T16:56:40.005Z"
   },
   {
     "id": "TASK-D8CF183F",
@@ -648,6 +648,22 @@
       "T4"
     ],
     "createdAt": "2026-12-29T14:41:05.636Z",
-    "updatedAt": "2026-12-29T14:44:07.633Z"
+    "updatedAt": "2026-12-29T16:56:40.010Z"
+  },
+  {
+    "id": "TASK-988D04F7",
+    "request": "Implementar ordenação por colunas úteis e paginação em listas longas do Previx; filtros e busca antes da paginação, tamanhos 10/25/50, manter dashboard-resumos sem paginação e adicionar seletor de tamanho à carteira de vencimentos. Excluir ajustes de layout do rodapé já mergeados no PR #59.",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "createdAt": "2026-12-29T15:18:59.778Z",
+    "updatedAt": "2026-12-29T16:56:40.015Z"
   }
 ]

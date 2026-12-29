@@ -16,8 +16,8 @@ test("labels explicit data origin without turning it into a technical approval",
 });
 
 test("builds a paged API query and omits unset filters", () => {
-  assert.equal(duePortfolioQuery({ page: 2, size: 10, customerId: "8", family: "HYDRANT", status: "OVERDUE" }), "page=2&size=10&customerId=8&family=HYDRANT&status=OVERDUE");
-  assert.equal(duePortfolioQuery({}), "page=0&size=25");
+  assert.equal(duePortfolioQuery({ page: 2, size: 10, customerId: "8", family: "HYDRANT", status: "OVERDUE" }), "page=2&size=10&sortBy=dueDate&sortDirection=asc&customerId=8&family=HYDRANT&status=OVERDUE");
+  assert.equal(duePortfolioQuery({}), "page=0&size=25&sortBy=dueDate&sortDirection=asc");
 });
 
 test("keeps one batch scoped to one customer while allowing different locations", () => {

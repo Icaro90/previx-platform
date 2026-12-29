@@ -4876,5 +4876,135 @@
     "claimedBy": "SESSION-T4-FCC4E820",
     "result": "APROVADO: Fixer independente passou: diff usa grid local, sem overflow esperado ou impacto em outros links/fluxos. npm run build passou. Screenshot não foi feito; visualização em larguras móveis não observada.",
     "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-988D04F7",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "kind": "planning",
+    "title": "Planejar: Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-29T15:18:59.778Z",
+    "updatedAt": "2026-12-29T15:20:28.073Z",
+    "claimedBy": "SESSION-T1-7BF60B70",
+    "result": "Inventário concluído e SDD preenchido; revisão solicitada ao Designer para o contrato server-side da carteira, acessibilidade e fronteira compartilhada. Nenhuma decisão de produto pendente."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-988D04F7",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-29T15:18:59.778Z",
+    "updatedAt": "2026-12-29T15:59:29.197Z",
+    "claimedBy": "SESSION-T2-521D5E0A",
+    "result": "Checkpoint Designer executado e registrado em architecture.md; ordenação global da carteira no backend antes da página; listas locais compartilham helper; sem decisão humana pendente."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-988D04F7",
+    "title": "Implementar ordenação por colunas úteis e paginação em listas longas… — Implementar ordenação e paginação das listas",
+    "description": "Integrar busca/filtros antes de ordenação/paginação; tamanhos 10/25/50, faixa/total, reset em critérios, manter ações sem sort, carteira server-side e dashboard sem paginação.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/shared",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Filtros e busca antes da paginação",
+      "Sort somente em colunas úteis, com aria-sort",
+      "Tamanhos 10/25/50 e faixa/total",
+      "Carteira mantém ordenação global com backend",
+      "Dashboard resumido sem controles"
+    ],
+    "verificationSteps": [],
+    "createdAt": "2026-12-29T15:20:00.722Z",
+    "updatedAt": "2026-12-29T16:02:31.976Z",
+    "claimedBy": "SESSION-T3-1A2BAB61",
+    "result": "Implementação inicial pronta; Fixer encontrou e está revalidando o clamp de página da carteira após redução do total. Helper e telas integradas; build/test não executados."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-988D04F7",
+    "title": "Validar implementação: Implementar ordenação por colunas úteis e paginação em listas longas… — Implementar ordenação e paginação das listas",
+    "description": "Testar e validar independentemente a tarefa T3 (Implementar ordenação por colunas úteis e paginação em listas longas… — Implementar ordenação e paginação das listas) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-988D04F7 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/shared",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Filtros e busca antes da paginação",
+      "Sort somente em colunas úteis, com aria-sort",
+      "Tamanhos 10/25/50 e faixa/total",
+      "Carteira mantém ordenação global com backend",
+      "Dashboard resumido sem controles"
+    ],
+    "verificationSteps": [],
+    "createdAt": "2026-12-29T15:20:00.739Z",
+    "updatedAt": "2026-12-29T15:20:00.739Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-988D04F7",
+    "title": "Implementar ordenação por colunas úteis e paginação em listas longas… — Revisar ordenação e paginação",
+    "description": "Validar aceites, acessibilidade, estados vazios/bordas, escopo da carteira backend e build/CI; devolver achados específicos para correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [],
+    "acceptanceCriteria": [
+      "Comportamento aprovado contra SDD",
+      "Nenhuma regressão de ações/filtros/mobile",
+      "Build/CI verificados"
+    ],
+    "verificationSteps": [],
+    "createdAt": "2026-12-29T15:20:01.129Z",
+    "updatedAt": "2026-12-29T15:20:01.129Z"
   }
 ]

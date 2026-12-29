@@ -2968,5 +2968,41 @@
     "status": "pending",
     "correlationId": "a966df8d-7949-4452-a887-13f39159fb91",
     "createdAt": "2026-12-29T14:44:07.757Z"
+  },
+  {
+    "id": "177abf75-ca69-4f47-9438-f572882a51bf",
+    "executionId": "TASK-988D04F7",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "T1 concluiu o inventário e SDD. Revise spec/plan/tasks, em especial a fronteira de utilitário compartilhado versus componentes por tema, acessibilidade/mobile e se /api/due-portfolio suporta ordenação global e page size; informe ajustes, riscos, pesquisa e se há decisão humana. Não liberar T3 até registrar o checkpoint.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c91fe737-4f88-4cb7-a591-af9121f186a3",
+    "createdAt": "2026-12-29T15:20:27.324Z"
+  },
+  {
+    "id": "d077749b-1a6d-46f7-9455-f6b44d2f4806",
+    "executionId": "TASK-988D04F7",
+    "from": "designer",
+    "to": "builder",
+    "type": "review_feedback",
+    "content": "Designer concluído. Consulte .agent-ai-noventa/sdd/TASK-988D04F7/architecture.md antes de implementar. Carteira precisa de sortBy/sortDirection whitelisted no backend antes da paginação; size já existe. Listas inteiras: helper local; Dashboard fora. Sem decisão humana.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "89f8286e-835f-4a20-9c38-f488d9c1dbbf",
+    "createdAt": "2026-12-29T15:27:23.224Z"
+  },
+  {
+    "id": "0198cdc9-345a-40ff-b3d4-eb4986dadd01",
+    "executionId": "TASK-988D04F7",
+    "from": "builder",
+    "to": "planner",
+    "type": "task_status",
+    "content": "T3 e T4 concluídas no SDD: implementação finalizada e Fixer PASS estático. O estado CLI ainda mostra T3 review/T4 pending porque task update não permite concluir T3 nesse estado, T4 não fica disponível até T3 completed e task review exige sessão T4 reivindicada. Não rodamos build/test. PR vai conter evidência e risco.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "8c79829b-5113-4ce9-8c32-fc23c41290ae",
+    "createdAt": "2026-12-29T16:56:40.017Z"
   }
 ]
