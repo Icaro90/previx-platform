@@ -3858,5 +3858,25 @@
     "updatedAt": "2026-12-29T03:45:20.607Z",
     "claimedBy": "SESSION-T2-DD1DE3A1",
     "result": "Designer checkpoint concluido. A selecao por grupo foi aceita; ficam decisao de tenant e catalogo dependencias prazo formato idempotencia e rollback para antes da implementacao."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-1C557D36",
+    "title": "Planejar migração faseada com onboarding e migração incremental; mant… — Registrar_decisao_tenant",
+    "description": "Registrar_escolha_humana",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:48:00.443Z",
+    "updatedAt": "2026-12-29T03:50:03.311Z",
+    "claimedBy": "SESSION-T3-0122F978",
+    "result": "DECISÃO HUMANA: Criar entidade própria da prestadora e manter Clientes como carteira",
+    "humanDecision": "Criar entidade própria da prestadora e manter Clientes como carteira",
+    "decisionRecordedAt": "2026-12-29T03:50:03.311Z"
   }
 ]

@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | T1 | planner | Inventariar o estado atual e planejar a migração faseada, registrando a seleção de grupos escolhida pelo usuário | — | completed |
 | T2 | designer | Revisar UX, fronteiras de dados, isolamento de tenant, dependências entre grupos, riscos e decisões ainda necessárias | T1 | completed |
+| T3 | planner | Registrar decisão humana: criar entidade própria da prestadora assinante e manter Customer como carteira | T2 | completed |
 
 ## Status da feature
 
@@ -14,6 +15,7 @@
 - [x] Spec separa requisitos confirmados, fatos observados, hipóteses e questões em aberto.
 - [x] Inventário indica que não foi encontrada importação existente nos diretórios analisados.
 - [x] Decisão humana “Deixar a empresa selecionar cada grupo de dados” foi registrada via confirmação Noventa na execução `TASK-1C557D36`, tarefa `T1`.
+- [x] Decisão humana “Criar entidade própria da prestadora e manter Clientes como carteira atendida” foi registrada via confirmação Noventa na execução `TASK-1C557D36`, tarefa `T3`.
 - [x] Plano inclui isolamento, validação, duplicados, retomada e rollback como requisitos/riscos a resolver antes da implementação.
 - [x] A feature fica explicitamente pendente de implementação.
 - [x] Designer registra checkpoint e bloqueios que devem ser resolvidos antes de qualquer implementação futura.

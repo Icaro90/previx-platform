@@ -5,7 +5,7 @@
 Planejar uma entrada guiada e uma migração progressiva para que prestadoras pequenas e médias obtenham valor no Previx sem precisar cadastrar todo o histórico antes de começar. A feature visa reduzir esforço de implantação e apoiar retenção; não há garantia de impacto até ser validada.
 
 **Status da feature:** Pendente de implementação.  
-**Status do planejamento:** Planner e Designer concluídos; decisão de tenant e detalhes de migração ficam para antes da implementação.
+**Status do planejamento:** Planner e Designer concluídos; a decisão sobre o tenant foi registrada. Detalhes operacionais da migração continuam para antes da implementação.
 
 ## Contexto confirmado pelo usuário
 
@@ -27,7 +27,7 @@ Esses fatos descrevem a estrutura encontrada, não aprovam um contrato de import
 ## Requisitos para planejamento
 
 1. Um caminho de início rápido deve permitir usar o sistema com dados novos/prioritários antes de migrar todo o histórico.
-2. A empresa deve poder selecionar grupos de dados para migração; o conjunto exato de grupos e suas dependências ficam pendentes de confirmação Noventa.
+2. A empresa deve poder selecionar grupos de dados para migração; a seleção por grupo foi confirmada, e o catálogo/dependências de cada grupo ainda precisam ser inventariados.
 3. O fluxo proposto deve prever orientação de configuração, prévia, validação, relatório de erros por linha, detecção de duplicados, progresso e retomada.
 4. O caminho histórico deve ter prazo/etapa visíveis, mas a duração e o que acontece ao fim desse prazo ainda não foram definidos.
 5. Operações repetidas/reiniciadas precisam ter comportamento seguro, com idempotência, prevenção de registros duplicados e possibilidade clara de recuperação/desfazimento a avaliar.
@@ -53,6 +53,14 @@ Dependências entre grupos devem ser explicadas para a empresa. Ex.: histórico 
 **Execução/tarefa:** `TASK-1C557D36` / `T1`.  
 **Implicação:** a interface precisa explicar dependências e permitir seleção/ordenação segura; o catálogo final de grupos continua pendente de inventário e revisão de design. Essa escolha não define formato, limites, prazo, tratamento de duplicados ou rollback.
 
+## Decisão humana sobre a empresa assinante/tenant
+
+**Pergunta:** como representar cada empresa assinante no modelo de tenant?  
+**Resposta confirmada:** criar uma entidade própria para a prestadora assinante e manter `Customer` como carteira de clientes atendida.  
+**Execução/tarefa:** `TASK-1C557D36` / `T3`.  
+**Registro:** resposta do usuário registrada pelo Noventa após confirmação interativa `CONFIRM TASK-1C557D36 T3`.  
+**Implicação:** futuras propostas de API, persistência e autorização devem derivar o tenant autenticado pela prestadora; `customerId` representa um cliente dessa carteira, não a fronteira da assinatura. Isso não autoriza implementação nem define a migração de dados existentes.
+
 ## Critérios de aceite futuros (a refinar após o gate)
 
 - Uma empresa consegue começar a usar o Previx com um conjunto inicial de dados sem concluir a migração de todo o histórico.
@@ -69,13 +77,13 @@ Definir baseline antes do rollout. Candidatas: tempo até primeiro valor; taxa d
 ## Riscos e perguntas em aberto
 
 - Quais registros/grupos compõem o catálogo, e o que conta como “dado novo”, “ativo” e “histórico”? A seleção por grupo foi decidida, mas o catálogo ainda não.
-- Qual entidade representa a empresa que executa a migração e qual escopo deve ser aplicado? O modelo atual usa `Customer` como vínculo de dados e como vínculo de conta; o Designer deve avaliar o contrato multiempresa antes de propor endpoints.
+- Como migrar e associar os dados existentes à nova entidade da prestadora/tenant sem misturar carteiras ou perder vínculos? A decisão de produto sobre a fronteira foi tomada; a estratégia de transição arquitetural e os contratos precisam ser desenhados antes de implementar.
 - Como associar linhas importadas a clientes/equipamentos existentes sem matching silencioso? Recomendar prévia e resolução explícita de conflitos.
 - Arquivo, tamanho/linhas, codificação, datas e formatos variáveis; retenção ou descarte de arquivo original.
 - Atomicidade por lote versus importação parcial, rollback, idempotency key e recuperação de um lote parcialmente aplicado.
 - Proteção de dados pessoais, fórmulas maliciosas em exportação de erros, parsing de arquivo e rate/size limits.
 - O significado do prazo de migração e quem recebe lembretes/suporte após a data limite.
-- A entidade que representa a prestadora assinante como tenant ainda não está explícita no modelo atual; resolver antes de definir contratos ou iniciar implementação.
+- A entidade própria da prestadora assinante não está explícita no modelo atual; planejar a transição de `customerId`, vínculos de conta e dados existentes antes de definir contratos ou iniciar implementação.
 
 ## Fora do escopo desta execução
 

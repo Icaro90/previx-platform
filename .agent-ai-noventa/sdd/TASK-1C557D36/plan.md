@@ -43,3 +43,9 @@ Planejamento do produto e checkpoint do Designer concluídos. A feature permanec
 - No momento, a decisão sobre seleção por grupo está registrada. Não há outras decisões bloqueando a etapa Planner; as demais questões devem permanecer explicitamente como dependências/decisões futuras.
 - Designer identifica uma decisão arquitetural/produto necessária antes da implementação: entidade/identidade da prestadora assinante como tenant, distinta ou não da entidade `Customer`.
 - Designer recomenda seleção explícita com dependências visíveis, prévia por grupo, estado/progresso recuperável e prazo sem efeito automático até decisão de produto.
+
+## Decisão registrada depois do checkpoint
+
+- O usuário escolheu criar uma entidade própria para a prestadora assinante e manter `Customer` como carteira atendida (Noventa `TASK-1C557D36`/`T3`).
+- Antes de qualquer Builder, Designer deve detalhar a transição do modelo atual de `customerId`/contas para tenant de prestadora, incluindo dados existentes, autorização e relações entre clientes, equipamentos, OS e evidências.
+- A feature continua **Pendente de implementação**. Catálogo e dependências dos grupos, formatos, prazo, limites, rollback/idempotência e estratégia de transição seguem em aberto.

@@ -4,6 +4,8 @@
 
 **Alterações e decisões necessárias antes de qualquer implementação.** O trabalho atual é planejamento; não foram alterados código, APIs ou banco. A decisão confirmada pelo usuário foi permitir que a empresa selecione cada grupo de dados.
 
+**Decisão de tenant confirmada depois do checkpoint:** o usuário escolheu criar uma entidade própria para a prestadora assinante e manter `Customer` como carteira atendida (Noventa `TASK-1C557D36`/`T3`). A recomendação de distinguir tenant de cliente foi aceita. O próximo Designer deverá detalhar a mudança arquitetural e de dados antes de qualquer Builder; esta escolha não inicia implementação.
+
 ## Fluxo recomendado
 
 1. Mostrar o catálogo de grupos separadamente, com dependências visíveis antes da seleção. Se ordens de serviço ou evidências dependerem de clientes/equipamentos, explicar isso e pedir confirmação explícita; não adicionar grupos silenciosamente.
@@ -18,7 +20,7 @@
 - `UserAccountJpaEntity` associa a conta a `CustomerJpaEntity`; o modelo encontrado não representa explicitamente uma empresa prestadora/assinatura como tenant separado. `Customer` também aparece como cliente da operação de serviços.
 - Endpoints atuais recebem `customerId` em alguns contratos. A importação não pode confiar em IDs do arquivo ou do navegador para decidir a empresa proprietária; cada vínculo deve ser validado no backend.
 
-**Decisão requerida antes de desenhar contratos ou implementar:** qual entidade representa o tenant assinante e como ela contém sua carteira de clientes? Opções para o Planner/root levar ao usuário: (A) separar a empresa prestadora/assinante como tenant e manter `Customer` como cliente dela; (B) tratar cada `Customer` atual como tenant; ou (C) manter o modelo de instalação única e adiar o fluxo SaaS multiempresa. Recomendação de design: se várias prestadoras forem assinantes, explicitar uma entidade/identidade de workspace da prestadora e não reutilizar `customerId` de cliente como fronteira do tenant. Esta revisão não escolhe a regra de produto nem autoriza migração arquitetural.
+**Decisão registrada:** separar a empresa prestadora/assinante como tenant e manter `Customer` como cliente dela. Antes de desenhar contratos finais, o Designer da implementação deverá propor a transição de entidades, contas e dados existentes, sem reutilizar `customerId` de cliente como fronteira do tenant.
 
 ## Requisitos técnicos para a próxima etapa
 
@@ -32,7 +34,7 @@
 
 - A escolha de grupos é confirmada, mas o catálogo, dependências e ordem segura de cada grupo precisam ser inventariados.
 - O significado do prazo de migração, o formato (CSV/XLSX), limites, tratamento de duplicados, rollback e retenção de arquivos não foram decididos.
-- A identidade de tenant acima é decisão material antes de qualquer API, persistência ou alteração de isolamento.
+- A decisão de identidade do tenant está tomada; a transição arquitetural/material, contratos de API, persistência e alteração de isolamento ainda exigem revisão específica antes da implementação.
 
 ## Pesquisa externa
 

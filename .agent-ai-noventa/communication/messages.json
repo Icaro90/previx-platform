@@ -2561,5 +2561,37 @@
     "status": "pending",
     "correlationId": "3eb8f32b-28ce-4f38-a385-d48fde514d4a",
     "createdAt": "2026-12-29T03:45:16.795Z"
+  },
+  {
+    "id": "21c3fb57-7592-4235-ae8a-85eda19d29ad",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Modelo de tenant: A) entidade própria para prestadora assinante, mantendo Clientes como carteira (recomendado); B) usar Customer atual como tenant; C) manter instalação única e adiar multiempresa. Usuário já escolheu A no chat; registrar somente após confirmação terminal.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "answered",
+    "correlationId": "42984afd-befe-4c0d-b6ee-0b9b655db5c3",
+    "createdAt": "2026-12-29T03:48:12.029Z",
+    "response": "Criar entidade própria da prestadora e manter Clientes como carteira"
+  },
+  {
+    "id": "9701cf38-95a0-4f69-beef-d99fa0dda35f",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T3",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Criar entidade própria da prestadora e manter Clientes como carteira",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "resolved",
+    "correlationId": "42984afd-befe-4c0d-b6ee-0b9b655db5c3",
+    "responseTo": "21c3fb57-7592-4235-ae8a-85eda19d29ad",
+    "createdAt": "2026-12-29T03:50:03.303Z"
   }
 ]
