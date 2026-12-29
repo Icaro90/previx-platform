@@ -4,8 +4,8 @@
 
 Planejar uma entrada guiada e uma migração progressiva para que prestadoras pequenas e médias obtenham valor no Previx sem precisar cadastrar todo o histórico antes de começar. A feature visa reduzir esforço de implantação e apoiar retenção; não há garantia de impacto até ser validada.
 
-**Status da feature:** Parcialmente implementada; T14 aguarda revalidação independente de Fixer (T15).
-**Status do planejamento:** Planner e checkpoints de Designer concluídos. T10 implementou a fundação tenant-scoped/backfill e T12/T14 adicionaram cobertura USER cross-provider dentro dos limites em `designer-architecture.md`; catálogo e fluxos de importação continuam pendentes.
+**Status da feature:** Fundação tenant-scoped/backfill implementada e revisada; fluxo de importação está especificado e aguarda confirmação operacional no Noventa antes de Builder.
+**Status do planejamento:** As decisões de formato, grupos e conflitos foram respondidas no chat e incorporadas no SDD; Designer T17 concluiu o checkpoint técnico. T10/T12/T14 implementaram e corrigiram a fundação tenant-scoped/backfill; T15 aprovou isolamento cross-provider em clientes, equipamentos, OS, vendas e evidências.
 
 ## Contexto confirmado pelo usuário
 
@@ -14,6 +14,7 @@ Planejar uma entrada guiada e uma migração progressiva para que prestadoras pe
 - Hoje, empresas podem usar planilhas, papel e WhatsApp.
 - O valor inicial deve chegar cedo; o usuário considera importante trabalhar primeiro com dados novos e definir prazo/caminho para migração do histórico.
 - Decisão humana registrada no Noventa após confirmação operacional: a empresa deve poder selecionar cada grupo de dados.
+- Decisões adicionais respondidas diretamente pelo usuário nesta conversa: aceitar Excel (`.xlsx`) e CSV; grupos selecionáveis de clientes, equipamentos, ordens de serviço e vendas; gerar prévia e relatório por linha e não sobrescrever automaticamente registros existentes.
 
 ## Evidência observada no repositório antes de T10
 
@@ -27,23 +28,22 @@ Esses fatos descrevem a estrutura encontrada antes da implementação. A frontei
 ## Requisitos para planejamento
 
 1. Um caminho de início rápido deve permitir usar o sistema com dados novos/prioritários antes de migrar todo o histórico.
-2. A empresa deve poder selecionar grupos de dados para migração; a seleção por grupo foi confirmada, e o catálogo/dependências de cada grupo ainda precisam ser inventariados.
-3. O fluxo proposto deve prever orientação de configuração, prévia, validação, relatório de erros por linha, detecção de duplicados, progresso e retomada.
+2. A empresa deve selecionar entre clientes, equipamentos, ordens de serviço e vendas. Clientes são pré-requisito para importar equipamentos, OS ou vendas; dependências devem ser explicadas na prévia.
+3. Aceitar `.xlsx` e `.csv`. Antes da gravação, mostrar prévia por grupo e validação de cabeçalhos/linhas; emitir relatório por linha para erros, duplicados e vínculos ambíguos.
 4. O caminho histórico deve ter prazo/etapa visíveis, mas a duração e o que acontece ao fim desse prazo ainda não foram definidos.
 5. Operações repetidas/reiniciadas precisam ter comportamento seguro, com idempotência, prevenção de registros duplicados e possibilidade clara de recuperação/desfazimento a avaliar.
 6. A importação deve manter isolamento por empresa e as regras atuais de autorização; o backend deve derivar o escopo autenticado e validar os vínculos de cada grupo.
-7. CSV/XLSX são formatos candidatos, não requisito confirmado. O formato e os limites devem ser validados com clientes.
+7. Excel (`.xlsx`) e CSV foram escolhidos como formatos iniciais. Limites de tamanho/linhas e política para persistir ou descartar o arquivo original continuam decisões técnicas para o Designer propor antes da implementação.
 8. Não inventar regras regulatórias, periodicidade técnica ou transformação de dados que o usuário não aprovou.
 
-## Grupos candidatos, sem decisão de escopo
+## Catálogo inicial decidido
 
 - Clientes e contatos da carteira.
-- Equipamentos e detalhes específicos por tipo.
-- Datas/itens de vencimento associados aos equipamentos.
+- Equipamentos e detalhes específicos por tipo (vencimentos fazem parte dos dados do equipamento; não são grupo separado nesta importação inicial).
 - Ordens de serviço e histórico de resultados.
-- Evidências/anexos e vendas.
+- Vendas.
 
-Dependências entre grupos devem ser explicadas para a empresa. Ex.: histórico de OS pode exigir clientes e equipamentos previamente mapeados. Não definir ainda quais grupos são obrigatórios ou opcionais.
+Evidências/anexos não fazem parte do catálogo inicial. Equipamentos, OS e vendas dependem de clientes existentes/importados no mesmo tenant. OS que referenciam equipamentos dependem do equipamento correspondente. A prévia deve explicar esses vínculos e rejeitar ambiguidades até resolução explícita.
 
 ## Decisão humana registrada no Noventa
 
@@ -53,6 +53,14 @@ Dependências entre grupos devem ser explicadas para a empresa. Ex.: histórico 
 **Execução/tarefa:** `TASK-1C557D36` / `T1`.  
 **Implicação:** a interface precisa explicar dependências e permitir seleção/ordenação segura; o catálogo final de grupos continua pendente de inventário e revisão de design. Essa escolha não define formato, limites, prazo, tratamento de duplicados ou rollback.
 
+## Decisões adicionais de produto (respostas diretas no chat)
+
+- **Formato inicial:** Excel (`.xlsx`) e CSV.
+- **Grupos selecionáveis:** clientes, equipamentos, ordens de serviço e vendas; evidências ficam fora do catálogo inicial.
+- **Duplicados e vínculos ambíguos:** mostrar prévia e relatório por linha; não sobrescrever registros automaticamente.
+- **Dependências propostas para checkpoint do Designer:** equipamento, OS e venda dependem de cliente; OS que referenciam equipamento dependem desse equipamento. Vínculos ambíguos devem ser resolvidos explicitamente.
+- **Registro operacional:** essas respostas foram dadas diretamente pelo usuário nesta conversa; não alegar confirmação interativa registrada pelo CLI Noventa para elas.
+
 ## Decisão humana sobre a empresa assinante/tenant
 
 **Pergunta:** como representar cada empresa assinante no modelo de tenant?  
@@ -61,11 +69,13 @@ Dependências entre grupos devem ser explicadas para a empresa. Ex.: histórico 
 **Registro:** resposta do usuário registrada pelo Noventa após confirmação interativa `CONFIRM TASK-1C557D36 T3`.  
 **Implicação:** futuras propostas de API, persistência e autorização devem derivar o tenant autenticado pela prestadora; `customerId` representa um cliente dessa carteira, não a fronteira da assinatura. Isso não autoriza implementação nem define a migração de dados existentes.
 
-## Critérios de aceite futuros (a refinar após o gate)
+## Critérios de aceite da importação (submeter ao gate do Designer)
 
 - Uma empresa consegue começar a usar o Previx com um conjunto inicial de dados sem concluir a migração de todo o histórico.
-- A empresa entende quais grupos selecionou, o que depende de outro grupo e qual parte está pendente.
-- A prévia sinaliza erros e duplicados antes de gravar dados; a execução oferece resultado rastreável e retomável.
+- A empresa pode enviar CSV ou `.xlsx` e selecionar os quatro grupos confirmados.
+- A empresa entende dependências entre clientes, equipamentos, OS e vendas e escolhe como resolver vínculos ausentes ou ambíguos.
+- A prévia sinaliza erros, possíveis duplicados e conflitos antes de gravar; nenhum registro existente é sobrescrito automaticamente.
+- A execução informa resultado por linha/grupo e respeita o tenant autenticado.
 - Repetir uma etapa não cria registros duplicados nem mistura dados entre escopos.
 - Falhas deixam claro o que foi importado, o que não foi e como recuperar ou corrigir.
 - Há um prazo de migração histórico visível, cuja semântica (lembrete, suporte, encerramento ou outro efeito) será decidida antes da implementação.
@@ -76,15 +86,15 @@ Definir baseline antes do rollout. Candidatas: tempo até primeiro valor; taxa d
 
 ## Riscos e perguntas em aberto
 
-- Quais registros/grupos compõem o catálogo, e o que conta como “dado novo”, “ativo” e “histórico”? A seleção por grupo foi decidida, mas o catálogo ainda não.
-- Como migrar e associar os dados existentes à nova entidade da prestadora/tenant sem misturar carteiras ou perder vínculos? A decisão de produto sobre a fronteira foi tomada; a estratégia de transição arquitetural e os contratos precisam ser desenhados antes de implementar.
-- Como associar linhas importadas a clientes/equipamentos existentes sem matching silencioso? Recomendar prévia e resolução explícita de conflitos.
-- Arquivo, tamanho/linhas, codificação, datas e formatos variáveis; retenção ou descarte de arquivo original.
+- Mapeamento de cabeçalhos/campos por grupo e versão de template para CSV/XLSX.
+- Limites de tamanho/linhas, codificação, datas e tratamento de fórmulas em planilhas; retenção ou descarte do arquivo original.
+- Política técnica de idempotência, lote parcial/atômico, retomada e rollback.
+- Como representar vínculos ausentes e ambíguos sem correspondência silenciosa.
 - Atomicidade por lote versus importação parcial, rollback, idempotency key e recuperação de um lote parcialmente aplicado.
 - Proteção de dados pessoais, fórmulas maliciosas em exportação de erros, parsing de arquivo e rate/size limits.
 - O significado do prazo de migração e quem recebe lembretes/suporte após a data limite.
-- A entidade própria da prestadora assinante não está explícita no modelo atual; planejar a transição de `customerId`, vínculos de conta e dados existentes antes de definir contratos ou iniciar implementação.
+- O prazo histórico e qualquer efeito após a data limite seguem fora da implementação da importação.
 
 ## Fora do escopo da implementação autorizada
 
-Cadastro público, cobrança/assinatura, provisionamento self-service de novos tenants, acesso de superadmin global e importação de grupos sem dependências resolvidas ficam fora desta etapa. Formatos/limites finais, merge de duplicados, efeito do prazo e política de rollback não podem ser inventados. A fundação tenant-scoped/backfill de T10 está em review; a feature de migração continua parcial até os fluxos de migração serem especificados, implementados e revisados.
+Cadastro público, cobrança/assinatura, provisionamento self-service de novos tenants, acesso de superadmin global, importação de evidências e sobrescrita automática ficam fora desta etapa. A fundação tenant-scoped/backfill foi aprovada pelo Fixer T15 e o checkpoint de importação pelo Designer T17. O Builder permanece bloqueado até a confirmação operacional das três respostas do chat no Noventa.

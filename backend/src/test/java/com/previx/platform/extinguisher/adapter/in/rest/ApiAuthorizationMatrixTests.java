@@ -450,6 +450,187 @@ class ApiAuthorizationMatrixTests {
     }
 
     @Test
+    void importPreviewAndConfirmAreAdminOnlyTenantScopedAndIdempotent() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String userToken = createUserToken();
+        String marker = "Imported-Customer-" + UUID.randomUUID().toString().substring(0, 8);
+        byte[] csv = ("Empresa,document,contactName,phone,email,address\n" + marker + ",,Contact,,,\n")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        MockMultipartFile part = new MockMultipartFile("customers", "customers.csv", "text/csv", csv);
+        MvcResult denied = mockMvc.perform(multipart("/api/imports/preview").file(part)
+                        .header("Authorization", "Bearer " + userToken)).andReturn();
+        assertEquals(403, denied.getResponse().getStatus(), denied.getResponse().getContentAsString());
+
+        MvcResult preview = mockMvc.perform(multipart("/api/imports/preview").file(part)
+                        .param("mapping", "{\"customers\":{\"companyName\":\"Empresa\"}}")
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, preview.getResponse().getStatus(), preview.getResponse().getContentAsString());
+        String batchId = stringField(preview, "batchId");
+        assertTrue(preview.getResponse().getContentAsString().contains("valid"));
+        MvcResult result = mockMvc.perform(withToken(post("/api/imports/" + batchId + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, result.getResponse().getStatus(), result.getResponse().getContentAsString());
+        assertTrue(result.getResponse().getContentAsString().contains("imported"));
+        Long providerId = users.findByUsernameNormalizedWithCustomer("test-operator").orElseThrow().getProvider().getId();
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?",
+                Integer.class, marker, providerId));
+        MvcResult repeated = mockMvc.perform(withToken(post("/api/imports/" + batchId + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, repeated.getResponse().getStatus(), repeated.getResponse().getContentAsString());
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?",
+                Integer.class, marker, providerId), "retrying a completed batch must not duplicate imported rows");
+        MvcResult xlsxTemplate = mockMvc.perform(withToken(get("/api/imports/templates/customers"), adminToken)).andReturn();
+        assertEquals(200, xlsxTemplate.getResponse().getStatus());
+        assertTrue(xlsxTemplate.getResponse().getContentAsByteArray().length > 100);
+        assertTrue(xlsxTemplate.getResponse().getContentType().contains("spreadsheetml"));
+    }
+
+    @Test
+    void importRejectsEveryExactDuplicateAndKeepsValidRowsWhenOtherRowsFail() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String prefix = "Import-Isolation-" + UUID.randomUUID().toString().substring(0, 8);
+        String duplicateName = prefix + "-duplicate";
+        String exceedsDatabaseColumn = "X".repeat(181);
+        String firstValid = prefix + "-valid-1";
+        String lastValid = prefix + "-valid-2";
+        String csv = "companyName,document\n" + firstValid + ",\n" + duplicateName + ",\n"
+                + duplicateName + ",\n" + exceedsDatabaseColumn + ",\n" + lastValid + ",\n";
+        MockMultipartFile part = new MockMultipartFile("customers", "customers.csv", "text/csv",
+                csv.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult preview = mockMvc.perform(multipart("/api/imports/preview").file(part)
+                        .param("mapping", "{\"customers\":{\"companyName\":\"companyName\"}}")
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, preview.getResponse().getStatus(), preview.getResponse().getContentAsString());
+        String body = preview.getResponse().getContentAsString();
+        assertEquals(2, body.split("Registro duplicado dentro do arquivo", -1).length - 1,
+                "both members of an exact duplicate set must be rejected in preview");
+        String batchId = stringField(preview, "batchId");
+        MvcResult result = mockMvc.perform(withToken(post("/api/imports/" + batchId + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, result.getResponse().getStatus(), result.getResponse().getContentAsString());
+        Long providerId = users.findByUsernameNormalizedWithCustomer("test-operator").orElseThrow().getProvider().getId();
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?",
+                Integer.class, firstValid, providerId));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?",
+                Integer.class, duplicateName, providerId));
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?",
+                Integer.class, lastValid, providerId), "a database write failure must not prevent valid rows from committing");
+        MvcResult retry = mockMvc.perform(withToken(post("/api/imports/" + batchId + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, retry.getResponse().getStatus(), retry.getResponse().getContentAsString());
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?",
+                Integer.class, firstValid, providerId), "retry must return stored result without duplicating rows");
+    }
+
+    @Test
+    void importPreviewAcceptsFilesLargerThanOneMegabyteWithinConfiguredLimit() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String padding = "x".repeat(1_100_000);
+        byte[] csv = ("companyName,unused\nLarge-file-preview," + padding + "\n")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        MockMultipartFile part = new MockMultipartFile("customers", "large.csv", "text/csv", csv);
+        MvcResult response = mockMvc.perform(multipart("/api/imports/preview").file(part)
+                        .param("mapping", "{\"customers\":{\"companyName\":\"companyName\"}}")
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, response.getResponse().getStatus(), response.getResponse().getContentAsString());
+        assertTrue(response.getResponse().getContentAsString().contains("Large-file-preview"));
+    }
+
+    @Test
+    void invalidSalesValuesRemainInPreviewConfirmationAndErrorReport() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String csv = "customerDocument,equipmentType,quantity,unitPrice,saleDate\n"
+                + "04252011000110,EXTINGUISHER,,10.00,2026-12-20\n"
+                + "04252011000110,EXTINGUISHER,2,not-a-price,2026-12-20\n";
+        MockMultipartFile part = new MockMultipartFile("sales", "sales.csv", "text/csv",
+                csv.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult preview = mockMvc.perform(multipart("/api/imports/preview").file(part)
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, preview.getResponse().getStatus(), preview.getResponse().getContentAsString());
+        String batchId = stringField(preview, "batchId");
+        assertTrue(preview.getResponse().getContentAsString().contains("Formato ou valor inválido."));
+        MvcResult report = mockMvc.perform(withToken(get("/api/imports/" + batchId + "/report"), adminToken)).andReturn();
+        assertEquals(200, report.getResponse().getStatus(), report.getResponse().getContentAsString());
+        assertTrue(report.getResponse().getContentAsString().contains("\"sales\",2,"));
+        assertTrue(report.getResponse().getContentAsString().contains("\"sales\",3,"));
+        MvcResult confirmed = mockMvc.perform(withToken(post("/api/imports/" + batchId + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, confirmed.getResponse().getStatus(), confirmed.getResponse().getContentAsString());
+        assertTrue(confirmed.getResponse().getContentAsString().contains("Campo obrigatório ausente: quantity"));
+        assertTrue(confirmed.getResponse().getContentAsString().contains("Formato ou valor inválido."));
+    }
+
+    @Test
+    void importCanonicalizesCnpjForFileAndPersistedDuplicateDetection() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String name = "Import-CNPJ-" + UUID.randomUUID().toString().substring(0, 8);
+        String username = "import-cnpj-" + UUID.randomUUID().toString().substring(0, 8);
+        MvcResult created = mockMvc.perform(withToken(post("/api/customers").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"companyName\":\"%s\",\"document\":\"04.252.011/0001-10\",\"username\":\"%s\"}"
+                                .formatted(name, username)), adminToken)).andReturn();
+        assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
+
+        MockMultipartFile persistedMatch = new MockMultipartFile("customers", "persisted.csv", "text/csv",
+                ("companyName,document\nDifferent-Name,04252011000110\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult existing = mockMvc.perform(multipart("/api/imports/preview").file(persistedMatch)
+                        .param("mapping", "{\"customers\":{\"companyName\":\"companyName\",\"document\":\"document\"}}")
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, existing.getResponse().getStatus(), existing.getResponse().getContentAsString());
+        assertTrue(existing.getResponse().getContentAsString().contains("Registro possivelmente duplicado"),
+                "formatting differences must match the canonical persisted CNPJ");
+
+        MockMultipartFile withinFile = new MockMultipartFile("customers", "duplicates.csv", "text/csv",
+                ("companyName,document\nFirst-Name,04.252.011/0001-10\nSecond-Name,04252011000110\n")
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult duplicates = mockMvc.perform(multipart("/api/imports/preview").file(withinFile)
+                        .param("mapping", "{\"customers\":{\"companyName\":\"companyName\",\"document\":\"document\"}}")
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, duplicates.getResponse().getStatus(), duplicates.getResponse().getContentAsString());
+        assertEquals(2, duplicates.getResponse().getContentAsString()
+                        .split("Registro duplicado dentro do arquivo", -1).length - 1,
+                "formatted and unformatted representations of one CNPJ must reject both file rows");
+    }
+
+    @Test
+    void importResolvesEquipmentOrdersAndSalesByFormattedCnpj() throws Exception {
+        String adminToken = loginToken("test-operator", "test-only-password");
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        String companyName = "Import-CNPJ-Chain-" + suffix;
+        String username = "import-chain-" + suffix;
+        MvcResult created = mockMvc.perform(withToken(post("/api/customers").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"companyName\":\"%s\",\"document\":\"04252011000110\",\"username\":\"%s\"}"
+                                .formatted(companyName, username)), adminToken)).andReturn();
+        assertEquals(201, created.getResponse().getStatus(), created.getResponse().getContentAsString());
+        String formattedDocument = "04.252.011/0001-10";
+        String equipmentLabel = "Import-CNPJ-Equipment-" + suffix;
+
+        MockMultipartFile equipment = new MockMultipartFile("equipment", "equipment.csv", "text/csv",
+                ("customerDocument,family,displayLabel,locationDescription\n" + formattedDocument
+                        + ",HYDRANT," + equipmentLabel + ",Hall\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult equipmentPreview = mockMvc.perform(multipart("/api/imports/preview").file(equipment)
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, equipmentPreview.getResponse().getStatus(), equipmentPreview.getResponse().getContentAsString());
+        MvcResult equipmentResult = mockMvc.perform(withToken(post("/api/imports/" + stringField(equipmentPreview, "batchId") + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, equipmentResult.getResponse().getStatus(), equipmentResult.getResponse().getContentAsString());
+        assertTrue(equipmentResult.getResponse().getContentAsString().contains("imported"), equipmentResult.getResponse().getContentAsString());
+
+        MockMultipartFile serviceOrder = new MockMultipartFile("service-orders", "service-orders.csv", "text/csv",
+                ("customerDocument,equipmentLabel,type,scheduledDate,activityType\n" + formattedDocument + ","
+                        + equipmentLabel + ",INSPECTION,2027-01-30,INSPECTION\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult orderPreview = mockMvc.perform(multipart("/api/imports/preview").file(serviceOrder)
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, orderPreview.getResponse().getStatus(), orderPreview.getResponse().getContentAsString());
+        MvcResult orderResult = mockMvc.perform(withToken(post("/api/imports/" + stringField(orderPreview, "batchId") + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, orderResult.getResponse().getStatus(), orderResult.getResponse().getContentAsString());
+        assertTrue(orderResult.getResponse().getContentAsString().contains("imported"), orderResult.getResponse().getContentAsString());
+
+        MockMultipartFile sale = new MockMultipartFile("sales", "sales.csv", "text/csv",
+                ("customerDocument,equipmentType,quantity,unitPrice,saleDate\n" + formattedDocument
+                        + ",HYDRANT,2,125.50,2026-12-29\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        MvcResult salePreview = mockMvc.perform(multipart("/api/imports/preview").file(sale)
+                        .header("Authorization", "Bearer " + adminToken)).andReturn();
+        assertEquals(200, salePreview.getResponse().getStatus(), salePreview.getResponse().getContentAsString());
+        MvcResult saleResult = mockMvc.perform(withToken(post("/api/imports/" + stringField(salePreview, "batchId") + "/confirm"), adminToken)).andReturn();
+        assertEquals(200, saleResult.getResponse().getStatus(), saleResult.getResponse().getContentAsString());
+        assertTrue(saleResult.getResponse().getContentAsString().contains("imported"), saleResult.getResponse().getContentAsString());
+    }
+
+    @Test
     void protectedCustomerAndFamilyDetailsPropertiesCannotBeMassAssigned() throws Exception {
         String adminToken = loginToken("test-operator", "test-only-password");
         TenantUser user = createTenantUser(adminToken, "Property-" + UUID.randomUUID().toString().substring(0, 8));

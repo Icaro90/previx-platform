@@ -86,6 +86,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/required-password-change/complete")
                         .hasAuthority("SCOPE_PASSWORD_CHANGE")
+                        .requestMatchers("/api/imports/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/customers/*/access/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/customers").hasRole("ADMIN")
                         .requestMatchers("/api/**").hasAuthority("SCOPE_FULL_ACCESS")

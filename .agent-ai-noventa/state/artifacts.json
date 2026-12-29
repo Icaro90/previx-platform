@@ -2384,5 +2384,53 @@
     "updatedBy": "fixer",
     "dependsOn": [],
     "checksum": "11e614ab511959501ecea86fa830bd58b19852414ce9d1d0fca8e4a11c62e3d5"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/designer-import-flow.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T05:06:00.180Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-1C557D36/spec.md",
+      ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md"
+    ],
+    "checksum": "21da3e5aeac6efa4cfb0959de2f45bb46c0672180664904f0c99f43509ae4f6c"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t21-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:11:22.682Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "8d827d6833d8b4a27029bb326a38a92b9886cec7292ddb1da17f3fb471f6a4fc"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t23-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:18:38.905Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "e8943e92da1488b5897c9786ea9acd655d028fbaa14c8f702aa598354a0ea5eb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t25-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:23:51.338Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "ce16a7faa6cc8af2add97eebad6ab269f1902b9b08f0756c9d050ce18ccb34af"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-1C557D36/t27-fixer-review.md",
+    "owner": "fixer",
+    "version": 1,
+    "updatedAt": "2026-12-29T10:27:46.025Z",
+    "updatedBy": "fixer",
+    "dependsOn": [],
+    "checksum": "4f36b5377ca9f8baf4d8b3716a12f5771f1bc13eecd6fa97f0f017370226c963"
   }
 ]

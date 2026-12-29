@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BellRing, Building2, CalendarClock, ChevronRight, CircleDot, ClipboardList, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield, UserPlus } from "lucide-react";
+import { BellRing, Building2, CalendarClock, ChevronRight, CircleDot, ClipboardList, FileSpreadsheet, LayoutDashboard, LifeBuoy, Lightbulb, Menu, ReceiptText, Shield, UserPlus } from "lucide-react";
 import { api, configureSession, equipmentApi } from "../shared/api/client.js";
 import { accessTokenExpirationMs } from "../shared/auth/sessionExpiry.js";
 import { Toast } from "../shared/ui/Primitives.jsx";
@@ -14,11 +14,13 @@ import HydrantFamilyPanel from "../themes/hydrants/HydrantFamilyPanel.jsx";
 import FireAlarms from "../themes/fire-alarms/FireAlarms.jsx";
 import EmergencyLighting from "../themes/emergency-lighting/EmergencyLighting.jsx";
 import DuePortfolio from "../themes/due-portfolio/DuePortfolio.jsx";
+import ImportData from "../themes/imports/ImportData.jsx";
 
 const navigationSections = [
   { label: "GESTÃO", items: [
     { id: "dashboard", label: "Visão geral", icon: LayoutDashboard },
     { id: "customers", label: "Clientes", icon: Building2 },
+    { id: "imports", label: "Importar dados", icon: FileSpreadsheet },
   ] },
   { label: "CARTEIRA", items: [
     { id: "extinguishers", label: "Extintores", icon: CircleDot },
@@ -35,7 +37,7 @@ const navigationSections = [
   ] },
 ];
 
-const pageNames = { dashboard: "Visão geral", customers: "Clientes", extinguishers: "Extintores", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
+const pageNames = { dashboard: "Visão geral", customers: "Clientes", imports: "Importar dados", extinguishers: "Extintores", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -142,12 +144,13 @@ function Workspace({ session, onLogout }) {
   const actions = { onSaved: refreshAll, onError: (message) => setNotice({ kind: "error", message }), onSuccess: (message) => setNotice({ kind: "success", message }) };
 
   const role = String(session.role || "").toUpperCase();
-  const activeNavigationSections = navigationSections;
+  const activeNavigationSections = role === "ADMIN" ? navigationSections : navigationSections.map((section) => ({ ...section, items: section.items.filter((item) => item.id !== "imports") }));
   const activePageNames = pageNames;
 
   const ActiveTheme = {
     dashboard: Dashboard,
     customers: Customers,
+    imports: ImportData,
     extinguishers: Extinguishers,
     hydrants: Hydrants,
     "fire-alarms": FireAlarms,
@@ -156,6 +159,7 @@ function Workspace({ session, onLogout }) {
     "due-portfolio": DuePortfolioView,
     sales: Sales,
   }[page] || Dashboard;
+  const VisibleTheme = page === "imports" && role !== "ADMIN" ? Dashboard : ActiveTheme;
 
   return <div className="app-shell">
     {mobileOpen && <button className="sidebar-backdrop" type="button" aria-label="Fechar menu" onClick={() => setMobileOpen(false)} />}
@@ -192,7 +196,7 @@ function Workspace({ session, onLogout }) {
         <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>
       <div className="page-content">
-        {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <ActiveTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />}
+        {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <VisibleTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />}
       </div>
     </main>
     <EquipmentCreateModal open={Boolean(equipmentCreateRequest.family)} initialFamily={equipmentCreateRequest.family} requestKey={equipmentCreateRequest.key} onClose={() => setEquipmentCreateRequest((current) => ({ ...current, family: "" }))} customers={data.customers} onSaved={refreshAll} onError={(message) => setNotice({ kind: "error", message })} onSuccess={(message) => setNotice({ kind: "success", message })} />
