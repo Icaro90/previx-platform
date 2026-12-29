@@ -30,7 +30,7 @@ public class DuePortfolioJpaAdapter implements DuePortfolioStore {
 
         List<DueDateSource> result = new ArrayList<>();
         if (family == null || family == EquipmentFamily.EXTINGUISHER) {
-            for (var row : extinguishers.findDueVisible(visibleCustomerId, EquipmentFamily.EXTINGUISHER)) {
+            for (var row : extinguishers.findDueVisible(scope.providerId().value(), visibleCustomerId, EquipmentFamily.EXTINGUISHER)) {
                 if (row.getNextInspectionDate() != null) result.add(new DueDateSource(row.getEquipmentId(),
                         row.getCustomerId(), row.getCustomerName(), EquipmentFamily.EXTINGUISHER,
                         row.getDisplayLabel(), row.getLocation(), "INSPECTION", row.getNextInspectionDate(),
@@ -42,7 +42,7 @@ public class DuePortfolioJpaAdapter implements DuePortfolioStore {
             }
         }
         if (family == null || family != EquipmentFamily.EXTINGUISHER) {
-            serviceItems.findLatestDueVisible(visibleCustomerId, family).forEach(row -> result.add(new DueDateSource(
+            serviceItems.findLatestDueVisible(scope.providerId().value(), visibleCustomerId, family).forEach(row -> result.add(new DueDateSource(
                     row.getEquipmentId(), row.getCustomerId(), row.getCustomerName(), row.getFamily(),
                     row.getDisplayLabel(), row.getLocation(), row.getActivityType(), row.getDueDate(),
                     row.getOutcome() == null ? null : row.getOutcome().name(),

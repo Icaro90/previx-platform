@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, ArrowRight, Building2, CalendarClock, ClipboardList, Flame, Plus, Wrench } from "lucide-react";
+import { AlertTriangle, ArrowRight, Building2, CalendarClock, Check, ClipboardList, Flame, Plus, Wrench } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { dueTone, formatDate, humanOrderType } from "../../shared/lib/formatters.js";
 import { Button, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
@@ -11,8 +11,8 @@ import OrderModal from "../service-orders/OrderModal.jsx";
 import SaleModal from "../sales/SaleModal.jsx";
 import "./dashboard.css";
 
-function Metric({ label, value, note, icon: Icon, tone, warning = false }) {
-  return <article className={`metric-card${warning ? " metric-warning" : ""}`}><div className="metric-head"><span>{label}</span><i className={`metric-icon ${tone}`}><Icon size={16} /></i></div><strong>{value ?? "—"}</strong><small>{note}</small></article>;
+function Metric({ label, value, note, icon: Icon, tone, warning = false, unavailable = false, loading = false }) {
+  return <article className={`metric-card${warning ? " metric-warning" : ""}`}><div className="metric-head"><span>{label}</span><i className={`metric-icon ${tone}`}><Icon size={16} /></i></div><strong>{unavailable ? "—" : value ?? "—"}</strong><small>{unavailable ? loading ? "Carregando…" : "Indicador indisponível" : note}</small></article>;
 }
 
 function DueFamilySummary({ summary, error, onRefresh, navigate }) {
@@ -147,9 +147,39 @@ function RoutinePanel({ refreshKey, navigate }) {
   </section>;
 }
 
+function OwnerAttentionSummary({ dashboard, loading, error, onRefresh, navigate }) {
+  const unavailable = (message) => <section className="surface owner-summary" aria-labelledby="owner-summary-title">
+    <header className="surface-heading"><div><h2 id="owner-summary-title">Pontos para acompanhar</h2><p>Resumo operacional com base nos dados disponíveis</p></div></header>
+    <div className="empty-compact" role={error ? "alert" : "status"}><AlertTriangle size={20} /><b>{error ? "Resumo indisponível" : "Não foi possível confirmar os indicadores"}</b><span>{message}</span><Button type="button" variant="secondary" onClick={onRefresh}>Tentar novamente</Button></div>
+  </section>;
+  if (error) return unavailable(error);
+  if (loading) return <section className="surface owner-summary" aria-labelledby="owner-summary-title">
+    <header className="surface-heading"><div><h2 id="owner-summary-title">Pontos para acompanhar</h2><p>Resumo operacional com base nos dados disponíveis</p></div></header>
+    <div className="empty-compact" role="status"><CalendarClock size={20} /><b>Carregando resumo…</b></div>
+  </section>;
+  if (!dashboard) return unavailable("Atualize os dados para evitar mostrar uma contagem incompleta.");
+  const counts = [dashboard.overdueExtinguishers, dashboard.dueSoonExtinguishers, dashboard.openServiceOrders];
+  if (!counts.every((value) => typeof value === "number" && Number.isFinite(value))) return unavailable("Atualize os dados para evitar mostrar uma contagem incompleta.");
+  const number = (value) => new Intl.NumberFormat("pt-BR").format(value);
+  const items = [
+    Number(dashboard.overdueExtinguishers) > 0 && { key: "overdue", title: `${number(dashboard.overdueExtinguishers)} extintores vencidos`, detail: "Confira os equipamentos que precisam de regularização.", destination: "extinguishers", action: "Abrir extintores", tone: "danger" },
+    Number(dashboard.dueSoonExtinguishers) > 0 && { key: "due-soon", title: `${number(dashboard.dueSoonExtinguishers)} extintores próximos do vencimento`, detail: "Os prazos considerados incluem os próximos 30 dias.", destination: "extinguishers", action: "Planejar atendimento", tone: "warning" },
+    Number(dashboard.openServiceOrders) > 0 && { key: "orders", title: `${number(dashboard.openServiceOrders)} ordens abertas`, detail: "Há serviços aguardando atendimento.", destination: "service-orders", action: "Ver ordens", tone: "info" },
+  ].filter(Boolean);
+  return <section className="surface owner-summary" aria-labelledby="owner-summary-title">
+    <header className="surface-heading"><div><h2 id="owner-summary-title">Pontos para acompanhar</h2><p>Indicadores atuais do Dashboard e atalhos para a origem</p></div></header>
+    {items.length ? <ul className="owner-summary-list">{items.map((item) => <li className={`owner-summary-item owner-summary-${item.tone}`} key={item.key}><span className="owner-summary-icon"><AlertTriangle size={16} /></span><div className="owner-summary-copy"><b>{item.title}</b><small>{item.detail}</small></div><button className="subtle-link" type="button" onClick={() => navigate(item.destination)}>{item.action}<ArrowRight size={13} /></button></li>)}</ul> : <div className="empty-compact"><Check size={20} /><b>Nenhum ponto de atenção nos indicadores disponíveis</b><span>Os dados atuais não mostram extintores vencidos, prazos próximos ou ordens abertas.</span></div>}
+  </section>;
+}
+
 export default function Dashboard({ data, navigate, isAdmin = false, onSaved, onError, onSuccess }) {
   const [modal, setModal] = useState("");
   const summary = data.dashboard || {};
+  const metricsUnavailable = data.dashboardLoading || data.dashboardError || !data.dashboard;
+  const customerCountAvailable = !metricsUnavailable && Number.isFinite(summary.customerCount);
+  const extinguisherCountAvailable = !metricsUnavailable && Number.isFinite(summary.extinguisherCount);
+  const openOrdersAvailable = !metricsUnavailable && Number.isFinite(summary.openServiceOrders);
+  const dueCountsAvailable = !metricsUnavailable && Number.isFinite(summary.overdueExtinguishers) && Number.isFinite(summary.dueSoonExtinguishers);
   const upcoming = summary.upcomingDue || [];
   const recent = summary.recentOrders || [];
   const open = () => setModal("order");
@@ -157,12 +187,13 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
   return <section>
     <PageHeading eyebrow="ACOMPANHAMENTO DA OPERAÇÃO" title="Visão geral" description="Veja o que precisa de atenção e mantenha os serviços em dia." action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />
     <div className="metric-grid">
-      <Metric label="Clientes ativos" value={summary.customerCount} note="empresas atendidas" icon={Building2} tone="blue" />
-      <Metric label="Extintores cadastrados" value={summary.extinguisherCount} note="na sua carteira" icon={Flame} tone="orange" />
-      <Metric label="Ordens abertas" value={summary.openServiceOrders} note="aguardando atendimento" icon={ClipboardList} tone="violet" />
-      <Metric label="Extintores vencidos ou próximos" value={Number(summary.overdueExtinguishers || 0) + Number(summary.dueSoonExtinguishers || 0)} note={<><b>{summary.overdueExtinguishers ?? 0}</b> vencidos · <b>{summary.dueSoonExtinguishers ?? 0}</b> próximos</>} icon={AlertTriangle} tone="red" warning />
+      <Metric label="Clientes ativos" value={summary.customerCount} note="empresas atendidas" icon={Building2} tone="blue" unavailable={!customerCountAvailable} loading={data.dashboardLoading} />
+      <Metric label="Extintores cadastrados" value={summary.extinguisherCount} note="na sua carteira" icon={Flame} tone="orange" unavailable={!extinguisherCountAvailable} loading={data.dashboardLoading} />
+      <Metric label="Ordens abertas" value={summary.openServiceOrders} note="aguardando atendimento" icon={ClipboardList} tone="violet" unavailable={!openOrdersAvailable} loading={data.dashboardLoading} />
+      <Metric label="Extintores vencidos ou próximos" value={dueCountsAvailable ? summary.overdueExtinguishers + summary.dueSoonExtinguishers : undefined} note={dueCountsAvailable ? <><b>{summary.overdueExtinguishers}</b> vencidos · <b>{summary.dueSoonExtinguishers}</b> próximos</> : "Indicador indisponível"} icon={AlertTriangle} tone="red" warning unavailable={metricsUnavailable || !dueCountsAvailable} loading={data.dashboardLoading} />
     </div>
 
+    <OwnerAttentionSummary dashboard={data.dashboard} loading={data.dashboardLoading} error={data.dashboardError} onRefresh={onSaved} navigate={navigate} />
     <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />
 
     <section className="surface due-surface" aria-label="Resumo de vencimentos por família">

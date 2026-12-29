@@ -43,7 +43,8 @@ class EquipmentSchemaMigrationTest {
         assertTrue(tableExists(jdbc, "HYDRANT_EQUIPMENT_DETAILS"));
         assertTrue(tableExists(jdbc, "FIRE_ALARM_EQUIPMENT_DETAILS"));
 
-        jdbc.update("INSERT INTO customers(company_name, active) VALUES ('Cliente com equipamento', TRUE)");
+        jdbc.update("INSERT INTO customers(company_name, active, provider_id) "
+                + "SELECT 'Cliente com equipamento', TRUE, MIN(id) FROM service_providers");
         jdbc.update("INSERT INTO equipment(customer_id, family, status, display_label) " +
                 "SELECT id, 'HYDRANT', 'ACTIVE', 'Hidrante novo' FROM customers WHERE company_name='Cliente com equipamento'");
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM equipment WHERE display_label='Hidrante novo' AND id > 0", Integer.class));

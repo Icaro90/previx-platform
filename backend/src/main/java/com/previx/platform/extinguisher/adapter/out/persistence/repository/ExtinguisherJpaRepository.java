@@ -10,7 +10,11 @@ import org.springframework.data.repository.query.Param;
 
 public interface ExtinguisherJpaRepository extends JpaRepository<ExtinguisherJpaEntity, Long> {
     List<ExtinguisherJpaEntity> findByCustomer_IdOrderBySerialNumberAsc(Long customerId);
+    List<ExtinguisherJpaEntity> findByCustomer_IdAndCustomer_Provider_IdOrderBySerialNumberAsc(long customerId, long providerId);
+    List<ExtinguisherJpaEntity> findByCustomer_Provider_IdOrderBySerialNumberAsc(long providerId);
     List<ExtinguisherJpaEntity> findAllByOrderBySerialNumberAsc();
+    java.util.Optional<ExtinguisherJpaEntity> findByIdAndCustomer_Provider_Id(long id, long providerId);
+    long countByCustomer_Provider_Id(long providerId);
     boolean existsByCustomer_Id(Long customerId);
     long countByCustomer_Id(Long customerId);
 
@@ -30,11 +34,12 @@ public interface ExtinguisherJpaRepository extends JpaRepository<ExtinguisherJpa
                    x.nextInspectionDate as nextInspectionDate, x.nextRechargeDate as nextRechargeDate
             from ExtinguisherJpaEntity x join x.equipment e join x.customer c
             where e.customer.id = c.id
+              and c.provider.id = :providerId
               and (:customerId is null or c.id = :customerId)
               and (:family is null or e.family = :family)
               and (x.nextInspectionDate is not null or x.nextRechargeDate is not null)
             order by e.id asc
             """)
-    List<DueProjection> findDueVisible(@Param("customerId") Long customerId,
+    List<DueProjection> findDueVisible(@Param("providerId") long providerId, @Param("customerId") Long customerId,
                                        @Param("family") EquipmentFamily family);
 }

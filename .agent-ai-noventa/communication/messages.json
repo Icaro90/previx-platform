@@ -2531,6 +2531,148 @@
     "createdAt": "2026-12-29T03:41:06.828Z"
   },
   {
+    "id": "03958b91-a091-449c-a420-45b66b8ba1a2",
+    "executionId": "TASK-E8C8C71C",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Review the plan for owner summary UX, metric definitions and data scope. Existing dashboard already shows basic counts, due summaries and recent orders; service completion in a selected period and owner-decision queue are not confirmed in current API. Current roles are ADMIN/USER and no OWNER role exists. Please identify whether expanding Dashboard is the right flow, what should count as resolved/overdue/owner-decision, and whether visibility should remain ADMIN-only; do not start implementation. Record any material human decision or recommend a safe discovery step.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "d9a987dc-f8d9-4f46-a4bb-e1b288f50810",
+    "createdAt": "2026-12-29T03:41:21.616Z"
+  },
+  {
+    "id": "576aa3a6-f91f-45f9-8a7e-ae9fcaa8bb72",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T1",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Quais grupos de dados devem estar disponíveis para migração? A) Ativos e vencimentos primeiro, histórico depois; B) Importar também OS/evidências no início; C) Deixar a empresa escolher cada grupo de dados (sua resposta; recomendação: C, com dependências entre grupos validadas).",
+    "artifactRefs": [
+      "T1"
+    ],
+    "status": "answered",
+    "correlationId": "4573572d-ac94-4a0d-9787-ddbe098a8f54",
+    "createdAt": "2026-12-29T03:41:25.912Z",
+    "response": "Deixar a empresa selecionar cada grupo de dados"
+  },
+  {
+    "id": "aebffe3f-3c56-4227-8686-363a16d256a2",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T1",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Deixar a empresa selecionar cada grupo de dados",
+    "artifactRefs": [
+      "T1"
+    ],
+    "status": "resolved",
+    "correlationId": "4573572d-ac94-4a0d-9787-ddbe098a8f54",
+    "responseTo": "576aa3a6-f91f-45f9-8a7e-ae9fcaa8bb72",
+    "createdAt": "2026-12-29T03:42:36.442Z"
+  },
+  {
+    "id": "166f4c39-dc83-41ef-bd5f-f82ac3399e0a",
+    "executionId": "TASK-1C557D36",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisar a execução TASK-1C557D36: decisão confirmada, deixar a empresa selecionar cada grupo. Avalie grupos candidatáveis e dependências, identidade da empresa prestadora versus Customer/customerId e TenantScopePort, isolamento/autorização, arquivo e processamento seguro, recuperação/idempotência, UX do prazo e progresso. Aponte quais decisões ainda precisam do usuário e quaisquer alterações necessárias ao spec/plan/tasks. Esta execução é planejamento somente; nenhuma implementação está autorizada. A feature segue Pendente de implementação.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "69cb5a69-b128-4f4a-9ad1-c1c2e7483ee0",
+    "createdAt": "2026-12-29T03:43:18.714Z"
+  },
+  {
+    "id": "271c5a98-34ce-4139-beef-5d6b392cdb1c",
+    "executionId": "TASK-E8C8C71C",
+    "from": "designer",
+    "to": "planner",
+    "type": "artifact_update",
+    "content": "Designer_review_completed__see_designer-review.md_and_plan.md__no_blocker_to_planning__feature_remains_pending_implementation",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "ce4a3c36-6b14-4072-972a-379951f3d3d0",
+    "createdAt": "2026-12-29T03:43:59.702Z"
+  },
+  {
+    "id": "c3cffea7-679f-4d2c-9be4-22e84de05246",
+    "executionId": "TASK-1C557D36",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Designer T2 concluiu. Recomenda selecao explicita com dependencias visiveis, preview por grupo, progresso retomavel e prazo sem efeito automatico. Decisao de tenant prestadora versus Customer continua necessaria antes da implementacao; ver designer-review.md.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "3eb8f32b-28ce-4f38-a385-d48fde514d4a",
+    "createdAt": "2026-12-29T03:45:16.795Z"
+  },
+  {
+    "id": "21c3fb57-7592-4235-ae8a-85eda19d29ad",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Modelo de tenant: A) entidade própria para prestadora assinante, mantendo Clientes como carteira (recomendado); B) usar Customer atual como tenant; C) manter instalação única e adiar multiempresa. Usuário já escolheu A no chat; registrar somente após confirmação terminal.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "answered",
+    "correlationId": "42984afd-befe-4c0d-b6ee-0b9b655db5c3",
+    "createdAt": "2026-12-29T03:48:12.029Z",
+    "response": "Criar entidade própria da prestadora e manter Clientes como carteira"
+  },
+  {
+    "id": "9701cf38-95a0-4f69-beef-d99fa0dda35f",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T3",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Criar entidade própria da prestadora e manter Clientes como carteira",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "resolved",
+    "correlationId": "42984afd-befe-4c0d-b6ee-0b9b655db5c3",
+    "responseTo": "21c3fb57-7592-4235-ae8a-85eda19d29ad",
+    "createdAt": "2026-12-29T03:50:03.303Z"
+  },
+  {
+    "id": "8a628333-fda1-4ea0-a0b8-8f55f89f1d34",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T4",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T4"
+    ],
+    "status": "pending",
+    "correlationId": "3e57fd73-f7ad-49f3-833d-a898a8f98c7a",
+    "createdAt": "2026-12-29T03:57:58.340Z"
+  },
+  {
+    "id": "883b2e1f-d3d5-46ce-946b-91b36c8573d5",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T5",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T5"
+    ],
+    "status": "pending",
+    "correlationId": "46ab69df-d95c-45d9-bf38-936da45c8d26",
+    "createdAt": "2026-12-29T03:58:08.750Z"
+  },
+  {
     "id": "c7dbd767-28ea-41ff-b30d-e15973145b35",
     "executionId": "TASK-7855A0C6",
     "taskId": "T5",
@@ -2589,5 +2731,218 @@
     "status": "pending",
     "correlationId": "2c92f256-3dff-4284-8e1a-22af5234cd2d",
     "createdAt": "2026-12-29T04:10:39.584Z"
+  },
+  {
+    "id": "f1b087e6-5a69-4744-b56e-2fee4a07c68b",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T8",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T8"
+    ],
+    "status": "pending",
+    "correlationId": "619f3c7c-3526-4c90-a928-2c9a78b4d38c",
+    "createdAt": "2026-12-29T04:16:05.015Z"
+  },
+  {
+    "id": "ac9efea5-262f-40e2-9bc4-7db64779413e",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T9",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T9"
+    ],
+    "status": "pending",
+    "correlationId": "351205d1-8bf3-4489-82c6-3f1e246767e0",
+    "createdAt": "2026-12-29T04:16:22.369Z"
+  },
+  {
+    "id": "c6645b39-eabf-406e-b7bd-48e71fd000fa",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T5",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T5 e solicite nova validação. Evidência: \"dashboardError is set by Promise.all catch for all APIs; details in .agent-ai-noventa/sdd/TASK-E8C8C71C/t4-fixer-review.md\"",
+    "artifactRefs": [
+      "T4",
+      "T5"
+    ],
+    "status": "pending",
+    "correlationId": "415d65f2-3496-4cb5-b2cd-68b89aa39518",
+    "createdAt": "2026-12-29T04:16:42.362Z"
+  },
+  {
+    "id": "f8bf4f1d-2d23-43d4-8433-14809f55ca41",
+    "executionId": "TASK-E8C8C71C",
+    "taskId": "T7",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T7 e solicite nova validação. Evidência: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"",
+    "artifactRefs": [
+      "T6",
+      "T7"
+    ],
+    "status": "pending",
+    "correlationId": "d028ae6a-d7b5-4de0-ac61-0423a1f1b5c6",
+    "createdAt": "2026-12-29T04:18:29.708Z"
+  },
+  {
+    "id": "878d8210-66c3-445e-bd0f-0ea78c6a1bca",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T12",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T12 e solicite nova validação. Evidência: USER_cross_provider_test_missing:ApiAuthorizationMatrixTests.java:318-358_creates_secondProviderUser_but_never_uses_token;required_by_designer-architecture.md:45_to_attempt_foreign_customer_and_resource_access_as_USER;independent_rerun:gradlew.bat_test_-x_buildFrontend_--rerun-tasks_BUILD_SUCCESSFUL",
+    "artifactRefs": [
+      "T11",
+      "T12"
+    ],
+    "status": "pending",
+    "correlationId": "5eb29196-f4cc-475b-a9d8-a439f73533e8",
+    "createdAt": "2026-12-29T04:45:10.192Z"
+  },
+  {
+    "id": "494ebed1-0dcd-494e-a55d-190454001ffb",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T14",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T14 e solicite nova validação. Evidência: T12_adds_USER_cross_customer_equipment_and_order_checks_but_misses_sales_and_evidence;Designer_architecture.md:45_requires_sales_and_evidence_cross_provider_validation;routes_missing_in_test:GET_POST_/api/sales_and_GET_/api/service-orders/{orderId}/items/{itemId}/evidences/capability,_GET_list,_POST_upload,_GET_/{evidenceId}/content;independent_ApiAuthorizationMatrixTests_rerun_BUILD_SUCCESSFUL;git_diff_check_passed",
+    "artifactRefs": [
+      "T13",
+      "T14"
+    ],
+    "status": "pending",
+    "correlationId": "23c092a4-ce83-4ef6-aceb-ed615fcd9c63",
+    "createdAt": "2026-12-29T04:50:10.555Z"
+  },
+  {
+    "id": "85429c58-072e-4e55-9f48-2b9b53810a35",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T17",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Planejar migração faseada com onboarding e migração incremental; mant…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T17"
+    ],
+    "status": "pending",
+    "correlationId": "4fdd6f96-2f2b-4570-bb09-247bf120e387",
+    "createdAt": "2026-12-29T05:03:39.649Z"
+  },
+  {
+    "id": "2a82711e-3af1-4fd3-bec6-5254075c9cb4",
+    "executionId": "TASK-1C557D36",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Review_updated_import_scope_CSV_XLSX_and_group_dependencies;assess_preview_and_row_report_contract_no_overwrite_policy;propose_safe_tenant-scoped_parsing_size_idempotency_partial-batch_retry_and_rollback_defaults;identify_any_material_user_decision_before_builder;do_not_start_builder_until_confirmation_and_designer_gate",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "11d67b71-1f12-43ab-97e3-20a38493912f",
+    "createdAt": "2026-12-29T05:03:45.103Z"
+  },
+  {
+    "id": "8c884863-e745-4607-a589-aa2282e23210",
+    "executionId": "TASK-1C557D36",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Revise o escopo atualizado: CSV e XLSX; grupos clientes, equipamentos, ordens de serviço e vendas; prévia e relatório por linha, sem sobrescrever registros. Avalie UX, dependências, contrato, isolamento tenant, parsing, limites, idempotência, lote parcial, retomada e rollback. Proponha defaults técnicos seguros e sinalize apenas decisão material de produto antes de Builder. Não iniciar Builder até confirmação operacional e conclusão deste gate.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c8a5a482-7078-47fd-8601-4bbc0af255ae",
+    "createdAt": "2026-12-29T05:04:00.325Z"
+  },
+  {
+    "id": "97f2d6e5-1488-434d-a153-ce0ae86a8977",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T19",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "CONFIRM_TASK-1C557D36_T19:Excel_CSV_clients_equipment_service_orders_sales_preview_row_report_no_auto_overwrite",
+    "artifactRefs": [
+      "T19"
+    ],
+    "status": "answered",
+    "correlationId": "83e905f6-88ec-41b0-afc4-e471071ab93b",
+    "createdAt": "2026-12-29T05:14:21.106Z",
+    "response": "CONFIRM_TASK-1C557D36_T19"
+  },
+  {
+    "id": "6fcb7ed7-482e-4651-b193-9c0f94f24bb4",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T19",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "CONFIRM_TASK-1C557D36_T19",
+    "artifactRefs": [
+      "T19"
+    ],
+    "status": "resolved",
+    "correlationId": "83e905f6-88ec-41b0-afc4-e471071ab93b",
+    "responseTo": "97f2d6e5-1488-434d-a153-ce0ae86a8977",
+    "createdAt": "2026-12-29T05:15:46.846Z"
+  },
+  {
+    "id": "9a24fe6c-e271-4f38-8514-aeac616e6162",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T22",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T22 e solicite nova validação. Evidência: T20_reprovada:_confirm_e_transacao_unica_nao_isola_falha_por_linha;_ImportBatchApplicationService.confirm_@Transactional_captura_RuntimeException_de_importRow,_mas_adapters_JPA_participam_da_transacao_externa_e_podem_marca-la_rollback-only._Uma_constraint_failure_pode_reverter_todas_as_linhas_e_batch_em_vez_de_salvar_relatorio_por_linha._duplicate()_nao_faz_preflight_de_chaves_repetidas_no_arquivo;_implementar_preflight_deterministico_e_isolamento_por_linha/retry_seguro_sem_overwrite._Validacoes:_backend_gradlew_test_BUILD_SUCCESSFUL;_frontend_npm_test_41/41;_npm_run_build_pass;_git_diff_check_pass_com_avisos_LF-CRLF._Security:_ADMIN_gate_em_SecurityConfiguration_e_adminScope;_batch_read_por_id+providerId+createdBy+expiry;_useCases_tenant_scoped._Falta_cobertura_de_importacao_XLSX/formulas/MIME/limits/relatorio/cross-tenant._Fixer_nao_alterou_codigo;_sem_arquivos_descartaveis_criados.",
+    "artifactRefs": [
+      "T21",
+      "T22"
+    ],
+    "status": "pending",
+    "correlationId": "e64e1c4e-57c1-4707-85c3-35fe708e9172",
+    "createdAt": "2026-12-29T10:11:00.442Z"
+  },
+  {
+    "id": "73c3fb57-1255-4c0f-afc9-cb6fc9cd3829",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T24",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T24 e solicite nova validação. Evidência: T22_reprovada:_duplicateLines()_gera_chave_sales_antes_de_validate();_exemplo_minimo:_sales_row_com_quantity_vazio_ou_unitPrice=abc_faz_Integer.parseInt/BigDecimal_lancarem_antes_do_validate_e_aborta_preview,_confirm_e_report_em_vez_de_retorno_por-linha._Domain_CustomerContact.cnpj_normaliza_case_e_remove_./-_e_espacos_para_canonicalizar_CNPJ,_mas_duplicateLines(customers)_usa_documento_raw_lowercase;_documentos_formatados_diferentes_para_o_mesmo_CNPJ_nao_sao_preflight_duplicates,_e_duplicate()_compara_raw,_podendo_deixar_duplicata_existente_passar._Canonicalizar_com_a_mesma_regra_de_dominio,_sem_fuzzy_matching._Validados:_backend_gradlew_test_BUILD_SUCCESSFUL_35s_inclui_teste_181chars_com_falha_de_gravacao_e_validas_antes/depois;_frontend_npm_test_41/41;_npm_run_build_pass;_multipart_10MB/41MB_configurado_e_teste_CSV_1.1MB_passou;_REQUIRES_NEW_e_preflight_exato_sao_cobertos,_retry_passou._Security:_ADMIN_+_tenant_batch_scoping_revisados,_UI_escopo_por_grupos/mapping/templates/reports_revisado._git_diff_check_pass_com_avisos_LF-CRLF._Fixer_nao_alterou_codigo;_sem_descartaveis.",
+    "artifactRefs": [
+      "T23",
+      "T24"
+    ],
+    "status": "pending",
+    "correlationId": "78906e9d-eb8b-497d-9406-5b77e93b79f4",
+    "createdAt": "2026-12-29T10:18:24.072Z"
+  },
+  {
+    "id": "9d219256-d16d-4ca4-8108-1c63ddf06f73",
+    "executionId": "TASK-1C557D36",
+    "taskId": "T26",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T26 e solicite nova validação. Evidência: T24_parcialmente_reprovada:_malformed_sales_quantity_and_price_now_validate_before_duplicate_key;_canonical_CNPJ_duplicate_tests_for_persisted_and_intra-file_pass._Mas_dependencias_equipment/service-orders/sales_chamam_findCustomer(),_que_compara_documento_de_entrada_raw_com_CustomerView.document_canonicalizado._Exemplo:_cliente_existente_document=04252011000110;_equipment_row_customerDocument=04.252.011/0001-10,_family=EXTINGUISHER,_displayLabel=ABC:_preflight/confirm_nao_encontra_cliente_e_resulta_erro_de_vinculo._canonicalizar_documento_ambos_os_lados_com_CustomerContact.cnpj(),_sem_fuzzy_matching,_cobrir_CSV_formatado_e_sem_pontuacao._Full_backend_gradlew_test_--rerun-tasks_BUILD_SUCCESSFUL_41s_8/8_tasks_executed;_frontend_npm_test_41/41;_npm_run_build_pass;_multipart_config_10MB/41MB_e_1.1MB_test_pass;_REQUIRES_NEW_failure-isolation/retry-tests_pass;_security_ADMIN_tenant-scoped_batches_reviewed;_diff-check_pass_com_avisos_LF-CRLF._Fixer_sem_codigo/sem_descartaveis.",
+    "artifactRefs": [
+      "T25",
+      "T26"
+    ],
+    "status": "pending",
+    "correlationId": "cce2bc86-afee-4f71-8732-a1fc4fd25707",
+    "createdAt": "2026-12-29T10:23:38.574Z"
   }
 ]

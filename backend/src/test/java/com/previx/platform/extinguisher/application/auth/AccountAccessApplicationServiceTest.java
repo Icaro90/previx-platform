@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.previx.platform.extinguisher.application.port.out.AccountAccessStore;
 import com.previx.platform.extinguisher.application.port.out.PasswordHashPort;
+import com.previx.platform.extinguisher.application.port.out.TenantScopePort;
+import com.previx.platform.extinguisher.domain.ProviderId;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -54,7 +56,8 @@ class AccountAccessApplicationServiceTest {
 
     private AccountAccessApplicationService service(InMemoryAccountAccessStore store) {
         PasswordHashPort passwords = raw -> "hash(" + raw + ")";
-        return new AccountAccessApplicationService(store, passwords);
+        return new AccountAccessApplicationService(store, passwords,
+                () -> TenantScopePort.TenantScope.admin("admin", new ProviderId(1)));
     }
 
     private static final class InMemoryAccountAccessStore implements AccountAccessStore {
@@ -64,7 +67,7 @@ class AccountAccessApplicationServiceTest {
         private boolean mustChangePassword;
         private int credentialVersion;
 
-        @Override public ProvisionedUser provisionForCustomer(long customerId, String username, String initialPasswordHash) {
+        @Override public ProvisionedUser provisionForCustomer(long customerId, long providerId, String username, String initialPasswordHash) {
             this.username = username;
             this.passwordHash = initialPasswordHash;
             this.firstAccessPending = true;
@@ -77,10 +80,10 @@ class AccountAccessApplicationServiceTest {
             credentialVersion++;
             return true;
         }
-        @Override public List<CustomerAccount> customerAccounts() {
+        @Override public List<CustomerAccount> customerAccounts(long providerId) {
             return username == null ? List.of() : List.of(new CustomerAccount(41, 7, username, firstAccessPending, mustChangePassword));
         }
-        @Override public Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId) {
+        @Override public Optional<CustomerAccount> requirePasswordChangeForCustomer(long customerId, long providerId) {
             if (username == null || customerId != 41 || firstAccessPending) return Optional.empty();
             mustChangePassword = true;
             credentialVersion++;

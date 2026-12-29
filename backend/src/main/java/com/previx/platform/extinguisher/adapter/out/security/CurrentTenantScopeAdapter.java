@@ -2,6 +2,7 @@ package com.previx.platform.extinguisher.adapter.out.security;
 
 import com.previx.platform.extinguisher.adapter.out.persistence.repository.UserAccountJpaRepository;
 import com.previx.platform.extinguisher.application.port.out.TenantScopePort;
+import com.previx.platform.extinguisher.domain.ProviderId;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,11 +27,12 @@ public final class CurrentTenantScopeAdapter implements TenantScopePort {
         String username = authentication.getName();
         boolean admin = authentication.getAuthorities().stream()
                 .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
-        if (admin) return TenantScope.admin(username);
-
         String normalized = username.trim().toLowerCase(java.util.Locale.ROOT);
         return users.findTenantScopeByUsernameNormalized(normalized)
-                .map(scope -> new TenantScope(username, false, scope.getCustomerId()))
-                .orElseGet(() -> new TenantScope(username, false, null));
+                .filter(scope -> scope.getProviderId() != null && scope.getProviderId() > 0)
+                .map(scope -> admin
+                        ? TenantScope.admin(username, new ProviderId(scope.getProviderId()))
+                        : new TenantScope(username, false, new ProviderId(scope.getProviderId()), scope.getCustomerId()))
+                .orElseThrow(() -> new AccessDeniedException("Conta sem prestadora associada."));
     }
 }

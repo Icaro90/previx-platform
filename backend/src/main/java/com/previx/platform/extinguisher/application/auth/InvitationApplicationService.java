@@ -4,6 +4,7 @@ import com.previx.platform.extinguisher.application.port.in.InvitationUseCases;
 import com.previx.platform.extinguisher.application.port.out.InvitationCodePort;
 import com.previx.platform.extinguisher.application.port.out.InvitationStore;
 import com.previx.platform.extinguisher.application.port.out.PasswordHashPort;
+import com.previx.platform.extinguisher.application.port.out.TenantScopePort;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
@@ -11,11 +12,14 @@ public final class InvitationApplicationService implements InvitationUseCases {
     private final InvitationStore invitations;
     private final InvitationCodePort codes;
     private final PasswordHashPort passwords;
+    private final TenantScopePort tenantScope;
 
-    public InvitationApplicationService(InvitationStore invitations, InvitationCodePort codes, PasswordHashPort passwords) {
+    public InvitationApplicationService(InvitationStore invitations, InvitationCodePort codes, PasswordHashPort passwords,
+                                        TenantScopePort tenantScope) {
         this.invitations = invitations;
         this.codes = codes;
         this.passwords = passwords;
+        this.tenantScope = tenantScope;
     }
 
     @Override
@@ -29,7 +33,7 @@ public final class InvitationApplicationService implements InvitationUseCases {
         }
         String code = codes.generate();
         Instant expiresAt = now.plus(24, ChronoUnit.HOURS);
-        invitations.create(username, codes.hash(code), expiresAt);
+        invitations.create(tenantScope.currentScope().providerId().value(), username, codes.hash(code), expiresAt);
         return new InvitationResult(code, username, expiresAt);
     }
 

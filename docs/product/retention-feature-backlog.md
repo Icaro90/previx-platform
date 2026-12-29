@@ -35,10 +35,10 @@ O repositório tem Dashboard, telas próprias para Ordens de serviço e Vencimen
 
 | Item | Status da feature | Planejamento |
 |---|---|---|
-| 1. Rotina hoje, semana e mês | Implementada; PR #55 aberto | Concluído; janela móvel de 7 e 30 dias confirmada |
-| 2. Implantação guiada e migração faseada | Implementada; PR #57 aberto | Concluído; Excel/CSV, grupos selecionáveis e prévia sem sobrescrita confirmados |
+| 1. Rotina hoje, semana e mês | Implementada e mesclada (PR #55) | Concluído; janela móvel de 7 e 30 dias confirmada |
+| 2. Implantação guiada e migração faseada | Implementada e mesclada (PR #57) | Concluído; Excel/CSV, grupos selecionáveis e prévia sem sobrescrita confirmados |
 | 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |
-| 4. Resumo do dono | Implementada; PR #56 aberto | Concluído; revisão independente aprovada |
+| 4. Resumo do dono | Implementada e mesclada (PR #56) | Concluído; revisão independente aprovada |
 | 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |
 | 6. Orientação curta no fluxo | Pendente de implementação | Não iniciado |
 | 7. Serviços recorrentes e renovação | Pendente de implementação | Não iniciado |
@@ -131,4 +131,4 @@ O objetivo final é retenção. Para conectar cada iniciativa a esse resultado, 
 
 ## Próxima retomada
 
-Os itens #1, #2 e #4 têm implementação revisada em PRs abertos. Os demais itens permanecem pendentes.
+Os itens #1, #2 e #4 foram implementados, revisados e mesclados à `main`. Os demais itens permanecem pendentes.
