@@ -36,7 +36,7 @@ O repositório tem Dashboard, telas próprias para Ordens de serviço e Vencimen
 | Item | Status da feature | Planejamento |
 |---|---|---|
 | 1. Rotina hoje, semana e mês | Pendente de implementação | Concluído |
-| 2. Implantação guiada e migração faseada | Pendente de implementação | Em andamento |
+| 2. Implantação guiada e migração faseada | Pendente de implementação | Planejamento concluído; decisão de tenant pendente |
 | 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |
 | 4. Resumo do dono | Pendente de implementação | Concluído |
 | 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |
@@ -64,7 +64,7 @@ Essa ordem é uma recomendação inicial baseada na conversa, não uma decisão 
 - **Hipótese de valor/retenção:** obter valor antes de concluir uma migração completa deve aumentar a ativação e reduzir abandono no começo.
 - **Recorte inicial:** roteiro curto de configuração e importação assistida de CSV/XLSX para os dados prioritários; permitir retomar etapa histórica depois. Confirmar formato e janela de migração com clientes.
 - **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.
-- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Integração com sistemas externos não está assumida.
+- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Antes de implementar, decidir como representar a empresa assinante/tenant e distingui-la dos clientes atendidos; o Designer registrou alternativas no SDD da execução `TASK-1C557D36`. Integração com sistemas externos não está assumida.
 
 ### 3. Lembretes de demandas próximas
 
