@@ -2944,5 +2944,29 @@
     "status": "pending",
     "correlationId": "cce2bc86-afee-4f71-8732-a1fc4fd25707",
     "createdAt": "2026-12-29T10:23:38.574Z"
+  },
+  {
+    "id": "ebfaca37-a2b9-4de8-8f70-513d0c098e8b",
+    "executionId": "TASK-D8CF183F",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Planner consolidou os dois pedidos. Para layout, causa identificada: descrição herda max-width global e link usa white-space: nowrap; solução: rodapé grid local empilhado, sem tocar fluxos/API. Para tabelas, ordenar apenas colunas úteis; carteira usa paginação server-side; listas longas completas podem usar paginação local após filtros/ordenação; resumos Dashboard continuam sem ordenação/paginação. Indicar se o checkpoint de design é dispensável e registrar riscos.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "430621f2-19e7-4c81-89e1-74b9cef50f63",
+    "createdAt": "2026-12-29T14:43:13.672Z"
+  },
+  {
+    "id": "e2b4c41b-fe93-401d-a99b-164720b7ba7d",
+    "executionId": "TASK-D8CF183F",
+    "from": "planner",
+    "to": "builder",
+    "type": "artifact_update",
+    "content": "Avaliação de tabelas concluída, somente análise: ordenar Clientes por empresa/status; OS por data agendada/cliente/status; extintores por identificação/cliente/próximos prazos/status; equipamentos por identificação/cliente/situação (família só quando misturadas); vendas por data/cliente/equipamento/quantidade/total; carteira por vencimento/equipamento/atividade/cliente. Não ordenar resumos do Dashboard ou ações. Carteira já tem paginação server-side; oferecer seletor 10/25/50/100 e faixa X–Y de N. Listas longas carregadas integralmente podem usar paginação local 10/25/50 depois de busca/filtros/ordenação, resetando para página 1 ao alterar esses controles. Nenhuma implementação de tabela foi solicitada nesta etapa.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "a966df8d-7949-4452-a887-13f39159fb91",
+    "createdAt": "2026-12-29T14:44:07.757Z"
   }
 ]

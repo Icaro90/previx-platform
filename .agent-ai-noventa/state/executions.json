@@ -634,5 +634,20 @@
     ],
     "createdAt": "2026-12-29T03:40:10.953Z",
     "updatedAt": "2026-12-29T10:27:33.395Z"
+  },
+  {
+    "id": "TASK-D8CF183F",
+    "request": "Corrigir o rodapé de vencimentos por família na visão geral e registrar avaliação de ordenação e paginação das tabelas.",
+    "featureName": "Corrigir o rodapé de vencimentos por família na visão geral e registr…",
+    "status": "completed",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "createdAt": "2026-12-29T14:41:05.636Z",
+    "updatedAt": "2026-12-29T14:44:07.633Z"
   }
 ]
