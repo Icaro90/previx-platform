@@ -1773,6 +1773,57 @@
     "createdAt": "2026-12-26T21:25:18.991Z"
   },
   {
+    "id": "c714cb4c-538b-4ef0-81bd-7d6267637723",
+    "executionId": "TASK-80DD22C8",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Revise o parecer SDD TASK-80DD22C8, principalmente R1–R4 e as recomendações condicionais. Confirme se o limite é correto (não adicionar retry global sem integração observada), se idempotência/controle de concorrência estão descritos com segurança, e registre no Designer se há ajuste arquitetural necessário ou sem revisão de design necessária; sinalize evidência ou questão material.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "20eb3218-1439-441b-9aaa-c4615fa8c379",
+    "createdAt": "2026-12-27T22:50:39.825Z"
+  },
+  {
+    "id": "59a0f4f8-688c-4f59-bce9-0023c5348316",
+    "executionId": "TASK-DD2A5022",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Documentar TTL JWT de 30 minutos no README do backend. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "pending",
+    "correlationId": "399ed4cd-6b24-42a8-bdb2-eaec65c29e7e",
+    "createdAt": "2026-12-27T23:18:44.278Z"
+  },
+  {
+    "id": "205fedc2-8c00-4d8c-b412-d7f175016a73",
+    "executionId": "TASK-DD2A5022",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Plan review request: README-only correction from 3600 to 1800 seconds. Runtime properties default is 1800 and user confirmed 30 minutes. Please check whether explicit deployment override guidance or any additional architectural/security caveat is needed; if not, record no architecture adjustment needed. No runtime behavior changes are planned.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c930aefb-b897-4064-a3e9-abf8078dd02d",
+    "createdAt": "2026-12-27T23:18:59.334Z"
+  },
+  {
+    "id": "bbc9dde0-492b-479e-bf3c-bab3db6c19ef",
+    "executionId": "TASK-E41E4EBD",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise spec.md, plan.md e tasks.md para maxParallelSessions=10. Confirme que config ativa, exemplo, init/defaults e documentação devem compartilhar o valor; e que dispatcher limita tarefas ativas por execução sem iniciar runtimes. Informe que o executor nativo desta sessão só oferece quatro slots e que a configuração não muda esse limite. Indique ajustes, riscos de recursos e necessidade de decisão humana.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "ac121fa3-2035-422e-af93-a7e2e53c3eb4",
+    "createdAt": "2026-12-27T23:19:52.94Z"
+  },
+  {
     "id": "d5c8b5a1-a234-4107-85d4-2e00eb3cc757",
     "executionId": "TASK-462BD8DE",
     "taskId": "T3",
@@ -1812,123 +1863,31 @@
     "createdAt": "2026-12-27T23:24:59.107Z"
   },
   {
-    "id": "bbc9dde0-492b-479e-bf3c-bab3db6c19ef",
-    "executionId": "TASK-E41E4EBD",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Revise spec.md, plan.md e tasks.md para maxParallelSessions=10. Confirme que config ativa, exemplo, init/defaults e documentação devem compartilhar o valor; e que dispatcher limita tarefas ativas por execução sem iniciar runtimes. Informe que o executor nativo desta sessão só oferece quatro slots e que a configuração não muda esse limite. Indique ajustes, riscos de recursos e necessidade de decisão humana.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "ac121fa3-2035-422e-af93-a7e2e53c3eb4",
-    "createdAt": "2026-12-27T23:19:52.94Z"
-  },
-  {
-    "id": "59a0f4f8-688c-4f59-bce9-0023c5348316",
-    "executionId": "TASK-DD2A5022",
+    "id": "776b5878-56fb-40da-aa14-906f62d131c0",
+    "executionId": "TASK-24C8FC6E",
     "taskId": "T3",
     "from": "planner",
     "to": "designer",
     "type": "architecture_question",
-    "content": "Revisão arquitetural reaberta para Documentar TTL JWT de 30 minutos no README do backend. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "content": "Revisão arquitetural reaberta para Investigar e planejar correção dos itens quebrando/estourando nas tab…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
     "artifactRefs": [
       "T3"
     ],
     "status": "pending",
-    "correlationId": "399ed4cd-6b24-42a8-bdb2-eaec65c29e7e",
-    "createdAt": "2026-12-27T23:18:44.278Z"
+    "correlationId": "c76182a2-ef55-4a81-a5a8-ad0e3f2d1585",
+    "createdAt": "2026-12-28T00:12:57.420Z"
   },
   {
-    "id": "205fedc2-8c00-4d8c-b412-d7f175016a73",
-    "executionId": "TASK-DD2A5022",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Plan review request: README-only correction from 3600 to 1800 seconds. Runtime properties default is 1800 and user confirmed 30 minutes. Please check whether explicit deployment override guidance or any additional architectural/security caveat is needed; if not, record no architecture adjustment needed. No runtime behavior changes are planned.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "c930aefb-b897-4064-a3e9-abf8078dd02d",
-    "createdAt": "2026-12-27T23:18:59.334Z"
-  },
-  {
-    "id": "c714cb4c-538b-4ef0-81bd-7d6267637723",
-    "executionId": "TASK-80DD22C8",
+    "id": "49e25286-67af-40ad-a58a-730a414f7463",
+    "executionId": "TASK-24C8FC6E",
     "from": "planner",
     "to": "designer",
     "type": "review_request",
-    "content": "Revise o parecer SDD TASK-80DD22C8, principalmente R1–R4 e as recomendações condicionais. Confirme se o limite é correto (não adicionar retry global sem integração observada), se idempotência/controle de concorrência estão descritos com segurança, e registre no Designer se há ajuste arquitetural necessário ou sem revisão de design necessária; sinalize evidência ou questão material.",
+    "content": "Checkpoint de arquitetura para .agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md, plan.md e tasks.md. O componente tem tabela de cinco colunas e disclosure de itens aninhado; CSS já troca table/tbody/rows para block/grid em <=820px e uma coluna em <=480px, com overflow-wrap:anywhere e rolagem horizontal. Não reproduzi a queixa em dispositivo específico. Avalie se desenho/escopo/risco de acessibilidade precisam ajuste e se Builder pode prosseguir com reprodução por viewport; registre no adjustment needed ou recomendação e se é necessária captura/largura do usuário.",
     "artifactRefs": [],
     "status": "pending",
-    "correlationId": "20eb3218-1439-441b-9aaa-c4615fa8c379",
-    "createdAt": "2026-12-27T22:50:39.825Z"
-  },
-  {
-    "id": "7febf0ea-7ab7-4fa0-bef1-173dcef15729",
-    "executionId": "TASK-FAE8487D",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Revise o refinement de branding registrado em spec/plan/tasks. O produto já cobre extintores, hidrantes/mangueiras/válvulas, alarmes e iluminação. Avalie se a chama continua apropriada versus escudo/ícone de ativos, manter Previx, as cinco opções de subtítulo e riscos de UX/legibilidade/consistência entre login e aplicação. Indique se há pesquisa necessária ou decisão do usuário; não implementar.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "9af49d0f-3fd6-4e19-bb85-032a6aca45d7",
-    "createdAt": "2026-12-28T00:13:05.391Z"
-  },
-  {
-    "id": "de07b5dd-b874-4527-a52c-50a60cc97a09",
-    "executionId": "TASK-FAE8487D",
-    "from": "designer",
-    "to": "planner",
-    "type": "review_feedback",
-    "content": "Checkpoint concluído: no architecture adjustment needed para esta execução de discovery; sem mudança de contrato ou fluxo. Parecer em designer-review.md. Recomendo manter Previx e a chama, que continua identificando o setor, e usar GESTÃO DE SEGURANÇA CONTRA INCÊNDIO como opção de subtítulo mais abrangente. Escudo é alternativa mais neutra mas pode soar como segurança genérica; a escolha do texto/ícone deve ser confirmada antes de futura tarefa Builder. Conferir consistência sidebar/login/título e legibilidade em sidebar compacta. Sem pesquisa externa ou testes.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "f44e4b82-5a8e-4d1e-9600-54251a8c7cf6",
-    "createdAt": "2026-12-28T00:22:45.744Z"
-  },
-  {
-    "id": "abe90993-96fe-4ff1-93e5-09073c456a30",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T3",
-    "from": "planner",
-    "to": "user",
-    "type": "human_question",
-    "content": "Qual identidade visual você aprova antes de implementar? A) Manter a chama e usar o subtítulo recomendado ‘Gestão de segurança contra incêndio’ (recomendação do Designer). B) Manter a chama e escolher outro subtítulo: ‘Gestão de equipamentos de segurança’, ‘Equipamentos e serviços de segurança’, ‘Gestão de sistemas de proteção contra incêndio’ ou ‘Operação de segurança contra incêndio’. C) Trocar a chama por um escudo e usar o subtítulo recomendado. D) Outra combinação (descreva).",
-    "artifactRefs": [
-      "T3"
-    ],
-    "status": "answered",
-    "correlationId": "e21f66c8-619a-4a08-a9ef-05c88c96b6ac",
-    "createdAt": "2026-12-28T00:36:06.932Z",
-    "response": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança."
-  },
-  {
-    "id": "5a38337a-e41d-435b-b3c8-eefc2610a9c6",
-    "executionId": "TASK-FAE8487D",
-    "taskId": "T3",
-    "from": "user",
-    "to": "planner",
-    "type": "human_decision",
-    "content": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
-    "artifactRefs": [
-      "T3"
-    ],
-    "status": "resolved",
-    "correlationId": "e21f66c8-619a-4a08-a9ef-05c88c96b6ac",
-    "responseTo": "abe90993-96fe-4ff1-93e5-09073c456a30",
-    "createdAt": "2026-12-28T00:48:29.127Z"
-  },
-  {
-    "id": "7dad15ba-5bd7-4e5d-8696-dfba141f3c5d",
-    "executionId": "TASK-FAE8487D",
-    "from": "planner",
-    "to": "designer",
-    "type": "artifact_update",
-    "content": "Decisão humana T3 registrada: escudo e subtítulo ‘Gestão de equipamentos de segurança’. Plano e tasks atualizados; Builder T4 só inicia após T2 e T3. T4 arquivos: App.jsx, Login.jsx, index.html; T5 Fixer automático.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "3ba07846-673a-45a4-be78-745a98961ee1",
-    "createdAt": "2026-12-28T00:51:10.988Z"
+    "correlationId": "d7b0d018-f475-451d-8191-e18479319e2d",
+    "createdAt": "2026-12-28T00:12:58.495Z"
   },
   {
     "id": "9c04da8b-df55-42b8-a7f3-75e9e3118a7a",
@@ -1943,6 +1902,82 @@
     "createdAt": "2026-12-28T00:13:00.251Z"
   },
   {
+    "id": "7febf0ea-7ab7-4fa0-bef1-173dcef15729",
+    "executionId": "TASK-FAE8487D",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise o refinement de branding registrado em spec/plan/tasks. O produto já cobre extintores, hidrantes/mangueiras/válvulas, alarmes e iluminação. Avalie se a chama continua apropriada versus escudo/ícone de ativos, manter Previx, as cinco opções de subtítulo e riscos de UX/legibilidade/consistência entre login e aplicação. Indique se há pesquisa necessária ou decisão do usuário; não implementar.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "9af49d0f-3fd6-4e19-bb85-032a6aca45d7",
+    "createdAt": "2026-12-28T00:13:05.391Z"
+  },
+  {
+    "id": "3c40da57-754e-4ab4-a0a4-ad107df69d43",
+    "executionId": "TASK-4BB69002",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Checkpoint do Planner: confirme (1) se o badge deve representar ocorrências de vencimento do contrato atual, somando FamilyDueSummary.overdue, ou equipamentos únicos; recomendação: ocorrências, porque o endpoint /api/due-portfolio/summary entrega overdue por família e um extintor pode ter inspeção e recarga vencidas separadamente; (2) se devemos manter as datas classificadas pelo asOf já retornado ou padronizar timezone primeiro; hoje DuePortfolioApplicationService usa Clock.systemDefaultZone(), apesar de existir Clock.systemUTC() em SecurityConfiguration. Avalie o estado do badge quando o resumo falha; recomendo não exibir zero enganoso. Evidências e critérios estão nos artifacts TASK-4BB69002 spec/plan/tasks. Nenhum Builder iniciado.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "7e31d290-6f53-49b9-a723-51294c5f4b05",
+    "createdAt": "2026-12-28T00:16:04.210Z"
+  },
+  {
+    "id": "f13d0101-00a9-4cce-a937-2d3e95a6bcd5",
+    "executionId": "TASK-D4ACA922",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Checkpoint obrigatório para TASK-D4ACA922/T2: revise .agent-ai-noventa/sdd/TASK-D4ACA922/{spec,plan,tasks}.md. Evidência local: Equipment.jsx já é carteira transversal com filtros/agrupamentos mas o CTA navega apenas a Extinguishers; App.jsx mantém páginas separadas; ExtinguisherModal grava via /api/extinguishers enquanto a carteira consulta /api/equipment/page. O backend também oferece EquipmentRequest com family+details e extensões. Avalie a recomendação de cadastro central dinâmico por família, preservando telas especializadas como visões operacionais e mantendo compatibilidade de extintores até provar a relação/migração. Informe ajustes de fluxo/arquitetura, pesquisa necessária, riscos e se há decisão de produto material. Builder não deve iniciar antes de sua resposta.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "863569ae-4dd9-404b-ad36-54d8720e169a",
+    "createdAt": "2026-12-28T00:16:40.859Z"
+  },
+  {
+    "id": "9497948f-c3ca-47f8-a046-74e941a72361",
+    "executionId": "TASK-C8A948E0",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Revise SDD do TASK-C8A948E0. Evidências e proposta em spec.md/plan.md: emissão inicial já ocorre no cadastro; distinguir customers.active de firstAccessPending; hoje há um usuário por cliente, token manual, finalidade reset só emite a partir de pedido público. Avalie UX/arquitetura/segurança de trazer acesso à ficha do cliente, endpoint admin direto de reset, state/contrato de conta, sem expor token em leituras. Há pergunta de produto pendente sobre iniciar reset manual via token vs forçar reset no próximo login; aguarde decisão para fechar o gate e registre se a proposta precisa ajuste.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "22cd33bf-ed17-4487-a32e-7a69fd9ef022",
+    "createdAt": "2026-12-28T00:17:17.863Z"
+  },
+  {
+    "id": "27ffa4db-086c-4a6e-8a80-6b4875621625",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T1",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "No cliente, quando a empresa está ativa e a conta já definiu uma senha, qual comportamento você quer? A) O ADMIN inicia o reset na ficha do cliente e entrega manualmente o token de uso único; o usuário troca a senha ao usar esse token (reaproveita o fluxo atual, recomendado por simplicidade). B) Marcar a conta para exigir troca durante o próximo login; isso exige novo estado e uma etapa de autenticação/contrato. Para esta regra, 'ativa' significa cliente ativo na carteira ou conta que já concluiu o primeiro acesso? Hoje esses estados são distintos.",
+    "artifactRefs": [
+      "T1"
+    ],
+    "status": "answered",
+    "correlationId": "ca3f357d-62a1-4ed2-91a9-41c143d2b3af",
+    "createdAt": "2026-12-28T00:17:31.335Z",
+    "response": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha."
+  },
+  {
+    "id": "de07b5dd-b874-4527-a52c-50a60cc97a09",
+    "executionId": "TASK-FAE8487D",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint concluído: no architecture adjustment needed para esta execução de discovery; sem mudança de contrato ou fluxo. Parecer em designer-review.md. Recomendo manter Previx e a chama, que continua identificando o setor, e usar GESTÃO DE SEGURANÇA CONTRA INCÊNDIO como opção de subtítulo mais abrangente. Escudo é alternativa mais neutra mas pode soar como segurança genérica; a escolha do texto/ícone deve ser confirmada antes de futura tarefa Builder. Conferir consistência sidebar/login/título e legibilidade em sidebar compacta. Sem pesquisa externa ou testes.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "f44e4b82-5a8e-4d1e-9600-54251a8c7cf6",
+    "createdAt": "2026-12-28T00:22:45.744Z"
+  },
+  {
     "id": "427b98cb-3d7c-416c-8e4d-66fcc7e9dc29",
     "executionId": "TASK-864C8BB4",
     "from": "designer",
@@ -1953,6 +1988,42 @@
     "status": "pending",
     "correlationId": "f5d9ec2a-b7b3-4cd8-839d-a98cd1c48aba",
     "createdAt": "2026-12-28T00:22:56.233Z"
+  },
+  {
+    "id": "fb380c1e-27c8-4978-9da4-bd3efef48899",
+    "executionId": "TASK-24C8FC6E",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Revisão estática em designer-review.md: sem ajuste de design necessário antes de reproduzir. Tabela semântica, rolagem nomeada/focável, grid responsivo até 820px e coluna única até 480px; detalhes nativos com nome acessível. Não reproduzi a queixa, então Builder deve diagnosticar por viewport/conteúdo e pedir captura se falhar. Não consegui reivindicar T2: depende de T1 em review e CLI exige completed. Também há divergência: plan.md chama Builder/Fixer T3/T4, tasks.md e estado Noventa usam T4/T5. Solicito ao Planner reconciliar IDs/dependências e resolver estado T1 sem editar JSON.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "a4d82ddc-b22f-4262-a6c7-1eeef79e1486",
+    "createdAt": "2026-12-28T00:25:38.090Z"
+  },
+  {
+    "id": "ffc54259-3545-4b40-b914-2ff67d1f25fc",
+    "executionId": "TASK-4BB69002",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Designer checkpoint concluído: sem ajuste arquitetural ou decisão de produto necessária para a proposta atual. Somar families[].overdue via /api/due-portfolio/summary é coerente com o contrato, contando registros de vencimento (não equipamentos únicos), e deve usar as classificações já calculadas com asOf do backend. Não é necessário mudar timezone para o badge; caso se exija timezone de negócio fixo, trate em configuração backend separada. UX: mostrar badge após resposta válida, incluindo zero legítimo; durante carga/erro não anunciar zero; no erro sinalizar contagem indisponível no nome acessível do botão; incluir semântica da quantidade e ocultar badge decorativo de AT. T4 é o Fixer automático, T5 é duplicata e não deve ser executado; CLI não permite cancelar pending sem claim, não alterei JSON.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "2e519c67-f32a-4da1-9291-470b3236e0c7",
+    "createdAt": "2026-12-28T00:26:25.246Z"
+  },
+  {
+    "id": "530e38cb-a7f5-4dd6-88d1-6af8b5faaac2",
+    "executionId": "TASK-D4ACA922",
+    "from": "designer",
+    "to": "planner",
+    "type": "architecture_question",
+    "content": "Não consegui reivindicar T2: noventa task claim TASK-D4ACA922 T2 SESSION-T2-311CB377 retornou Dependências ainda não concluídas: T1; T1 está review. Não editei state JSON nem contornei o fluxo. Solicito resolver a dependência/status de T1 pela CLI para que eu possa registrar o checkpoint.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "05aed551-4437-4fec-beea-f709178da59c",
+    "createdAt": "2026-12-28T00:27:20.446Z"
   },
   {
     "id": "ee983962-93bc-42d2-9d9b-f714d21905aa",
@@ -1982,81 +2053,6 @@
     "createdAt": "2026-12-28T00:33:40.805Z"
   },
   {
-    "id": "c32bfed9-ac68-4ecc-8753-d6356676e99d",
-    "executionId": "TASK-864C8BB4",
-    "from": "designer",
-    "to": "planner",
-    "type": "review_feedback",
-    "content": "Checkpoint T6 concluído sem ajuste arquitetural ou decisão de produto. Reutilize Modal/Button compartilhados; preserve PATCH active:false, sem chamada em cancelamento, sucesso só após PATCH e sem reativação confirmatória. Como T3 depende de T2 deadlocked, adicione novo Builder dependente de T6 e use o Fixer gerado; mantenha T3/T4/T5 sem claim. A revisão .agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md também recomenda foco inicial no Cancelar e bloquear fechamento/duplicação durante o PATCH; Modal não tem foco inicial/trap/restore. Registrei limitações sem ampliar infraestrutura compartilhada.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "3baed485-5013-4e69-a262-157d5ce03ae3",
-    "createdAt": "2026-12-28T00:36:14.694Z"
-  },
-  {
-    "id": "d7441486-afb5-432e-bf6b-9fb90c9c849f",
-    "executionId": "TASK-864C8BB4",
-    "from": "planner",
-    "to": "builder",
-    "type": "information_request",
-    "content": "Tarefa vigente T7: implementar confirmação de desabilitação com Modal compartilhado em Customers.jsx, conforme spec/plan. T3/T4/T5 são legados: T3/T4 dependiam do checkpoint obsoleto T2; T5 é duplicado acidental. Use T7 e Fixer automático T8.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "e6911623-8f63-419a-a77a-d4a61bee1b11",
-    "createdAt": "2026-12-28T00:37:03.140Z"
-  },
-  {
-    "id": "0caa947e-c92c-4d99-8e51-4a9a8551322a",
-    "executionId": "TASK-864C8BB4",
-    "from": "builder",
-    "to": "planner",
-    "type": "artifact_update",
-    "content": "T7 implemented in Customers.jsx. Frontend tests 34/34 passed; build unavailable because Vite is missing in this worktree. Report registered at .agent-ai-noventa/sdd/TASK-864C8BB4/builder-report.md. Leaving T7 in review for independent Fixer T8.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "524ac86c-a523-4a32-9ee3-5f80a44a6752",
-    "createdAt": "2026-12-28T00:40:40.059Z"
-  },
-  {
-    "id": "776b5878-56fb-40da-aa14-906f62d131c0",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T3",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Revisão arquitetural reaberta para Investigar e planejar correção dos itens quebrando/estourando nas tab…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
-    "artifactRefs": [
-      "T3"
-    ],
-    "status": "pending",
-    "correlationId": "c76182a2-ef55-4a81-a5a8-ad0e3f2d1585",
-    "createdAt": "2026-12-28T00:12:57.420Z"
-  },
-  {
-    "id": "49e25286-67af-40ad-a58a-730a414f7463",
-    "executionId": "TASK-24C8FC6E",
-    "from": "planner",
-    "to": "designer",
-    "type": "review_request",
-    "content": "Checkpoint de arquitetura para .agent-ai-noventa/sdd/TASK-24C8FC6E/spec.md, plan.md e tasks.md. O componente tem tabela de cinco colunas e disclosure de itens aninhado; CSS já troca table/tbody/rows para block/grid em <=820px e uma coluna em <=480px, com overflow-wrap:anywhere e rolagem horizontal. Não reproduzi a queixa em dispositivo específico. Avalie se desenho/escopo/risco de acessibilidade precisam ajuste e se Builder pode prosseguir com reprodução por viewport; registre no adjustment needed ou recomendação e se é necessária captura/largura do usuário.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "d7b0d018-f475-451d-8191-e18479319e2d",
-    "createdAt": "2026-12-28T00:12:58.495Z"
-  },
-  {
-    "id": "fb380c1e-27c8-4978-9da4-bd3efef48899",
-    "executionId": "TASK-24C8FC6E",
-    "from": "designer",
-    "to": "planner",
-    "type": "review_feedback",
-    "content": "Revisão estática em designer-review.md: sem ajuste de design necessário antes de reproduzir. Tabela semântica, rolagem nomeada/focável, grid responsivo até 820px e coluna única até 480px; detalhes nativos com nome acessível. Não reproduzi a queixa, então Builder deve diagnosticar por viewport/conteúdo e pedir captura se falhar. Não consegui reivindicar T2: depende de T1 em review e CLI exige completed. Também há divergência: plan.md chama Builder/Fixer T3/T4, tasks.md e estado Noventa usam T4/T5. Solicito ao Planner reconciliar IDs/dependências e resolver estado T1 sem editar JSON.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "a4d82ddc-b22f-4262-a6c7-1eeef79e1486",
-    "createdAt": "2026-12-28T00:25:38.090Z"
-  },
-  {
     "id": "1829de1d-f700-412b-9eb2-dd36382481e6",
     "executionId": "TASK-24C8FC6E",
     "taskId": "T6",
@@ -2084,6 +2080,21 @@
     "createdAt": "2026-12-28T00:34:19.962Z"
   },
   {
+    "id": "f2afaddc-8cc9-43a9-b7e9-492a5295b519",
+    "executionId": "TASK-D4ACA922",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revisão arquitetural reaberta para Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "pending",
+    "correlationId": "8eea241b-12b3-477c-8603-188865f95c3d",
+    "createdAt": "2026-12-28T00:34:22.838Z"
+  },
+  {
     "id": "8fa771cc-5d9e-41d3-bbc0-02069556f7f4",
     "executionId": "TASK-24C8FC6E",
     "from": "planner",
@@ -2094,6 +2105,30 @@
     "status": "pending",
     "correlationId": "d9784777-2355-4529-9d59-9f9a7eb8efdd",
     "createdAt": "2026-12-28T00:34:31.128Z"
+  },
+  {
+    "id": "084abdb6-1be4-4291-a7c9-3f52ba0cf415",
+    "executionId": "TASK-D4ACA922",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Checkpoint vigente reaberto em T3 (architecture-review, sem dependências) porque T2 permanece pendente e depende de T1 que está em review. Revise os artefatos SDD, valide fluxo central com páginas especializadas e fronteira /api/extinguishers vs /api/equipment; indique riscos e se há decisão humana material. Não liberar Builder até T3 concluir.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "08e9777f-4a96-4c81-a57a-5b9e5850f737",
+    "createdAt": "2026-12-28T00:34:32.421Z"
+  },
+  {
+    "id": "a94b5c72-7326-4e8f-b92a-b85dfc7ff1f4",
+    "executionId": "TASK-4BB69002",
+    "from": "builder",
+    "to": "fixer",
+    "type": "review_request",
+    "content": "T3 está em review. Valide independentemente frontend/src/app/App.jsx: soma de families[].overdue, badge zero após resumo válido, ausência durante carga/erro, aria-label de contagem indisponível e badge aria-hidden. npm test 34/34 passou. npm run build não rodou por Vite ausente; npm ci --offline falhou porque yallist@3.1.1 não está no cache. Use T4, Fixer automático; ignore T5 duplicado e registre pass/fail com evidência.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "34aa21b7-1598-4526-b4ac-60f2889678bc",
+    "createdAt": "2026-12-28T00:35:17.486Z"
   },
   {
     "id": "4c77b03f-6086-41a8-a046-c3e20f9ab23e",
@@ -2108,6 +2143,34 @@
     "createdAt": "2026-12-28T00:35:37.518Z"
   },
   {
+    "id": "abe90993-96fe-4ff1-93e5-09073c456a30",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T3",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Qual identidade visual você aprova antes de implementar? A) Manter a chama e usar o subtítulo recomendado ‘Gestão de segurança contra incêndio’ (recomendação do Designer). B) Manter a chama e escolher outro subtítulo: ‘Gestão de equipamentos de segurança’, ‘Equipamentos e serviços de segurança’, ‘Gestão de sistemas de proteção contra incêndio’ ou ‘Operação de segurança contra incêndio’. C) Trocar a chama por um escudo e usar o subtítulo recomendado. D) Outra combinação (descreva).",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "answered",
+    "correlationId": "e21f66c8-619a-4a08-a9ef-05c88c96b6ac",
+    "createdAt": "2026-12-28T00:36:06.932Z",
+    "response": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança."
+  },
+  {
+    "id": "c32bfed9-ac68-4ecc-8753-d6356676e99d",
+    "executionId": "TASK-864C8BB4",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint T6 concluído sem ajuste arquitetural ou decisão de produto. Reutilize Modal/Button compartilhados; preserve PATCH active:false, sem chamada em cancelamento, sucesso só após PATCH e sem reativação confirmatória. Como T3 depende de T2 deadlocked, adicione novo Builder dependente de T6 e use o Fixer gerado; mantenha T3/T4/T5 sem claim. A revisão .agent-ai-noventa/sdd/TASK-864C8BB4/designer-review.md também recomenda foco inicial no Cancelar e bloquear fechamento/duplicação durante o PATCH; Modal não tem foco inicial/trap/restore. Registrei limitações sem ampliar infraestrutura compartilhada.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "3baed485-5013-4e69-a262-157d5ce03ae3",
+    "createdAt": "2026-12-28T00:36:14.694Z"
+  },
+  {
     "id": "87cb1a0c-a1aa-42fe-8397-8b45832e0794",
     "executionId": "TASK-24C8FC6E",
     "from": "designer",
@@ -2120,6 +2183,30 @@
     "createdAt": "2026-12-28T00:36:17.544Z"
   },
   {
+    "id": "d7441486-afb5-432e-bf6b-9fb90c9c849f",
+    "executionId": "TASK-864C8BB4",
+    "from": "planner",
+    "to": "builder",
+    "type": "information_request",
+    "content": "Tarefa vigente T7: implementar confirmação de desabilitação com Modal compartilhado em Customers.jsx, conforme spec/plan. T3/T4/T5 são legados: T3/T4 dependiam do checkpoint obsoleto T2; T5 é duplicado acidental. Use T7 e Fixer automático T8.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "e6911623-8f63-419a-a77a-d4a61bee1b11",
+    "createdAt": "2026-12-28T00:37:03.140Z"
+  },
+  {
+    "id": "5d651888-141b-4743-a1ff-c5fba5c67ca3",
+    "executionId": "TASK-D4ACA922",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint T3 concluído: cadastro central por família é compatível com a arquitetura e não requer decisão humana se as páginas operacionais forem mantidas. ExtinguisherJpaEntity compartilha @MapsId/ID com EquipmentJpaEntity e a validação V2 testa contagens/IDs/clientes; contudo POST /api/equipment usa requireFamilyExtension e não há extension EXTINGUISHER. Para UI unificada, encaminhar extintores ao formulário/POST /api/extinguishers e demais famílias ao contrato /api/equipment. Parecer e evidências em .agent-ai-noventa/sdd/TASK-D4ACA922/designer-review.md. Não há migração adicional necessária; não unificar escrita da API neste escopo.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "4da68a3d-a1ea-425a-bf70-dca34cc576dd",
+    "createdAt": "2026-12-28T00:38:32.064Z"
+  },
+  {
     "id": "bf7a3a87-5b39-4a53-b255-482ad7d42668",
     "executionId": "TASK-24C8FC6E",
     "from": "planner",
@@ -2130,6 +2217,30 @@
     "status": "pending",
     "correlationId": "c42efd66-927d-4edf-a330-b966df536cd7",
     "createdAt": "2026-12-28T00:39:03.855Z"
+  },
+  {
+    "id": "0caa947e-c92c-4d99-8e51-4a9a8551322a",
+    "executionId": "TASK-864C8BB4",
+    "from": "builder",
+    "to": "planner",
+    "type": "artifact_update",
+    "content": "T7 implemented in Customers.jsx. Frontend tests 34/34 passed; build unavailable because Vite is missing in this worktree. Report registered at .agent-ai-noventa/sdd/TASK-864C8BB4/builder-report.md. Leaving T7 in review for independent Fixer T8.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "524ac86c-a523-4a32-9ee3-5f80a44a6752",
+    "createdAt": "2026-12-28T00:40:40.059Z"
+  },
+  {
+    "id": "5367495e-d32d-4073-95e7-6ce803e9824b",
+    "executionId": "TASK-D4ACA922",
+    "from": "builder",
+    "to": "planner",
+    "type": "information_request",
+    "content": "A tarefa vigente T4 lista \frontend/src/themes/equipment/Equipment.test.jsx, mas esse arquivo não existe e \rg --files frontend | rg -i '(test|spec)' mostra apenas Node test .test.js files; não há React/JSX test harness. Posso criar helper puro .js para testar family→contract routing e acrescentar um .test.js no padrão \node:test? Recomendo substituir o path ausente por helper/model + .test.js, ou remover critério de component test e validar via build + regression suite. Confirme/atualize SDD e task files antes que eu edite testes.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c40c2a48-9e6c-4da3-9bca-899acd595e75",
+    "createdAt": "2026-12-28T00:41:10.179Z"
   },
   {
     "id": "42cdb89b-0920-48c7-8385-44d875a99b20",
@@ -2158,145 +2269,6 @@
     "correlationId": "cb339f45-74a7-41d0-82ec-659769723eab",
     "createdAt": "2026-12-28T00:42:29.463Z",
     "response": "Captura anexada em 1544x1159 px; desktop; coluna Equipamentos e serviços com cerca de 40 px; texto DEMO quebra verticalmente; painéis de evidência expandidos."
-  },
-  {
-    "id": "11503276-f343-4341-b69e-1cdd398f3d3c",
-    "executionId": "TASK-24C8FC6E",
-    "from": "planner",
-    "to": "builder",
-    "type": "artifact_update",
-    "content": "Evidência concreta adicionada à spec: screenshot desktop 1544x1159; coluna Equipamentos e serviços ~40px, DEMO-... em linhas verticais e painéis de evidência expandidos. Novo Builder T11 cobre a distribuição de largura desktop. T10 permanece human_question pendente; aguarde dependência CLI, não implemente até liberação.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "09d0d796-9a0d-4d2c-bcb5-46dbb59f4ba2",
-    "createdAt": "2026-12-28T00:46:19.681Z"
-  },
-  {
-    "id": "3a8ab563-1562-4ac2-90c9-b26c42eaaf45",
-    "executionId": "TASK-24C8FC6E",
-    "taskId": "T10",
-    "from": "user",
-    "to": "planner",
-    "type": "human_decision",
-    "content": "Captura anexada em 1544x1159 px; desktop; coluna Equipamentos e serviços com cerca de 40 px; texto DEMO quebra verticalmente; painéis de evidência expandidos.",
-    "artifactRefs": [
-      "T10"
-    ],
-    "status": "resolved",
-    "correlationId": "cb339f45-74a7-41d0-82ec-659769723eab",
-    "responseTo": "203bba3a-bccc-4068-82cb-1e9d3c0e2377",
-    "createdAt": "2026-12-28T00:53:03.555Z"
-  },
-  {
-    "id": "3c40da57-754e-4ab4-a0a4-ad107df69d43",
-    "executionId": "TASK-4BB69002",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Checkpoint do Planner: confirme (1) se o badge deve representar ocorrências de vencimento do contrato atual, somando FamilyDueSummary.overdue, ou equipamentos únicos; recomendação: ocorrências, porque o endpoint /api/due-portfolio/summary entrega overdue por família e um extintor pode ter inspeção e recarga vencidas separadamente; (2) se devemos manter as datas classificadas pelo asOf já retornado ou padronizar timezone primeiro; hoje DuePortfolioApplicationService usa Clock.systemDefaultZone(), apesar de existir Clock.systemUTC() em SecurityConfiguration. Avalie o estado do badge quando o resumo falha; recomendo não exibir zero enganoso. Evidências e critérios estão nos artifacts TASK-4BB69002 spec/plan/tasks. Nenhum Builder iniciado.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "7e31d290-6f53-49b9-a723-51294c5f4b05",
-    "createdAt": "2026-12-28T00:16:04.210Z"
-  },
-  {
-    "id": "ffc54259-3545-4b40-b914-2ff67d1f25fc",
-    "executionId": "TASK-4BB69002",
-    "from": "designer",
-    "to": "planner",
-    "type": "review_feedback",
-    "content": "Designer checkpoint concluído: sem ajuste arquitetural ou decisão de produto necessária para a proposta atual. Somar families[].overdue via /api/due-portfolio/summary é coerente com o contrato, contando registros de vencimento (não equipamentos únicos), e deve usar as classificações já calculadas com asOf do backend. Não é necessário mudar timezone para o badge; caso se exija timezone de negócio fixo, trate em configuração backend separada. UX: mostrar badge após resposta válida, incluindo zero legítimo; durante carga/erro não anunciar zero; no erro sinalizar contagem indisponível no nome acessível do botão; incluir semântica da quantidade e ocultar badge decorativo de AT. T4 é o Fixer automático, T5 é duplicata e não deve ser executado; CLI não permite cancelar pending sem claim, não alterei JSON.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "2e519c67-f32a-4da1-9291-470b3236e0c7",
-    "createdAt": "2026-12-28T00:26:25.246Z"
-  },
-  {
-    "id": "a94b5c72-7326-4e8f-b92a-b85dfc7ff1f4",
-    "executionId": "TASK-4BB69002",
-    "from": "builder",
-    "to": "fixer",
-    "type": "review_request",
-    "content": "T3 está em review. Valide independentemente frontend/src/app/App.jsx: soma de families[].overdue, badge zero após resumo válido, ausência durante carga/erro, aria-label de contagem indisponível e badge aria-hidden. npm test 34/34 passou. npm run build não rodou por Vite ausente; npm ci --offline falhou porque yallist@3.1.1 não está no cache. Use T4, Fixer automático; ignore T5 duplicado e registre pass/fail com evidência.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "34aa21b7-1598-4526-b4ac-60f2889678bc",
-    "createdAt": "2026-12-28T00:35:17.486Z"
-  },
-  {
-    "id": "f13d0101-00a9-4cce-a937-2d3e95a6bcd5",
-    "executionId": "TASK-D4ACA922",
-    "from": "planner",
-    "to": "designer",
-    "type": "review_request",
-    "content": "Checkpoint obrigatório para TASK-D4ACA922/T2: revise .agent-ai-noventa/sdd/TASK-D4ACA922/{spec,plan,tasks}.md. Evidência local: Equipment.jsx já é carteira transversal com filtros/agrupamentos mas o CTA navega apenas a Extinguishers; App.jsx mantém páginas separadas; ExtinguisherModal grava via /api/extinguishers enquanto a carteira consulta /api/equipment/page. O backend também oferece EquipmentRequest com family+details e extensões. Avalie a recomendação de cadastro central dinâmico por família, preservando telas especializadas como visões operacionais e mantendo compatibilidade de extintores até provar a relação/migração. Informe ajustes de fluxo/arquitetura, pesquisa necessária, riscos e se há decisão de produto material. Builder não deve iniciar antes de sua resposta.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "863569ae-4dd9-404b-ad36-54d8720e169a",
-    "createdAt": "2026-12-28T00:16:40.859Z"
-  },
-  {
-    "id": "530e38cb-a7f5-4dd6-88d1-6af8b5faaac2",
-    "executionId": "TASK-D4ACA922",
-    "from": "designer",
-    "to": "planner",
-    "type": "architecture_question",
-    "content": "Não consegui reivindicar T2: noventa task claim TASK-D4ACA922 T2 SESSION-T2-311CB377 retornou Dependências ainda não concluídas: T1; T1 está review. Não editei state JSON nem contornei o fluxo. Solicito resolver a dependência/status de T1 pela CLI para que eu possa registrar o checkpoint.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "05aed551-4437-4fec-beea-f709178da59c",
-    "createdAt": "2026-12-28T00:27:20.446Z"
-  },
-  {
-    "id": "f2afaddc-8cc9-43a9-b7e9-492a5295b519",
-    "executionId": "TASK-D4ACA922",
-    "taskId": "T3",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Revisão arquitetural reaberta para Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…. Revise a questão e as evidências desta tarefa antes que novos Builders comecem.",
-    "artifactRefs": [
-      "T3"
-    ],
-    "status": "pending",
-    "correlationId": "8eea241b-12b3-477c-8603-188865f95c3d",
-    "createdAt": "2026-12-28T00:34:22.838Z"
-  },
-  {
-    "id": "084abdb6-1be4-4291-a7c9-3f52ba0cf415",
-    "executionId": "TASK-D4ACA922",
-    "from": "planner",
-    "to": "designer",
-    "type": "review_request",
-    "content": "Checkpoint vigente reaberto em T3 (architecture-review, sem dependências) porque T2 permanece pendente e depende de T1 que está em review. Revise os artefatos SDD, valide fluxo central com páginas especializadas e fronteira /api/extinguishers vs /api/equipment; indique riscos e se há decisão humana material. Não liberar Builder até T3 concluir.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "08e9777f-4a96-4c81-a57a-5b9e5850f737",
-    "createdAt": "2026-12-28T00:34:32.421Z"
-  },
-  {
-    "id": "5d651888-141b-4743-a1ff-c5fba5c67ca3",
-    "executionId": "TASK-D4ACA922",
-    "from": "designer",
-    "to": "planner",
-    "type": "review_feedback",
-    "content": "Checkpoint T3 concluído: cadastro central por família é compatível com a arquitetura e não requer decisão humana se as páginas operacionais forem mantidas. ExtinguisherJpaEntity compartilha @MapsId/ID com EquipmentJpaEntity e a validação V2 testa contagens/IDs/clientes; contudo POST /api/equipment usa requireFamilyExtension e não há extension EXTINGUISHER. Para UI unificada, encaminhar extintores ao formulário/POST /api/extinguishers e demais famílias ao contrato /api/equipment. Parecer e evidências em .agent-ai-noventa/sdd/TASK-D4ACA922/designer-review.md. Não há migração adicional necessária; não unificar escrita da API neste escopo.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "4da68a3d-a1ea-425a-bf70-dca34cc576dd",
-    "createdAt": "2026-12-28T00:38:32.064Z"
-  },
-  {
-    "id": "5367495e-d32d-4073-95e7-6ce803e9824b",
-    "executionId": "TASK-D4ACA922",
-    "from": "builder",
-    "to": "planner",
-    "type": "information_request",
-    "content": "A tarefa vigente T4 lista \frontend/src/themes/equipment/Equipment.test.jsx, mas esse arquivo não existe e \rg --files frontend | rg -i '(test|spec)' mostra apenas Node test .test.js files; não há React/JSX test harness. Posso criar helper puro .js para testar family→contract routing e acrescentar um .test.js no padrão \node:test? Recomendo substituir o path ausente por helper/model + .test.js, ou remover critério de component test e validar via build + regression suite. Confirme/atualize SDD e task files antes que eu edite testes.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "c40c2a48-9e6c-4da3-9bca-899acd595e75",
-    "createdAt": "2026-12-28T00:41:10.179Z"
   },
   {
     "id": "02a98bad-3680-49bb-9b18-5eeb21dd0a73",
@@ -2335,6 +2307,46 @@
     "createdAt": "2026-12-28T00:43:28.973Z"
   },
   {
+    "id": "11503276-f343-4341-b69e-1cdd398f3d3c",
+    "executionId": "TASK-24C8FC6E",
+    "from": "planner",
+    "to": "builder",
+    "type": "artifact_update",
+    "content": "Evidência concreta adicionada à spec: screenshot desktop 1544x1159; coluna Equipamentos e serviços ~40px, DEMO-... em linhas verticais e painéis de evidência expandidos. Novo Builder T11 cobre a distribuição de largura desktop. T10 permanece human_question pendente; aguarde dependência CLI, não implemente até liberação.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "09d0d796-9a0d-4d2c-bcb5-46dbb59f4ba2",
+    "createdAt": "2026-12-28T00:46:19.681Z"
+  },
+  {
+    "id": "5a38337a-e41d-435b-b3c8-eefc2610a9c6",
+    "executionId": "TASK-FAE8487D",
+    "taskId": "T3",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Trocar a chama por um escudo e usar o subtítulo Gestão de equipamentos de segurança.",
+    "artifactRefs": [
+      "T3"
+    ],
+    "status": "resolved",
+    "correlationId": "e21f66c8-619a-4a08-a9ef-05c88c96b6ac",
+    "responseTo": "abe90993-96fe-4ff1-93e5-09073c456a30",
+    "createdAt": "2026-12-28T00:48:29.127Z"
+  },
+  {
+    "id": "7dad15ba-5bd7-4e5d-8696-dfba141f3c5d",
+    "executionId": "TASK-FAE8487D",
+    "from": "planner",
+    "to": "designer",
+    "type": "artifact_update",
+    "content": "Decisão humana T3 registrada: escudo e subtítulo ‘Gestão de equipamentos de segurança’. Plano e tasks atualizados; Builder T4 só inicia após T2 e T3. T4 arquivos: App.jsx, Login.jsx, index.html; T5 Fixer automático.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "3ba07846-673a-45a4-be78-745a98961ee1",
+    "createdAt": "2026-12-28T00:51:10.988Z"
+  },
+  {
     "id": "b0d0b7ec-389f-4033-9f9f-3929d5b27c2f",
     "executionId": "TASK-D4ACA922",
     "from": "planner",
@@ -2345,6 +2357,38 @@
     "status": "pending",
     "correlationId": "d8228b74-d36d-4d22-ada0-e27ab49e7a83",
     "createdAt": "2026-12-28T00:51:36.388Z"
+  },
+  {
+    "id": "9de3f899-fea8-4138-bc47-cf9a1e9b6472",
+    "executionId": "TASK-C8A948E0",
+    "taskId": "T1",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
+    "artifactRefs": [
+      "T1"
+    ],
+    "status": "resolved",
+    "correlationId": "ca3f357d-62a1-4ed2-91a9-41c143d2b3af",
+    "responseTo": "27ffa4db-086c-4a6e-8a80-6b4875621625",
+    "createdAt": "2026-12-28T00:52:17.115Z"
+  },
+  {
+    "id": "3a8ab563-1562-4ac2-90c9-b26c42eaaf45",
+    "executionId": "TASK-24C8FC6E",
+    "taskId": "T10",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Captura anexada em 1544x1159 px; desktop; coluna Equipamentos e serviços com cerca de 40 px; texto DEMO quebra verticalmente; painéis de evidência expandidos.",
+    "artifactRefs": [
+      "T10"
+    ],
+    "status": "resolved",
+    "correlationId": "cb339f45-74a7-41d0-82ec-659769723eab",
+    "responseTo": "203bba3a-bccc-4068-82cb-1e9d3c0e2377",
+    "createdAt": "2026-12-28T00:53:03.555Z"
   },
   {
     "id": "03a33627-8e04-44b7-a13e-a847a84e8339",
@@ -2387,6 +2431,18 @@
     "createdAt": "2026-12-28T01:01:09.552Z"
   },
   {
+    "id": "2ab65f23-09fd-499f-8de5-135d722e6776",
+    "executionId": "TASK-C8A948E0",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "Checkpoint T2 concluído: com decisão do usuário, conta com senha definida é ativa para esta função e a ação da ficha exige troca no próximo login. Revisei spec/plan/tasks e recomendo persistir uma flag de troca obrigatória, retornar fluxo de autenticação com escopo limitado até a troca e invalidar JWTs anteriores (tokens stateless atuais poderiam continuar autorizando APIs). Não há nova decisão de produto pendente. A análise está em designer-review.md; CLI usada via nó dist disponível na raiz.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "df510f20-e269-4488-8146-df248587c43a",
+    "createdAt": "2026-12-28T01:01:30.348Z"
+  },
+  {
     "id": "bb51442c-851d-4d6e-b940-05c12eef6891",
     "executionId": "TASK-D4ACA922",
     "from": "builder",
@@ -2413,62 +2469,6 @@
     "status": "pending",
     "correlationId": "f041e72a-4ee7-4058-ad01-2e9b4525bdfd",
     "createdAt": "2026-12-28T01:11:21.044Z"
-  },
-  {
-    "id": "9497948f-c3ca-47f8-a046-74e941a72361",
-    "executionId": "TASK-C8A948E0",
-    "from": "planner",
-    "to": "designer",
-    "type": "review_request",
-    "content": "Revise SDD do TASK-C8A948E0. Evidências e proposta em spec.md/plan.md: emissão inicial já ocorre no cadastro; distinguir customers.active de firstAccessPending; hoje há um usuário por cliente, token manual, finalidade reset só emite a partir de pedido público. Avalie UX/arquitetura/segurança de trazer acesso à ficha do cliente, endpoint admin direto de reset, state/contrato de conta, sem expor token em leituras. Há pergunta de produto pendente sobre iniciar reset manual via token vs forçar reset no próximo login; aguarde decisão para fechar o gate e registre se a proposta precisa ajuste.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "22cd33bf-ed17-4487-a32e-7a69fd9ef022",
-    "createdAt": "2026-12-28T00:17:17.863Z"
-  },
-  {
-    "id": "27ffa4db-086c-4a6e-8a80-6b4875621625",
-    "executionId": "TASK-C8A948E0",
-    "taskId": "T1",
-    "from": "planner",
-    "to": "user",
-    "type": "human_question",
-    "content": "No cliente, quando a empresa está ativa e a conta já definiu uma senha, qual comportamento você quer? A) O ADMIN inicia o reset na ficha do cliente e entrega manualmente o token de uso único; o usuário troca a senha ao usar esse token (reaproveita o fluxo atual, recomendado por simplicidade). B) Marcar a conta para exigir troca durante o próximo login; isso exige novo estado e uma etapa de autenticação/contrato. Para esta regra, 'ativa' significa cliente ativo na carteira ou conta que já concluiu o primeiro acesso? Hoje esses estados são distintos.",
-    "artifactRefs": [
-      "T1"
-    ],
-    "status": "answered",
-    "correlationId": "ca3f357d-62a1-4ed2-91a9-41c143d2b3af",
-    "createdAt": "2026-12-28T00:17:31.335Z",
-    "response": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha."
-  },
-  {
-    "id": "9de3f899-fea8-4138-bc47-cf9a1e9b6472",
-    "executionId": "TASK-C8A948E0",
-    "taskId": "T1",
-    "from": "user",
-    "to": "planner",
-    "type": "human_decision",
-    "content": "Exigir troca de senha no próximo acesso; ativa significa conta que concluiu o primeiro acesso e definiu senha.",
-    "artifactRefs": [
-      "T1"
-    ],
-    "status": "resolved",
-    "correlationId": "ca3f357d-62a1-4ed2-91a9-41c143d2b3af",
-    "responseTo": "27ffa4db-086c-4a6e-8a80-6b4875621625",
-    "createdAt": "2026-12-28T00:52:17.115Z"
-  },
-  {
-    "id": "2ab65f23-09fd-499f-8de5-135d722e6776",
-    "executionId": "TASK-C8A948E0",
-    "from": "designer",
-    "to": "planner",
-    "type": "review_feedback",
-    "content": "Checkpoint T2 concluído: com decisão do usuário, conta com senha definida é ativa para esta função e a ação da ficha exige troca no próximo login. Revisei spec/plan/tasks e recomendo persistir uma flag de troca obrigatória, retornar fluxo de autenticação com escopo limitado até a troca e invalidar JWTs anteriores (tokens stateless atuais poderiam continuar autorizando APIs). Não há nova decisão de produto pendente. A análise está em designer-review.md; CLI usada via nó dist disponível na raiz.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "df510f20-e269-4488-8146-df248587c43a",
-    "createdAt": "2026-12-28T01:01:30.348Z"
   },
   {
     "id": "f1ea72a9-4180-4218-a1a4-2d6c124760f6",
@@ -2517,5 +2517,77 @@
     "status": "pending",
     "correlationId": "05c1b0ff-7ab9-49bb-864e-e36d44251aa9",
     "createdAt": "2026-12-29T03:34:17.451Z"
+  },
+  {
+    "id": "1dd195eb-10bb-4065-a6fc-9f131c112a7d",
+    "executionId": "TASK-7855A0C6",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Avalie spec/plan/tasks da Rotina operacional: UX e fluxo de Hoje/Semana/Mes, reuso versus nova tela, integracao das fontes OS/Vencimentos, janela 7/30 dias como proposta, fonte de dados, tenant/permissoes, riscos e pesquisa necessária; informe decisoes humanas materiais e recomendacao. Nenhum Builder sera liberado nesta execucao de planejamento.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c5b42540-f0b1-4c2e-89da-8244320b7be1",
+    "createdAt": "2026-12-29T03:41:06.828Z"
+  },
+  {
+    "id": "c7dbd767-28ea-41ff-b30d-e15973145b35",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T5",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Semana e mês da rotina: A) janelas móveis próximos 7 e próximos 30 dias (recomendado e alinhado à fila OS); B) semana e mês-calendário. O usuário selecionou A; registrar somente após confirmação terminal.",
+    "artifactRefs": [
+      "T5"
+    ],
+    "status": "answered",
+    "correlationId": "a5a62e7f-545d-4aa4-9f10-a03e7f1ee715",
+    "createdAt": "2026-12-29T04:00:02.436Z",
+    "response": "Janelas móveis: próximos 7 dias e próximos 30 dias"
+  },
+  {
+    "id": "1bf9f054-0b96-4d6e-80a9-fa4121f6049d",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T5",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Janelas móveis: próximos 7 dias e próximos 30 dias",
+    "artifactRefs": [
+      "T5"
+    ],
+    "status": "resolved",
+    "correlationId": "a5a62e7f-545d-4aa4-9f10-a03e7f1ee715",
+    "responseTo": "c7dbd767-28ea-41ff-b30d-e15973145b35",
+    "createdAt": "2026-12-29T04:01:05.977Z"
+  },
+  {
+    "id": "fc95f056-4041-41b7-ae80-95d355e8b88c",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T7",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T7 e solicite nova validação. Evidência: \"A lista de OS interpreta orders=[] como vazia tanto durante o carregamento inicial quanto após falha do endpoint: Workspace monta orders=[] e refreshAll reporta falha apenas por Toast global; RoutinePanel exibe Nenhuma ordem agendada e omite sem agendamento. Corrigir loading/error/retry específico de OS sem bloquear vencimentos. Evidência e validações em .agent-ai-noventa/sdd/TASK-7855A0C6/t4-fixer-review.md; npm run build passou (1627 módulos), node --test src/themes/service-orders/serviceOrderQueue.test.js passou (3/3), git diff --check passou.\"",
+    "artifactRefs": [
+      "T4",
+      "T7"
+    ],
+    "status": "pending",
+    "correlationId": "c93dee7f-4e3f-482b-b621-108a9317354e",
+    "createdAt": "2026-12-29T04:08:28.597Z"
+  },
+  {
+    "id": "488a9af7-5736-42f7-83af-b141f620469c",
+    "executionId": "TASK-7855A0C6",
+    "from": "builder",
+    "to": "fixer",
+    "type": "completion_report",
+    "content": "T7 corrigida. Dashboard agora mantém loading/error/retry próprios para /api/service-orders. A lista vazia e a faixa sem agendamento só são exibidas após sucesso; retry de OS não reconsulta vencimentos, e vice-versa. Validação: npm run build passou (1627 módulos, exit 0); git diff --check passou (exit 0, só avisos LF/CRLF). SDD atualizado em t3-builder-report.md e tasks.md. T7 está review; solicito revalidação em T8.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "2c92f256-3dff-4284-8e1a-22af5234cd2d",
+    "createdAt": "2026-12-29T04:10:39.584Z"
   }
 ]
