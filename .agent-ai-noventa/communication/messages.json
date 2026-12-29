@@ -2517,5 +2517,65 @@
     "status": "pending",
     "correlationId": "c5b42540-f0b1-4c2e-89da-8244320b7be1",
     "createdAt": "2026-12-29T03:41:06.828Z"
+  },
+  {
+    "id": "c7dbd767-28ea-41ff-b30d-e15973145b35",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T5",
+    "from": "planner",
+    "to": "user",
+    "type": "human_question",
+    "content": "Semana e mês da rotina: A) janelas móveis próximos 7 e próximos 30 dias (recomendado e alinhado à fila OS); B) semana e mês-calendário. O usuário selecionou A; registrar somente após confirmação terminal.",
+    "artifactRefs": [
+      "T5"
+    ],
+    "status": "answered",
+    "correlationId": "a5a62e7f-545d-4aa4-9f10-a03e7f1ee715",
+    "createdAt": "2026-12-29T04:00:02.436Z",
+    "response": "Janelas móveis: próximos 7 dias e próximos 30 dias"
+  },
+  {
+    "id": "1bf9f054-0b96-4d6e-80a9-fa4121f6049d",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T5",
+    "from": "user",
+    "to": "planner",
+    "type": "human_decision",
+    "content": "Janelas móveis: próximos 7 dias e próximos 30 dias",
+    "artifactRefs": [
+      "T5"
+    ],
+    "status": "resolved",
+    "correlationId": "a5a62e7f-545d-4aa4-9f10-a03e7f1ee715",
+    "responseTo": "c7dbd767-28ea-41ff-b30d-e15973145b35",
+    "createdAt": "2026-12-29T04:01:05.977Z"
+  },
+  {
+    "id": "fc95f056-4041-41b7-ae80-95d355e8b88c",
+    "executionId": "TASK-7855A0C6",
+    "taskId": "T7",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T7 e solicite nova validação. Evidência: \"A lista de OS interpreta orders=[] como vazia tanto durante o carregamento inicial quanto após falha do endpoint: Workspace monta orders=[] e refreshAll reporta falha apenas por Toast global; RoutinePanel exibe Nenhuma ordem agendada e omite sem agendamento. Corrigir loading/error/retry específico de OS sem bloquear vencimentos. Evidência e validações em .agent-ai-noventa/sdd/TASK-7855A0C6/t4-fixer-review.md; npm run build passou (1627 módulos), node --test src/themes/service-orders/serviceOrderQueue.test.js passou (3/3), git diff --check passou.\"",
+    "artifactRefs": [
+      "T4",
+      "T7"
+    ],
+    "status": "pending",
+    "correlationId": "c93dee7f-4e3f-482b-b621-108a9317354e",
+    "createdAt": "2026-12-29T04:08:28.597Z"
+  },
+  {
+    "id": "488a9af7-5736-42f7-83af-b141f620469c",
+    "executionId": "TASK-7855A0C6",
+    "from": "builder",
+    "to": "fixer",
+    "type": "completion_report",
+    "content": "T7 corrigida. Dashboard agora mantém loading/error/retry próprios para /api/service-orders. A lista vazia e a faixa sem agendamento só são exibidas após sucesso; retry de OS não reconsulta vencimentos, e vice-versa. Validação: npm run build passou (1627 módulos, exit 0); git diff --check passou (exit 0, só avisos LF/CRLF). SDD atualizado em t3-builder-report.md e tasks.md. T7 está review; solicito revalidação em T8.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "2c92f256-3dff-4284-8e1a-22af5234cd2d",
+    "createdAt": "2026-12-29T04:10:39.584Z"
   }
 ]

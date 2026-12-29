@@ -50,4 +50,4 @@ Se a equipe vir suas próximas ações numa fila única, ordenada por período e
 - Investigar se a API atual fornece os campos e volume necessários ou se uma consulta agregada é requerida.
 
 ## Fora do escopo nesta execução
-Implementação de UI/API, novas notificações, atribuição automática de técnico, previsão regulatória, mudanças de preço e promessa de resultado de retenção.
+Novas notificações, atribuição automática de técnico, previsão regulatória, mudanças de preço e promessa de resultado de retenção. A implementação de UI autorizada será limitada às fontes e contratos existentes, salvo um bloqueio reportado ao root.

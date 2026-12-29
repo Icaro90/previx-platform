@@ -1,7 +1,7 @@
 # Plan — Rotina operacional
 
 ## Estado
-Planejamento de feature concluído; **feature pendente de implementação**. Nenhum Builder/Fixer é iniciado porque o usuário pediu Planner para depois continuar.
+Planejamento de feature concluído; implementação autorizada pelo usuário e Builder T3 em andamento. A feature permanece pendente até a revisão independente do Fixer.
 
 ## Abordagem
 1. Reusar Dashboard, fila de OS e Vencimentos como fontes e pontos de navegação; revisar seus contratos antes de qualquer mudança.
@@ -24,5 +24,9 @@ Planejamento de feature concluído; **feature pendente de implementação**. Nen
 - **Visibilidade indevida:** revisar escopo de tenant e papel no backend/contrato antes de implementar qualquer agregado.
 - **Métricas ausentes:** definir eventos/baseline e separar proxy de uso do resultado de retenção.
 
-## Decisões pendentes para produto
-Janelas exatas de Semana/Mês; visão pessoal versus equipe; tratamento de itens sem data e concluídos; ordenação; papel do resumo do dono. Não bloquear o registro de planejamento, mas pedir decisão antes de fixar comportamento de implementação.
+## Decisões e hipóteses para implementação
+- Janelas confirmadas pelo usuário: Hoje separado, próximos 7 dias e próximos 30 dias (janelas móveis).
+- Usar a visão da carteira já retornada pelas APIs para todos os registros visíveis à empresa; não criar atribuição individual de técnico.
+- OS sem data ficam em uma seção separada de planejamento; concluídas ficam fora das listas operacionais.
+- Vencimentos e OS são unidades distintas, mostradas em listas separadas; não somar contagens. Manter esses pontos e quaisquer limitações de paginação explícitos na UI.
+- Ordenar por data registrada e usar apenas vínculos/atribuições existentes. Não atribuir prioridade normativa.
