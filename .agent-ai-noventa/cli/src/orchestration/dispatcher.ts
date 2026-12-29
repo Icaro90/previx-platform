@@ -2,22 +2,23 @@ import { randomUUID } from "node:crypto";
 import type { AgentId, AgentTask, ExecutionMode, ReviewVerdict, TaskExecution, TaskKind, TaskStatus } from "../domain/types.js";
 import { JsonStore } from "../persistence/json-store.js";
 
-type AddTaskInput = { title: string; description: string; assignedTo: AgentId; dependsOn?: string[]; files?: string[]; kind?: TaskKind; featureName?: string; reviewOfTaskId?: string; correctionCycle?: number };
+type AddTaskInput = { title: string; description: string; assignedTo: AgentId; dependsOn?: string[]; files?: string[]; acceptanceCriteria?: string[]; verificationSteps?: string[]; kind?: TaskKind; featureName?: string; reviewOfTaskId?: string; correctionCycle?: number };
 
 export class AgentDispatcher {
-  constructor(private readonly executions: JsonStore<TaskExecution[]>, private readonly tasks: JsonStore<AgentTask[]>, private readonly maxParallel = 10, private readonly maxCorrectionCycles = 3) {}
+  constructor(private readonly executions: JsonStore<TaskExecution[]>, private readonly tasks: JsonStore<AgentTask[]>, private readonly maxParallel = 3, private readonly maxCorrectionCycles = 3) {}
   async create(request: string): Promise<TaskExecution> {
     if (!request.trim()) throw new Error("Informe uma solicitação.");
     const normalizedRequest = request.trim(); const featureName = featureNameFromRequest(normalizedRequest); const now = new Date().toISOString();
     const execution: TaskExecution = { id: `TASK-${randomUUID().slice(0, 8).toUpperCase()}`, request: normalizedRequest, featureName, status: "planning", mode: "sequential", taskIds: ["T1", "T2"], createdAt: now, updatedAt: now };
-    const planner: AgentTask = { id: "T1", executionId: execution.id, featureName, kind: "planning", title: `Planejar: ${featureName}`, description: "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.", assignedTo: "planner", status: "ready", dependsOn: [], files: [], createdAt: now, updatedAt: now };
-    const designer: AgentTask = { id: "T2", executionId: execution.id, featureName, kind: "architecture-review", title: `Revisar arquitetura: ${featureName}`, description: "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.", assignedTo: "designer", status: "pending", dependsOn: [planner.id], files: [], createdAt: now, updatedAt: now };
+    const planner: AgentTask = { id: "T1", executionId: execution.id, featureName, kind: "planning", title: `Planejar: ${featureName}`, description: "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.", assignedTo: "planner", status: "ready", dependsOn: [], files: [], acceptanceCriteria: [], verificationSteps: [], createdAt: now, updatedAt: now };
+    const designer: AgentTask = { id: "T2", executionId: execution.id, featureName, kind: "architecture-review", title: `Revisar arquitetura: ${featureName}`, description: "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.", assignedTo: "designer", status: "pending", dependsOn: [planner.id], files: [], acceptanceCriteria: [], verificationSteps: [], createdAt: now, updatedAt: now };
     await this.executions.update(items => ({ value: [...items, execution], result: undefined }));
     await this.tasks.update(items => ({ value: [...items, planner, designer], result: undefined }));
     return execution;
   }
   async addTask(executionId: string, input: AddTaskInput): Promise<AgentTask> {
     const execution = await this.getExecution(executionId); if (!execution) throw new Error(`Execução não encontrada: ${executionId}`);
+    if (input.kind === "branch-review" && (input.assignedTo !== "fixer" || !input.dependsOn?.length)) throw new Error("A revisão final da branch deve ser atribuída ao Fixer e depender das tarefas que vai revisar.");
     const siblings = await this.listTasks(executionId);
     const gate = [...siblings].reverse().find(item => item.kind === "architecture-review");
     const dependencies = [...new Set([...(input.dependsOn ?? []), ...(input.assignedTo === "builder" && gate ? [gate.id] : [])])];
@@ -28,8 +29,8 @@ export class AgentDispatcher {
       const rootTaskId = task.reviewOfTaskId ?? task.id;
       await this.persistTask(executionId, {
         title: `Validar implementação: ${task.title}`,
-        description: `Testar e validar independentemente a tarefa ${task.id} (${task.title}) contra os critérios de aceite. Registrar comandos e evidências. Se falhar, usar noventa task review ${executionId} ${task.id} fail "<achados com evidência>" para devolver a correção ao Builder.`,
-        assignedTo: "fixer", dependsOn: [task.id], files: task.files, kind: "validation", featureName: task.featureName, reviewOfTaskId: rootTaskId, correctionCycle: task.correctionCycle ?? 0
+        description: `Testar e validar independentemente a tarefa ${task.id} (${task.title}) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review ${executionId} <FIXER-TASK-ID> fail "<achados com evidência>" para devolver a correção ao Builder.`,
+        assignedTo: "fixer", dependsOn: [task.id], files: task.files, acceptanceCriteria: task.acceptanceCriteria, verificationSteps: task.verificationSteps, kind: "validation", featureName: task.featureName, reviewOfTaskId: rootTaskId, correctionCycle: task.correctionCycle ?? 0
       });
     }
     return task;
@@ -44,7 +45,7 @@ export class AgentDispatcher {
       const nextId = Math.max(0, ...siblings.map(item => Number(item.id.slice(1)) || 0)) + 1;
       const now = new Date().toISOString();
       const unresolved = dependencies.some(id => siblings.find(item => item.id === id)?.status !== "completed");
-      const created: AgentTask = { id: `T${nextId}`, executionId, title: input.title, description: input.description, assignedTo: input.assignedTo, kind: input.kind, featureName: input.featureName, reviewOfTaskId: input.reviewOfTaskId, correctionCycle: input.correctionCycle, status: unresolved ? "pending" : "ready", dependsOn: dependencies, files: input.files ?? [], createdAt: now, updatedAt: now };
+      const created: AgentTask = { id: `T${nextId}`, executionId, title: input.title, description: input.description, assignedTo: input.assignedTo, kind: input.kind, featureName: input.featureName, reviewOfTaskId: input.reviewOfTaskId, correctionCycle: input.correctionCycle, status: unresolved ? "pending" : "ready", dependsOn: dependencies, files: input.files ?? [], acceptanceCriteria: input.acceptanceCriteria ?? [], verificationSteps: input.verificationSteps ?? [], createdAt: now, updatedAt: now };
       return { value: [...items, created], result: created };
     });
     const siblings = await this.listTasks(executionId);
@@ -64,8 +65,8 @@ export class AgentDispatcher {
         const featureName = execution.featureName ?? featureNameFromRequest(execution.request);
         const now = new Date().toISOString();
         const initial: AgentTask[] = [
-          { id: "T1", executionId: execution.id, featureName, kind: "planning", title: `Planejar: ${featureName}`, description: "Recuperação automática após interrupção: analisar a solicitação e decompor em tarefas nomeadas; encaminhar ao Designer.", assignedTo: "planner", status: "ready", dependsOn: [], files: [], createdAt: now, updatedAt: now },
-          { id: "T2", executionId: execution.id, featureName, kind: "architecture-review", title: `Revisar arquitetura: ${featureName}`, description: "Checkpoint obrigatório do Designer antes de qualquer Builder.", assignedTo: "designer", status: "pending", dependsOn: ["T1"], files: [], createdAt: now, updatedAt: now }
+          { id: "T1", executionId: execution.id, featureName, kind: "planning", title: `Planejar: ${featureName}`, description: "Recuperação automática após interrupção: analisar a solicitação e decompor em tarefas nomeadas; encaminhar ao Designer.", assignedTo: "planner", status: "ready", dependsOn: [], files: [], acceptanceCriteria: [], verificationSteps: [], createdAt: now, updatedAt: now },
+          { id: "T2", executionId: execution.id, featureName, kind: "architecture-review", title: `Revisar arquitetura: ${featureName}`, description: "Checkpoint obrigatório do Designer antes de qualquer Builder.", assignedTo: "designer", status: "pending", dependsOn: ["T1"], files: [], acceptanceCriteria: [], verificationSteps: [], createdAt: now, updatedAt: now }
         ];
         await this.tasks.update(items => ({ value: [...items, ...initial], result: undefined }));
         siblings = initial;
@@ -76,14 +77,13 @@ export class AgentDispatcher {
           await this.persistTask(execution.id, {
             title: `Validar implementação: ${builder.title}`,
             description: `Validação recuperada automaticamente após interrupção. Testar a tarefa ${builder.id} contra os critérios de aceite e registrar evidências.`,
-            assignedTo: "fixer", dependsOn: [builder.id], files: builder.files, kind: "validation", featureName: builder.featureName,
+            assignedTo: "fixer", dependsOn: [builder.id], files: builder.files, acceptanceCriteria: builder.acceptanceCriteria, verificationSteps: builder.verificationSteps, kind: "validation", featureName: builder.featureName,
             reviewOfTaskId: builder.reviewOfTaskId ?? builder.id, correctionCycle: builder.correctionCycle ?? 0
           });
           siblings = await this.listTasks(execution.id);
         }
       }
       const taskIds = siblings.map(task => task.id);
-      if (taskIds.length === execution.taskIds.length && taskIds.every((id, i) => execution.taskIds[i] === id)) continue;
       await this.executions.update(items => ({
         value: items.map(item => item.id === execution.id ? { ...item, taskIds, updatedAt: new Date().toISOString(), mode: this.modeFor(taskIds, siblings) } : item), result: undefined
       }));
@@ -94,7 +94,7 @@ export class AgentDispatcher {
       const index = items.findIndex(item => item.executionId === executionId && item.id === taskId); if (index < 0) throw new Error(`Tarefa não encontrada: ${executionId}/${taskId}`);
       const task = items[index]!; const siblings = items.filter(item => item.executionId === task.executionId);
       if (task.status !== "ready" && task.status !== "pending") throw new Error(`Tarefa não pode ser reivindicada no estado ${task.status}.`);
-      const unresolved = task.dependsOn.filter(dep => !dependencyMet(task, siblings.find(item => item.id === dep)));
+      const unresolved = task.dependsOn.filter(dep => siblings.find(item => item.id === dep)?.status !== "completed");
       if (unresolved.length) throw new Error(`Dependências ainda não concluídas: ${unresolved.join(", ")}`);
       const activeTasks = siblings.filter(item => item.status === "running");
       const isWriter = task.assignedTo === "builder" || (task.assignedTo === "fixer" && task.kind !== "validation");
@@ -125,19 +125,35 @@ export class AgentDispatcher {
       const next = [...items]; next[index] = updated;
       for (let i = 0; i < next.length; i++) {
         const item = next[i]!;
-        if (item.executionId === executionId && item.status === "pending" && item.dependsOn.every(dep => dependencyMet(item, next.find(candidate => candidate.executionId === executionId && candidate.id === dep)))) {
+        if (item.executionId === executionId && item.status === "pending" && item.dependsOn.every(dep => next.find(candidate => candidate.executionId === executionId && candidate.id === dep)?.status === "completed")) {
           next[i] = { ...item, status: "ready", updatedAt: new Date().toISOString() };
         }
       }
       return { value: next, result: updated };
     });
   }
-  async recordFixerReview(executionId: string, taskId: string, verdict: ReviewVerdict, evidence: string): Promise<{ review: AgentTask; correction?: AgentTask; revalidation?: AgentTask; escalated: boolean }> {
+  async retryBlockedTask(executionId: string, taskId: string, reason: string): Promise<AgentTask> {
+    return this.tasks.update(items => {
+      const index = items.findIndex(item => item.executionId === executionId && item.id === taskId);
+      if (index < 0) throw new Error(`Tarefa não encontrada: ${executionId}/${taskId}`);
+      const current = items[index]!;
+      if (current.status !== "blocked") throw new Error("Somente uma tarefa bloqueada pode ser retomada após escalonamento.");
+      const updated: AgentTask = { ...current, status: "ready", claimedBy: undefined, result: `${current.result ?? ""}\n\nRetomada: ${reason}`.trim(), updatedAt: new Date().toISOString() };
+      const next = [...items]; next[index] = updated;
+      return { value: next, result: updated };
+    });
+  }
+  async recordFixerReview(executionId: string, taskId: string, verdict: ReviewVerdict, evidence: string): Promise<{ review: AgentTask; correction?: AgentTask; revalidation?: AgentTask; escalated: boolean; branchReviewFailed?: boolean }> {
     if (!evidence.trim()) throw new Error("O Fixer deve registrar evidências para aprovar ou reprovar a tarefa.");
     const task = (await this.tasks.read()).find(item => item.executionId === executionId && item.id === taskId);
     if (!task) throw new Error(`Tarefa não encontrada: ${taskId}`);
-    if (task.assignedTo !== "fixer" || task.kind !== "validation") throw new Error("O veredito só pode ser registrado em uma tarefa de validação atribuída ao Fixer.");
+    if (task.assignedTo !== "fixer" || (task.kind !== "validation" && task.kind !== "branch-review")) throw new Error("O veredito só pode ser registrado em uma validação ou revisão final atribuída ao Fixer.");
     if (task.status !== "running" || !task.claimedBy) throw new Error("O Fixer precisa reivindicar a validação com uma sessão antes de registrar o veredito.");
+    if (task.kind === "branch-review") {
+      const review = await this.updateStatus(executionId, taskId, "completed", `${verdict === "pass" ? "APROVADO" : "REPROVADO"}: ${evidence.trim()}`);
+      const withVerdict = await this.setReviewVerdict(executionId, review, verdict);
+      return { review: withVerdict, escalated: verdict === "fail", branchReviewFailed: verdict === "fail" };
+    }
     if (verdict === "pass") {
       const review = await this.updateStatus(executionId, taskId, "completed", `APROVADO: ${evidence.trim()}`);
       const withVerdict = await this.setReviewVerdict(executionId, review, "pass");
@@ -157,7 +173,7 @@ export class AgentDispatcher {
     const correction = await this.addTask(task.executionId, {
       title: `Corrigir validação da feature`,
       description: `Corrigir a implementação da feature "${execution.featureName ?? featureNameFromRequest(execution.request)}" com base nos achados do Fixer.\n\nTarefa Builder original: ${source?.id ?? task.reviewOfTaskId ?? "desconhecida"}\nAchados/evidências: ${evidence.trim()}\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.`,
-      assignedTo: "builder", dependsOn: [task.id], files: source?.files ?? [], kind: "correction", reviewOfTaskId: task.reviewOfTaskId, correctionCycle: cycle + 1
+      assignedTo: "builder", dependsOn: [task.id], files: source?.files ?? [], acceptanceCriteria: source?.acceptanceCriteria, verificationSteps: source?.verificationSteps, kind: "correction", reviewOfTaskId: task.reviewOfTaskId, correctionCycle: cycle + 1
     });
     const revalidation = (await this.listTasks(task.executionId)).find(item => item.assignedTo === "fixer" && item.kind === "validation" && item.dependsOn.includes(correction.id));
     return { review, correction, revalidation, escalated: false };
@@ -186,7 +202,12 @@ export class AgentDispatcher {
     const allCompleted = tasks.every(task => task.status === "completed");
     const allTerminal = tasks.every(task => task.status === "completed" || task.status === "cancelled");
     const hasCancelled = tasks.some(task => task.status === "cancelled");
-    const status: TaskExecution["status"] = tasks.some(task => task.status === "blocked") ? "blocked" : allCompleted ? "completed" : allTerminal && hasCancelled ? "cancelled" : "active";
+    const latestBranchReview = tasks.filter(task => task.kind === "branch-review").sort((a, b) => a.createdAt.localeCompare(b.createdAt)).at(-1);
+    const failedBranchReview = latestBranchReview?.reviewVerdict === "fail";
+    const correctionsStarted = failedBranchReview && tasks.some(task => task.assignedTo === "builder" && task.kind === "correction" && task.createdAt > latestBranchReview.createdAt);
+    const plannerFollowUpStarted = failedBranchReview && tasks.some(task => task.assignedTo === "planner" && task.kind === "planning" && task.createdAt > latestBranchReview.createdAt);
+    const reviewResolutionStarted = correctionsStarted || plannerFollowUpStarted;
+    const status: TaskExecution["status"] = tasks.some(task => task.status === "blocked") || (failedBranchReview && !reviewResolutionStarted) ? "blocked" : failedBranchReview ? "active" : allCompleted ? "completed" : allTerminal && hasCancelled ? "cancelled" : "active";
     return this.executions.update(items => { const index = items.findIndex(item => item.id === executionId); if (index < 0) throw new Error("Execução não encontrada."); const updated = { ...items[index]!, status, updatedAt: new Date().toISOString() }; const next = [...items]; next[index] = updated; return { value: next, result: updated }; });
   }
   private modeFor(ids: string[], tasks: AgentTask[]): ExecutionMode { if (ids.length <= 1) return "single"; return tasks.some(t => t.dependsOn.length) ? "hybrid" : "parallel"; }
@@ -194,29 +215,9 @@ export class AgentDispatcher {
     return this.tasks.update(items => {
       const index = items.findIndex(item => item.executionId === executionId && item.id === task.id); if (index < 0) throw new Error(`Tarefa não encontrada: ${executionId}/${task.id}`);
       const updated = { ...items[index]!, reviewVerdict }; const next = [...items]; next[index] = updated;
-      if (reviewVerdict === "pass" && task.reviewOfTaskId) {
-        for (const [i, item] of next.entries()) {
-          if (item.executionId === executionId && item.assignedTo === "builder" && item.status === "review" &&
-              (item.reviewOfTaskId ?? item.id) === task.reviewOfTaskId) {
-            next[i] = { ...item, status: "completed", updatedAt: updated.updatedAt };
-          }
-        }
-        for (const [i, item] of next.entries()) {
-          if (item.executionId === executionId && item.status === "pending" &&
-              item.dependsOn.every(dep => dependencyMet(item, next.find(candidate => candidate.executionId === executionId && candidate.id === dep)))) {
-            next[i] = { ...item, status: "ready", updatedAt: updated.updatedAt };
-          }
-        }
-      }
       return { value: next, result: updated };
     });
   }
-}
-
-function dependencyMet(task: AgentTask, dependency?: AgentTask): boolean {
-  return dependency?.status === "completed" ||
-    (task.assignedTo === "fixer" && task.kind === "validation" && dependency?.assignedTo === "builder" &&
-     dependency.status === "review" && (dependency.reviewOfTaskId ?? dependency.id) === task.reviewOfTaskId);
 }
 
 function isHumanDecisionTask(task: AgentTask): boolean {

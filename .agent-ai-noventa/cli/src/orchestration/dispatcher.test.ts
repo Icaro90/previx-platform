@@ -82,6 +82,48 @@ test("a business decision can release a blocked Planner task", async () => {
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test("Fixer can pass or fail an independent final branch review without claiming a failure is fixed", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-branch-review-"));
+  try {
+    const dispatcher = createDispatcher(dir);
+    const execution = await dispatcher.create("Adicionar busca de pedidos");
+    await clearArchitectureGate(dispatcher, execution.id);
+    const builder = await dispatcher.addTask(execution.id, { title: "Implementar busca", description: "Adicionar busca de pedidos.", assignedTo: "builder", files: ["src/orders.ts"], acceptanceCriteria: ["Busca por número retorna o pedido"], verificationSteps: ["npm test"] });
+    const validation = (await dispatcher.listTasks(execution.id)).find(task => task.kind === "validation")!;
+    await dispatcher.claim(execution.id, builder.id, "builder-session");
+    await dispatcher.updateStatus(execution.id, builder.id, "completed", "Implementado.");
+    await dispatcher.claim(execution.id, validation.id, "fixer-validation-session");
+    await dispatcher.recordFixerReview(execution.id, validation.id, "pass", "npm test passou; critério verificado.");
+
+    const branchReview = await dispatcher.addTask(execution.id, { title: "Revisar branch", description: "Revisão final contra plano e critérios.", assignedTo: "fixer", kind: "branch-review", dependsOn: [builder.id, validation.id], acceptanceCriteria: ["Todos os critérios foram atendidos"], verificationSteps: ["git diff --check", "npm test"] });
+    await dispatcher.claim(execution.id, branchReview.id, "fixer-branch-session");
+    const failed = await dispatcher.recordFixerReview(execution.id, branchReview.id, "fail", "Achado P1: mudança quebra autorização em src/orders.ts.");
+    assert.equal(failed.review.status, "completed");
+    assert.equal(failed.review.reviewVerdict, "fail");
+    assert.equal(failed.branchReviewFailed, true);
+    assert.equal(failed.correction, undefined);
+    assert.match(failed.review.result ?? "", /Achado P1/);
+    assert.equal((await dispatcher.refreshExecution(execution.id)).status, "blocked");
+
+    const plannerFollowUp = await dispatcher.addTask(execution.id, { title: "Planejar correções da revisão final", description: "Decompor achados em tarefas de correção.", assignedTo: "planner", kind: "planning", dependsOn: [branchReview.id] });
+    await dispatcher.claim(execution.id, plannerFollowUp.id, "planner-correction-session");
+    await dispatcher.updateStatus(execution.id, plannerFollowUp.id, "completed", "Correção Builder planejada.");
+    assert.equal((await dispatcher.refreshExecution(execution.id)).status, "active");
+    const correction = await dispatcher.addTask(execution.id, { title: "Corrigir revisão final", description: "Resolver o achado de autorização.", assignedTo: "builder", kind: "correction", dependsOn: [plannerFollowUp.id], files: ["src/orders.ts"], acceptanceCriteria: ["Autorização preservada"], verificationSteps: ["npm test"] });
+    assert.equal((await dispatcher.refreshExecution(execution.id)).status, "active");
+    await dispatcher.claim(execution.id, correction.id, "builder-correction-session");
+    await dispatcher.updateStatus(execution.id, correction.id, "completed", "Autorização corrigida.");
+    const revalidation = (await dispatcher.listTasks(execution.id)).find(task => task.kind === "validation" && task.dependsOn.includes(correction.id))!;
+    await dispatcher.claim(execution.id, revalidation.id, "fixer-revalidation-session");
+    await dispatcher.recordFixerReview(execution.id, revalidation.id, "pass", "npm test passou; autorização revalidada.");
+    const secondBranchReview = await dispatcher.addTask(execution.id, { title: "Revisar branch após correção", description: "Rever a branch integrada.", assignedTo: "fixer", kind: "branch-review", dependsOn: [correction.id, revalidation.id], verificationSteps: ["git diff --check"] });
+    await dispatcher.claim(execution.id, secondBranchReview.id, "fixer-final-session");
+    const passed = await dispatcher.recordFixerReview(execution.id, secondBranchReview.id, "pass", "Diff revisado e verificação concluída.");
+    assert.equal(passed.review.reviewVerdict, "pass");
+    assert.equal((await dispatcher.refreshExecution(execution.id)).status, "completed");
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 
 test("parallel writers require explicit non-overlapping file ownership", async () => {
   const dir = await mkdtemp(join(tmpdir(), "noventa-files-"));

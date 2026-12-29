@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent AI Noventa handoff report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "changedFiles", "contextEvidence", "acceptanceCriteria", "verifications", "updatedArtifacts", "blockers", "humanDecisionRequired", "nextAction"],
+  "properties": {
+    "summary": { "type": "string", "minLength": 1 },
+    "changedFiles": { "type": "array", "items": { "type": "string" } },
+    "contextEvidence": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["claim", "source", "sourceType"], "properties": { "claim": { "type": "string" }, "source": { "type": "string" }, "sourceType": { "enum": ["direct", "inferred"] }, "confidence": { "enum": ["high", "medium", "low"] } } } },
+    "acceptanceCriteria": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["criterion", "status", "evidence"], "properties": { "criterion": { "type": "string" }, "status": { "enum": ["met", "not-met", "not-applicable"] }, "evidence": { "type": "string" } } } },
+    "verifications": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["command", "status", "output"], "properties": { "command": { "type": "string" }, "status": { "enum": ["passed", "failed", "not-run"] }, "output": { "type": "string" } } } },
+    "updatedArtifacts": { "type": "array", "items": { "type": "string" } },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "humanDecisionRequired": { "type": "boolean" },
+    "nextAction": { "type": "string", "minLength": 1 }
+  }
+}

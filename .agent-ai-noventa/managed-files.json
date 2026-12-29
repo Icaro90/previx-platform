@@ -1,10 +1,20 @@
 {
   "config.json": "55f658f47d9ad9074ead1a97da44cbed8d5db0e2a4c3e4c521c4884f40754116",
   "AGENT_AI_NOVENTA_PROTOCOL.md": "a9a36b7e63b4e7d480f671d7df49afddede9f181d476eb579e2704019b361087",
-  "sdd/SDD_GUIDE.md": "d9985a940e52de35024b3c5cca884f9a0ba02fbb9b918c765e7a62af83ae7c2d",
+  "sdd/SDD_GUIDE.md": "26b9ae8a085fc4d39e01d4e05f5b728f7aa2a8627256d50b62b8f25229c9dfd3",
   "context/project-context.md": "d1f46ef5a1e878b604eecf928f09e51f0ecc47618dc1df9902cba108bcef34dc",
   "agents/planner.md": "963d897e5d3a4f8cbb575e319df3e53cf9300425eaaea294136b3fa1c2caacf9",
   "agents/designer.md": "3918adf6739f6d3251ae0de90fe202c5fb00a21f7a7d794814213e630eda2fa8",
-  "agents/builder.md": "ad262549bf2f4ad85ba8ac3071e5c6a7c9cddc22aef3bd2e39a8a84a766fa661",
-  "agents/fixer.md": "a105852e7e066e92d1d4b536aa6c080e02af36c662a343771c0d69fcb156d47b"
+  "agents/builder.md": "c65b945606db61d698062c9f01e43b7c6e1430c9ae71963b7b54bffbb29e071b",
+  "agents/fixer.md": "75dd43255b5be9861dc6599d5eb161fc102eb2afd9d0ca7ae385d9bded70bdf6",
+  "HANDOFF_REPORT.schema.json": "56806d1b292042e4d4556fb25a97382f2de73e2d98332e0329e1206080c274f5",
+  "skills/requirements-discovery/SKILL.md": "74609e4a4e818544dac049dbda4d180b293ad9a53534f68eb9d65ff2ac1c3397",
+  "skills/writing-plans/SKILL.md": "7fdb234137049b862ce4e86f9f415f3542dcdf78dab7e568a713550591f6798c",
+  "skills/test-driven-development/SKILL.md": "08f0949df8c1ac93e16c79800409120bf886543865e0d62c0de27f6981a7c6c1",
+  "skills/systematic-debugging/SKILL.md": "12794ce16c54f89de6ae8c8dfd3766da2be5d2f78997e6e242c794e824b49a41",
+  "skills/verification-before-completion/SKILL.md": "1d2f1cfa49bcbe89fc3060834da0f098d5dd582c69f0837ee0f829f90462e6f8",
+  "skills/code-review/SKILL.md": "e50f4a7b264dfa5a210d89dc1060a2b9b95074a5c8889fac7aacb3fbacae4389",
+  "skills/parallel-workspaces/SKILL.md": "24d47566929e6e327810b6521928a5cdea8b7158d3127f0445588d8f1b210e1a",
+  "skills/project-context/SKILL.md": "673bfb404055c98f02b6d7c183480055d8aeee114c38737b8c30e2f6b961b404",
+  "skills/subagent-delegation/SKILL.md": "4c007aba11ec8f3e6b8b8a33e83923377d478992e2e322fa986951566631a224"
 }

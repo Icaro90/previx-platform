@@ -2,7 +2,7 @@ import { lstat, mkdir, readFile, rename, unlink, writeFile } from "node:fs/promi
 import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-const managedStaticFiles = ["config.json", "AGENT_AI_NOVENTA_PROTOCOL.md", "sdd/SDD_GUIDE.md", "context/project-context.md"];
+const managedStaticFiles = ["config.json", "AGENT_AI_NOVENTA_PROTOCOL.md", "sdd/SDD_GUIDE.md", "HANDOFF_REPORT.schema.json", "context/project-context.md"];
 
 export interface ProjectUpgradeReport {
   updated: string[];
@@ -13,7 +13,7 @@ export interface ProjectUpgradeReport {
   instructions: "added" | "preserved";
 }
 
-export async function upgradeProject(root: string, packageRoot: string, agentIds: string[]): Promise<ProjectUpgradeReport> {
+export async function upgradeProject(root: string, packageRoot: string, agentIds: string[], skillIds: string[] = []): Promise<ProjectUpgradeReport> {
   const workspace = resolve(root);
   const base = join(workspace, ".agent-ai-noventa");
   const baseInfo = await lstat(base).catch(error => {
@@ -29,7 +29,7 @@ export async function upgradeProject(root: string, packageRoot: string, agentIds
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw new Error("Manifesto managed-files.json inválido; nenhuma atualização foi aplicada.");
   }
 
-  const managedFiles = [...managedStaticFiles, ...agentIds.map(agent => `agents/${agent}.md`)];
+  const managedFiles = [...managedStaticFiles, ...agentIds.map(agent => `agents/${agent}.md`), ...skillIds.map(skill => `skills/${skill}/SKILL.md`)];
   const report: ProjectUpgradeReport = { updated: [], installed: [], preservedCustomized: [], preservedUnverifiable: [], unknownManifestEntries: Object.keys(manifest).filter(path => !managedFiles.includes(path)), instructions: "preserved" };
 
   for (const relativePath of managedFiles) {
@@ -37,12 +37,15 @@ export async function upgradeProject(root: string, packageRoot: string, agentIds
     const target = await resolveManagedPath(base, relativePath);
     const packaged = await readFile(source).catch(error => {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-      // The distribution generates these project-specific files only during init.
       if (relativePath === "config.json" || relativePath === "context/project-context.md") return undefined;
-      if (relativePath === "AGENT_AI_NOVENTA_PROTOCOL.md" || relativePath === "sdd/SDD_GUIDE.md") {
-        return readFile(join(packageRoot, "templates", "noventa", relativePath.replace(/^sdd\//, "")));
-      }
-      throw error;
+      const templatePath = relativePath === "AGENT_AI_NOVENTA_PROTOCOL.md"
+        ? "templates/noventa/AGENT_AI_NOVENTA_PROTOCOL.md"
+        : relativePath === "sdd/SDD_GUIDE.md"
+          ? "templates/noventa/SDD_GUIDE.md"
+          : relativePath === "HANDOFF_REPORT.schema.json"
+            ? "templates/noventa/HANDOFF_REPORT.schema.json"
+            : undefined;
+      return templatePath ? readFile(join(packageRoot, templatePath)) : Promise.reject(error);
     });
     if (packaged === undefined) {
       report.preservedUnverifiable.push(relativePath);

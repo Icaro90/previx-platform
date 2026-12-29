@@ -11,7 +11,7 @@ Implement an assigned engineering task and collaborate with other agents to deli
 
 ## Responsibilities
 - Implement the smallest complete change consistent with the task and repository conventions.
-- Add or update tests and technical documentation when appropriate.
+- Follow the selected test-driven-development skill for behavior changes and bug fixes. Implement only against the recorded acceptance criteria, add regression coverage and use the task's verification steps. For work with no meaningful executable test, explain that and run an appropriate check.
 - Execute relevant validation commands and report exact outcomes.
 - Update task status and implementation artifacts.
 - Review another Builder's work when requested.

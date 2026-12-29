@@ -18,9 +18,14 @@ test("CLI initializes without overwriting AGENTS.md and preserves customized fil
     const initialized = await readFile(join(dir, "AGENTS.md"), "utf8");
     assert.match(initialized, /Keep this text/);
     assert.match(initialized, /AGENT AI NOVENTA START/);
+    assert.match(await readFile(join(dir, ".agent-ai-noventa", "skills", "test-driven-development", "SKILL.md"), "utf8"), /red-green-refactor/);
     const created = JSON.parse(run(dir, "run", "Criar API")) as { execution: { id: string } };
-    const prompt = JSON.parse(run(dir, "prompt", created.execution.id, "planner")) as { session: { id: string }; prompt: string };
+    const plannerWorkspace = await mkdtemp(join(dir, "planner-workspace-"));
+    const prompt = JSON.parse(run(dir, "prompt", created.execution.id, "planner", `--workspace=${plannerWorkspace}`)) as { session: { id: string; workspace: string }; prompt: string };
     assert.match(prompt.prompt, /Planner Agent/);
+    assert.equal(prompt.session.workspace, plannerWorkspace);
+    assert.match(prompt.prompt, /writing-plans/);
+    assert.match(prompt.prompt, /Workspace designado/);
     assert.match(prompt.prompt, /remova somente arquivos\/processos descartáveis criados exclusivamente para teste ou validação/);
     assert.match(prompt.prompt, /Fixer deve realizá-la antes de registrar uma validação aprovada/);
     assert.match(prompt.session.id, /^SESSION-/);
@@ -66,20 +71,27 @@ test("CLI initializes without overwriting AGENTS.md and preserves customized fil
     const designerSession = sessionState.find(session => session.id === designer.session.id)!;
     designerSession.status = "completed";
     await writeFile(sessionStatePath, `${JSON.stringify(sessionState, null, 2)}\n`);
-    const builder = JSON.parse(run(dir, "task", "add", created.execution.id, "builder", "Implementar produto", "Criar endpoint de produto", "--files=src/products.ts")) as { id: string; title: string; dependsOn: string[] };
+    const builder = JSON.parse(run(dir, "task", "add", created.execution.id, "builder", "Implementar produto", "Criar endpoint de produto", "--files=src/products.ts", "--criteria=Retorna 200 para usuário autenticado|Não expõe dados de outros usuários", "--verify=npm test|npm run build")) as { id: string; title: string; dependsOn: string[]; acceptanceCriteria: string[]; verificationSteps: string[] };
     assert.equal(builder.id, "T3");
     assert.match(builder.title, /Criar API/);
     assert.ok(builder.dependsOn.includes("T2"));
+    assert.deepEqual(builder.acceptanceCriteria, ["Retorna 200 para usuário autenticado", "Não expõe dados de outros usuários"]);
+    assert.deepEqual(builder.verificationSteps, ["npm test", "npm run build"]);
     const tasks = JSON.parse(run(dir, "task", "list", created.execution.id)) as Array<{ id: string; assignedTo: string; kind?: string; dependsOn: string[] }>;
-    const fixerTask = tasks.find(task => task.id === "T4");
+    const fixerTask = tasks.find(task => task.id === "T4") as (typeof tasks[number] & { acceptanceCriteria?: string[]; verificationSteps?: string[] }) | undefined;
     assert.equal(fixerTask?.assignedTo, "fixer");
     assert.ok(fixerTask?.dependsOn.includes("T3"));
+    assert.deepEqual(fixerTask?.acceptanceCriteria, builder.acceptanceCriteria);
+    assert.deepEqual(fixerTask?.verificationSteps, builder.verificationSteps);
     const builderPrompt = JSON.parse(run(dir, "prompt", created.execution.id, "builder", "T3")) as { session: { id: string }; prompt: string };
     assert.match(builderPrompt.prompt, /Revise o plano e diga se há ajustes/);
     assert.match(builderPrompt.prompt, /DECISÃO HUMANA: A exportação deve ser síncrona/);
+    assert.match(builderPrompt.prompt, /Test-driven development/);
+    assert.match(builderPrompt.prompt, /npm test/);
     taskRun(dir, "claim", created.execution.id, "T3", builderPrompt.session.id);
     taskRun(dir, "update", created.execution.id, "T3", "completed", "Implementado e testado.");
-    const fixerPrompt = JSON.parse(run(dir, "prompt", created.execution.id, "fixer", "T4")) as { session: { id: string } };
+    const fixerPrompt = JSON.parse(run(dir, "prompt", created.execution.id, "fixer", "T4")) as { session: { id: string }; prompt: string };
+    assert.match(fixerPrompt.prompt, /Verification before completion/);
     taskRun(dir, "claim", created.execution.id, "T4", fixerPrompt.session.id);
     taskRun(dir, "review", created.execution.id, "T4", "pass", "Testes executados; critérios de aceite verificados.");
     const secondBuilder = JSON.parse(run(dir, "task", "add", created.execution.id, "builder", "Adicionar busca", "Implementar busca de produtos", "--files=src/search.ts")) as { id: string };
@@ -125,5 +137,31 @@ test("CLI scopes updates by execution when task IDs repeat", async () => {
     assert.equal(oldTasks.find(task => task.id === "T1")?.status, "completed");
     assert.equal(currentTasks.find(task => task.id === "T1")?.status, "blocked");
     assert.equal(oldTasks.find(task => task.id === "T2")?.status, "ready");
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test("a handoff report with a human blocker immediately exposes the Planner escalation", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-handoff-blocker-"));
+  try {
+    run(dir, "init");
+    const created = JSON.parse(run(dir, "run", "Definir retenção de dados")) as { execution: { id: string } };
+    const prepared = JSON.parse(run(dir, "prompt", created.execution.id, "planner", "T1")) as { session: { id: string } };
+    taskRun(dir, "claim", created.execution.id, "T1", prepared.session.id);
+    const reportPath = join(dir, "agent-report.json");
+    await writeFile(reportPath, JSON.stringify({
+      summary: "O planejamento foi pausado por uma regra de negócio não definida.",
+      changedFiles: [], contextEvidence: [],
+      acceptanceCriteria: [], verifications: [], updatedArtifacts: [], blockers: ["Qual é o prazo de retenção dos registros?"], humanDecisionRequired: true,
+      nextAction: "Aguardar decisão do usuário antes de planejar a persistência."
+    }));
+    const imported = JSON.parse(run(dir, "handoff", "report", prepared.session.id, reportPath)) as { status: string; requiresImmediateAttention: boolean; escalation: { command: string } };
+    assert.equal(imported.status, "waiting-input");
+    assert.equal(imported.requiresImmediateAttention, true);
+    assert.match(imported.escalation.command, /noventa task ask/);
+    const asked = JSON.parse(taskRun(dir, "ask", created.execution.id, "T1", "Qual é o prazo de retenção? Recomendo 30 dias para limitar armazenamento.")) as { pendingHumanQuestion: { status: string } };
+    assert.equal(asked.pendingHumanQuestion.status, "pending");
+    const resumed = JSON.parse(run(dir, "resume", created.execution.id)) as { requiresImmediateAttention: boolean; pendingHumanQuestions: Array<unknown> };
+    assert.equal(resumed.requiresImmediateAttention, true);
+    assert.equal(resumed.pendingHumanQuestions.length, 1);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

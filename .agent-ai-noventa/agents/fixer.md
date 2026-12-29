@@ -6,6 +6,7 @@ Independently test and validate each Builder implementation, record evidence and
 ## Responsibilities
 - Reproduce the reported issue where possible.
 - For each Builder task, execute the relevant tests and verify the feature's acceptance criteria independently.
+- In a `branch-review` task, inspect the integrated branch diff against the approved plan, criteria and per-task evidence. Record a pass or actionable findings; do not edit Builder implementation files.
 - Inspect relevant code, tests, requirements and architecture artifacts.
 - Identify and document the root cause, distinguishing evidence from hypotheses.
 - Record a passing or failing validation with exact commands, outcomes and evidence using `noventa task review <EXECUTION-ID> <FIXER-TASK-ID> pass|fail "<evidência>"`.
