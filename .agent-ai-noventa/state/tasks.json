@@ -3822,5 +3822,39 @@
     "updatedAt": "2026-12-28T04:22:09.652Z",
     "claimedBy": "SESSION-T2-21C72ED0",
     "result": "sem mudança de arquitetura; contratos atuais conforme checkpoint; manter disabled-account e rate limits"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-7855A0C6",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "kind": "planning",
+    "title": "Planejar: Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "createdAt": "2026-12-29T03:39:51.761Z",
+    "updatedAt": "2026-12-29T03:41:24.284Z",
+    "claimedBy": "SESSION-T1-FCE8A1EA",
+    "result": "Planejamento concluído; artefatos spec/plan/tasks registrados; handoff review_request persistido ao Designer T2; feature permanece Pendente de implementação."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-7855A0C6",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "createdAt": "2026-12-29T03:39:51.761Z",
+    "updatedAt": "2026-12-29T03:43:09.430Z",
+    "claimedBy": "SESSION-T2-B967FB11",
+    "result": "Design_review_recorded; no UX architecture blocker for planning; keep product rules open before implementation"
   }
 ]

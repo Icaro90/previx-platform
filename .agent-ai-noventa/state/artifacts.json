@@ -2292,5 +2292,44 @@
     "updatedBy": "designer",
     "dependsOn": [],
     "checksum": "a6483347abc79e10223eb5e1cfa513a7b7350c8a1b394756361ea1e46a6d82a5"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-29T03:41:09.974Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "c64555026ad2c42cbe877ee1145d907dcfa04596f70f353f111b73d124ffeba4"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/plan.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2026-12-29T03:41:13.232Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "dfa0bab07c0d45684416988487c8349f7a3a23cb7b824207da418ec9cab4e611"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/tasks.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2026-12-29T03:41:30.972Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "4a4f41c3052323403c4c933b32139845ec8d61b8a61deb8cb376645736d82c6d"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7855A0C6/designer-review.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2026-12-29T03:43:05.890Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7855A0C6/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7855A0C6/plan.md"
+    ],
+    "checksum": "b4b2b04edcd6a55290ef24707c736374db4fbd2ed093da872190cba039cf4a9c"
   }
 ]

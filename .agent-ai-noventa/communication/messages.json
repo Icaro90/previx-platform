@@ -2505,5 +2505,17 @@
     "status": "pending",
     "correlationId": "58adf6a7-ddcf-47ae-adf6-23f818dc9a53",
     "createdAt": "2026-12-28T04:29:17.840Z"
+  },
+  {
+    "id": "1dd195eb-10bb-4065-a6fc-9f131c112a7d",
+    "executionId": "TASK-7855A0C6",
+    "from": "planner",
+    "to": "designer",
+    "type": "review_request",
+    "content": "Avalie spec/plan/tasks da Rotina operacional: UX e fluxo de Hoje/Semana/Mes, reuso versus nova tela, integracao das fontes OS/Vencimentos, janela 7/30 dias como proposta, fonte de dados, tenant/permissoes, riscos e pesquisa necessária; informe decisoes humanas materiais e recomendacao. Nenhum Builder sera liberado nesta execucao de planejamento.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "c5b42540-f0b1-4c2e-89da-8244320b7be1",
+    "createdAt": "2026-12-29T03:41:06.828Z"
   }
 ]
