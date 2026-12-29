@@ -29,6 +29,21 @@ O repositório tem Dashboard, telas próprias para Ordens de serviço e Vencimen
 | 7 | Serviços recorrentes e renovação | Pode transformar controles em planejamento e contato comercial; validar regras e disposição de uso. |
 | 8 | Operação de campo sem conexão estável | Pode ajudar técnicos em locais sem sinal; validar frequência e custo técnico antes de investir em offline. |
 
+## Acompanhamento das features
+
+`Status da feature` acompanha entrega de produto: só passa a **Concluída** depois de implementada e validada. `Planejamento` acompanha o trabalho preparatório e não significa que a feature foi entregue.
+
+| Item | Status da feature | Planejamento |
+|---|---|---|
+| 1. Rotina hoje, semana e mês | Pendente de implementação | Concluído |
+| 2. Implantação guiada e migração faseada | Pendente de implementação | Em andamento |
+| 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |
+| 4. Resumo do dono | Pendente de implementação | Concluído |
+| 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |
+| 6. Orientação curta no fluxo | Pendente de implementação | Não iniciado |
+| 7. Serviços recorrentes e renovação | Pendente de implementação | Não iniciado |
+| 8. Operação de campo com conexão instável | Pendente de implementação | Não iniciado |
+
 Essa ordem é uma recomendação inicial baseada na conversa, não uma decisão de roadmap. Ela deve ser revista com clientes e dados de uso.
 
 ## Oportunidades
