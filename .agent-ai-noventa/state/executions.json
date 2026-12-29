@@ -545,5 +545,18 @@
     ],
     "createdAt": "2026-12-28T04:18:33.169Z",
     "updatedAt": "2026-12-28T04:22:09.661Z"
+  },
+  {
+    "id": "TASK-E8C8C71C",
+    "request": "Planejar o resumo do dono para clareza operacional e retenção, sem implementar funcionalidade",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
+    "status": "completed",
+    "mode": "sequential",
+    "taskIds": [
+      "T1",
+      "T2"
+    ],
+    "createdAt": "2026-12-29T03:40:04.921Z",
+    "updatedAt": "2026-12-29T03:43:20.395Z"
   }
 ]
