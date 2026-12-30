@@ -3004,5 +3004,61 @@
     "status": "pending",
     "correlationId": "8c79829b-5113-4ce9-8c32-fc23c41290ae",
     "createdAt": "2026-12-29T16:56:40.017Z"
+  },
+  {
+    "id": "1020cad2-0744-42c6-881f-9ce5072c1caa",
+    "executionId": "TASK-3C7CE751",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "T1 concluiu a comparação e o SDD. Revise contexto lexical do projeto e sua inclusão nos prompts, exclusões/defaults, heartbeat e métricas observacionais, perfil Devin e se arquivos fora de src são necessários. Registre riscos, ajustes e decisões humanas; libere T3 quando não houver gate material.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "b70de542-17b5-4277-9542-32bb5bc2c4f3",
+    "createdAt": "2026-12-30T04:05:07.707Z"
+  },
+  {
+    "id": "5bdc2eb9-4417-43a1-998e-468d48158c42",
+    "executionId": "TASK-3C7CE751",
+    "from": "designer",
+    "to": "planner",
+    "type": "review_feedback",
+    "content": "T2 checkpoint registrado em architecture.md. Há risco material no contexto: default local, ignora .gitignore, e snippets são persistidos no prompt da sessão e em context-evidence. A exigência de byte-match upstream conflita com mitigação; recomendo perguntar ao usuário se prefere sync exato aceitando esse comportamento ou hardening Previx (opt-in + respeito a .gitignore). Bloqueia T3 até a decisão. Heartbeat/monitor são observacionais; metrics usa updatedAt, afetado por heartbeat. Devin é apenas perfil, sem SDK. package.json/tsconfig sem necessidade de alteração; rebuild de dist após source.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "a113fbc1-6dad-429d-b092-63a871d7086e",
+    "createdAt": "2026-12-30T04:06:27.214Z"
+  },
+  {
+    "id": "f6087fba-eff2-46c6-b356-c90816178590",
+    "executionId": "TASK-3C7CE751",
+    "taskId": "T2",
+    "from": "designer",
+    "to": "user",
+    "type": "human_question",
+    "content": "O upstream liga o contexto lexical local por padrão, não respeita .gitignore e persiste snippets de arquivos nos prompts e em sdd/context-evidence. A: sincronizar byte a byte, aceitar o comportamento e usar --context=none para opt-out. B: sincronizar e endurecer (respeitar .gitignore/exclusões e tornar a recuperação opt-in), divergindo da fonte upstream. Recomendação: B para evitar inclusão acidental de conteúdo sensível.",
+    "artifactRefs": [
+      "T2"
+    ],
+    "status": "answered",
+    "correlationId": "93c0ca63-0672-4807-94cc-b182cb3ab8a3",
+    "createdAt": "2026-12-30T04:08:27.993Z",
+    "response": "Usuário escolheu B: sincronizar upstream e endurecer contexto para opt-in e respeito a .gitignore."
+  },
+  {
+    "id": "5c3939db-6524-4f76-b6c7-4fdfe8a9e76c",
+    "executionId": "TASK-3C7CE751",
+    "taskId": "T2",
+    "from": "user",
+    "to": "designer",
+    "type": "human_decision",
+    "content": "Usuário escolheu B: sincronizar upstream e endurecer contexto para opt-in e respeito a .gitignore.",
+    "artifactRefs": [
+      "T2"
+    ],
+    "status": "resolved",
+    "correlationId": "93c0ca63-0672-4807-94cc-b182cb3ab8a3",
+    "responseTo": "f6087fba-eff2-46c6-b356-c90816178590",
+    "createdAt": "2026-12-30T04:27:32.189Z"
   }
 ]

@@ -35,22 +35,7 @@ export async function upgradeProject(root: string, packageRoot: string, agentIds
   for (const relativePath of managedFiles) {
     const source = join(packageRoot, relativePath);
     const target = await resolveManagedPath(base, relativePath);
-    const packaged = await readFile(source).catch(error => {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-      if (relativePath === "config.json" || relativePath === "context/project-context.md") return undefined;
-      const templatePath = relativePath === "AGENT_AI_NOVENTA_PROTOCOL.md"
-        ? "templates/noventa/AGENT_AI_NOVENTA_PROTOCOL.md"
-        : relativePath === "sdd/SDD_GUIDE.md"
-          ? "templates/noventa/SDD_GUIDE.md"
-          : relativePath === "HANDOFF_REPORT.schema.json"
-            ? "templates/noventa/HANDOFF_REPORT.schema.json"
-            : undefined;
-      return templatePath ? readFile(join(packageRoot, templatePath)) : Promise.reject(error);
-    });
-    if (packaged === undefined) {
-      report.preservedUnverifiable.push(relativePath);
-      continue;
-    }
+    const packaged = await readFile(source);
     const nextHash = sha256(packaged);
     const current = await readFile(target).catch(error => {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;

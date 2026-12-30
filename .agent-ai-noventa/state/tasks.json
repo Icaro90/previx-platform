@@ -5006,5 +5006,107 @@
     "verificationSteps": [],
     "createdAt": "2026-12-29T15:20:01.129Z",
     "updatedAt": "2026-12-29T15:20:01.129Z"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-3C7CE751",
+    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "kind": "planning",
+    "title": "Planejar: Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-30T04:02:34.662Z",
+    "updatedAt": "2026-12-30T04:05:08.053Z",
+    "claimedBy": "SESSION-T1-BF1E505D",
+    "result": "Planner comparou upstream main SHA 0550bb1 com a cópia Previx, criou SDD enxuto e pediu checkpoint ao Designer; sem decisão de produto pendente."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-3C7CE751",
+    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-30T04:02:34.662Z",
+    "updatedAt": "2026-12-30T04:27:32.199Z",
+    "claimedBy": "SESSION-T2-2B449719",
+    "result": "DECISÃO HUMANA: Usuário escolheu B: sincronizar upstream e endurecer contexto para opt-in e respeito a .gitignore.",
+    "humanDecision": "Usuário escolheu B: sincronizar upstream e endurecer contexto para opt-in e respeito a .gitignore.",
+    "decisionRecordedAt": "2026-12-30T04:27:32.199Z"
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-3C7CE751",
+    "title": "Noventa upstream source sync: sincronizar a fonte do framework em .ag… — Sincronizar framework Noventa com hardening local",
+    "description": "Sincronizar os nove arquivos de src do upstream SHA 0550bb1fc890538ebe35e264e20421255039e402, preservando personalizações Previx, tornando contexto lexical opt-in e respeitando .gitignore/exclusões; regenerar dist e atualizar SDD.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-30T04:28:52.754Z",
+    "updatedAt": "2026-12-30T04:34:37.259Z",
+    "claimedBy": "SESSION-T3-AEB9CD60",
+    "result": "Sincronizados nove arquivos src do upstream SHA 0550bb1; contexto opt-in e git check-ignore --no-index aplicado antes da leitura, falhando fechado se Git não puder avaliar. npm run build passou; testes não executados."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-3C7CE751",
+    "title": "Validar implementação: Noventa upstream source sync: sincronizar a fonte do framework em .ag… — Sincronizar framework Noventa com hardening local",
+    "description": "Testar e validar independentemente a tarefa T3 (Noventa upstream source sync: sincronizar a fonte do framework em .ag… — Sincronizar framework Noventa com hardening local) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-3C7CE751 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-30T04:28:52.766Z",
+    "updatedAt": "2026-12-30T04:48:05.823Z",
+    "claimedBy": "SESSION-T4-4223F948",
+    "result": "APROVADO: Revisão independente passou: default contextMode=none; provider só chama com --context=local; git check-ignore executa antes das leituras e falha fechado; sete blobs conferem com upstream SHA 0550bb1; npm run build passou. Testes não executados.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-3C7CE751",
+    "title": "Noventa upstream source sync: sincronizar a fonte do framework em .ag… — Consolidar atualização Noventa",
+    "description": "Consolidar status, SDD e evidências da sync e review aprovados; registrar artefatos e preparar commit/push/PR para main conforme fluxo. Não fazer merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
+    "status": "running",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2026-12-30T04:48:34.267Z",
+    "updatedAt": "2026-12-30T04:51:42.499Z",
+    "claimedBy": "SESSION-T5-D185E2A7"
   }
 ]

@@ -15,27 +15,36 @@ import { buildAgentPrompt } from "../workspace/prompt-builder.js";
 import { ManualAgentRuntime } from "../runtime/agent-runtime.js";
 import { SKILLS } from "../skills/catalog.js";
 import { resolveExecutionProfile } from "../runtime/execution-profile.js";
+import { LocalLexicalContextProvider } from "../context/project-context.js";
+import { executionMetrics, livenessSnapshot } from "../observability/metrics.js";
 import { resolveManagedPath, upgradeProject } from "./project-upgrade.js";
 
 const cwd = process.cwd();
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const base = join(cwd, ".agent-ai-noventa");
 let [command, ...args] = process.argv.slice(2);
-function configuredLimits(): { maxParallel: number; maxCorrectionCycles: number } {
+function configuredLimits(): { maxParallel: number; maxCorrectionCycles: number; staleMinutes: number; watchIntervalSeconds: number } {
   const configPath = join(base, "config.json");
-  if (!existsSync(configPath)) return { maxParallel: 4, maxCorrectionCycles: 3 };
+  if (!existsSync(configPath)) return { maxParallel: 4, maxCorrectionCycles: 3, staleMinutes: 30, watchIntervalSeconds: 30 };
   try {
     const config = JSON.parse(readFileSync(configPath, "utf8")) as Partial<ProjectConfig>;
     return {
       maxParallel: Number.isInteger(config.maxParallelSessions) && (config.maxParallelSessions ?? 0) > 0 ? config.maxParallelSessions! : 4,
-      maxCorrectionCycles: Number.isInteger(config.maxCorrectionCycles) && (config.maxCorrectionCycles ?? -1) >= 0 ? config.maxCorrectionCycles! : 3
+      maxCorrectionCycles: Number.isInteger(config.maxCorrectionCycles) && (config.maxCorrectionCycles ?? -1) >= 0 ? config.maxCorrectionCycles! : 3,
+      staleMinutes: Number.isInteger(config.staleSessionMinutes) && (config.staleSessionMinutes ?? 0) > 0 ? config.staleSessionMinutes! : 30,
+      watchIntervalSeconds: Number.isInteger(config.monitorIntervalSeconds) && (config.monitorIntervalSeconds ?? 0) > 0 ? config.monitorIntervalSeconds! : 30
     };
-  } catch { return { maxParallel: 4, maxCorrectionCycles: 3 }; }
+  } catch { return { maxParallel: 4, maxCorrectionCycles: 3, staleMinutes: 30, watchIntervalSeconds: 30 }; }
 }
 function parseListOption(options: string[], name: "criteria" | "verify"): string[] {
   const prefix = `--${name}=`;
   const raw = options.find(value => value.startsWith(prefix))?.slice(prefix.length) ?? "";
   return raw.split("|").map(item => item.trim()).filter(Boolean);
+}
+function safeFence(text: string): string {
+  const runs = text.match(/`+/g) ?? [];
+  const fence = "`".repeat(Math.max(3, ...runs.map(run => run.length + 1)));
+  return `${fence}\n${text}\n${fence}`;
 }
 const executions = new JsonStore<TaskExecution[]>(join(base, "state", "executions.json"), []);
 const tasks = new JsonStore<import("../domain/types.js").AgentTask[]>(join(base, "state", "tasks.json"), []);
@@ -71,11 +80,12 @@ Comandos:
   noventa run "<solicitação>"
   noventa status
   noventa show <TASK-ID>
-  noventa prompt <TASK-ID> <planner|designer|builder|fixer> [TASK-ITEM-ID] [--workspace=path] [--executor=manual|codex-desktop] [--format=text|json] [--new-attempt]
-  noventa next <TASK-ID> [--workspace=path] [--executor=manual|codex-desktop] [--format=text|json]
+  noventa prompt <TASK-ID> <planner|designer|builder|fixer> [TASK-ITEM-ID] [--workspace=path] [--executor=manual|codex-desktop|devin-cli] [--context=local|none] [--format=text|json] [--new-attempt]
+  noventa next <TASK-ID> [--workspace=path] [--executor=manual|codex-desktop|devin-cli] [--context=local|none] [--format=text|json]
   noventa handoff report <SESSION-ID> <report.json>
   noventa handoff show <SESSION-ID>
   noventa handoff mark <SESSION-ID> <handed-off|waiting-input|failed|cancelled>
+  noventa handoff heartbeat <SESSION-ID>
   noventa handoff retry <SESSION-ID> "<motivo da retomada>"
   noventa task add <TASK-ID> <agent> "<título>" "<descrição>" [--depends T1,T2] [--files a.ts,b.ts] [--criteria=aceite1|aceite2] [--verify=comando1|comando2] [--kind branch-review]
   noventa task list <TASK-ID>
@@ -90,9 +100,11 @@ Comandos:
   noventa message reply <MESSAGE-ID> "<resposta>"
   noventa message list [TASK-ID]
   noventa resume <TASK-ID>
+  noventa monitor <TASK-ID> [--watch] [--interval-seconds=N] [--stale-minutes=N]
+  noventa metrics [TASK-ID]
   noventa uninstall
 
-Esta versão prepara o núcleo e os handoffs locais. Não executa modelos de IA nem integra Codex/Devin.`);
+O perfil devin-cli prepara handoffs para a sessão principal do Devin CLI e seus subagents nativos quando disponíveis. O CLI do Noventa não inicia agentes nem coleta telemetria de custo do provedor.`);
 }
 async function init(): Promise<void> {
   if (existsSync(base)) throw new Error(`${base} já existe. Preserve os dados existentes; não há sobrescrita automática.`);
@@ -107,7 +119,7 @@ async function init(): Promise<void> {
   await copyFile(join(packageRoot, "templates", "noventa", "AGENT_AI_NOVENTA_PROTOCOL.md"), join(base, "AGENT_AI_NOVENTA_PROTOCOL.md"));
   await copyFile(join(packageRoot, "templates", "noventa", "HANDOFF_REPORT.schema.json"), join(base, "HANDOFF_REPORT.schema.json"));
   await copyFile(join(packageRoot, "templates", "noventa", "SDD_GUIDE.md"), join(base, "sdd", "SDD_GUIDE.md"));
-  const config: ProjectConfig = { version: "1.0.0", maxParallelSessions: 4, maxCorrectionCycles: 3, maxCommunicationDepth: 5, maxMessagesPerAgent: 10, requireIsolatedWorkspacesForParallelWrites: true };
+  const config: ProjectConfig = { version: "1.0.0", maxParallelSessions: 4, maxCorrectionCycles: 3, maxCommunicationDepth: 5, maxMessagesPerAgent: 10, requireIsolatedWorkspacesForParallelWrites: true, staleSessionMinutes: 30, monitorIntervalSeconds: 30 };
   await writeFile(join(base, "config.json"), `${JSON.stringify(config, null, 2)}\n`);
   const markerStart = "<!-- AGENT AI NOVENTA START -->"; const markerEnd = "<!-- AGENT AI NOVENTA END -->";
   const instructions = `${markerStart}\nFollow the collaboration protocol in .agent-ai-noventa/AGENT_AI_NOVENTA_PROTOCOL.md. Agent definitions are in .agent-ai-noventa/agents/. Use SDD artifacts under .agent-ai-noventa/sdd/. Communicate directly through the Noventa message log/CLI and never overwrite another agent's work.\n${markerEnd}\n`;
@@ -140,6 +152,26 @@ async function main(): Promise<void> {
     const pendingHumanQuestions = (await hub.list()).filter(message => message.to === "user" && message.type === "human_question" && message.status === "pending");
     console.log(JSON.stringify({ executions: await dispatcher.listExecutions(), tasks: await tasks.read(), sessions: await sessions.read(), pendingHumanQuestions }, null, 2)); return;
   }
+  if (command === "metrics") {
+    const executionId = args[0]; const allExecutions = await dispatcher.listExecutions();
+    const selected = executionId ? allExecutions.filter(item => item.id === executionId) : allExecutions;
+    if (executionId && !selected.length) throw new Error(`Execução não encontrada: ${executionId}`);
+    const allTasks = await tasks.read(); const allSessions = await sessions.read();
+    console.log(JSON.stringify({ generatedAt: new Date().toISOString(), executions: selected.map(item => executionMetrics(item, allTasks, allSessions)) }, null, 2)); return;
+  }
+  if (command === "monitor") {
+    const executionId = args[0]; if (!executionId || !await dispatcher.getExecution(executionId)) throw new Error("Uso: noventa monitor <TASK-ID> [--watch] [--interval-seconds=N] [--stale-minutes=N]");
+    const parsePositive = (prefix: string, fallback: number) => { const raw = args.find(value => value.startsWith(prefix))?.slice(prefix.length); const value = raw === undefined ? fallback : Number(raw); if (!Number.isInteger(value) || value < 1) throw new Error(`${prefix} deve ser um inteiro maior que zero.`); return value; };
+    const staleMinutes = parsePositive("--stale-minutes=", limits.staleMinutes); const intervalSeconds = parsePositive("--interval-seconds=", limits.watchIntervalSeconds);
+    const inspect = async (pretty = false) => {
+      const snapshot = livenessSnapshot(executionId, await tasks.read(), await sessions.read(), staleMinutes);
+      console.log(JSON.stringify(snapshot, null, pretty ? 2 : undefined));
+      return snapshot;
+    };
+    if (!args.includes("--watch")) { await inspect(true); return; }
+    console.log(`Monitorando ${executionId}; intervalo ${intervalSeconds}s; limite de inatividade ${staleMinutes}min. Ctrl+C para encerrar.`);
+    while (true) { await inspect(); await new Promise(resolvePromise => setTimeout(resolvePromise, intervalSeconds * 1000)); }
+  }
   if (command === "show") { const id = args[0]; if (!id) throw new Error("Informe o TASK-ID."); const execution = await dispatcher.getExecution(id); if (!execution) throw new Error("Execução não encontrada."); console.log(JSON.stringify({ execution, tasks: await dispatcher.listTasks(id), messages: await hub.list(id), sessions: (await sessions.read()).filter(session => session.executionId === id), artifacts: (await artifacts.list()).filter(artifact => artifact.path.includes(id)) }, null, 2)); return; }
   if (command === "prompt") {
     const id = args[0]; const agent = args[1]; if (!id || !agent || !isAgentId(agent)) throw new Error("Uso: noventa prompt <TASK-ID> <planner|designer|builder|fixer>");
@@ -154,10 +186,19 @@ async function main(): Promise<void> {
     const activeSession = (await sessions.read()).find(item => item.executionId === id && item.taskId === task.id && ["prepared", "handed-off", "running", "waiting-input"].includes(item.status));
     if (activeSession && !args.includes("--new-attempt")) throw new Error(`A tarefa já tem a sessão ${activeSession.id} (${activeSession.status}). Use noventa handoff show ${activeSession.id} para retomá-la ou --new-attempt para iniciar outra tentativa.`);
     const executionProfile = resolveExecutionProfile(args.find(value => value.startsWith("--executor="))?.slice("--executor=".length) ?? "manual");
+    const contextMode = args.find(value => value.startsWith("--context="))?.slice("--context=".length) ?? "none";
+    if (contextMode !== "local" && contextMode !== "none") throw new Error("Use --context=local ou --context=none.");
+    const retrievedContext = contextMode === "local"
+      ? await new LocalLexicalContextProvider().retrieve(workspace, [task.title, task.description, ...(task.acceptanceCriteria ?? []), ...(task.verificationSteps ?? [])].join("\n"), task.files)
+      : undefined;
     const format = args.find(value => value.startsWith("--format="))?.slice("--format=".length) ?? "json";
     if (format !== "json" && format !== "text") throw new Error("Use --format=text ou --format=json.");
-    const session = await runtime.prepareSession(task, workspace);
-    const prompt = await buildAgentPrompt(cwd, agent, execution, task, await hub.list(id), allTasks, workspace, executionProfile);
+    const session = await runtime.prepareSession(task, workspace, retrievedContext);
+    const prompt = await buildAgentPrompt(cwd, agent, execution, task, await hub.list(id), allTasks, workspace, executionProfile, retrievedContext);
+    if (retrievedContext) await artifacts.createOrUpdate({
+      path: `.agent-ai-noventa/sdd/${id}/context-evidence/${session.id}.md`, owner: agent, updatedBy: agent,
+      content: `# Retrieved project context\n\n- Provider: ${retrievedContext.provider}\n- Workspace: ${retrievedContext.workspace}\n- Git revision: ${retrievedContext.workspaceRevision ?? "not available"}\n- Workspace dirty: ${retrievedContext.workspaceDirty ?? "not available"}\n- Retrieved at: ${retrievedContext.retrievedAt}\n- Query: ${retrievedContext.query.replaceAll("\n", " ")}\n- Truncated: ${retrievedContext.truncated}\n\n${retrievedContext.items.map(item => `## ${item.source}:${item.lineStart}-${item.lineEnd} (score ${item.score})\n\n${safeFence(item.text)}`).join("\n\n") || "No matching excerpts found."}\n`
+    });
     const promptPath = join(base, "sessions", `${session.id}.md`);
     await writeFile(promptPath, `${prompt}\n`);
     const savedSession = { ...session, promptPath };
@@ -167,7 +208,7 @@ async function main(): Promise<void> {
     return;
   }
   if (command === "next") {
-    const id = args[0]; if (!id) throw new Error("Uso: noventa next <TASK-ID> [--workspace=path] [--executor=manual|codex-desktop] [--format=text|json]");
+    const id = args[0]; if (!id) throw new Error("Uso: noventa next <TASK-ID> [--workspace=path] [--executor=manual|codex-desktop|devin-cli] [--format=text|json]");
     const allTasksForExecution = await dispatcher.listTasks(id);
     const pendingQuestions = (await hub.list(id)).filter(message => message.to === "user" && message.type === "human_question" && message.status === "pending");
     if (pendingQuestions.length) { console.log(JSON.stringify({ executionId: id, nextHandoff: null, requiresImmediateAttention: true, pendingHumanQuestions: pendingQuestions, note: "Há uma decisão humana pendente. Não inicie novos handoffs até a resposta ser registrada." }, null, 2)); return; }
@@ -230,6 +271,11 @@ async function main(): Promise<void> {
           ? `noventa message send ${session.executionId} ${session.agent} planner escalation "<bloqueio, evidência e decisão necessária>"`
           : undefined;
     console.log(JSON.stringify({ sessionId, status, requiresImmediateAttention: ["waiting-input", "failed"].includes(status!), recommendedCommand }, null, 2)); return;
+  }
+  if (command === "handoff" && args[0] === "heartbeat") {
+    const sessionId = args[1]; if (!sessionId) throw new Error("Uso: noventa handoff heartbeat <SESSION-ID>");
+    const session = await runtime.heartbeatSession(sessionId);
+    console.log(JSON.stringify({ sessionId, status: session.status, updatedAt: session.updatedAt, note: "Heartbeat local registrado; não confirma atividade do provedor sem cooperação da sessão." }, null, 2)); return;
   }
   if (command === "handoff" && args[0] === "retry") {
     const sessionId = args[1]; const reason = args.slice(2).join(" ").trim();
@@ -384,7 +430,7 @@ async function main(): Promise<void> {
     const readyTasks = pendingHumanQuestions.length ? [] : pending.filter(task => task.status === "ready" && !taskIdsWithActiveSessions.has(task.id));
     const activeSessions = (await sessions.read()).filter(session => session.executionId === id && ["prepared", "handed-off", "running", "waiting-input"].includes(session.status));
     const now = Date.now();
-    const staleSessions = activeSessions.filter(session => now - Date.parse(session.updatedAt) >= 30 * 60 * 1000).map(session => ({ sessionId: session.id, taskId: session.taskId, agent: session.agent, status: session.status, ageMinutes: Math.floor((now - Date.parse(session.updatedAt)) / 60_000), nextAction: "Confirme se o agente ainda está ativo; se não, marque falha ou registre a entrada pendente." }));
+    const staleSessions = activeSessions.filter(session => now - Date.parse(session.updatedAt) >= limits.staleMinutes * 60 * 1000).map(session => ({ sessionId: session.id, taskId: session.taskId, agent: session.agent, status: session.status, ageMinutes: Math.floor((now - Date.parse(session.updatedAt)) / 60_000), nextAction: "Confirme se o agente ainda está ativo; se não, marque falha ou registre a entrada pendente." }));
     const nextPrompts = readyTasks.map(task => `noventa prompt ${id} ${task.assignedTo} ${task.id}`);
     console.log(JSON.stringify({ execution, pendingTasks: pending, pendingHumanQuestions, activeSessions, staleSessions, requiresImmediateAttention: pendingHumanQuestions.length > 0 || staleSessions.length > 0, readyTasks, nextPrompts, nextCommand: readyTasks[0] ? `noventa next ${id}` : undefined }, null, 2)); return;
   }
