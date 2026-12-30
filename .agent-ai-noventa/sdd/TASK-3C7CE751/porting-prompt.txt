@@ -1,0 +1,32 @@
+PROMPT DE PORTABILIDADE — ATUALIZAÇÃO DO AGENT AI NOVENTA
+
+Atualize a cópia vendorizada do Agent AI Noventa neste projeto a partir de `src/` da branch `main` do repositório https://github.com/Icaro90/agent-ai-noventa, usando como referência o commit 0550bb1fc890538ebe35e264e20421255039e402.
+
+Antes de editar, confira as instruções do projeto, identifique a localização do pacote Noventa, a branch base correta e se já existem personalizações locais. Faça a alteração em uma branch própria e não substitua configurações, templates, estado ou código customizado do projeto.
+
+Sincronize os arquivos de origem divergentes/ausentes do SHA fixado e mantenha imports e exports coerentes. Inclua os recursos de liveness/heartbeats, métricas e perfil Devin presentes nesse commit, sem adicionar SDK, credenciais ou dependências externas que o upstream não exige.
+
+POLÍTICA OBRIGATÓRIA PARA CONTEXTO LOCAL
+
+- A recuperação lexical local deve ficar desligada por padrão.
+- Só execute a recuperação quando o operador pedir explicitamente `--context=local`.
+- Antes de abrir qualquer arquivo candidato, aplique regras `.gitignore` da raiz e de subdiretórios, inclusive a arquivos rastreados quando uma regra os cobrir.
+- Se não for possível consultar o Git e avaliar as regras de ignore, falhe fechado: não leia candidatos nem inclua trechos em prompts.
+- Mantenha limites existentes de extensão, tamanho, profundidade e quantidade de trechos.
+- Documente claramente qualquer divergência deliberada do upstream. Não armazene snippets de projeto sem a escolha explícita do operador.
+
+VALIDAÇÃO E ENTREGA
+
+- Recompile a saída gerada pelo pacote conforme os scripts do projeto. Não versione artefatos gerados se o repositório os ignora.
+- Compare blobs dos arquivos sem customização com o SHA upstream fixado.
+- Verifique que o default não aciona contexto e que o modo explícito respeita `.gitignore` antes da leitura.
+- Execute o build e registre o resultado. Não afirme que testes passaram se não foram executados.
+- Use revisão independente para conferir a fronteira de contexto, hashes/imports e o build.
+- Registre decisão, escopo, riscos, validação e status em SDD apropriado. Faça commit Conventional Commit e abra PR para a branch principal. Não faça merge sem instrução explícita.
+
+RESULTADO DE REFERÊNCIA NO PREVIX
+
+- Upstream fixado: `0550bb1fc890538ebe35e264e20421255039e402`.
+- Sete arquivos importados sem customização ficaram byte-identical ao upstream: `cli/project-upgrade.ts`, `domain/types.ts`, `index.ts`, `observability/metrics.ts`, `runtime/agent-runtime.ts`, `runtime/execution-profile.ts` e `workspace/prompt-builder.ts`.
+- `cli/index.ts` e `context/project-context.ts` receberam apenas o hardening local descrito acima.
+- `npm run build` passou; testes automatizados não foram executados.
