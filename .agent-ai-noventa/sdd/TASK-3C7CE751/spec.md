@@ -49,3 +49,4 @@ Atualizar de forma controlada os arquivos de TypeScript em `.agent-ai-noventa/cl
 - Os comandos de monitoramento e métricas leem o estado local da execução. Confirmar que sua semântica é apenas observacional.
 - A inspeção do pacote mostrou `package.json` e `tsconfig.json` idênticos ao upstream; a necessidade de trazer materiais complementares fora de `src/` não está demonstrada.
 - Decisão humana registrada em 2026-12-30: opção B — sincronizar o upstream e endurecer a recuperação lexical para ser opt-in e respeitar `.gitignore`.
+- Incluir um arquivo texto portável com prompt de handoff para outro projeto, registrando o escopo, a política de contexto e os critérios de validação.
