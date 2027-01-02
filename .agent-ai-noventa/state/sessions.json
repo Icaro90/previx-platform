@@ -1753,7 +1753,7 @@
     "attempt": 1,
     "retrievedContext": {
       "provider": "local-lexical",
-      "query": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Validar primeiro acesso\nRevisar independente da TASK-291D9034 T3: elegibilidade por login, estados de conta desabilitada/ativada, revalidação e isolamento de tenant; executar compileJava e frontend build. T4 automática pode estar presa na dependência do Builder em review.\nPrimeiro acesso revela senha só após login elegível\nConta desabilitada tem motivo claro após senha correta\nConclusão revalida sob lock\nRate limit e no-store preservados\nTenant e respostas genéricas preservados\nBackend e frontend compilam\nbackend/gradlew.bat compileJava; frontend npm run build",
+      "query": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦ â€” Validar primeiro acesso\nRevisar independente da TASK-291D9034 T3: elegibilidade por login, estados de conta desabilitada/ativada, revalidaÃ§Ã£o e isolamento de tenant; executar compileJava e frontend build. T4 automÃ¡tica pode estar presa na dependÃªncia do Builder em review.\nPrimeiro acesso revela senha sÃ³ apÃ³s login elegÃ­vel\nConta desabilitada tem motivo claro apÃ³s senha correta\nConclusÃ£o revalida sob lock\nRate limit e no-store preservados\nTenant e respostas genÃ©ricas preservados\nBackend e frontend compilam\nbackend/gradlew.bat compileJava; frontend npm run build",
       "retrievedAt": "2027-01-02T01:16:01.373Z",
       "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
       "workspaceRevision": "23e7acd",
@@ -1763,7 +1763,7 @@
           "source": "README.md",
           "lineStart": 40,
           "lineEnd": 42,
-          "text": "\nEm Bash/Git Bash, também é possível executar `bash ./run.sh`. Os scripts iniciam frontend e backend e encerram ambos com Ctrl+C. Para teste local, os padrões são usuário `admin` e senha `123`; você pode sobrescrevê-los pelas variáveis `APP_AUTH_USERNAME`, `APP_AUTH_PASSWORD`, `APP_JWT_SECRET` e `APP_JWT_EXPIRATION_SECONDS`. Os scripts prendem o backend e o frontend a `127.0.0.1`; o proxy local encaminha `/api` para o backend nesse endereço. As credenciais padrão são somente para desenvolvimento local e não devem ser usadas em implantação. Em produção, configure credenciais e chave seguras e defina explicitamente a interface de rede conforme o ambiente. Acesse o frontend em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8080`. O token fica em memória no navegador; atualizar a página exige novo login.\n",
+          "text": "\nEm Bash/Git Bash, tambÃ©m Ã© possÃ­vel executar `bash ./run.sh`. Os scripts iniciam frontend e backend e encerram ambos com Ctrl+C. Para teste local, os padrÃµes sÃ£o usuÃ¡rio `admin` e senha `123`; vocÃª pode sobrescrevÃª-los pelas variÃ¡veis `APP_AUTH_USERNAME`, `APP_AUTH_PASSWORD`, `APP_JWT_SECRET` e `APP_JWT_EXPIRATION_SECONDS`. Os scripts prendem o backend e o frontend a `127.0.0.1`; o proxy local encaminha `/api` para o backend nesse endereÃ§o. As credenciais padrÃ£o sÃ£o somente para desenvolvimento local e nÃ£o devem ser usadas em implantaÃ§Ã£o. Em produÃ§Ã£o, configure credenciais e chave seguras e defina explicitamente a interface de rede conforme o ambiente. Acesse o frontend em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8080`. O token fica em memÃ³ria no navegador; atualizar a pÃ¡gina exige novo login.\n",
           "score": 33.915,
           "sourceType": "direct"
         },
@@ -1771,7 +1771,7 @@
           "source": "AGENTS.md",
           "lineStart": 22,
           "lineEnd": 24,
-          "text": "- Mantenha os status e resultados da execução no Noventa usando a CLI quando houver uma execução criada. Registre mensagens e dependências relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.",
+          "text": "- Mantenha os status e resultados da execuÃ§Ã£o no Noventa usando a CLI quando houver uma execuÃ§Ã£o criada. Registre mensagens e dependÃªncias relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanÃ§as de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critÃ©rios, contrato e validaÃ§Ã£o pertinente. O Builder corrige e o Fixer revalida. NÃ£o exija sessÃ£o de Fixer para pesquisa somente de leitura ou alteraÃ§Ã£o trivial jÃ¡ coberta por revisÃ£o/CI; registre a validaÃ§Ã£o proporcional.\n- ApÃ³s o Planner fechar uma feature ou mudanÃ§a de risco, inicie Designer antes do Builder. O Designer registra questÃµes de fluxo, arquitetura, contrato, UX e riscos ou `sem revisÃ£o de design necessÃ¡ria` com justificativa. Para ajuste trivial, registre por que checkpoint nÃ£o se aplica e nÃ£o abra uma etapa pendente sem trabalho.",
           "score": 25.661,
           "sourceType": "direct"
         },
@@ -1779,7 +1779,7 @@
           "source": "frontend/src/themes/auth/Login.jsx",
           "lineStart": 77,
           "lineEnd": 79,
-          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"Usuário ou senha inválidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"Não foi possível atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"Não foi possível concluir o primeiro acesso. Confira e tente novamente.\" : \"Não foi possível verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
+          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"UsuÃ¡rio ou senha invÃ¡lidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"NÃ£o foi possÃ­vel atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"NÃ£o foi possÃ­vel concluir o primeiro acesso. Confira e tente novamente.\" : \"NÃ£o foi possÃ­vel verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
           "score": 24.728,
           "sourceType": "direct"
         },
@@ -1795,7 +1795,7 @@
           "source": "docs/product/retention-feature-backlog.md",
           "lineStart": 66,
           "lineEnd": 68,
-          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
+          "text": "- **Como provar:** medir tempo atÃ© primeiro valor, conclusÃ£o da configuraÃ§Ã£o, erros/duplicados por importaÃ§Ã£o e uso continuado apÃ³s 30/60/90 dias.\n- **DependÃªncias e questÃµes:** definir entidades/campos importÃ¡veis, regras para conflitos, validaÃ§Ã£o e desfazer importaÃ§Ã£o, limites de arquivo, proteÃ§Ã£o de dados e como o prazo de migraÃ§Ã£o aparece para empresa e suporte. DecisÃ£o confirmada: criar entidade prÃ³pria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transiÃ§Ã£o de `customerId`, contas e dados existentes para esse tenant. O catÃ¡logo de grupos, formato, prazo e tratamento de erros continuam pendentes. IntegraÃ§Ã£o com sistemas externos nÃ£o estÃ¡ assumida.\n",
           "score": 24.046,
           "sourceType": "direct"
         },
@@ -1803,7 +1803,7 @@
           "source": "frontend/src/themes/imports/ImportData.jsx",
           "lineStart": 91,
           "lineEnd": 93,
-          "text": "    {result?.groups && <section className=\"surface import-result\"><h2>Resultado da importação</h2>{Object.entries(result.groups).map(([group, rows]) => <div key={group}><h3>{groups.find((item) => item.id === group)?.label || group}</h3><p>{rows.filter((row) => row.status === \"imported\").length} importadas · {rows.filter((row) => row.status === \"error\").length} com erro</p>{rows.filter((row) => row.issue).map((row) => <p className=\"import-result-error\" key={`${group}-${row.line}`}>Linha {row.line}: {row.issue}</p>)}</div>)}<button className=\"import-template\" type=\"button\" onClick={async () => { try { const { blob, fileName } = await apiBlob(`/api/imports/${encodeURIComponent(result.batchId)}/report`); const url = URL.createObjectURL(blob); const anchor = document.createElement(\"a\"); anchor.href = url; anchor.download = fileName; anchor.click(); URL.revokeObjectURL(url); } catch (error) { onError(error.message || \"Não foi possível baixar o relatório.\"); } }}><Download size={14} /> Baixar relatório CSV</button></section>}\n    <div className=\"import-actions\"><p>Clientes precisam existir antes de importar equipamentos, ordens ou vendas. Ordens também podem precisar de equipamentos já ca",
+          "text": "    {result?.groups && <section className=\"surface import-result\"><h2>Resultado da importaÃ§Ã£o</h2>{Object.entries(result.groups).map(([group, rows]) => <div key={group}><h3>{groups.find((item) => item.id === group)?.label || group}</h3><p>{rows.filter((row) => row.status === \"imported\").length} importadas Â· {rows.filter((row) => row.status === \"error\").length} com erro</p>{rows.filter((row) => row.issue).map((row) => <p className=\"import-result-error\" key={`${group}-${row.line}`}>Linha {row.line}: {row.issue}</p>)}</div>)}<button className=\"import-template\" type=\"button\" onClick={async () => { try { const { blob, fileName } = await apiBlob(`/api/imports/${encodeURIComponent(result.batchId)}/report`); const url = URL.createObjectURL(blob); const anchor = document.createElement(\"a\"); anchor.href = url; anchor.download = fileName; anchor.click(); URL.revokeObjectURL(url); } catch (error) { onError(error.message || \"NÃ£o foi possÃ­vel baixar o relatÃ³rio.\"); } }}><Download size={14} /> Baixar relatÃ³rio CSV</button></section>}\n    <div className=\"import-actions\"><p>Clientes precisam existir antes de importar equipamentos, ordens ou vendas. Ordens tambÃ©m podem precisar de equipamentos jÃ¡ ca",
           "score": 22.274,
           "sourceType": "direct"
         },
@@ -1811,7 +1811,7 @@
           "source": "frontend/src/themes/customers/CustomerModal.jsx",
           "lineStart": 71,
           "lineEnd": 73,
-          "text": "      <Field label=\"Endereço / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, número, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuário ainda não definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatória pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca já exigida\" : saving ? \"Salvando…\" : \"Exigir troca de senha no próximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuário interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
+          "text": "      <Field label=\"EndereÃ§o / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, nÃºmero, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuÃ¡rio ainda nÃ£o definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatÃ³ria pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca jÃ¡ exigida\" : saving ? \"Salvandoâ€¦\" : \"Exigir troca de senha no prÃ³ximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuÃ¡rio interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
           "score": 21.846,
           "sourceType": "direct"
         },
@@ -1819,7 +1819,7 @@
           "source": "README.md",
           "lineStart": 74,
           "lineEnd": 76,
-          "text": "\nA carga é idempotente e pode ser repetida a cada inicialização. Os registros são fictícios e identificados pelo prefixo `DEMO-T7CFF5345`. São criados clientes, equipamentos, grupos, vendas, ordens e itens para todos os tipos, estados, etapas, modos de execução, resultados e faixas de datas suportados. Nenhum usuário ou senha padrão é criado. Use a conta admin configurada pelo ambiente; contas de cliente para testes de isolamento devem ser provisionadas separadamente.\n",
+          "text": "\nA carga Ã© idempotente e pode ser repetida a cada inicializaÃ§Ã£o. Os registros sÃ£o fictÃ­cios e identificados pelo prefixo `DEMO-T7CFF5345`. SÃ£o criados clientes, equipamentos, grupos, vendas, ordens e itens para todos os tipos, estados, etapas, modos de execuÃ§Ã£o, resultados e faixas de datas suportados. Nenhum usuÃ¡rio ou senha padrÃ£o Ã© criado. Use a conta admin configurada pelo ambiente; contas de cliente para testes de isolamento devem ser provisionadas separadamente.\n",
           "score": 21.213,
           "sourceType": "direct"
         },
@@ -1843,7 +1843,7 @@
           "source": "docs/product/retention-feature-backlog.md",
           "lineStart": 124,
           "lineEnd": 126,
-          "text": "\nO objetivo final é retenção. Para conectar cada iniciativa a esse resultado, estabelecer baseline e coortes antes/depois; acompanhar retenção em 30/60/90 dias, retorno semanal por empresa, tempo até primeiro valor, conclusão de tarefas e uso por papel. Esses indicadores são sugestões para validar, não telemetria cuja existência foi confirmada.\n",
+          "text": "\nO objetivo final Ã© retenÃ§Ã£o. Para conectar cada iniciativa a esse resultado, estabelecer baseline e coortes antes/depois; acompanhar retenÃ§Ã£o em 30/60/90 dias, retorno semanal por empresa, tempo atÃ© primeiro valor, conclusÃ£o de tarefas e uso por papel. Esses indicadores sÃ£o sugestÃµes para validar, nÃ£o telemetria cuja existÃªncia foi confirmada.\n",
           "score": 18.366,
           "sourceType": "direct"
         },
@@ -1872,7 +1872,7 @@
     "attempt": 1,
     "retrievedContext": {
       "provider": "local-lexical",
-      "query": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Consolidar auth e abrir PR\nAtualizar SDD com a revisão do Fixer, commit Conventional, push branch feature/customer-first-access e abrir PR para main; sem merge.",
+      "query": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦ â€” Consolidar auth e abrir PR\nAtualizar SDD com a revisÃ£o do Fixer, commit Conventional, push branch feature/customer-first-access e abrir PR para main; sem merge.",
       "retrievedAt": "2027-01-02T01:18:26.928Z",
       "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
       "workspaceRevision": "23e7acd",
@@ -1882,7 +1882,7 @@
           "source": "frontend/src/themes/auth/Login.jsx",
           "lineStart": 77,
           "lineEnd": 79,
-          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"Usuário ou senha inválidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"Não foi possível atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"Não foi possível concluir o primeiro acesso. Confira e tente novamente.\" : \"Não foi possível verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
+          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"UsuÃ¡rio ou senha invÃ¡lidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"NÃ£o foi possÃ­vel atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"NÃ£o foi possÃ­vel concluir o primeiro acesso. Confira e tente novamente.\" : \"NÃ£o foi possÃ­vel verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
           "score": 24.728,
           "sourceType": "direct"
         },
@@ -1890,7 +1890,7 @@
           "source": "AGENTS.md",
           "lineStart": 11,
           "lineEnd": 13,
-          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, análise ou pesquisa somente de leitura não cria branch, worktree, execução Noventa ou SDD. Responda com evidências e fontes quando aplicável.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critério de pronto e validação no próprio PR/tarefa; não exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor não puder validar independentemente.\n- Para feature, mudança de fluxo, bug de escopo médio ou débito técnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). Faça checkpoint do Designer quando houver UX, arquitetura, segurança, contrato/API, migração ou risco material. Para mudança trivial, o Planner registra que o checkpoint não se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
+          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, anÃ¡lise ou pesquisa somente de leitura nÃ£o cria branch, worktree, execuÃ§Ã£o Noventa ou SDD. Responda com evidÃªncias e fontes quando aplicÃ¡vel.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critÃ©rio de pronto e validaÃ§Ã£o no prÃ³prio PR/tarefa; nÃ£o exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor nÃ£o puder validar independentemente.\n- Para feature, mudanÃ§a de fluxo, bug de escopo mÃ©dio ou dÃ©bito tÃ©cnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). FaÃ§a checkpoint do Designer quando houver UX, arquitetura, seguranÃ§a, contrato/API, migraÃ§Ã£o ou risco material. Para mudanÃ§a trivial, o Planner registra que o checkpoint nÃ£o se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
           "score": 20.648,
           "sourceType": "direct"
         },
@@ -1906,7 +1906,7 @@
           "source": "AGENTS.md",
           "lineStart": 22,
           "lineEnd": 24,
-          "text": "- Mantenha os status e resultados da execução no Noventa usando a CLI quando houver uma execução criada. Registre mensagens e dependências relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.",
+          "text": "- Mantenha os status e resultados da execuÃ§Ã£o no Noventa usando a CLI quando houver uma execuÃ§Ã£o criada. Registre mensagens e dependÃªncias relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanÃ§as de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critÃ©rios, contrato e validaÃ§Ã£o pertinente. O Builder corrige e o Fixer revalida. NÃ£o exija sessÃ£o de Fixer para pesquisa somente de leitura ou alteraÃ§Ã£o trivial jÃ¡ coberta por revisÃ£o/CI; registre a validaÃ§Ã£o proporcional.\n- ApÃ³s o Planner fechar uma feature ou mudanÃ§a de risco, inicie Designer antes do Builder. O Designer registra questÃµes de fluxo, arquitetura, contrato, UX e riscos ou `sem revisÃ£o de design necessÃ¡ria` com justificativa. Para ajuste trivial, registre por que checkpoint nÃ£o se aplica e nÃ£o abra uma etapa pendente sem trabalho.",
           "score": 14.704,
           "sourceType": "direct"
         },
@@ -1914,7 +1914,7 @@
           "source": "frontend/src/themes/customers/CustomerModal.jsx",
           "lineStart": 71,
           "lineEnd": 73,
-          "text": "      <Field label=\"Endereço / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, número, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuário ainda não definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatória pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca já exigida\" : saving ? \"Salvando…\" : \"Exigir troca de senha no próximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuário interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
+          "text": "      <Field label=\"EndereÃ§o / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, nÃºmero, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuÃ¡rio ainda nÃ£o definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatÃ³ria pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca jÃ¡ exigida\" : saving ? \"Salvandoâ€¦\" : \"Exigir troca de senha no prÃ³ximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuÃ¡rio interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
           "score": 13.969,
           "sourceType": "direct"
         },
@@ -1930,7 +1930,7 @@
           "source": "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
           "lineStart": 50,
           "lineEnd": 52,
-          "text": "        return ResponseEntity.status(HttpStatus.CONFLICT).header(\"Cache-Control\", \"no-store\")\n                .body(Map.of(\"message\", \"O primeiro acesso já foi concluído. Volte ao login e entre com sua senha.\"));\n    }",
+          "text": "        return ResponseEntity.status(HttpStatus.CONFLICT).header(\"Cache-Control\", \"no-store\")\n                .body(Map.of(\"message\", \"O primeiro acesso jÃ¡ foi concluÃ­do. Volte ao login e entre com sua senha.\"));\n    }",
           "score": 11.234,
           "sourceType": "direct"
         },
@@ -1938,7 +1938,7 @@
           "source": "frontend/src/themes/customers/CustomerModal.jsx",
           "lineStart": 44,
           "lineEnd": 46,
-          "text": "      onClose();\n      onSuccess(customer ? \"Cliente atualizado.\" : `Cliente cadastrado. O login ${response?.userAccount?.username || username} já pode iniciar o primeiro acesso.`);\n      await onSaved();",
+          "text": "      onClose();\n      onSuccess(customer ? \"Cliente atualizado.\" : `Cliente cadastrado. O login ${response?.userAccount?.username || username} jÃ¡ pode iniciar o primeiro acesso.`);\n      await onSaved();",
           "score": 11.234,
           "sourceType": "direct"
         },
@@ -1946,7 +1946,7 @@
           "source": "README.md",
           "lineStart": 8,
           "lineEnd": 10,
-          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
+          "text": "\nNoventa oferece os papÃ©is Planner, Designer, Builder e Fixer, acompanha tarefas e dependÃªncias, registra mensagens e mantÃ©m artefatos SDD. Nesta versÃ£o, ela organiza o trabalho e prepara prompts; nÃ£o executa modelos de IA.\n",
           "score": 9.977,
           "sourceType": "direct"
         },
@@ -1954,7 +1954,7 @@
           "source": "docs/product/retention-feature-backlog.md",
           "lineStart": 62,
           "lineEnd": 64,
-          "text": "- **Problema:** cadastrar todo o histórico antes de começar pode exigir tempo e habilidade que empresas pequenas não têm.\n- **Proposta:** implantação em etapas: entrada rápida com dados novos, ativos e demandas próximas; depois, importação do histórico por planilha, com mapeamento de colunas, prévia, validação, identificação de duplicados, progresso e prazo combinado para a migração.\n- **Hipótese de valor/retenção:** obter valor antes de concluir uma migração completa deve aumentar a ativação e reduzir abandono no começo.",
+          "text": "- **Problema:** cadastrar todo o histÃ³rico antes de comeÃ§ar pode exigir tempo e habilidade que empresas pequenas nÃ£o tÃªm.\n- **Proposta:** implantaÃ§Ã£o em etapas: entrada rÃ¡pida com dados novos, ativos e demandas prÃ³ximas; depois, importaÃ§Ã£o do histÃ³rico por planilha, com mapeamento de colunas, prÃ©via, validaÃ§Ã£o, identificaÃ§Ã£o de duplicados, progresso e prazo combinado para a migraÃ§Ã£o.\n- **HipÃ³tese de valor/retencÌ§Ã£o:** obter valor antes de concluir uma migraÃ§Ã£o completa deve aumentar a ativaÃ§Ã£o e reduzir abandono no comeÃ§o.",
           "score": 9.754,
           "sourceType": "direct"
         },
@@ -1962,7 +1962,7 @@
           "source": "README.md",
           "lineStart": 14,
           "lineEnd": 16,
-          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
+          "text": "\nToda entrega de Builder fica em revisÃ£o atÃ© um Fixer independente validar o cÃ³digo, os contratos e os comandos relevantes. Se houver correÃ§Ãµes, o Fixer revalida antes de concluir a tarefa.\n",
           "score": 9.572,
           "sourceType": "direct"
         },
@@ -1970,7 +1970,7 @@
           "source": "frontend/src/themes/customers/Customers.jsx",
           "lineStart": 67,
           "lineEnd": 69,
-          "text": "        const active = isActiveCustomer(item);\n        return <tr key={item.id} className={active ? \"\" : \"customer-inactive-row\"}><td><b className=\"cell-main\">{item.companyName}</b>{item.document && <small className=\"cell-sub\">{formatCnpj(item.document)}</small>}</td><td>{item.contactName || \"—\"}</td><td>{item.phone ? formatPhone(item.phone) : \"—\"}</td><td>{item.email || \"—\"}</td><td>{item.address || \"—\"}</td><td><StatusBadge status={active ? \"ACTIVE\" : \"INACTIVE\"} label={active ? \"Ativo\" : \"Inativo\"} /></td><td><div className=\"customer-row-actions\"><button className=\"row-action\" type=\"button\" onClick={() => { setEditingCustomer(item); setModalOpen(true); }} aria-label={`Editar ${item.companyName}`}><Pencil size={14} aria-hidden=\"true\" /> Editar</button><button className=\"row-action\" type=\"button\" onClick={() => changeStatus(item)} aria-label={`${active ? \"Desabilitar\" : \"Reativar\"} ${item.companyName}`}>{active ? <><UserX size={14} aria-hidden=\"true\" /> Desabilitar</> : <><UserCheck size={14} aria-hidden=\"true\" /> Reativar</>}</button></div></td></tr>;\n      })}</tbody></table>{!rows.length && <div className=\"no-results\">Nenhum cliente corresponde aos filtros.</div>}</div> : <Empt",
+          "text": "        const active = isActiveCustomer(item);\n        return <tr key={item.id} className={active ? \"\" : \"customer-inactive-row\"}><td><b className=\"cell-main\">{item.companyName}</b>{item.document && <small className=\"cell-sub\">{formatCnpj(item.document)}</small>}</td><td>{item.contactName || \"â€”\"}</td><td>{item.phone ? formatPhone(item.phone) : \"â€”\"}</td><td>{item.email || \"â€”\"}</td><td>{item.address || \"â€”\"}</td><td><StatusBadge status={active ? \"ACTIVE\" : \"INACTIVE\"} label={active ? \"Ativo\" : \"Inativo\"} /></td><td><div className=\"customer-row-actions\"><button className=\"row-action\" type=\"button\" onClick={() => { setEditingCustomer(item); setModalOpen(true); }} aria-label={`Editar ${item.companyName}`}><Pencil size={14} aria-hidden=\"true\" /> Editar</button><button className=\"row-action\" type=\"button\" onClick={() => changeStatus(item)} aria-label={`${active ? \"Desabilitar\" : \"Reativar\"} ${item.companyName}`}>{active ? <><UserX size={14} aria-hidden=\"true\" /> Desabilitar</> : <><UserCheck size={14} aria-hidden=\"true\" /> Reativar</>}</button></div></td></tr>;\n      })}</tbody></table>{!rows.length && <div className=\"no-results\">Nenhum cliente corresponde aos filtros.</div>}</div> : <Empt",
           "score": 9.322,
           "sourceType": "direct"
         }
@@ -1978,5 +1978,184 @@
       "truncated": true
     },
     "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T6-6D502569.md"
+  },
+  {
+    "id": "SESSION-T1-F5DB4978",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:33:36.612Z",
+    "updatedAt": "2027-01-02T00:35:10.962Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T1-F5DB4978.md"
+  },
+  {
+    "id": "SESSION-T2-7D0A0A8B",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:35:38.590Z",
+    "updatedAt": "2027-01-02T00:36:32.397Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T2-7D0A0A8B.md"
+  },
+  {
+    "id": "SESSION-T3-4645E3F8",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:38:46.476Z",
+    "updatedAt": "2027-01-02T00:42:59.969Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T3-4645E3F8.md"
+  },
+  {
+    "id": "SESSION-T4-157371FE",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:43:01.136Z",
+    "updatedAt": "2027-01-02T00:48:11.672Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-157371FE.md"
+  },
+  {
+    "id": "SESSION-T4-F71A99A7",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2027-01-02T00:45:42.261Z",
+    "updatedAt": "2027-01-02T00:45:42.261Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 2,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-F71A99A7.md"
+  },
+  {
+    "id": "SESSION-T5-7FCABEE7",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T5",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:15:03.182Z",
+    "updatedAt": "2027-01-02T01:17:12.926Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦ â€” Commitir e abrir PR das tabelas\nConsolidar SDD e relatÃ³rio Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
+      "retrievedAt": "2027-01-02T01:15:03.182Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, anÃ¡lise ou pesquisa somente de leitura nÃ£o cria branch, worktree, execuÃ§Ã£o Noventa ou SDD. Responda com evidÃªncias e fontes quando aplicÃ¡vel.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critÃ©rio de pronto e validaÃ§Ã£o no prÃ³prio PR/tarefa; nÃ£o exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor nÃ£o puder validar independentemente.\n- Para feature, mudanÃ§a de fluxo, bug de escopo mÃ©dio ou dÃ©bito tÃ©cnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). FaÃ§a checkpoint do Designer quando houver UX, arquitetura, seguranÃ§a, contrato/API, migraÃ§Ã£o ou risco material. Para mudanÃ§a trivial, o Planner registra que o checkpoint nÃ£o se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
+          "score": 15.45,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 32,
+          "lineEnd": 34,
+          "text": "- Depois da implementaÃ§Ã£o e das revisÃµes necessÃ¡rias, faÃ§a commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; nÃ£o faÃ§a merge sem pedido explÃ­cito do usuÃ¡rio.\n- Ao concluir, o Planner entrega ao usuÃ¡rio um resumo do que foi feito, validaÃ§Ãµes e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se nÃ£o for possÃ­vel abrir o PR, mantenha a execuÃ§Ã£o bloqueada e informe o motivo concreto.\n",
+          "score": 14.603,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 208,
+          "lineEnd": 210,
+          "text": "        <header className=\"surface-heading\"><div><h2>PrÃ³ximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className=\"subtle-link\" onClick={() => navigate(\"extinguishers\")} type=\"button\">Ver extintores <ArrowRight size={13} /></button></header>\n        {upcoming.length ? <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Vencimentos prÃ³ximos; use rolagem para consultar a tabela\"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 8).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className=\"cell-main\">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || \"â€”\"}</td><td>{String(item.dueType || \"\").toUpperCase().includes(\"RECHARGE\") ? \"Recarga\" : \"InspeÃ§Ã£o\"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === \"overdue\" ? \"OPEN\" : dueTone(item.dueDate) === \"soon\" ? \"IN_PROGRESS\" : \"COMPLETED\"} label={dueTone(item.dueDate) === \"overdue\" ? \"Vencido\" : dueTone(item.dueDate) === \"soon\" ? \"PrÃ³ximo\" : \"No pra",
+          "score": 11.43,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papÃ©is Planner, Designer, Builder e Fixer, acompanha tarefas e dependÃªncias, registra mensagens e mantÃ©m artefatos SDD. Nesta versÃ£o, ela organiza o trabalho e prepara prompts; nÃ£o executa modelos de IA.\n",
+          "score": 9.934,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package-lock.json",
+          "lineStart": 1,
+          "lineEnd": 3,
+          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package-lock.json",
+          "lineStart": 7,
+          "lineEnd": 9,
+          "text": "    \"\": {\n      \"name\": \"brasa-extintores-frontend\",\n      \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package.json",
+          "lineStart": 1,
+          "lineEnd": 3,
+          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 87,
+          "lineEnd": 89,
+          "text": "        {headers.length > 0 && <details className=\"import-mapping\"><summary>Mapear colunas do arquivo</summary><div className=\"import-map-grid\">{group.fields.map((field) => <label key={field}><span>{field}</span><select value={mapping[group.id]?.[field] || (headers.includes(field) ? field : \"\")} onChange={(event) => mapField(group.id, field, event.target.value)}><option value=\"\">NÃ£o mapear</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}</div><p>Ao alterar o mapeamento, gere uma nova prÃ©via para validar os campos.</p></details>}\n        <div className=\"import-row-list\">{rows.slice(0, 12).map((row) => <div className={`import-row import-row-${row.status}`} key={`${group.id}-${row.line}`}><span>Linha {row.line}</span><b>{row.status === \"valid\" ? \"Pronta\" : row.status === \"imported\" ? \"Importada\" : \"Verificar\"}</b><small>{row.issue || \"Sem erros de formato.\"}</small></div>)}{rows.length > 12 && <p className=\"import-more\">Mais {rows.length - 12} linhas no relatÃ³rio.</p>}</div>\n      </section>;",
+          "score": 7.199,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 32,
+          "lineEnd": 34,
+          "text": "  return <>\n    <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Registros de vencimento por famÃ­lia; use rolagem para consultar a tabela\">\n      <table aria-label=\"Registros de vencimento por famÃ­lia\">",
+          "score": 7.111,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+          "lineStart": 175,
+          "lineEnd": 177,
+          "text": "      /> : loading ? <div className=\"due-portfolio-loading\" role=\"status\"><span className=\"due-portfolio-spinner\" />Carregando carteiraâ€¦</div>\n        : rows.length ? <div className=\"table-scroll due-portfolio-table-wrap\" role=\"region\" tabIndex={0} aria-label=\"Tabela da carteira de vencimentos; use rolagem para consultar linhas e colunas\">\n          <table className=\"due-portfolio-table\">",
+          "score": 7.111,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 235,
+          "lineEnd": 237,
+          "text": "      if (item.completedAt || item.status === \"COMPLETED\") {\n        (history[item.equipmentId] ??= []).push({ ...item, orderId: order.id });\n      }",
+          "score": 6.823,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 205,
+          "lineEnd": 207,
+          "text": "      <header className=\"topbar\">\n        <button className=\"mobile-menu\" type=\"button\" aria-label={mobileOpen ? \"Fechar menu\" : \"Abrir menu\"} aria-expanded={mobileOpen} aria-controls=\"primary-navigation-panel\" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} aria-hidden=\"true\" /></button>\n        <div className=\"breadcrumb\"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>",
+          "score": 6.264,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-7FCABEE7.md"
   }
 ]
