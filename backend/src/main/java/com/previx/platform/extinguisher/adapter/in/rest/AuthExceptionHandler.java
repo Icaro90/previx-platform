@@ -6,6 +6,10 @@ import com.previx.platform.extinguisher.application.auth.InvitationConflictExcep
 import com.previx.platform.extinguisher.application.auth.InvalidAccountAccessRequestException;
 import com.previx.platform.extinguisher.application.auth.InvalidAccountAccessTokenException;
 import com.previx.platform.extinguisher.application.auth.UsernameConflictException;
+import com.previx.platform.extinguisher.application.auth.FirstAccessDisabledException;
+import com.previx.platform.extinguisher.application.auth.FirstAccessNotFoundException;
+import com.previx.platform.extinguisher.application.auth.FirstAccessAlreadyActivatedException;
+import com.previx.platform.extinguisher.application.auth.DisabledCustomerAccountException;
 import java.util.Map;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -21,6 +25,30 @@ public class AuthExceptionHandler {
     public ResponseEntity<Map<String, String>> invalidCredentials() {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("message", "Usuário ou senha inválidos."));
+    }
+
+    @ExceptionHandler(DisabledCustomerAccountException.class)
+    public ResponseEntity<Map<String, String>> disabledCustomerAccount() {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(Map.of("message", "O acesso desta empresa está desabilitado. Peça à prestadora responsável para reativá-lo."));
+    }
+
+    @ExceptionHandler(FirstAccessNotFoundException.class)
+    public ResponseEntity<Map<String, String>> firstAccessNotFound() {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).header("Cache-Control", "no-store")
+                .body(Map.of("message", "Não encontramos esse login. Confira e tente novamente."));
+    }
+
+    @ExceptionHandler(FirstAccessDisabledException.class)
+    public ResponseEntity<Map<String, String>> firstAccessDisabled() {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).header("Cache-Control", "no-store")
+                .body(Map.of("message", "O acesso desta empresa está desabilitado. Peça à prestadora responsável para reativá-lo."));
+    }
+
+    @ExceptionHandler(FirstAccessAlreadyActivatedException.class)
+    public ResponseEntity<Map<String, String>> firstAccessAlreadyActivated() {
+        return ResponseEntity.status(HttpStatus.CONFLICT).header("Cache-Control", "no-store")
+                .body(Map.of("message", "O primeiro acesso já foi concluído. Volte ao login e entre com sua senha."));
     }
 
     @ExceptionHandler(InvalidInvitationException.class)

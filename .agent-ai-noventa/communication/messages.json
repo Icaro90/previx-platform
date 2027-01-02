@@ -3060,5 +3060,17 @@
     "correlationId": "93c0ca63-0672-4807-94cc-b182cb3ab8a3",
     "responseTo": "f6087fba-eff2-46c6-b356-c90816178590",
     "createdAt": "2026-12-30T04:27:32.189Z"
+  },
+  {
+    "id": "e55710c5-ec28-4b44-a283-e0709f9c24c7",
+    "executionId": "TASK-291D9034",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "T1 concluiu SDD detalhado para primeiro acesso com preflight por login e status ELIGIBLE/NOT_FOUND/DISABLED/ALREADY_ACTIVATED. Usuário aceitou explicitamente risco de account takeover por login-only; preservar. Revise enumeração/PII, rate limit (preflight público), login inativo (mensagem clara só após senha correta), contrato/atomicidade, autorização e tenant. Confirme também que a ação administrativa require-password-change existente no modal fica fora da mudança visual e que a recuperação para senha esquecida não está coberta. Indique ajustes materiais ou sem revisão aprofundada; envie dúvida humana imediatamente se necessária.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "1391b9fc-aa7a-46e0-9d6a-4ab02d8a2fb7",
+    "createdAt": "2027-01-02T00:43:19.571Z"
   }
 ]

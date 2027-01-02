@@ -5109,5 +5109,159 @@
     "updatedAt": "2026-12-30T05:01:53.469Z",
     "claimedBy": "SESSION-T5-D185E2A7",
     "result": "TXT de portabilidade criado e registrado; PR #62 atualizado com o handoff e SDD. PR pronto para merge solicitado pelo usuário."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-291D9034",
+    "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "kind": "planning",
+    "title": "Planejar: Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:39:55.049Z",
+    "updatedAt": "2027-01-02T00:43:19.999Z",
+    "claimedBy": "SESSION-T1-81BE7E07",
+    "result": "Planner criou SDD detalhado, reconciliou o estado atual e enviou checkpoint persistente ao Designer; sem nova decisão humana pendente."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-291D9034",
+    "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:39:55.049Z",
+    "updatedAt": "2027-01-02T00:45:38.117Z",
+    "claimedBy": "SESSION-T2-68FC1D55",
+    "result": "Checkpoint de segurança concluído sem nova decisão de produto. Preflight deve ser rate-limited/no-store e sem PII; conclusão revalida e retorna estado real sob lock; login normal revela desabilitação somente após senha válida."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-291D9034",
+    "title": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Implementar primeiro acesso e mensagens de conta desabilitada",
+    "description": "No primeiro acesso, pedir apenas login; retornar estados elegível/não encontrado/desabilitado/já ativado e só mostrar senha/confirmar para elegível. Login normal deve informar cliente desabilitado apenas após senha correta, mantendo resposta genérica para credenciais inválidas. Rate-limit/no-store no preflight, revalidação ao concluir, tenant e fluxo admin de troca obrigatória preservados.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/src/themes/auth/authFlow.js",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AccountAccessController.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/AccountAccessApplicationService.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/persistence/AccountAccessJpaAdapter.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/security/ConfiguredAndPersistedUserAdapter.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilter.java"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:47:24.681Z",
+    "updatedAt": "2027-01-02T00:52:31.782Z",
+    "claimedBy": "SESSION-T3-7C17AEDF",
+    "result": "Builder concluído: preflight minimalista, estados do primeiro acesso, revalidação transacional sob lock user/customer, rate limit/no-store e distinção disabled apenas após senha correta; backend/frontend compilados. Aguardando Fixer independente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-291D9034",
+    "title": "Validar implementação: Auth: primeiro acesso com validação prévia do login; conta desabilita… — Implementar primeiro acesso e mensagens de conta desabilitada",
+    "description": "Testar e validar independentemente a tarefa T3 (Auth: primeiro acesso com validação prévia do login; conta desabilita… — Implementar primeiro acesso e mensagens de conta desabilitada) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-291D9034 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/auth/Login.jsx",
+      "frontend/src/themes/auth/authFlow.js",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AccountAccessController.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/AccountAccessApplicationService.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/persistence/AccountAccessJpaAdapter.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/security/ConfiguredAndPersistedUserAdapter.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilter.java"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:47:24.697Z",
+    "updatedAt": "2027-01-02T00:47:24.697Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-291D9034",
+    "title": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Validar primeiro acesso",
+    "description": "Revisar independente da TASK-291D9034 T3: elegibilidade por login, estados de conta desabilitada/ativada, revalidação e isolamento de tenant; executar compileJava e frontend build. T4 automática pode estar presa na dependência do Builder em review.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/AccountAccessApplicationService.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/LoginApplicationService.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AccountAccessController.java",
+      "frontend/src/themes/auth/Login.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Primeiro acesso revela senha só após login elegível",
+      "Conta desabilitada tem motivo claro após senha correta",
+      "Conclusão revalida sob lock",
+      "Rate limit e no-store preservados",
+      "Tenant e respostas genéricas preservados",
+      "Backend e frontend compilam"
+    ],
+    "verificationSteps": [
+      "backend/gradlew.bat compileJava; frontend npm run build"
+    ],
+    "createdAt": "2027-01-02T01:14:09.281Z",
+    "updatedAt": "2027-01-02T01:16:23.241Z",
+    "claimedBy": "SESSION-T5-C573CC41",
+    "result": "APROVADO: Revisão independente aprovada: fluxo de elegibilidade e mensagens, login disabled após senha correta, rate limit/no-store, revalidação user/customer sob lock, tenant scoping e compatibilidade conferidos. backend\\gradlew.bat compileJava no diretório backend passou; npm run build frontend passou (Vite 7.3.8/1631 módulos); git diff --check passou. Sem testes automatizados.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-291D9034",
+    "title": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Consolidar auth e abrir PR",
+    "description": "Atualizar SDD com a revisão do Fixer, commit Conventional, push branch feature/customer-first-access e abrir PR para main; sem merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
+    "status": "running",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [
+      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/AccountAccessApplicationService.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/LoginApplicationService.java",
+      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AccountAccessController.java",
+      "frontend/src/themes/auth/Login.jsx",
+      ".agent-ai-noventa/sdd/TASK-291D9034/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:18:20.426Z",
+    "updatedAt": "2027-01-02T01:18:34.045Z",
+    "claimedBy": "SESSION-T6-6D502569"
   }
 ]

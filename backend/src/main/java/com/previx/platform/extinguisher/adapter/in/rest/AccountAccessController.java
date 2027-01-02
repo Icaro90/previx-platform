@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -19,6 +21,12 @@ public class AccountAccessController {
     private final AccountAccessUseCases accountAccess;
 
     public AccountAccessController(AccountAccessUseCases accountAccess) { this.accountAccess = accountAccess; }
+
+    @PostMapping("/first-access/check")
+    public ResponseEntity<FirstAccessCheckResponse> checkFirstAccess(@Valid @RequestBody FirstAccessCheckRequest request) {
+        var status = accountAccess.checkFirstAccess(request.username());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(new FirstAccessCheckResponse(status));
+    }
 
     @PostMapping("/first-access/complete")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -28,4 +36,6 @@ public class AccountAccessController {
 
     public record CredentialCompletionRequest(@NotBlank @Size(max = 120) String username,
                                               @NotBlank @Size(min = 12, max = 72) String password) {}
+    public record FirstAccessCheckRequest(@NotBlank @Size(max = 120) String username) {}
+    public record FirstAccessCheckResponse(AccountAccessUseCases.FirstAccessStatus status) {}
 }

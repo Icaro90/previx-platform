@@ -1,0 +1,45 @@
+{
+  "summary": "Implemented first-access login preflight and explicit disabled-customer login feedback in revision workspace feature/customer-first-access. Preflight returns only a minimal eligibility enum; completion rechecks account/customer state under transactional locks.",
+  "changedFiles": [
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilter.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/SecurityConfiguration.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AccountAccessController.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/persistence/AccountAccessJpaAdapter.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/persistence/repository/CustomerJpaRepository.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/security/ConfiguredAndPersistedUserAdapter.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/auth/AccountAccessApplicationService.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/auth/DisabledCustomerAccountException.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/auth/FirstAccessAlreadyActivatedException.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/auth/FirstAccessDisabledException.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/auth/FirstAccessNotFoundException.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/auth/LoginApplicationService.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/port/in/AccountAccessUseCases.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/port/out/AccountAccessStore.java",
+    "backend/src/main/java/com/previx/platform/extinguisher/application/port/out/AuthenticatedUserPort.java",
+    "frontend/src/themes/auth/Login.jsx"
+  ],
+  "contextEvidence": [
+    { "claim": "The current account disabled state is represented by customer.active=false and first access requires firstAccessPending=true.", "source": "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/persistence/AccountAccessJpaAdapter.java and UserAccountJpaEntity.java", "sourceType": "direct", "confidence": "high" },
+    { "claim": "The user accepted login-only identity proof and requested distinct not-found and disabled messages.", "source": "TASK-291D9034 SDD spec and architecture checkpoint", "sourceType": "direct", "confidence": "high" }
+  ],
+  "acceptanceCriteria": [
+    { "criterion": "First-access UI starts with only login and displays password fields only after an eligible preflight.", "status": "met", "evidence": "Login.jsx has an initial login-only stage and conditionally renders both password fields after ELIGIBLE." },
+    { "criterion": "Preflight returns only minimal states, is POST/public/rate-limited/no-store, and exposes no tenant/customer data.", "status": "met", "evidence": "AccountAccessController returns only FirstAccessStatus; SecurityConfiguration permits the exact POST route; AuthenticationRateLimitFilter applies the existing IP limiter and no-store. No username or tenant fields are returned." },
+    { "criterion": "Completion revalidates first-access and active customer state under lock; stale status is reported without persisting password.", "status": "met", "evidence": "AccountAccessJpaAdapter locks user, then customer in the same transaction and checks provider/customer, active, and pending before changing the hash." },
+    { "criterion": "Normal login reports disabled only after verifying the correct password; invalid credentials stay generic.", "status": "met", "evidence": "ConfiguredAndPersistedUserAdapter checks password before returning disabledCustomer; LoginApplicationService maps that outcome to the explicit disabled message and invalid remains generic." },
+    { "criterion": "Administrative required-password-change behavior and tenant scoping remain intact.", "status": "met", "evidence": "Existing required-password-change APIs and provider-scoped administrative persistence methods were not changed; existing port implementers remain compatible with default outcomes." }
+  ],
+  "verifications": [
+    { "command": "cd backend && ./gradlew compileJava", "status": "passed", "output": "BUILD SUCCESSFUL in 3s" },
+    { "command": "cd frontend && npm ci && npm run build", "status": "passed", "output": "Vite transformed 1631 modules; built frontend assets successfully in 2.78s." },
+    { "command": "Automated tests", "status": "not-run", "output": "Not run per task instruction; independent Fixer review is pending." }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/reports/TASK-291D9034-T3.json",
+    ".agent-ai-noventa/state/tasks.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Independent Fixer review and targeted validation; Builder remains available to address findings."
+}

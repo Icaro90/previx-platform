@@ -1704,5 +1704,279 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
     "attempt": 1,
     "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-D185E2A7.md"
+  },
+  {
+    "id": "SESSION-T1-81BE7E07",
+    "executionId": "TASK-291D9034",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:40:02.313Z",
+    "updatedAt": "2027-01-02T00:43:20.016Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T1-81BE7E07.md"
+  },
+  {
+    "id": "SESSION-T2-68FC1D55",
+    "executionId": "TASK-291D9034",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:43:40.166Z",
+    "updatedAt": "2027-01-02T00:45:38.126Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T2-68FC1D55.md"
+  },
+  {
+    "id": "SESSION-T3-7C17AEDF",
+    "executionId": "TASK-291D9034",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2027-01-02T00:47:34.440Z",
+    "updatedAt": "2027-01-02T00:47:40.691Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T3-7C17AEDF.md"
+  },
+  {
+    "id": "SESSION-T5-C573CC41",
+    "executionId": "TASK-291D9034",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:16:01.373Z",
+    "updatedAt": "2027-01-02T01:16:23.266Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Validar primeiro acesso\nRevisar independente da TASK-291D9034 T3: elegibilidade por login, estados de conta desabilitada/ativada, revalidação e isolamento de tenant; executar compileJava e frontend build. T4 automática pode estar presa na dependência do Builder em review.\nPrimeiro acesso revela senha só após login elegível\nConta desabilitada tem motivo claro após senha correta\nConclusão revalida sob lock\nRate limit e no-store preservados\nTenant e respostas genéricas preservados\nBackend e frontend compilam\nbackend/gradlew.bat compileJava; frontend npm run build",
+      "retrievedAt": "2027-01-02T01:16:01.373Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "README.md",
+          "lineStart": 40,
+          "lineEnd": 42,
+          "text": "\nEm Bash/Git Bash, também é possível executar `bash ./run.sh`. Os scripts iniciam frontend e backend e encerram ambos com Ctrl+C. Para teste local, os padrões são usuário `admin` e senha `123`; você pode sobrescrevê-los pelas variáveis `APP_AUTH_USERNAME`, `APP_AUTH_PASSWORD`, `APP_JWT_SECRET` e `APP_JWT_EXPIRATION_SECONDS`. Os scripts prendem o backend e o frontend a `127.0.0.1`; o proxy local encaminha `/api` para o backend nesse endereço. As credenciais padrão são somente para desenvolvimento local e não devem ser usadas em implantação. Em produção, configure credenciais e chave seguras e defina explicitamente a interface de rede conforme o ambiente. Acesse o frontend em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8080`. O token fica em memória no navegador; atualizar a página exige novo login.\n",
+          "score": 33.915,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 22,
+          "lineEnd": 24,
+          "text": "- Mantenha os status e resultados da execução no Noventa usando a CLI quando houver uma execução criada. Registre mensagens e dependências relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.",
+          "score": 25.661,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 77,
+          "lineEnd": 79,
+          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"Usuário ou senha inválidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"Não foi possível atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"Não foi possível concluir o primeiro acesso. Confira e tente novamente.\" : \"Não foi possível verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
+          "score": 24.728,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 105,
+          "lineEnd": 107,
+          "text": "    {mode !== AUTH_MODE.REQUIRED_PASSWORD_CHANGE && <div className=\"auth-mode-links\">{mode !== LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(LOGIN)}>Voltar para o login</button>}{mode === LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(FIRST_ACCESS)}>Primeiro acesso</button>}</div>}\n    <p className=\"auth-footnote\">No primeiro acesso, informe o login definido pelo administrador e escolha sua senha.</p>\n  </section><div className=\"auth-orbit orbit-one\"/><div className=\"auth-orbit orbit-two\"/></main>;",
+          "score": 24.728,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 66,
+          "lineEnd": 68,
+          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
+          "score": 24.046,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 91,
+          "lineEnd": 93,
+          "text": "    {result?.groups && <section className=\"surface import-result\"><h2>Resultado da importação</h2>{Object.entries(result.groups).map(([group, rows]) => <div key={group}><h3>{groups.find((item) => item.id === group)?.label || group}</h3><p>{rows.filter((row) => row.status === \"imported\").length} importadas · {rows.filter((row) => row.status === \"error\").length} com erro</p>{rows.filter((row) => row.issue).map((row) => <p className=\"import-result-error\" key={`${group}-${row.line}`}>Linha {row.line}: {row.issue}</p>)}</div>)}<button className=\"import-template\" type=\"button\" onClick={async () => { try { const { blob, fileName } = await apiBlob(`/api/imports/${encodeURIComponent(result.batchId)}/report`); const url = URL.createObjectURL(blob); const anchor = document.createElement(\"a\"); anchor.href = url; anchor.download = fileName; anchor.click(); URL.revokeObjectURL(url); } catch (error) { onError(error.message || \"Não foi possível baixar o relatório.\"); } }}><Download size={14} /> Baixar relatório CSV</button></section>}\n    <div className=\"import-actions\"><p>Clientes precisam existir antes de importar equipamentos, ordens ou vendas. Ordens também podem precisar de equipamentos já ca",
+          "score": 22.274,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/CustomerModal.jsx",
+          "lineStart": 71,
+          "lineEnd": 73,
+          "text": "      <Field label=\"Endereço / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, número, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuário ainda não definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatória pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca já exigida\" : saving ? \"Salvando…\" : \"Exigir troca de senha no próximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuário interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
+          "score": 21.846,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 74,
+          "lineEnd": 76,
+          "text": "\nA carga é idempotente e pode ser repetida a cada inicialização. Os registros são fictícios e identificados pelo prefixo `DEMO-T7CFF5345`. São criados clientes, equipamentos, grupos, vendas, ordens e itens para todos os tipos, estados, etapas, modos de execução, resultados e faixas de datas suportados. Nenhum usuário ou senha padrão é criado. Use a conta admin configurada pelo ambiente; contas de cliente para testes de isolamento devem ser provisionadas separadamente.\n",
+          "score": 21.213,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/test/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilterTest.java",
+          "lineStart": 15,
+          "lineEnd": 17,
+          "text": "\n        assertEquals(\"/api/auth/login\", AuthenticationRateLimitFilter.requestPath(request));\n        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(request));",
+          "score": 19.653,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/test/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilterTest.java",
+          "lineStart": 52,
+          "lineEnd": 54,
+          "text": "        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(firstAccess));\n        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(login));\n        assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(passwordReset));",
+          "score": 19.653,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 124,
+          "lineEnd": 126,
+          "text": "\nO objetivo final é retenção. Para conectar cada iniciativa a esse resultado, estabelecer baseline e coortes antes/depois; acompanhar retenção em 30/60/90 dias, retorno semanal por empresa, tempo até primeiro valor, conclusão de tarefas e uso por papel. Esses indicadores são sugestões para validar, não telemetria cuja existência foi confirmada.\n",
+          "score": 18.366,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilter.java",
+          "lineStart": 18,
+          "lineEnd": 20,
+          "text": "/** Limits public login and first-access endpoints, using the peer address. */\npublic final class AuthenticationRateLimitFilter extends OncePerRequestFilter {\n    private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticationRateLimitFilter.class);",
+          "score": 16.855,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T5-C573CC41.md"
+  },
+  {
+    "id": "SESSION-T6-6D502569",
+    "executionId": "TASK-291D9034",
+    "taskId": "T6",
+    "agent": "planner",
+    "status": "running",
+    "createdAt": "2027-01-02T01:18:26.928Z",
+    "updatedAt": "2027-01-02T01:18:34.057Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Auth: primeiro acesso com validação prévia do login; conta desabilita… — Consolidar auth e abrir PR\nAtualizar SDD com a revisão do Fixer, commit Conventional, push branch feature/customer-first-access e abrir PR para main; sem merge.",
+      "retrievedAt": "2027-01-02T01:18:26.928Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 77,
+          "lineEnd": 79,
+          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"Usuário ou senha inválidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"Não foi possível atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"Não foi possível concluir o primeiro acesso. Confira e tente novamente.\" : \"Não foi possível verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
+          "score": 24.728,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, análise ou pesquisa somente de leitura não cria branch, worktree, execução Noventa ou SDD. Responda com evidências e fontes quando aplicável.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critério de pronto e validação no próprio PR/tarefa; não exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor não puder validar independentemente.\n- Para feature, mudança de fluxo, bug de escopo médio ou débito técnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). Faça checkpoint do Designer quando houver UX, arquitetura, segurança, contrato/API, migração ou risco material. Para mudança trivial, o Planner registra que o checkpoint não se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
+          "score": 20.648,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 104,
+          "lineEnd": 106,
+          "text": "    </form>\n    {mode !== AUTH_MODE.REQUIRED_PASSWORD_CHANGE && <div className=\"auth-mode-links\">{mode !== LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(LOGIN)}>Voltar para o login</button>}{mode === LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(FIRST_ACCESS)}>Primeiro acesso</button>}</div>}\n    <p className=\"auth-footnote\">No primeiro acesso, informe o login definido pelo administrador e escolha sua senha.</p>",
+          "score": 20.443,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 22,
+          "lineEnd": 24,
+          "text": "- Mantenha os status e resultados da execução no Noventa usando a CLI quando houver uma execução criada. Registre mensagens e dependências relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.",
+          "score": 14.704,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/CustomerModal.jsx",
+          "lineStart": 71,
+          "lineEnd": 73,
+          "text": "      <Field label=\"Endereço / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, número, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuário ainda não definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatória pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca já exigida\" : saving ? \"Salvando…\" : \"Exigir troca de senha no próximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuário interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
+          "score": 13.969,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/main/java/com/previx/platform/extinguisher/application/auth/LoginApplicationService.java",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "\n    public LoginApplicationService(AuthenticatedUserPort credentials, AccessTokenPort accessTokens) {\n        this.credentials = credentials;",
+          "score": 12.006,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
+          "lineStart": 50,
+          "lineEnd": 52,
+          "text": "        return ResponseEntity.status(HttpStatus.CONFLICT).header(\"Cache-Control\", \"no-store\")\n                .body(Map.of(\"message\", \"O primeiro acesso já foi concluído. Volte ao login e entre com sua senha.\"));\n    }",
+          "score": 11.234,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/CustomerModal.jsx",
+          "lineStart": 44,
+          "lineEnd": 46,
+          "text": "      onClose();\n      onSuccess(customer ? \"Cliente atualizado.\" : `Cliente cadastrado. O login ${response?.userAccount?.username || username} já pode iniciar o primeiro acesso.`);\n      await onSaved();",
+          "score": 11.234,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
+          "score": 9.977,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 62,
+          "lineEnd": 64,
+          "text": "- **Problema:** cadastrar todo o histórico antes de começar pode exigir tempo e habilidade que empresas pequenas não têm.\n- **Proposta:** implantação em etapas: entrada rápida com dados novos, ativos e demandas próximas; depois, importação do histórico por planilha, com mapeamento de colunas, prévia, validação, identificação de duplicados, progresso e prazo combinado para a migração.\n- **Hipótese de valor/retenção:** obter valor antes de concluir uma migração completa deve aumentar a ativação e reduzir abandono no começo.",
+          "score": 9.754,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 14,
+          "lineEnd": 16,
+          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
+          "score": 9.572,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/Customers.jsx",
+          "lineStart": 67,
+          "lineEnd": 69,
+          "text": "        const active = isActiveCustomer(item);\n        return <tr key={item.id} className={active ? \"\" : \"customer-inactive-row\"}><td><b className=\"cell-main\">{item.companyName}</b>{item.document && <small className=\"cell-sub\">{formatCnpj(item.document)}</small>}</td><td>{item.contactName || \"—\"}</td><td>{item.phone ? formatPhone(item.phone) : \"—\"}</td><td>{item.email || \"—\"}</td><td>{item.address || \"—\"}</td><td><StatusBadge status={active ? \"ACTIVE\" : \"INACTIVE\"} label={active ? \"Ativo\" : \"Inativo\"} /></td><td><div className=\"customer-row-actions\"><button className=\"row-action\" type=\"button\" onClick={() => { setEditingCustomer(item); setModalOpen(true); }} aria-label={`Editar ${item.companyName}`}><Pencil size={14} aria-hidden=\"true\" /> Editar</button><button className=\"row-action\" type=\"button\" onClick={() => changeStatus(item)} aria-label={`${active ? \"Desabilitar\" : \"Reativar\"} ${item.companyName}`}>{active ? <><UserX size={14} aria-hidden=\"true\" /> Desabilitar</> : <><UserCheck size={14} aria-hidden=\"true\" /> Reativar</>}</button></div></td></tr>;\n      })}</tbody></table>{!rows.length && <div className=\"no-results\">Nenhum cliente corresponde aos filtros.</div>}</div> : <Empt",
+          "score": 9.322,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T6-6D502569.md"
   }
 ]
