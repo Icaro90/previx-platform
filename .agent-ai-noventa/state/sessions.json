@@ -1704,5 +1704,184 @@
     "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
     "attempt": 1,
     "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-D185E2A7.md"
+  },
+  {
+    "id": "SESSION-T1-F5DB4978",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:33:36.612Z",
+    "updatedAt": "2027-01-02T00:35:10.962Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T1-F5DB4978.md"
+  },
+  {
+    "id": "SESSION-T2-7D0A0A8B",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:35:38.590Z",
+    "updatedAt": "2027-01-02T00:36:32.397Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T2-7D0A0A8B.md"
+  },
+  {
+    "id": "SESSION-T3-4645E3F8",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:38:46.476Z",
+    "updatedAt": "2027-01-02T00:42:59.969Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T3-4645E3F8.md"
+  },
+  {
+    "id": "SESSION-T4-157371FE",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:43:01.136Z",
+    "updatedAt": "2027-01-02T00:48:11.672Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-157371FE.md"
+  },
+  {
+    "id": "SESSION-T4-F71A99A7",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2027-01-02T00:45:42.261Z",
+    "updatedAt": "2027-01-02T00:45:42.261Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 2,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-F71A99A7.md"
+  },
+  {
+    "id": "SESSION-T5-7FCABEE7",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T5",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:15:03.182Z",
+    "updatedAt": "2027-01-02T01:17:12.926Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Commitir e abrir PR das tabelas\nConsolidar SDD e relatório Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
+      "retrievedAt": "2027-01-02T01:15:03.182Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, análise ou pesquisa somente de leitura não cria branch, worktree, execução Noventa ou SDD. Responda com evidências e fontes quando aplicável.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critério de pronto e validação no próprio PR/tarefa; não exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor não puder validar independentemente.\n- Para feature, mudança de fluxo, bug de escopo médio ou débito técnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). Faça checkpoint do Designer quando houver UX, arquitetura, segurança, contrato/API, migração ou risco material. Para mudança trivial, o Planner registra que o checkpoint não se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
+          "score": 15.45,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 32,
+          "lineEnd": 34,
+          "text": "- Depois da implementação e das revisões necessárias, faça commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; não faça merge sem pedido explícito do usuário.\n- Ao concluir, o Planner entrega ao usuário um resumo do que foi feito, validações e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se não for possível abrir o PR, mantenha a execução bloqueada e informe o motivo concreto.\n",
+          "score": 14.603,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 208,
+          "lineEnd": 210,
+          "text": "        <header className=\"surface-heading\"><div><h2>Próximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className=\"subtle-link\" onClick={() => navigate(\"extinguishers\")} type=\"button\">Ver extintores <ArrowRight size={13} /></button></header>\n        {upcoming.length ? <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Vencimentos próximos; use rolagem para consultar a tabela\"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 8).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className=\"cell-main\">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || \"—\"}</td><td>{String(item.dueType || \"\").toUpperCase().includes(\"RECHARGE\") ? \"Recarga\" : \"Inspeção\"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === \"overdue\" ? \"OPEN\" : dueTone(item.dueDate) === \"soon\" ? \"IN_PROGRESS\" : \"COMPLETED\"} label={dueTone(item.dueDate) === \"overdue\" ? \"Vencido\" : dueTone(item.dueDate) === \"soon\" ? \"Próximo\" : \"No pra",
+          "score": 11.43,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
+          "score": 9.934,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package-lock.json",
+          "lineStart": 1,
+          "lineEnd": 3,
+          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package-lock.json",
+          "lineStart": 7,
+          "lineEnd": 9,
+          "text": "    \"\": {\n      \"name\": \"brasa-extintores-frontend\",\n      \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package.json",
+          "lineStart": 1,
+          "lineEnd": 3,
+          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 87,
+          "lineEnd": 89,
+          "text": "        {headers.length > 0 && <details className=\"import-mapping\"><summary>Mapear colunas do arquivo</summary><div className=\"import-map-grid\">{group.fields.map((field) => <label key={field}><span>{field}</span><select value={mapping[group.id]?.[field] || (headers.includes(field) ? field : \"\")} onChange={(event) => mapField(group.id, field, event.target.value)}><option value=\"\">Não mapear</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}</div><p>Ao alterar o mapeamento, gere uma nova prévia para validar os campos.</p></details>}\n        <div className=\"import-row-list\">{rows.slice(0, 12).map((row) => <div className={`import-row import-row-${row.status}`} key={`${group.id}-${row.line}`}><span>Linha {row.line}</span><b>{row.status === \"valid\" ? \"Pronta\" : row.status === \"imported\" ? \"Importada\" : \"Verificar\"}</b><small>{row.issue || \"Sem erros de formato.\"}</small></div>)}{rows.length > 12 && <p className=\"import-more\">Mais {rows.length - 12} linhas no relatório.</p>}</div>\n      </section>;",
+          "score": 7.199,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 32,
+          "lineEnd": 34,
+          "text": "  return <>\n    <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Registros de vencimento por família; use rolagem para consultar a tabela\">\n      <table aria-label=\"Registros de vencimento por família\">",
+          "score": 7.111,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+          "lineStart": 175,
+          "lineEnd": 177,
+          "text": "      /> : loading ? <div className=\"due-portfolio-loading\" role=\"status\"><span className=\"due-portfolio-spinner\" />Carregando carteira…</div>\n        : rows.length ? <div className=\"table-scroll due-portfolio-table-wrap\" role=\"region\" tabIndex={0} aria-label=\"Tabela da carteira de vencimentos; use rolagem para consultar linhas e colunas\">\n          <table className=\"due-portfolio-table\">",
+          "score": 7.111,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 235,
+          "lineEnd": 237,
+          "text": "      if (item.completedAt || item.status === \"COMPLETED\") {\n        (history[item.equipmentId] ??= []).push({ ...item, orderId: order.id });\n      }",
+          "score": 6.823,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 205,
+          "lineEnd": 207,
+          "text": "      <header className=\"topbar\">\n        <button className=\"mobile-menu\" type=\"button\" aria-label={mobileOpen ? \"Fechar menu\" : \"Abrir menu\"} aria-expanded={mobileOpen} aria-controls=\"primary-navigation-panel\" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} aria-hidden=\"true\" /></button>\n        <div className=\"breadcrumb\"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>",
+          "score": 6.264,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-7FCABEE7.md"
   }
 ]
