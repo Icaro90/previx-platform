@@ -21,7 +21,7 @@ export class JsonStore<T> {
         await handle.writeFile(`${JSON.stringify(value, null, 2)}\n`, "utf8");
         await handle.sync();
       } finally { await handle.close(); }
-      await rename(temporary, this.path);
+      await renameWithRetry(temporary, this.path);
     } catch (error) {
       if (ownsTemporary) await unlink(temporary).catch(() => undefined);
       throw error;
@@ -118,5 +118,17 @@ export class JsonStore<T> {
 
     try { await unlink(lockPath); return true; }
     catch (error) { return (error as NodeJS.ErrnoException).code === "ENOENT"; }
+  }
+}
+
+export async function renameWithRetry(source: string, target: string, renameFile: typeof rename = rename, wait: (milliseconds: number) => Promise<void> = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds))): Promise<void> {
+  const retryDelaysMs = [50, 100, 200, 400, 800];
+  for (let attempt = 0; ; attempt++) {
+    try { await renameFile(source, target); return; }
+    catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (!code || !["EPERM", "EBUSY", "EACCES"].includes(code) || attempt >= retryDelaysMs.length) throw error;
+      await wait(retryDelaysMs[attempt]!);
+    }
   }
 }

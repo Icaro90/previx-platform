@@ -140,6 +140,37 @@ test("CLI scopes updates by execution when task IDs repeat", async () => {
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test("task claim recovers when task persistence succeeded before session persistence failed", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-claim-recovery-"));
+  try {
+    run(dir, "init");
+    const created = JSON.parse(run(dir, "run", "Corrigir tabela")) as { execution: { id: string } };
+    const executionId = created.execution.id;
+    const planner = JSON.parse(run(dir, "prompt", executionId, "planner", "T1")) as { session: { id: string } };
+    taskRun(dir, "claim", executionId, "T1", planner.session.id);
+    run(dir, "message", "send", executionId, "planner", "designer", "architecture_question", "Revise o plano.");
+    taskRun(dir, "update", executionId, "T1", "completed", "Plano concluído.");
+    const designer = JSON.parse(run(dir, "prompt", executionId, "designer", "T2")) as { session: { id: string } };
+    taskRun(dir, "claim", executionId, "T2", designer.session.id);
+    taskRun(dir, "update", executionId, "T2", "completed", "Sem ajustes arquiteturais necessários.");
+    run(dir, "task", "add", executionId, "builder", "Ajustar tabela", "Remover scroll dos filtros", "--files=src/table.css");
+    const builder = JSON.parse(run(dir, "prompt", executionId, "builder", "T3")) as { session: { id: string } };
+
+    const taskPath = join(dir, ".agent-ai-noventa", "state", "tasks.json");
+    const taskState = JSON.parse(await readFile(taskPath, "utf8")) as Array<Record<string, unknown>>;
+    const task = taskState.find(item => item.executionId === executionId && item.id === "T3")!;
+    task.status = "running";
+    task.claimedBy = builder.session.id;
+    await writeFile(taskPath, `${JSON.stringify(taskState, null, 2)}\n`);
+
+    const recovered = JSON.parse(taskRun(dir, "claim", executionId, "T3", builder.session.id)) as { recoveredClaim?: boolean; status: string };
+    assert.equal(recovered.recoveredClaim, true);
+    assert.equal(recovered.status, "running");
+    const sessions = JSON.parse(await readFile(join(dir, ".agent-ai-noventa", "state", "sessions.json"), "utf8")) as Array<{ id: string; status: string }>;
+    assert.equal(sessions.find(item => item.id === builder.session.id)?.status, "running");
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test("a handoff report with a human blocker immediately exposes the Planner escalation", async () => {
   const dir = await mkdtemp(join(tmpdir(), "noventa-handoff-blocker-"));
   try {

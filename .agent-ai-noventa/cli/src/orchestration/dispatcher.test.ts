@@ -164,6 +164,44 @@ test("tasks use the feature name and Builder work is gated by Designer with auto
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test("Fixer can validate a Builder handoff in review and closes it on verdict", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-review-handoff-"));
+  try {
+    const dispatcher = createDispatcher(dir);
+    const execution = await dispatcher.create("Ajustar tabela de ordens");
+    await clearArchitectureGate(dispatcher, execution.id);
+    const builder = await dispatcher.addTask(execution.id, { title: "Ajustar tabela", description: "Corrigir o scroll da lista.", assignedTo: "builder", files: ["src/orders.css"] });
+    const fixer = (await dispatcher.listTasks(execution.id)).find(task => task.reviewOfTaskId === builder.id)!;
+    await dispatcher.claim(execution.id, builder.id, "builder-session");
+    await dispatcher.updateStatus(execution.id, builder.id, "review", "Entrega do Builder pronta para validação.");
+
+    assert.equal((await dispatcher.getTask(execution.id, fixer.id))?.status, "ready");
+    assert.equal((await dispatcher.claim(execution.id, fixer.id, "fixer-session")).status, "running");
+    const result = await dispatcher.recordFixerReview(execution.id, fixer.id, "pass", "Build aprovado; critérios conferidos.");
+
+    assert.equal(result.review.status, "completed");
+    assert.equal((await dispatcher.getTask(execution.id, builder.id))?.status, "completed");
+    assert.equal((await dispatcher.getTask(execution.id, builder.id))?.result, "Fixer aprovou T4: Build aprovado; critérios conferidos.");
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test("Fixer can complete a separately assigned validation without a reviewOfTaskId", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-independent-validation-"));
+  try {
+    const dispatcher = createDispatcher(dir);
+    const execution = await dispatcher.create("Ajustar visualização de tabela");
+    await clearArchitectureGate(dispatcher, execution.id);
+    const builder = await dispatcher.addTask(execution.id, { title: "Ajustar lista", description: "Compactar a lista.", assignedTo: "builder", files: ["src/list.css"] });
+    await dispatcher.claim(execution.id, builder.id, "builder-session");
+    await dispatcher.updateStatus(execution.id, builder.id, "completed", "Implementação concluída.");
+    const independent = await dispatcher.addTask(execution.id, { title: "Checagem adicional", description: "Revisar teclado e responsividade.", assignedTo: "fixer", kind: "validation", dependsOn: [builder.id] });
+    await dispatcher.claim(execution.id, independent.id, "fixer-session");
+    const result = await dispatcher.recordFixerReview(execution.id, independent.id, "pass", "Teclado e viewport verificados.");
+    assert.equal(result.review.status, "completed");
+    assert.equal(result.review.reviewVerdict, "pass");
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test("Fixer failure creates a Builder correction and revalidation, then escalates at the configured limit", async () => {
   const dir = await mkdtemp(join(tmpdir(), "noventa-correction-loop-"));
   try {
