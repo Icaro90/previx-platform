@@ -1875,7 +1875,7 @@
     ],
     "status": "pending",
     "correlationId": "c76182a2-ef55-4a81-a5a8-ad0e3f2d1585",
-    "createdAt": "2026-12-28T00:12:57.420Z"
+    "createdAt": "2026-12-28T00:12:57.42Z"
   },
   {
     "id": "49e25286-67af-40ad-a58a-730a414f7463",
@@ -1923,7 +1923,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "7e31d290-6f53-49b9-a723-51294c5f4b05",
-    "createdAt": "2026-12-28T00:16:04.210Z"
+    "createdAt": "2026-12-28T00:16:04.21Z"
   },
   {
     "id": "f13d0101-00a9-4cce-a937-2d3e95a6bcd5",
@@ -1999,7 +1999,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "a4d82ddc-b22f-4262-a6c7-1eeef79e1486",
-    "createdAt": "2026-12-28T00:25:38.090Z"
+    "createdAt": "2026-12-28T00:25:38.09Z"
   },
   {
     "id": "ffc54259-3545-4b40-b914-2ff67d1f25fc",
@@ -2192,7 +2192,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "e6911623-8f63-419a-a77a-d4a61bee1b11",
-    "createdAt": "2026-12-28T00:37:03.140Z"
+    "createdAt": "2026-12-28T00:37:03.14Z"
   },
   {
     "id": "5d651888-141b-4743-a1ff-c5fba5c67ca3",
@@ -2252,7 +2252,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "06ab448b-3956-42a6-9ab0-5fbfec40577f",
-    "createdAt": "2026-12-28T00:41:34.060Z"
+    "createdAt": "2026-12-28T00:41:34.06Z"
   },
   {
     "id": "203bba3a-bccc-4068-82cb-1e9d3c0e2377",
@@ -2492,7 +2492,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "ae6fe8eb-252a-49b3-9a2e-717c13a84c37",
-    "createdAt": "2026-12-28T04:22:14.880Z"
+    "createdAt": "2026-12-28T04:22:14.88Z"
   },
   {
     "id": "fa68cf69-8bfd-4373-b980-23a738d506db",
@@ -2504,7 +2504,7 @@
     "artifactRefs": [],
     "status": "pending",
     "correlationId": "58adf6a7-ddcf-47ae-adf6-23f818dc9a53",
-    "createdAt": "2026-12-28T04:29:17.840Z"
+    "createdAt": "2026-12-28T04:29:17.84Z"
   },
   {
     "id": "4531f3f5-e84e-4bf6-bde1-7ff76ef7746b",
@@ -2655,7 +2655,7 @@
     ],
     "status": "pending",
     "correlationId": "3e57fd73-f7ad-49f3-833d-a898a8f98c7a",
-    "createdAt": "2026-12-29T03:57:58.340Z"
+    "createdAt": "2026-12-29T03:57:58.34Z"
   },
   {
     "id": "883b2e1f-d3d5-46ce-946b-91b36c8573d5",
@@ -2670,7 +2670,7 @@
     ],
     "status": "pending",
     "correlationId": "46ab69df-d95c-45d9-bf38-936da45c8d26",
-    "createdAt": "2026-12-29T03:58:08.750Z"
+    "createdAt": "2026-12-29T03:58:08.75Z"
   },
   {
     "id": "c7dbd767-28ea-41ff-b30d-e15973145b35",
@@ -3062,6 +3062,62 @@
     "createdAt": "2026-12-30T04:27:32.189Z"
   },
   {
+    "id": "c3339a98-3efb-4fa8-a402-174f42905304",
+    "executionId": "TASK-7CCE3E8D",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise a feature, o plano e as tarefas; valide rótulos Novo/Nova, hierarquia semântica das variantes, logout, ações compactas e estados acessíveis.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "32057eaa-e567-42e9-80e4-94f26ba28c80",
+    "createdAt": "2027-01-02T00:43:48.281Z"
+  },
+  {
+    "id": "bf7f6ffc-f57a-4e7a-b92c-337a1c0210f8",
+    "executionId": "TASK-7CCE3E8D",
+    "taskId": "T6",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T6 e solicite nova validação. Evidência: Falha de aceite: o seletor existente .modal-actions .button { min-height: 35px; } tem especificidade maior que a nova regra .button { min-height: 2.5rem; }, portanto controles nos rodapés de modal continuam com 35px e não atendem à altura/alvo de toque mínimo de 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir estilo/contrato de altura também para modal footer, mantendo layout responsivo; revalidar.",
+    "artifactRefs": [
+      "T5",
+      "T6"
+    ],
+    "status": "pending",
+    "correlationId": "6e529bc6-1938-4e81-9df0-3f366f599a8c",
+    "createdAt": "2027-01-02T01:16:36.066Z"
+  },
+  {
+    "id": "fcbd06ff-5f4f-496c-b6b2-a4d72db45e03",
+    "executionId": "TASK-7CCE3E8D",
+    "taskId": "T9",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T9 e solicite nova validação. Evidência: A correção T6 resolveu .modal-actions .button para 2.5rem, mas ainda há dois overrides: .empty-state .button { min-height: 34px; } em shared/ui/styles.css e .due-portfolio-pagination .button { min-height: 31px; } em due-portfolio.css. A especificidade maior mantém ambos abaixo do mínimo 40px, inclusive paginação mobile. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir ambos os seletores e revalidar.",
+    "artifactRefs": [
+      "T8",
+      "T9"
+    ],
+    "status": "pending",
+    "correlationId": "3630c2a3-a4fc-4f1b-8d72-5dc58950f15d",
+    "createdAt": "2027-01-02T01:19:58.089Z"
+  },
+  {
+    "id": "a7a0721d-5aec-425b-af0e-ac6127957fea",
+    "executionId": "TASK-CCB0057E",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise a feature, o plano e as tarefas; indique ajustes, riscos e decisões humanas necessários.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "f035dc10-9688-4795-be58-9775e63265ac",
+    "createdAt": "2027-01-02T00:35:07.316Z"
+  },
+  {
     "id": "6fc6eb6b-dced-47f8-97cf-70984d6f2eac",
     "executionId": "TASK-4BCC9188",
     "from": "planner",
@@ -3086,17 +3142,5 @@
     "correlationId": "f8722baa-cf61-40bc-b302-30cae2178169",
     "responseTo": "6fc6eb6b-dced-47f8-97cf-70984d6f2eac",
     "createdAt": "2027-01-02T01:02:41.815Z"
-  },
-  {
-    "id": "a7a0721d-5aec-425b-af0e-ac6127957fea",
-    "executionId": "TASK-CCB0057E",
-    "from": "planner",
-    "to": "designer",
-    "type": "architecture_question",
-    "content": "Revise a feature, o plano e as tarefas; indique ajustes, riscos e decisões humanas necessários.",
-    "artifactRefs": [],
-    "status": "pending",
-    "correlationId": "f035dc10-9688-4795-be58-9775e63265ac",
-    "createdAt": "2027-01-02T00:35:07.316Z"
   }
 ]

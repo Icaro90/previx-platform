@@ -2923,7 +2923,7 @@
     ],
     "files": [],
     "createdAt": "2026-12-28T00:11:50.045Z",
-    "updatedAt": "2026-12-28T00:26:25.570Z",
+    "updatedAt": "2026-12-28T00:26:25.57Z",
     "claimedBy": "SESSION-T2-E70FD403",
     "result": "Checkpoint Designer aprovado sem ajuste arquitetural ou decisão de produto. Review em .agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md: resumo existente é fonte correta, soma de overdue conta registros, usar asOf do backend, acessibilidade e carregamento/erro não podem parecer zero. T4 é Fixer correto; T5 duplicado pendente, não executar."
   },
@@ -3088,8 +3088,8 @@
     "files": [
       "frontend/src/themes/customers/Customers.jsx"
     ],
-    "createdAt": "2026-12-28T00:12:59.990Z",
-    "updatedAt": "2026-12-28T00:12:59.990Z"
+    "createdAt": "2026-12-28T00:12:59.99Z",
+    "updatedAt": "2026-12-28T00:12:59.99Z"
   },
   {
     "id": "T3",
@@ -3280,7 +3280,7 @@
       "frontend/src/themes/service-orders/service-orders.css"
     ],
     "createdAt": "2026-12-28T00:38:27.966Z",
-    "updatedAt": "2026-12-28T00:41:34.320Z",
+    "updatedAt": "2026-12-28T00:41:34.32Z",
     "claimedBy": "SESSION-T7-833FB003",
     "result": "Reprodução visual não foi possível: worktree sem frontend/node_modules e nenhum servidor local nas portas verificadas. Nenhuma alteração de UI. Planner deve pedir captura ou viewport/largura ao usuário antes de escolher correção, conforme SDD e T6."
   },
@@ -3464,7 +3464,7 @@
       "frontend/index.html"
     ],
     "createdAt": "2026-12-28T00:50:51.787Z",
-    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "updatedAt": "2026-12-28T00:57:08.3Z",
     "claimedBy": "SESSION-T4-D2C3E0B4",
     "result": "Implementação concluída em App.jsx, Login.jsx e index.html; build bloqueado por dependências indisponíveis após npm ci sem saída; entregar ao Fixer T5 para validação independente."
   },
@@ -3488,7 +3488,7 @@
       "frontend/index.html"
     ],
     "createdAt": "2026-12-28T00:50:51.816Z",
-    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "updatedAt": "2026-12-28T00:57:08.3Z",
     "claimedBy": "SESSION-T5-8B60402B",
     "result": "APROVADO: Reviewed App.jsx, Login.jsx, index.html: Shield replaces Flame on app and login, approved subtitle appears consistently, Previx retained, title and description updated; aria-hidden set on decorative icons; no stale old tagline/Flame in these surfaces. git diff --check passed. Build not run because frontend/node_modules/.bin/vite.cmd is absent; Builder's npm ci attempt was interrupted. No disposable validation files/processes created.",
     "reviewVerdict": "pass"
@@ -3887,7 +3887,7 @@
     ],
     "files": [],
     "createdAt": "2026-12-29T03:39:51.761Z",
-    "updatedAt": "2026-12-29T03:43:09.430Z",
+    "updatedAt": "2026-12-29T03:43:09.43Z",
     "claimedBy": "SESSION-T2-B967FB11",
     "result": "Design_review_recorded; no UX architecture blocker for planning; keep product rules open before implementation"
   },
@@ -5112,6 +5112,437 @@
   },
   {
     "id": "T1",
+    "executionId": "TASK-7CCE3E8D",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "kind": "planning",
+    "title": "Planejar: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:42:19.26Z",
+    "updatedAt": "2027-01-02T00:43:51.907Z",
+    "claimedBy": "SESSION-T1-43213A98",
+    "result": "Inventário e SDD concluídos; checkpoint persistido ao Designer (message c3339a98-3efb-4fa8-a402-174f42905304). Sem decisão humana pendente."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-7CCE3E8D",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:42:19.26Z",
+    "updatedAt": "2027-01-02T00:45:36.225Z",
+    "claimedBy": "SESSION-T2-86884D86",
+    "result": "Designer liberou implementação: variantes primária/secundária/quiet/destrutiva com cores semânticas, Novo/Nova contextual, Sair quiet, ações de linha compactas e estados acessíveis."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Padronizar botões, rótulos e Sair",
+    "description": "Aplicar convenção compartilhada de tamanho, tipografia, espaçamento e variantes primary/secondary/quiet/destructive; ajustar rótulos de criação para Novo/Nova conforme gênero e contexto; harmonizar ações contextuais sem transformá-las em CTA primário; ajustar Sair como ação de conta discreta e acessível.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "review",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:49:04.411Z",
+    "updatedAt": "2027-01-02T00:52:59.951Z",
+    "claimedBy": "SESSION-T3-C28E2C89",
+    "result": "Implementado: variantes primary/secondary/quiet/destructive, ações contextuais e logout alinhados; CTAs Novo/Nova nas páginas. Build pendente: Vite não estava instalado e npm ci ficou sem resposta; não foi possível validar compilação neste ambiente."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Validar implementação: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Padronizar botões, rótulos e Sair",
+    "description": "Testar e validar independentemente a tarefa T3 (Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Padronizar botões, rótulos e Sair) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-7CCE3E8D <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:49:04.426Z",
+    "updatedAt": "2027-01-02T00:49:04.426Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Validar padrão de botões",
+    "description": "Revisar independentemente a TASK-7CCE3E8D T3: variantes semânticas, ações Novo/Nova, Sair quiet e estados acessíveis; executar frontend build e diff check. T4 automática pode estar presa na dependência do Builder em review.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Variantes primary/secondary/quiet/destructive coerentes",
+      "CTAs usam Novo/Nova conforme recurso",
+      "Logout usa ação quiet",
+      "Ações de linha e estados acessíveis preservados",
+      "Frontend build passa"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:14:09.592Z",
+    "updatedAt": "2027-01-02T01:16:36.001Z",
+    "claimedBy": "SESSION-T5-6BC9C43B",
+    "result": "REPROVADO — correção 1/3 solicitada: Falha de aceite: o seletor existente .modal-actions .button { min-height: 35px; } tem especificidade maior que a nova regra .button { min-height: 2.5rem; }, portanto controles nos rodapés de modal continuam com 35px e não atendem à altura/alvo de toque mínimo de 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir estilo/contrato de altura também para modal footer, mantendo layout responsivo; revalidar.",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…\" com base nos achados do Fixer.\n\nTarefa Builder original: desconhecida\nAchados/evidências: Falha de aceite: o seletor existente .modal-actions .button { min-height: 35px; } tem especificidade maior que a nova regra .button { min-height: 2.5rem; }, portanto controles nos rodapés de modal continuam com 35px e não atendem à altura/alvo de toque mínimo de 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir estilo/contrato de altura também para modal footer, mantendo layout responsivo; revalidar.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "correctionCycle": 1,
+    "status": "review",
+    "dependsOn": [
+      "T5",
+      "T2"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:16:36.028Z",
+    "updatedAt": "2027-01-02T01:17:57.317Z",
+    "claimedBy": "SESSION-T6-BD4AEDA8",
+    "result": "Corrigida regra específica dos botões em .modal-actions: min-height 35px → 2.5rem (40px), mantendo demais propriedades de layout. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Pronto para revalidação independente em T7."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Validar implementação: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T6 (Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-7CCE3E8D <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 1,
+    "status": "pending",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:16:36.047Z",
+    "updatedAt": "2027-01-02T01:16:36.047Z"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Revalidar tamanhos compartilhados de botões",
+    "description": "Revisar correção T6 e os seletores dos botões de estado vazio e paginação. T7 automática permanece bloqueada pelo status review de T6. Registrar veredito independente para solicitar nova correção se houver override abaixo de 40px.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/due-portfolio/due-portfolio.css"
+    ],
+    "acceptanceCriteria": [
+      "Todos os Button do sistema têm altura mínima de 40px, inclusive estados vazios, modais e paginação",
+      "Build passa",
+      "Diff check passa"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:19:24.044Z",
+    "updatedAt": "2027-01-02T01:19:58.035Z",
+    "claimedBy": "SESSION-T8-A71CB164",
+    "result": "REPROVADO — correção 1/3 solicitada: A correção T6 resolveu .modal-actions .button para 2.5rem, mas ainda há dois overrides: .empty-state .button { min-height: 34px; } em shared/ui/styles.css e .due-portfolio-pagination .button { min-height: 31px; } em due-portfolio.css. A especificidade maior mantém ambos abaixo do mínimo 40px, inclusive paginação mobile. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir ambos os seletores e revalidar.",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…\" com base nos achados do Fixer.\n\nTarefa Builder original: desconhecida\nAchados/evidências: A correção T6 resolveu .modal-actions .button para 2.5rem, mas ainda há dois overrides: .empty-state .button { min-height: 34px; } em shared/ui/styles.css e .due-portfolio-pagination .button { min-height: 31px; } em due-portfolio.css. A especificidade maior mantém ambos abaixo do mínimo 40px, inclusive paginação mobile. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir ambos os seletores e revalidar.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "correctionCycle": 1,
+    "status": "review",
+    "dependsOn": [
+      "T8",
+      "T2"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:19:58.06Z",
+    "updatedAt": "2027-01-02T01:21:21.551Z",
+    "claimedBy": "SESSION-T9-D1A044C6",
+    "result": "Corrigidos os overrides de .empty-state .button (34px), .due-portfolio-pagination .button (31px) e .due-portfolio-batch-actions .button (34px) para 2.5rem; as regras base/page-heading 38px também alinhadas a 40px. Busca completa em frontend/src não encontrou seletor .button com min-height explícita menor que 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Pronto para revalidação independente em T10."
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Validar implementação: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T9 (Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-7CCE3E8D <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "reviewOfTaskId": "T9",
+    "correctionCycle": 1,
+    "status": "pending",
+    "dependsOn": [
+      "T9"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:19:58.075Z",
+    "updatedAt": "2027-01-02T01:19:58.075Z"
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Revalidar altura dos botões",
+    "description": "Revisar a correção T9 da branch: três overrides abaixo de 40px foram ajustados e busca completa não encontrou exceções. Confirmar selectors, mobile, build, diff check e critérios da tarefa original T3. A T10 automática pode ficar presa no ciclo de dependência T9 em review.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/due-portfolio/due-portfolio-batch.css"
+    ],
+    "acceptanceCriteria": [
+      "Overrides empty-state, paginação e batch-actions têm altura mínima de 40px",
+      "Busca não encontra botão com min-height explícita abaixo de 40px",
+      "Outros CTAs, ações de linha e saída continuam sem regressão",
+      "Frontend build passa",
+      "Diff check passa"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:21:38.372Z",
+    "updatedAt": "2027-01-02T01:22:37.409Z",
+    "claimedBy": "SESSION-T11-20E273FE",
+    "result": "APROVADO: T9 corrigiu os três overrides mencionados pela rodada anterior: .modal-actions .button, .empty-state .button, .due-portfolio-pagination .button; .due-portfolio-batch-actions .button também está em 2.5rem. Busca CSS completa não encontrou .button com min-height menor que 40px. Verifiquei variantes, Novo/Nova, logout quiet e estados disabled/foco. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Testes automatizados não executados. Relatório: .agent-ai-noventa/sdd/TASK-7CCE3E8D/t11-fixer-revalidation-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Consolidar botões e abrir PR",
+    "description": "Consolidar correções e relatórios de revisão, commit Conventional, push branch feature/system-button-pattern e abrir PR para main; sem merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "completed",
+    "dependsOn": [
+      "T11"
+    ],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/due-portfolio/due-portfolio-batch.css",
+      ".agent-ai-noventa/sdd/TASK-7CCE3E8D/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:23:01.357Z",
+    "updatedAt": "2027-01-02T01:25:10.037Z",
+    "claimedBy": "SESSION-T12-4A9E4CAB",
+    "result": "Commit 26fd1ba (style(ui): standardize system buttons) enviado em feature/system-button-pattern; PR #66 aberto para main: https://github.com/Icaro90/previx-platform/pull/66. Não houve merge."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-CCB0057E",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "kind": "planning",
+    "title": "Planejar: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:33:19.380Z",
+    "updatedAt": "2027-01-02T00:35:10.942Z",
+    "claimedBy": "SESSION-T1-F5DB4978",
+    "result": "Inventário e SDD concluídos; checkpoint persistente enviado ao Designer (mensagem a7a0721d-5aec-425b-af0e-ac6127957fea). Sem decisão humana pendente."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-CCB0057E",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:33:19.38Z",
+    "updatedAt": "2027-01-02T00:36:32.39Z",
+    "claimedBy": "SESSION-T2-7D0A0A8B",
+    "result": "Designer concluiu checkpoint sem decisão humana. Listas principais usam área restante da viewport; dashboard/modais mantêm limites contextuais; preservar alternativas em cards no mobile, cabeçalho sticky e foco acessível."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-CCB0057E",
+    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas",
+    "description": "Implementar rolagem vertical/horizontal no contêiner de cada tabela; listas principais devem preencher o espaço restante da viewport (com flex/grid min-height:0 e min-width:0), toolbar/paginação ficam visíveis; dashboard mantém altura natural/limite compacto; preservar cards móveis equivalentes, foco/role/rótulo acessível e evitar scrolls aninhados.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/customers/customers.css",
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/extinguishers.css",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-safety/family-equipment.css",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/hydrants/hydrant-family.css",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/sales/sales.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:38:39.963Z",
+    "updatedAt": "2027-01-02T00:42:59.954Z",
+    "claimedBy": "SESSION-T3-4645E3F8",
+    "result": "Aplicado page-content--table-view às oito rotas de lista, com altura de viewport útil, min-height/min-width 0, overflow interno nos dois eixos, cabeçalho sticky e barras de toolbar/paginação preservadas. Dashboard recebeu limite compacto e regiões focáveis; carteiras e Dashboard passaram a ter rótulos/scroll acessível; cards mobile equivalentes mantidos e roláveis. npm run build passou; testes automatizados não executados."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-CCB0057E",
+    "title": "Validar implementação: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas",
+    "description": "Testar e validar independentemente a tarefa T3 (Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-CCB0057E <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/customers/customers.css",
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/extinguishers.css",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-safety/family-equipment.css",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/hydrants/hydrant-family.css",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/sales/sales.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:38:39.972Z",
+    "updatedAt": "2027-01-02T00:48:11.65Z",
+    "claimedBy": "SESSION-T4-157371FE",
+    "result": "APROVADO: Revisão independente aprovada: wrappers das 9 áreas usam rolagem contida; listas principais recebem altura viewport abaixo do topbar com min-height/min-width 0 e overflow auto; dashboard usa cap compacto; toolbar/paginação ficam fora; foco/região acessível está presente; cards mobile equivalentes preservados; build frontend passou (1632 módulos). Sem testes automatizados.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-CCB0057E",
+    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Commitir e abrir PR das tabelas",
+    "description": "Consolidar SDD e relatório Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/main.jsx",
+      "frontend/src/shared/ui/table-viewport.css",
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+      ".agent-ai-noventa/sdd/TASK-CCB0057E/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:14:43.799Z",
+    "updatedAt": "2027-01-02T01:17:12.91Z",
+    "claimedBy": "SESSION-T5-7FCABEE7",
+    "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. Não houve merge."
+  },
+  {
+    "id": "T1",
     "executionId": "TASK-4BCC9188",
     "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "kind": "planning",
@@ -5323,149 +5754,5 @@
     "updatedAt": "2027-01-02T01:12:48.773Z",
     "claimedBy": "SESSION-T8-239CC034",
     "result": "Commit 61cafc6 (feat(dashboard): prioritize operational overview) criado e enviado em feature/dashboard-overview-improvements; PR #63 aberto para main: https://github.com/Icaro90/previx-platform/pull/63. Não houve merge."
-  },
-  {
-    "id": "T1",
-    "executionId": "TASK-CCB0057E",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "kind": "planning",
-    "title": "Planejar: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-    "assignedTo": "planner",
-    "status": "completed",
-    "dependsOn": [],
-    "files": [],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T00:33:19.380Z",
-    "updatedAt": "2027-01-02T00:35:10.942Z",
-    "claimedBy": "SESSION-T1-F5DB4978",
-    "result": "Inventário e SDD concluídos; checkpoint persistente enviado ao Designer (mensagem a7a0721d-5aec-425b-af0e-ac6127957fea). Sem decisão humana pendente."
-  },
-  {
-    "id": "T2",
-    "executionId": "TASK-CCB0057E",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "kind": "architecture-review",
-    "title": "Revisar arquitetura: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-    "assignedTo": "designer",
-    "status": "completed",
-    "dependsOn": [
-      "T1"
-    ],
-    "files": [],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T00:33:19.380Z",
-    "updatedAt": "2027-01-02T00:36:32.390Z",
-    "claimedBy": "SESSION-T2-7D0A0A8B",
-    "result": "Designer concluiu checkpoint sem decisão humana. Listas principais usam área restante da viewport; dashboard/modais mantêm limites contextuais; preservar alternativas em cards no mobile, cabeçalho sticky e foco acessível."
-  },
-  {
-    "id": "T3",
-    "executionId": "TASK-CCB0057E",
-    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas",
-    "description": "Implementar rolagem vertical/horizontal no contêiner de cada tabela; listas principais devem preencher o espaço restante da viewport (com flex/grid min-height:0 e min-width:0), toolbar/paginação ficam visíveis; dashboard mantém altura natural/limite compacto; preservar cards móveis equivalentes, foco/role/rótulo acessível e evitar scrolls aninhados.",
-    "assignedTo": "builder",
-    "kind": "implementation",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "status": "completed",
-    "dependsOn": [
-      "T2"
-    ],
-    "files": [
-      "frontend/src/shared/ui/styles.css",
-      "frontend/src/themes/customers/Customers.jsx",
-      "frontend/src/themes/customers/customers.css",
-      "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/dashboard/dashboard.css",
-      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-      "frontend/src/themes/due-portfolio/due-portfolio.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/extinguishers.css",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-safety/family-equipment.css",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/hydrants/hydrant-family.css",
-      "frontend/src/themes/sales/Sales.jsx",
-      "frontend/src/themes/sales/sales.css",
-      "frontend/src/themes/service-orders/ServiceOrders.jsx",
-      "frontend/src/themes/service-orders/service-orders.css"
-    ],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T00:38:39.963Z",
-    "updatedAt": "2027-01-02T00:42:59.954Z",
-    "claimedBy": "SESSION-T3-4645E3F8",
-    "result": "Aplicado page-content--table-view às oito rotas de lista, com altura de viewport útil, min-height/min-width 0, overflow interno nos dois eixos, cabeçalho sticky e barras de toolbar/paginação preservadas. Dashboard recebeu limite compacto e regiões focáveis; carteiras e Dashboard passaram a ter rótulos/scroll acessível; cards mobile equivalentes mantidos e roláveis. npm run build passou; testes automatizados não executados."
-  },
-  {
-    "id": "T4",
-    "executionId": "TASK-CCB0057E",
-    "title": "Validar implementação: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas",
-    "description": "Testar e validar independentemente a tarefa T3 (Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-CCB0057E <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "reviewOfTaskId": "T3",
-    "correctionCycle": 0,
-    "status": "completed",
-    "dependsOn": [
-      "T3"
-    ],
-    "files": [
-      "frontend/src/shared/ui/styles.css",
-      "frontend/src/themes/customers/Customers.jsx",
-      "frontend/src/themes/customers/customers.css",
-      "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/dashboard/dashboard.css",
-      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-      "frontend/src/themes/due-portfolio/due-portfolio.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/extinguishers.css",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-safety/family-equipment.css",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/hydrants/hydrant-family.css",
-      "frontend/src/themes/sales/Sales.jsx",
-      "frontend/src/themes/sales/sales.css",
-      "frontend/src/themes/service-orders/ServiceOrders.jsx",
-      "frontend/src/themes/service-orders/service-orders.css"
-    ],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T00:38:39.972Z",
-    "updatedAt": "2027-01-02T00:48:11.650Z",
-    "claimedBy": "SESSION-T4-157371FE",
-    "result": "APROVADO: Revisão independente aprovada: wrappers das 9 áreas usam rolagem contida; listas principais recebem altura viewport abaixo do topbar com min-height/min-width 0 e overflow auto; dashboard usa cap compacto; toolbar/paginação ficam fora; foco/região acessível está presente; cards mobile equivalentes preservados; build frontend passou (1632 módulos). Sem testes automatizados.",
-    "reviewVerdict": "pass"
-  },
-  {
-    "id": "T5",
-    "executionId": "TASK-CCB0057E",
-    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Commitir e abrir PR das tabelas",
-    "description": "Consolidar SDD e relatório Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
-    "assignedTo": "planner",
-    "kind": "planning",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "status": "completed",
-    "dependsOn": [
-      "T4"
-    ],
-    "files": [
-      "frontend/src/app/App.jsx",
-      "frontend/src/main.jsx",
-      "frontend/src/shared/ui/table-viewport.css",
-      "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-      ".agent-ai-noventa/sdd/TASK-CCB0057E/tasks.md"
-    ],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T01:14:43.799Z",
-    "updatedAt": "2027-01-02T01:17:12.910Z",
-    "claimedBy": "SESSION-T5-7FCABEE7",
-    "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. Não houve merge."
   }
 ]

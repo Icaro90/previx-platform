@@ -39,7 +39,7 @@ export default function Extinguishers({ data, navigate, onError }) {
   const openCentralCreate = () => navigate?.("equipment", { createFamily: familyForSpecializedCreate("extinguishers") });
 
   return <section className="theme-extinguishers">
-    <PageHeading eyebrow="EQUIPAMENTOS ATENDIDOS" title="Extintores" description="Acompanhe os equipamentos da carteira e seus próximos prazos." action={<Button onClick={openCentralCreate}><Plus size={16} /> Novo extintor</Button>} />
+    <PageHeading eyebrow="EQUIPAMENTOS ATENDIDOS" title="Extintores" description="Acompanhe os equipamentos da carteira e seus próximos prazos." action={<Button onClick={openCentralCreate}><Plus size={16} aria-hidden="true" /> Novo</Button>} />
     <section className="surface data-surface">
       <div className="list-toolbar"><label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar série, cliente ou local" aria-label="Buscar extintores por número de série, cliente ou local" /></label><select className="toolbar-select" value={customerId} onChange={(event) => setCustomerId(event.target.value)} aria-label="Filtrar por cliente"><option value="">Todos os clientes</option>{data.customers.map((item) => <option value={item.id} key={item.id}>{item.companyName}</option>)}</select><span className="count-label">{table.total} {table.total === 1 ? "equipamento" : "equipamentos"}</span></div>
       {table.pageRows.length > 0 && <div className="extinguisher-mobile-cards" role="list" aria-label="Extintores em cartões">{table.pageRows.map((item) => {
