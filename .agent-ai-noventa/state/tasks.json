@@ -3197,7 +3197,7 @@
     "status": "completed",
     "dependsOn": [],
     "files": [],
-    "createdAt": "2026-12-28T00:34:22.81Z",
+    "createdAt": "2026-12-28T00:34:22.810Z",
     "updatedAt": "2026-12-28T00:38:32.344Z",
     "claimedBy": "SESSION-T3-6C42B828",
     "result": "Checkpoint de arquitetura concluído; parecer registrado em designer-review.md, review_feedback enviado ao Planner, sem decisão humana necessária para manter páginas especializadas e rotear extintores pelo contrato existente."
@@ -3346,7 +3346,7 @@
       "frontend/src/app/App.jsx",
       "frontend/src/themes/equipment/Equipment.test.jsx"
     ],
-    "createdAt": "2026-12-28T00:39:05.3Z",
+    "createdAt": "2026-12-28T00:39:05.300Z",
     "updatedAt": "2026-12-28T00:42:35.294Z",
     "claimedBy": "SESSION-T4-62516112",
     "result": "Paused before implementation: Designer/Planner must resolve contract mismatch; backend has no HYDRANT, FIRE_HOSE or VALVE equipment extensions for generic POST. Missing test path also requires task/SDD reconciliation."
@@ -3632,7 +3632,7 @@
       "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/EquipmentFamilyExtensionTest.java",
       "frontend/src/themes/equipment/equipmentCreateFlow.test.jsx"
     ],
-    "createdAt": "2026-12-28T01:01:09.52Z",
+    "createdAt": "2026-12-28T01:01:09.520Z",
     "updatedAt": "2026-12-28T01:11:20.943Z",
     "claimedBy": "SESSION-T9-795BC64C",
     "result": "REPROVADO — correção 2/3 solicitada: Revisão independente: falha por critério funcional incompleto. A página de extintores ainda abre ExtinguisherModal e POST /api/extinguishers diretamente; o CTA não navega para o cadastro central com EXTINGUISHER pré-selecionado, embora a decisão/SDD exija que as páginas especializadas direcionem ao cadastro central mantendo o contrato existente. Evidências: frontend/src/themes/extinguishers/Extinguishers.jsx (CTA setOpen) e teste equipmentCreateFlow.test.js não cobre extintores na função familyForSpecializedCreate. npm test passou 38/38, incluindo preselect de alarmes, iluminação, hidrante, mangueira e válvula. Build bloqueado porque Vite não está instalado. EquipmentFamilyPersistenceIntegrationTest não validado: gradlew.bat recebeu Access denied no lock global; chamando distribuição instalada diretamente, Gradle não inicializa native-platform.dll. Corrigir CTA de extintores e validar teste backend antes de nova revisão.",
@@ -4057,7 +4057,7 @@
       "T3"
     ],
     "files": [],
-    "createdAt": "2026-12-29T03:58:08.74Z",
+    "createdAt": "2026-12-29T03:58:08.740Z",
     "updatedAt": "2026-12-29T04:05:37.613Z",
     "claimedBy": "SESSION-T5-F16090C1",
     "result": "Duplicate de T4, cuja revisão arquitetural foi concluída; encerra tarefa órfã do subagent interrompido."
@@ -4468,7 +4468,7 @@
       "backend/src/main/java/com/previx/platform/extinguisher/adapter",
       "backend/src/main/resources/db/migration"
     ],
-    "createdAt": "2026-12-29T04:45:10.18Z",
+    "createdAt": "2026-12-29T04:45:10.180Z",
     "updatedAt": "2026-12-29T04:50:10.508Z",
     "claimedBy": "SESSION-T13-67671E88",
     "result": "REPROVADO — correção 2/3 solicitada: T12_adds_USER_cross_customer_equipment_and_order_checks_but_misses_sales_and_evidence;Designer_architecture.md:45_requires_sales_and_evidence_cross_provider_validation;routes_missing_in_test:GET_POST_/api/sales_and_GET_/api/service-orders/{orderId}/items/{itemId}/evidences/capability,_GET_list,_POST_upload,_GET_/{evidenceId}/content;independent_ApiAuthorizationMatrixTests_rerun_BUILD_SUCCESSFUL;git_diff_check_passed",
@@ -4495,7 +4495,7 @@
       "backend/src/main/java/com/previx/platform/extinguisher/adapter",
       "backend/src/main/resources/db/migration"
     ],
-    "createdAt": "2026-12-29T04:50:10.53Z",
+    "createdAt": "2026-12-29T04:50:10.530Z",
     "updatedAt": "2026-12-29T04:55:22.123Z",
     "claimedBy": "SESSION-T14-32AADEA4",
     "result": "T14 adds USER cross-provider coverage for real legacy-provider sales and evidence. Asserts GET sales omits marker; POST sales with foreign customerId is 404 and not persisted. Creates real legacy service-order item and evidence metadata; capability/list/multipart POST/content with the foreign USER are 404 with no metadata or content exposure. Focused authorization test and full backend suite passed (114 tests, 0 failures/errors); diff check passed."
@@ -4565,7 +4565,7 @@
       ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md",
       ".agent-ai-noventa/sdd/TASK-1C557D36/tasks.md"
     ],
-    "createdAt": "2026-12-29T05:03:39.63Z",
+    "createdAt": "2026-12-29T05:03:39.630Z",
     "updatedAt": "2026-12-29T05:06:25.499Z",
     "claimedBy": "SESSION-T17-24A49ED9",
     "result": "Design_approved;no_new_material_product_decision;Builder_stays_blocked_until_exact_operational_confirmation_for_three_chat_answers"
@@ -4648,7 +4648,7 @@
       "backend/src/main/java/com/previx/platform/extinguisher",
       "frontend/src/themes"
     ],
-    "createdAt": "2026-12-29T05:16:06.51Z",
+    "createdAt": "2026-12-29T05:16:06.510Z",
     "updatedAt": "2026-12-29T10:11:00.401Z",
     "claimedBy": "SESSION-T21-52A67D94",
     "result": "REPROVADO — correção 1/3 solicitada: T20_reprovada:_confirm_e_transacao_unica_nao_isola_falha_por_linha;_ImportBatchApplicationService.confirm_@Transactional_captura_RuntimeException_de_importRow,_mas_adapters_JPA_participam_da_transacao_externa_e_podem_marca-la_rollback-only._Uma_constraint_failure_pode_reverter_todas_as_linhas_e_batch_em_vez_de_salvar_relatorio_por_linha._duplicate()_nao_faz_preflight_de_chaves_repetidas_no_arquivo;_implementar_preflight_deterministico_e_isolamento_por_linha/retry_seguro_sem_overwrite._Validacoes:_backend_gradlew_test_BUILD_SUCCESSFUL;_frontend_npm_test_41/41;_npm_run_build_pass;_git_diff_check_pass_com_avisos_LF-CRLF._Security:_ADMIN_gate_em_SecurityConfiguration_e_adminScope;_batch_read_por_id+providerId+createdBy+expiry;_useCases_tenant_scoped._Falta_cobertura_de_importacao_XLSX/formulas/MIME/limits/relatorio/cross-tenant._Fixer_nao_alterou_codigo;_sem_arquivos_descartaveis_criados.",
@@ -5410,7 +5410,7 @@
     "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T00:33:19.38Z",
+    "createdAt": "2027-01-02T00:33:19.380Z",
     "updatedAt": "2027-01-02T00:35:10.942Z",
     "claimedBy": "SESSION-T1-F5DB4978",
     "result": "Inventário e SDD concluídos; checkpoint persistente enviado ao Designer (mensagem a7a0721d-5aec-425b-af0e-ac6127957fea). Sem decisão humana pendente."
@@ -5540,5 +5540,219 @@
     "updatedAt": "2027-01-02T01:17:12.91Z",
     "claimedBy": "SESSION-T5-7FCABEE7",
     "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. Não houve merge."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-4BCC9188",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "kind": "planning",
+    "title": "Planejar: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:03:05.360Z",
+    "claimedBy": "SESSION-T1-D8D719B8",
+    "result": "Planner registrou spec/plan/tasks e encaminhou pedido ao Designer; Designer respondeu sem bloqueio ou decisão humana no log (mensagem 4f933d54-4716-46a1-ba27-1abb8d640d68)."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-4BCC9188",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:03:19.157Z",
+    "claimedBy": "SESSION-T2-9FCAC327",
+    "result": "Designer confirmou o parecer no log: rotina primeiro, sem tabs, sem duplicação de extintores próximos, links/estados/mobile preservados e nenhuma alteração de API ou decisão humana."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral",
+    "description": "Mover rotina após o cabeçalho; separar OS abertas de OS agendadas; eliminar alerta duplicado de próximos vencimentos; resumir vencimentos por família com explicação expansível; compactar listas recentes, preservar links/estados/mobile; sem alterar API.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "review",
+    "dependsOn": [
+      "T1",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+    ],
+    "acceptanceCriteria": [
+      "Rotina aparece após cabeçalho e controles atuais permanecem",
+      "Página não tem abas",
+      "Rótulos distinguem OS abertas do período",
+      "Pontos não duplica próximos vencimentos",
+      "Resumo familiar compacto e detalhes acessíveis",
+      "Links e estados preservados",
+      "Mobile sem overflow"
+    ],
+    "verificationSteps": [
+      "npm run build"
+    ],
+    "createdAt": "2027-01-02T01:03:31.397Z",
+    "updatedAt": "2027-01-02T01:04:17.716Z",
+    "claimedBy": "SESSION-T3-E6B6C3CC",
+    "result": "Implementação concluída; git diff --check passou. Build frontend será validado nesta sessão."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-4BCC9188",
+    "title": "Validar implementação: Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral",
+    "description": "Testar e validar independentemente a tarefa T3 (Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-4BCC9188 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+    ],
+    "acceptanceCriteria": [
+      "Rotina aparece após cabeçalho e controles atuais permanecem",
+      "Página não tem abas",
+      "Rótulos distinguem OS abertas do período",
+      "Pontos não duplica próximos vencimentos",
+      "Resumo familiar compacto e detalhes acessíveis",
+      "Links e estados preservados",
+      "Mobile sem overflow"
+    ],
+    "verificationSteps": [
+      "npm run build"
+    ],
+    "createdAt": "2027-01-02T01:03:31.414Z",
+    "updatedAt": "2027-01-02T01:03:31.414Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar Visão geral",
+    "description": "Revisar independentemente os critérios da TASK-4BCC9188, checar semântica/acessibilidade/responsividade e executar npm run build; registrar evidência e aprovar ou devolver achados.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "acceptanceCriteria": [
+      "Critérios de aceite verificados",
+      "Build frontend observado",
+      "Nenhuma regressão crítica"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:03:41.834Z",
+    "updatedAt": "2027-01-02T01:03:41.834Z"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Fechar entrega e abrir PR",
+    "description": "Consolidar SDD e revisão, atualizar status, commit convencional, push e abrir PR para main; não fazer merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "pending",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:03:42.224Z",
+    "updatedAt": "2027-01-02T01:03:42.224Z"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar dashboard independentemente",
+    "description": "Revisar critérios de TASK-4BCC9188 T3, inspecionar Dashboard.jsx e dashboard.css, verificar build registrado e diff. T4 automática está bloqueada por um ciclo do CLI (T4 exige T3 completed, mas T3 review não pode ser retomada).",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+    ],
+    "acceptanceCriteria": [
+      "Critérios da T3 revisados",
+      "Build observado",
+      "Diff sem erros"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:08:18.837Z",
+    "updatedAt": "2027-01-02T01:08:56.217Z",
+    "claimedBy": "SESSION-T7-13C6A3E9",
+    "result": "APROVADO: Revisão independente passou: rotina logo após cabeçalho; sem abas; OS abertas diferenciadas de agendadas; alerta de próximos extintores não duplicado; resumo de até 3 famílias com nota e detalhes nativos; links/estados/mobile preservados e nenhuma API alterada. npm run build passou (Vite 7.3.8, 1631 módulos; 2,68 s) e git diff --check passou com warnings LF→CRLF somente. Não executei testes automatizados. Relatório: .agent-ai-noventa/sdd/TASK-4BCC9188/t4-fixer-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Consolidar e abrir PR",
+    "description": "Consolidar SDD e revisão independente, commit convencional, push e abrir PR com base main; não fazer merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:08:19.237Z",
+    "updatedAt": "2027-01-02T01:12:48.773Z",
+    "claimedBy": "SESSION-T8-239CC034",
+    "result": "Commit 61cafc6 (feat(dashboard): prioritize operational overview) criado e enviado em feature/dashboard-overview-improvements; PR #63 aberto para main: https://github.com/Icaro90/previx-platform/pull/63. Não houve merge."
   }
 ]

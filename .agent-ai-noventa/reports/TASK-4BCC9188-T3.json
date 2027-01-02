@@ -1,0 +1,85 @@
+{
+  "summary": "Builder reorganizou a Visão geral na worktree feature/dashboard-overview-improvements. A rotina vem após o cabeçalho, alertas não repetem próximos vencimentos, escopos de OS estão explícitos, os resumos de vencimentos e listas recentes são mais compactos e links/estados foram preservados. Revisão do workspace incluiu git diff --check e npm run build; build passou.",
+  "changedFiles": [
+    "frontend/src/themes/dashboard/Dashboard.jsx",
+    "frontend/src/themes/dashboard/dashboard.css",
+    ".agent-ai-noventa/sdd/TASK-DASHBOARD-OVERVIEW/tasks.md",
+    ".agent-ai-noventa/sdd/TASK-DASHBOARD-OVERVIEW/t3-builder-report.md"
+  ],
+  "contextEvidence": [
+    {
+      "claim": "Manter a tela única sem abas e priorizar cabeçalho, rotina, atenção e resumo da carteira.",
+      "source": ".agent-ai-noventa/sdd/TASK-DASHBOARD-OVERVIEW/designer-review.md",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "Preservar contratos de dados e links para listas completas.",
+      "source": ".agent-ai-noventa/sdd/TASK-DASHBOARD-OVERVIEW/spec.md",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "Rotina aparece após cabeçalho e controles atuais permanecem.",
+      "status": "met",
+      "evidence": "Dashboard.jsx posiciona RoutinePanel logo após PageHeading; controles Hoje/Próximos 7 dias/Próximos 30 dias permanecem."
+    },
+    {
+      "criterion": "Página não tem abas.",
+      "status": "met",
+      "evidence": "Nenhum tablist ou padrão de abas foi adicionado; os botões de período permanecem como grupo com aria-pressed."
+    },
+    {
+      "criterion": "Rótulos distinguem OS abertas do período.",
+      "status": "met",
+      "evidence": "A métrica está identificada como total aguardando atendimento; rotina mostra quantidade de ordens agendadas."
+    },
+    {
+      "criterion": "Pontos para acompanhar não duplica próximos vencimentos.",
+      "status": "met",
+      "evidence": "O alerta de extintores próximos foi removido; alertas de extintores vencidos e OS abertas permanecem."
+    },
+    {
+      "criterion": "Resumo familiar compacto e detalhes acessíveis.",
+      "status": "met",
+      "evidence": "São exibidas até três famílias priorizadas; nota breve visível e explicação adicional em details/summary nativo."
+    },
+    {
+      "criterion": "Links e estados preservados.",
+      "status": "met",
+      "evidence": "Links para carteira, extintores e OS permanecem; componentes e estados de loading, erro, vazio e retry foram mantidos."
+    },
+    {
+      "criterion": "Mobile sem overflow.",
+      "status": "not-met",
+      "evidence": "CSS existente mantém a rotina empilhada em viewport estreita; não foi feita verificação visual em navegador móvel nesta sessão, então o resultado precisa ser confirmado pelo Fixer."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm run build",
+      "status": "passed",
+      "output": "Vite 7.3.8; 1.631 módulos transformados; build concluído em 2,77 s."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "output": "Sem erros de whitespace; Git emitiu avisos de normalização LF/CRLF para arquivos Noventa alterados."
+    },
+    {
+      "command": "testes automatizados",
+      "status": "not-run",
+      "output": "Não adicionados nem executados para esta tarefa."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sdd/TASK-DASHBOARD-OVERVIEW/tasks.md",
+    ".agent-ai-noventa/sdd/TASK-DASHBOARD-OVERVIEW/t3-builder-report.md",
+    ".agent-ai-noventa/reports/TASK-4BCC9188-T3.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Fixer validar independentemente os critérios, incluindo viewport móvel, e registrar o parecer da T4."
+}
