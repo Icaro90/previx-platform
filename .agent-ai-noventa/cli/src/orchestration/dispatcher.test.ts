@@ -185,6 +185,23 @@ test("Fixer can validate a Builder handoff in review and closes it on verdict", 
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test("Fixer can complete a separately assigned validation without a reviewOfTaskId", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "noventa-independent-validation-"));
+  try {
+    const dispatcher = createDispatcher(dir);
+    const execution = await dispatcher.create("Ajustar visualização de tabela");
+    await clearArchitectureGate(dispatcher, execution.id);
+    const builder = await dispatcher.addTask(execution.id, { title: "Ajustar lista", description: "Compactar a lista.", assignedTo: "builder", files: ["src/list.css"] });
+    await dispatcher.claim(execution.id, builder.id, "builder-session");
+    await dispatcher.updateStatus(execution.id, builder.id, "completed", "Implementação concluída.");
+    const independent = await dispatcher.addTask(execution.id, { title: "Checagem adicional", description: "Revisar teclado e responsividade.", assignedTo: "fixer", kind: "validation", dependsOn: [builder.id] });
+    await dispatcher.claim(execution.id, independent.id, "fixer-session");
+    const result = await dispatcher.recordFixerReview(execution.id, independent.id, "pass", "Teclado e viewport verificados.");
+    assert.equal(result.review.status, "completed");
+    assert.equal(result.review.reviewVerdict, "pass");
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test("Fixer failure creates a Builder correction and revalidation, then escalates at the configured limit", async () => {
   const dir = await mkdtemp(join(tmpdir(), "noventa-correction-loop-"));
   try {

@@ -175,15 +175,17 @@ export class AgentDispatcher {
     const source = task.reviewOfTaskId
       ? (await this.listTasks(executionId)).find(item => item.id === task.reviewOfTaskId)
       : undefined;
-    if (!source || source.assignedTo !== "builder" || !["review", "completed"].includes(source.status)) {
+    if (task.reviewOfTaskId && (!source || source.assignedTo !== "builder" || !["review", "completed"].includes(source.status))) {
       throw new Error("A validação precisa apontar para uma tarefa Builder entregue ou em revisão.");
     }
     if (verdict === "pass") {
       const review = await this.updateStatus(executionId, taskId, "completed", `APROVADO: ${evidence.trim()}`);
-      if (source.status === "review") await this.completeReviewedBuilder(executionId, source.id, `Fixer aprovou ${task.id}: ${evidence.trim()}`);
+      if (source?.status === "review") await this.completeReviewedBuilder(executionId, source.id, `Fixer aprovou ${task.id}: ${evidence.trim()}`);
       const withVerdict = await this.setReviewVerdict(executionId, review, "pass");
       return { review: withVerdict, escalated: false };
     }
+
+    if (!source) throw new Error("A reprovação de uma validação sem vínculo de tarefa Builder deve ser escalada ao Planner.");
 
     const cycle = task.correctionCycle ?? 0;
     if (cycle >= this.maxCorrectionCycles) {
