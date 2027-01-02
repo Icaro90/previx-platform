@@ -5306,7 +5306,7 @@
     "assignedTo": "planner",
     "kind": "planning",
     "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
-    "status": "running",
+    "status": "completed",
     "dependsOn": [
       "T7"
     ],
@@ -5320,7 +5320,8 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:08:19.237Z",
-    "updatedAt": "2027-01-02T01:10:25.546Z",
-    "claimedBy": "SESSION-T8-239CC034"
+    "updatedAt": "2027-01-02T01:12:48.773Z",
+    "claimedBy": "SESSION-T8-239CC034",
+    "result": "Commit 61cafc6 (feat(dashboard): prioritize operational overview) criado e enviado em feature/dashboard-overview-improvements; PR #63 aberto para main: https://github.com/Icaro90/previx-platform/pull/63. Não houve merge."
   }
 ]
