@@ -4347,7 +4347,7 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:19:58.075Z",
-    "updatedAt": "2027-01-02T10:57:17.553Z"
+    "updatedAt": "2027-01-02T11:37:58.269Z"
   },
   {
     "id": "T11",
@@ -4994,7 +4994,7 @@
     ],
     "verificationSteps": [],
     "createdAt": "2026-12-29T15:20:00.739Z",
-    "updatedAt": "2027-01-02T10:57:17.462Z"
+    "updatedAt": "2027-01-02T11:37:58.222Z"
   },
   {
     "id": "T5",
@@ -5228,7 +5228,7 @@
       "npm run build"
     ],
     "createdAt": "2027-01-02T01:03:31.414Z",
-    "updatedAt": "2027-01-02T10:57:17.516Z"
+    "updatedAt": "2027-01-02T11:37:58.250Z"
   },
   {
     "id": "T5",
@@ -5665,6 +5665,218 @@
     "updatedAt": "2027-01-02T10:48:25.540Z",
     "claimedBy": "SESSION-T13-A0A9BFFF",
     "result": "APROVADO: Revisão independente T3: queue/filtros fazem wrap sem overflow próprio; .data-surface é flex coluna (page-content--table-view) e .table-scroll recebe flex 1, min-height:0, overflow:auto nos eixos x/y, com overscroll contain e -webkit-overflow-scrolling touch. Em 320–820px os selects reduzem, fila mantém wrap e 44px de alvo; região da tabela é tabIndex=0 com nome acessível e foco visível global; botões da fila usam :focus-visible. npm run build passou (Vite 7.3.8, 1632 módulos); git diff --check passou. Sem achados.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-97BFCED2",
+    "featureName": "Consistência de botões",
+    "kind": "planning",
+    "title": "Planejar: Consistência de botões",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T10:41:55.117Z",
+    "updatedAt": "2027-01-02T10:44:23.447Z",
+    "claimedBy": "SESSION-T1-5FAF26E2",
+    "result": "Spec, plan e critérios registrados; mensagem Designer persistida para o checkpoint global."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-97BFCED2",
+    "featureName": "Consistência de botões",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Consistência de botões",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T10:41:55.117Z",
+    "updatedAt": "2027-01-02T10:47:23.709Z",
+    "claimedBy": "SESSION-T2-4AAEE8E1",
+    "result": "Checkpoint de design concluído. Hierarquia primária/secundária aprovada, sem decisão humana. Causa do Sair transparente e exceções de consumidor/CSS documentadas; artefatos designer registrados. T3 liberada."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-97BFCED2",
+    "title": "Consistência de botões — Auditar e padronizar botões globais",
+    "description": "Aplicar CTAs Novo, submits Salvar e Sair laranja em todas as telas; manter variantes secundárias neutras e não alterar comportamento.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Consistência de botões",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/shared/ui/Primitives.jsx",
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes"
+    ],
+    "acceptanceCriteria": [
+      "CTAs de cadastro mostram + Novo laranja em todas as telas",
+      "Submits de formulário mostram Salvar e Salvando…",
+      "Sair é laranja",
+      "Secundárias permanecem neutras e ações não mudam"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:44:33.040Z",
+    "updatedAt": "2027-01-02T11:48:57.541Z",
+    "claimedBy": "SESSION-T3-FC63D807",
+    "result": "Builder padronizou CTAs + Novo, submits Salvar/Salvando… e logout laranja, preservando secundários e ações. npm run build passou (1632 módulos), npm test 41/41, diff-check passou. npm ci teve erro interno; dependências correspondentes copiadas de worktree irmã para validar build, lockfiles idênticos. Handoff importado."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-97BFCED2",
+    "title": "Validar implementação: Consistência de botões — Auditar e padronizar botões globais",
+    "description": "Testar e validar independentemente a tarefa T3 (Padronizar botões de ação primária do sistema: ações de criar/cadastr… — Auditar e padronizar botões globais) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-97BFCED2 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Consistência de botões",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/shared/ui/Primitives.jsx",
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes"
+    ],
+    "acceptanceCriteria": [
+      "CTAs de cadastro mostram + Novo laranja em todas as telas",
+      "Submits de formulário mostram Salvar e Salvando…",
+      "Sair é laranja",
+      "Secundárias permanecem neutras e ações não mudam"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:44:33.061Z",
+    "updatedAt": "2027-01-02T11:52:47.824Z",
+    "claimedBy": "SESSION-T4-DF5C4423",
+    "result": "REPROVADO — correção 1/3 solicitada: \"Fixer identificou dois achados: (1) Dashboard mantém ações rápidas Cadastrar cliente, Cadastrar extintor e Registrar venda com acentos azul/laranja/verde; padronizar para acento laranja com ícone + e rótulos curtos Novo cliente, Novo extintor e Nova venda, preservando cards e handlers, conforme spec revisada. (2) .logout-button:hover também aplica quando disabled; restringir hover ao estado habilitado e verificar disabled/aria-disabled.\"",
+    "reviewVerdict": "fail"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-97BFCED2",
+    "title": "Consistência de botões — Revisar consistência global de botões",
+    "description": "Auditar todas as telas e estados contra o SDD sem alterar implementação do Builder.",
+    "assignedTo": "fixer",
+    "kind": "branch-review",
+    "featureName": "Consistência de botões",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [],
+    "acceptanceCriteria": [
+      "Mapa global coberto",
+      "Hierarquia e rótulos consistentes",
+      "Handlers, rotas e payloads preservados"
+    ],
+    "verificationSteps": [
+      "npm test",
+      "npm run build",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:44:34.351Z",
+    "updatedAt": "2027-01-02T11:58:23.598Z",
+    "claimedBy": "SESSION-T5-45858851",
+    "result": "APROVADO: Final independent branch review against the SDD: complete CTA/modal/workflow/import/print/global button audit; only labels/icons/accessibility names/variants and CSS changed. Handlers, routes, permissions, form bindings and API payload code are preserved. npm run build passed (1632 modules), npm test passed (41/41), git diff --check passed (only LF-to-CRLF warnings on Noventa JSON). Responsive/focus CSS reviewed statically; no live browser visual session run. No disposable scratch files/processes created. Report .agent-ai-noventa/sdd/TASK-97BFCED2/handoff-reports/SESSION-T5-45858851.json.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-97BFCED2",
+    "title": "Consistência de botões — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Consistência de botões\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidências: \"Fixer identificou dois achados: (1) Dashboard mantém ações rápidas Cadastrar cliente, Cadastrar extintor e Registrar venda com acentos azul/laranja/verde; padronizar para acento laranja com ícone + e rótulos curtos Novo cliente, Novo extintor e Nova venda, preservando cards e handlers, conforme spec revisada. (2) .logout-button:hover também aplica quando disabled; restringir hover ao estado habilitado e verificar disabled/aria-disabled.\"\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Consistência de botões",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/shared/ui/Primitives.jsx",
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes"
+    ],
+    "acceptanceCriteria": [
+      "CTAs de cadastro mostram + Novo laranja em todas as telas",
+      "Submits de formulário mostram Salvar e Salvando…",
+      "Sair é laranja",
+      "Secundárias permanecem neutras e ações não mudam"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T11:52:47.848Z",
+    "updatedAt": "2027-01-02T11:54:34.311Z",
+    "claimedBy": "SESSION-T6-A67AFF07",
+    "result": "\"Corrected dashboard quick-action colors/icons/labels and disabled logout hover. Build passed, 41/41 tests passed, diff-check passed; handoff SESSION-T6-A67AFF07 recorded.\""
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-97BFCED2",
+    "title": "Validar implementação: Consistência de botões — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T6 (Consistência de botões — Corrigir validação da feature) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-97BFCED2 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Consistência de botões",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 1,
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "frontend/src/shared/ui/Primitives.jsx",
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/app/App.jsx",
+      "frontend/src/themes"
+    ],
+    "acceptanceCriteria": [
+      "CTAs de cadastro mostram + Novo laranja em todas as telas",
+      "Submits de formulário mostram Salvar e Salvando…",
+      "Sair é laranja",
+      "Secundárias permanecem neutras e ações não mudam"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T11:52:47.862Z",
+    "updatedAt": "2027-01-02T11:56:23.947Z",
+    "claimedBy": "SESSION-T7-88D534D2",
+    "result": "APROVADO: Independent revalidation: dashboard quick actions now use orange plus accent and Novo/Nova labels; original modal handlers preserved. Logout hover excludes :disabled and [aria-disabled=true], both receive disabled styling. npm run build passed (1632 modules), npm test passed 41/41, git diff --check passed (only LF-to-CRLF warnings in Noventa JSON). No disposable scratch files created; report .agent-ai-noventa/sdd/TASK-97BFCED2/handoff-reports/SESSION-T7-88D534D2.json.",
     "reviewVerdict": "pass"
   }
 ]

@@ -37,7 +37,7 @@ export default function CompleteOrderModal({ selection, onClose, onSaved, onErro
   }
 
   const itemLabel = item?.displayLabel || `EQ-${item?.equipmentId || ""}`;
-  return <Modal open={Boolean(selection)} onClose={onClose} eyebrow="RESULTADO DO ITEM" title="Registrar atendimento" description={`Registre o resultado de ${itemLabel} na OS-${order?.id || ""}.`} footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="complete-order-form" disabled={saving || !form.outcome || !form.result.trim()}>{saving ? "Salvando…" : "Salvar resultado"}</Button></>}>
+  return <Modal open={Boolean(selection)} onClose={onClose} eyebrow="RESULTADO DO ITEM" title="Registrar atendimento" description={`Registre o resultado de ${itemLabel} na OS-${order?.id || ""}.`} footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="complete-order-form" disabled={saving || !form.outcome || !form.result.trim()}>{saving ? "Salvando…" : "Salvar"}</Button></>}>
     <form id="complete-order-form" className="form-grid" onSubmit={submit}>
       <Field label="Resultado da verificação" required><select autoFocus required value={form.outcome} onChange={update("outcome")}><option value="">Selecione o resultado</option><option value="APPROVED">Aprovado</option><option value="FAILED">Falhou</option><option value="NOT_TESTED">Não testado</option><option value="UNAVAILABLE">Indisponível</option></select></Field>
       <Field label="Data de conclusão"><input type="date" value={form.completedAt} onChange={update("completedAt")} /></Field>

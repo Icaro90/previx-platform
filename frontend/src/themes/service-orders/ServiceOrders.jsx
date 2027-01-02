@@ -134,7 +134,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
   return <section className="theme-service-orders">
     <PageHeading eyebrow={selected ? `ORDEM DE SERVIÇO · OS-${selected.order.id}` : "ROTINA DE SERVIÇOS"} title={selected ? `OS-${selected.order.id} · ${selected.order.customerName || "Cliente"}` : "Ordens de serviço"} description={selected ? "Acompanhe os equipamentos, etapas e evidências deste atendimento." : "Organize inspeções, manutenções e recargas da sua equipe."} action={selected ?
       <Button variant="secondary" type="button" onClick={closeDetail}><ArrowLeft size={16} aria-hidden="true" /> Voltar à fila</Button>
-      : <div className="order-heading-actions"><OrderReceipt orders={data.orders} /><Button onClick={() => setOpen(true)}><Plus size={16} aria-hidden="true" /> Nova</Button></div>
+      : <div className="order-heading-actions"><OrderReceipt orders={data.orders} /><Button onClick={() => setOpen(true)} aria-label="Nova ordem de serviço"><Plus size={16} aria-hidden="true" /> Nova</Button></div>
     } />
     {selected ? <section className="surface service-order-detail" aria-labelledby="service-order-detail-heading">
       <h2 className="service-order-detail-heading" id="service-order-detail-heading">Resumo da ordem</h2>
@@ -212,7 +212,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
           })}</tbody>
         </table>
         {!rows.length && <div className="no-results">Nenhuma ordem corresponde aos filtros.</div>}
-      </div> : <EmptyState icon={ClipboardList} title="Nenhuma ordem encontrada" description="Abra uma ordem para planejar o próximo atendimento." action={<Button onClick={() => setOpen(true)}>Criar primeira ordem</Button>} />}
+      </div> : <EmptyState icon={ClipboardList} title="Nenhuma ordem encontrada" description="Abra uma ordem para planejar o próximo atendimento." action={<Button onClick={() => setOpen(true)} aria-label="Nova ordem de serviço"><Plus size={16} aria-hidden="true" /> Nova</Button>} />}
       {orders.length > 0 && <TablePagination table={table} label="ordens de serviço" />}
     </section>}
     <OrderModal open={open} onClose={() => setOpen(false)} customers={data.customers} equipment={data.equipment} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />

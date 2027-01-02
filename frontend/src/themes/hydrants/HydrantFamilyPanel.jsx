@@ -155,7 +155,7 @@ export default function HydrantFamilyPanel({
         <Field label="Localização"><input maxLength="240" value={editor.locationDescription} onChange={(event) => setEditor({ ...editor, locationDescription: event.target.value })} placeholder="Bloco, pavimento ou endereço interno" /></Field>
         {TECHNICAL_FIELDS[editor.family].map(([key, label, type = "text"]) => <Field label={label} key={key}><input type={type} maxLength={type === "text" ? 240 : undefined} step={type === "number" ? "any" : undefined} min={type === "number" ? "0" : undefined} value={editor.details[key] || ""} onChange={(event) => setEditor({ ...editor, details: { ...editor.details, [key]: event.target.value } })} /></Field>)}
         {!onSaveEquipment && <p className="hydrant-family-integration-note">A ficha está pronta para integração; o contrato de gravação da extensão técnica ainda não foi definido.</p>}
-        <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setEditor(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onSaveEquipment}>{busy ? "Salvando…" : "Salvar ficha"}</Button></div>
+        <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setEditor(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onSaveEquipment}>{busy ? "Salvando…" : "Salvar"}</Button></div>
       </form>}
     </Modal>
 
@@ -167,7 +167,7 @@ export default function HydrantFamilyPanel({
         <Field label="Próxima data informada (opcional)"><input type="date" name="nextDate" /></Field>
         <Field label="Observações / achados" required><textarea name="result" rows="3" maxLength="2000" required /></Field>
         {historyByEquipmentId[serviceEquipment.id]?.length > 0 && <div className="hydrant-family-history"><b>Histórico recente</b>{historyByEquipmentId[serviceEquipment.id].slice(0, 3).map((entry) => <p key={entry.id}>OS-{entry.orderId} · {ACTIVITY_LABELS[entry.activityType] || entry.activityType} · {formatDate(entry.completedAt)} · {entry.outcome || entry.status}</p>)}</div>}
-        <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setServiceEquipment(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onRecordService}>{busy ? "Salvando…" : "Registrar resultado"}</Button></div>
+        <div className="hydrant-family-form-actions"><Button type="button" variant="quiet" onClick={() => setServiceEquipment(null)}>Cancelar</Button><Button type="submit" disabled={busy || !onRecordService}>{busy ? "Salvando…" : "Salvar"}</Button></div>
       </form>}
     </Modal>
   </section>;

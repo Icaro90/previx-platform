@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Activity, ClipboardList, History, Search } from "lucide-react";
+import { Activity, ClipboardList, History, Plus, Search } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { formatDate } from "../../shared/lib/formatters.js";
 import { Button, EmptyState, Field, Modal, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
@@ -95,7 +95,7 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
     : [["Solução", selectedDetails.solutionType], ["Circuito / fonte", selectedDetails.powerSource], ["Tipo de bateria", selectedDetails.batteryTechnology], ["Instalada em", selectedDetails.batteryInstalledAt && formatDate(selectedDetails.batteryInstalledAt)], ["Autonomia observada", selectedDetails.runtimeObservedMinutes != null ? `${selectedDetails.runtimeObservedMinutes} min` : null]];
 
   return <section className="theme-family-equipment">
-    <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} action={<Button type="button" variant="secondary" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate(alarm ? "fire-alarm" : "emergency-lighting") })}>Novo</Button>} />
+    <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} action={<Button type="button" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate(alarm ? "fire-alarm" : "emergency-lighting") })} aria-label={`Novo ${alarm ? "sistema de alarme" : "sistema de iluminação"}`}><Plus size={16} aria-hidden="true" /> Novo</Button>} />
     <section className="surface data-surface">
       <div className="list-toolbar">
         <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar identificação, série, cliente, local ou sistema" aria-label={`Buscar itens de ${pageTitle} por identificação, série, cliente, local ou sistema`} /></label>
@@ -134,7 +134,7 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
       {selectedHistory.length ? <div className="family-history-list">{selectedHistory.map((entry) => <article className="family-history-entry" key={`${entry.orderId}-${entry.id}`}><div><b>OS-{entry.orderId} · {label(ACTIVITY_LABELS, entry.activityType)}</b><small>{formatDate(entry.completedAt)}{entry.technician ? ` · ${entry.technician}` : ""}</small></div><StatusBadge status={entry.outcome || entry.status} label={label(OUTCOME_LABELS, entry.outcome || entry.status)} /><p>{entry.result || "Sem observações registradas."}</p>{entry.nextDate && <small>Próxima data informada: {formatDate(entry.nextDate)}</small>}</article>)}</div> : <p className="family-detail-note">Ainda não há resultados concluídos para este equipamento.</p>}
     </Modal>
 
-    <Modal open={Boolean(orderItem)} onClose={() => setOrderItem(null)} eyebrow="ROTINA DE SERVIÇOS" title="Abrir ordem de serviço" description={`Planeje um atendimento para ${orderItem?.displayLabel || "o equipamento"}.`} footer={<><Button type="button" variant="quiet" onClick={() => setOrderItem(null)}>Cancelar</Button><Button type="submit" form="family-order-form" disabled={saving}>{saving ? "Criando…" : "Criar ordem"}</Button></>}>
+    <Modal open={Boolean(orderItem)} onClose={() => setOrderItem(null)} eyebrow="ROTINA DE SERVIÇOS" title="Abrir ordem de serviço" description={`Planeje um atendimento para ${orderItem?.displayLabel || "o equipamento"}.`} footer={<><Button type="button" variant="quiet" onClick={() => setOrderItem(null)}>Cancelar</Button><Button type="submit" form="family-order-form" disabled={saving}>{saving ? "Salvando…" : "Salvar"}</Button></>}>
       <form id="family-order-form" className="form-grid" onSubmit={createOrder}>
         <Field label="Tipo de atividade" required><select required value={orderForm.activityType} onChange={(event) => setOrderForm((current) => ({ ...current, activityType: event.target.value }))}>{(alarm ? [["FUNCTIONAL_TEST", "Teste funcional"], ["TEST", "Teste"], ["INSPECTION", "Inspeção"], ["MAINTENANCE", "Manutenção"]] : [["BATTERY_TEST", "Teste de bateria"], ["FUNCTIONAL_TEST", "Teste funcional"], ["INSPECTION", "Inspeção"], ["MAINTENANCE", "Manutenção"]]).map(([value, text]) => <option value={value} key={value}>{text}</option>)}</select></Field>
         <Field label="Data agendada"><input type="date" value={orderForm.scheduledDate} onChange={(event) => setOrderForm((current) => ({ ...current, scheduledDate: event.target.value }))} /></Field>
