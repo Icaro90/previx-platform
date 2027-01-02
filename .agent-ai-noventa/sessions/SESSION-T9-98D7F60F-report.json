@@ -1,0 +1,68 @@
+{
+  "summary": "Implemented the service-order creation wizard in three sequential steps: customer/equipment selection, service/workflow settings with batch defaults and per-item overrides, then scheduling and a final review. The existing POST body and prefill/duplicate checks are preserved; form values remain mounted while navigating backward and API errors leave the wizard values intact.",
+  "changedFiles": [
+    "frontend/src/themes/service-orders/OrderModal.jsx",
+    "frontend/src/themes/service-orders/service-orders.css",
+    "frontend/src/themes/service-orders/orderWizardModel.js",
+    "frontend/src/themes/service-orders/orderWizardModel.test.js"
+  ],
+  "contextEvidence": [
+    {
+      "claim": "The approved flow is customer/equipment, services and workflow by item, then scheduling/review, with batch defaults and per-item exceptions.",
+      "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md, T9 acceptance criteria",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "Existing OS creation uses POST /api/service-orders with customerId, items, scheduledDate, technician and notes; prefill validates customer/equipment ownership and duplicate equipment.",
+      "source": "frontend/src/themes/service-orders/OrderModal.jsx before implementation",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "The wizard has three steps and back navigation preserves selected customer, equipment, service settings and schedule values.",
+      "status": "met",
+      "evidence": "Step state changes conditionally render content without clearing form state; the Back control only changes the active step. A focused heading announces each new step. Closing/reopening still resets the form as before."
+    },
+    {
+      "criterion": "Activity and execution-mode defaults can be applied to all selected equipment and then overridden per item.",
+      "status": "met",
+      "evidence": "Step 2 provides separate batch selectors for activity and path plus per-equipment selectors. Unit coverage verifies applying one field preserves the other field and supports heterogeneous starting values."
+    },
+    {
+      "criterion": "The final review submits the existing API contract and retains prefill, duplicate, validation and error behavior.",
+      "status": "met",
+      "evidence": "The existing POST URL/body and prefill validation code remain. Step 3 reviews customer, each selected item and due context; submit validations are retained, and API failure does not clear form state or leave step 3."
+    },
+    {
+      "criterion": "The wizard remains usable on narrow screens and keyboard navigation announces step changes.",
+      "status": "met",
+      "evidence": "Wizard step labels, progress and validation feedback are accessible; transitions focus the step heading. CSS stacks item settings and final-review rows at narrow widths. Build and all frontend tests passed."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm test (from frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "45 tests passed; 0 failed, including four new order-wizard model tests."
+    },
+    {
+      "command": "npm run build (from frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+    },
+    {
+      "command": "git diff --check (service-order-experience worktree)",
+      "status": "passed",
+      "output": "No whitespace errors; Git printed only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+    }
+  ],
+  "updatedArtifacts": [
+    "frontend/src/themes/service-orders/orderWizardModel.test.js"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Root imports this handoff through Noventa and starts independent Fixer validation for T9."
+}

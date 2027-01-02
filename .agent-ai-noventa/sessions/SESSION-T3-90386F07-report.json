@@ -1,0 +1,68 @@
+{
+  "summary": "T3 implementada na revisão da worktree feature/service-order-experience, baseada na main 5420787. A faixa de filtros agora quebra os chips sem overflow horizontal próprio, e a região da tabela mantém overflow contido nos dois eixos.",
+  "changedFiles": [
+    "frontend/src/themes/service-orders/service-orders.css"
+  ],
+  "contextEvidence": [
+    {
+      "claim": "A fila de filtros tinha overflow-x:auto; agora usa flex-wrap, min-width:0 e controles com largura máxima e texto quebrável.",
+      "source": "frontend/src/themes/service-orders/service-orders.css",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "A tabela usa uma região focável com scroll próprio; a folha compartilhada já limita a área abaixo do cabeçalho e fixa o cabeçalho durante scroll vertical.",
+      "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; frontend/src/shared/ui/table-viewport.css",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "Filtros e chips não têm scroll horizontal próprio.",
+      "status": "met",
+      "evidence": "Removido overflow-x:auto de .service-order-queue; flex-wrap:wrap permite que os chips passem para novas linhas."
+    },
+    {
+      "criterion": "A tabela contém scroll horizontal e vertical.",
+      "status": "met",
+      "evidence": ".theme-service-orders .table-scroll declara overflow:auto, overscroll-behavior:contain e min-height:0."
+    },
+    {
+      "criterion": "Filtros continuam acessíveis entre 320 e 820 px.",
+      "status": "met",
+      "evidence": "Chips podem quebrar linhas e têm max-width:100%; build passou. A verificação visual/teclado em viewport estreita fica para o Fixer T4."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm ci",
+      "status": "passed",
+      "output": "Instaladas 116 dependências na worktree para validação; 0 vulnerabilidades reportadas."
+    },
+    {
+      "command": "npm run build",
+      "status": "passed",
+      "output": "Vite 7.3.8: 1632 módulos transformados; build concluído em 2.90s."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "output": "Sem erros de whitespace; Git mostrou avisos LF/CRLF apenas nos artefatos Noventa existentes nesta worktree."
+    },
+    {
+      "command": "npm test",
+      "status": "not-run",
+      "output": "Não executado; a tarefa T3 limitou a validação a build e diff-check."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/state/tasks.json (T3 em review)",
+    ".agent-ai-noventa/sessions/SESSION-T3-90386F07-report.json"
+  ],
+  "blockers": [
+    "Validação independente T4 ainda precisa conferir teclado e viewports 320–820 px."
+  ],
+  "humanDecisionRequired": false,
+  "nextAction": "Acionar Fixer T4 para revisão independente; manter T3 em review até aprovação."
+}

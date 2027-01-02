@@ -3181,5 +3181,841 @@
       "truncated": true
     },
     "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-button-pattern\\.agent-ai-noventa\\sessions\\SESSION-T12-4A9E4CAB.md"
+  },
+  {
+    "id": "SESSION-T1-712BEA53",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T10:36:56.561Z",
+    "updatedAt": "2027-01-02T10:37:10.705Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T1-712BEA53.md"
+  },
+  {
+    "id": "SESSION-T2-E20AD9D7",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T10:39:04.102Z",
+    "updatedAt": "2027-01-02T10:39:59.112Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Revisar arquitetura: Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…\nCheckpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+      "retrievedAt": "2027-01-02T10:39:04.102Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+      "workspaceRevision": "5420787",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 31,
+          "lineEnd": 33,
+          "text": "- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.\n- Todo agent deve comunicar dúvidas, requisitos ambíguos, hipóteses contestadas ou discordâncias diretamente ao responsável pela tarefa/artefato. O responsável responde ou revisa o artefato; ninguém segue em silêncio com uma suposição contestada. Se não houver acordo, escale ao Planner e, para decisões de produto, ao usuário.",
+          "score": 31.199,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 27,
+          "lineEnd": 29,
+          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
+          "score": 23.987,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 66,
+          "lineEnd": 68,
+          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
+          "score": 22.069,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 16,
+          "lineEnd": 18,
+          "text": "\nO repositório tem Dashboard, telas próprias para Ordens de serviço e Vencimentos e um fluxo de OS com suporte a layout responsivo. As oportunidades abaixo devem reutilizar e conectar o que já existe quando fizer sentido. Antes de cada feature, conferir o estado atual e identificar lacunas; o registro não afirma que as propostas já estão implementadas.\n",
+          "score": 17.548,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 14,
+          "lineEnd": 16,
+          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
+          "score": 16.335,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/service-orders/ServiceOrders.jsx",
+          "lineStart": 165,
+          "lineEnd": 167,
+          "text": "                {actions.nextActions.length > 0 && <small className=\"queue-next-actions\"><b>Próxima ação: </b>{actions.nextActions.map(([label, amount]) => `${label} (${amount})`).join(\" · \")}</small>}\n                {actions.blockedCount > 0 && <small className=\"queue-blocker-count\">{actions.blockedCount} {actions.blockedCount === 1 ? \"item bloqueado\" : \"itens bloqueados\"} até concluir o serviço técnico</small>}\n                {actions.unassignedCount > 0 && <small>{actions.unassignedCount} {actions.unassignedCount === 1 ? \"item sem próxima ação\" : \"itens sem próxima ação\"}</small>}",
+          "score": 12.785,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+          "lineStart": 123,
+          "lineEnd": 125,
+          "text": "        return <tr key={item.id}><td><b className=\"cell-main\">{item.displayLabel || `EQ-${item.id}`}</b><small className=\"cell-sub\">ID {item.id}</small></td><td>{type || \"—\"}</td><td>{customer}</td><td>{[item.locationDescription, details.systemName, item.groupName].filter(Boolean).join(\" · \") || \"—\"}</td><td><StatusBadge status={item.status || \"ACTIVE\"} label={label(STATUS_LABELS, item.status || \"ACTIVE\")} /></td><td><div className=\"family-row-actions\"><button className=\"row-action\" type=\"button\" onClick={() => setSelected(item)}>Detalhes</button><button className=\"row-action\" type=\"button\" aria-label={`Histórico de ${item.displayLabel || `EQ-${item.id}`}: ${historyCount} itens`} onClick={() => setHistoryItem(item)}><History size={13} aria-hidden=\"true\" /> Histórico <span className=\"history-count\">{historyCount}</span></button><button className=\"row-action\" type=\"button\" onClick={() => openOrder(item)}><ClipboardList size={13} aria-hidden=\"true\" /> Nova OS</button></div></td></tr>;\n      })}</tbody></table></div> : <EmptyState icon={Activity} title={data.equipment?.some((item) => allowedFamilies.includes(String(item.family).toUpperCase())) ? \"Nenhum item corresponde aos filtros\" : ",
+          "score": 11.687,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
+          "score": 10.839,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 39,
+          "lineEnd": 41,
+          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\nconst viewportTablePages = new Set([\"customers\", \"extinguishers\", \"hydrants\", \"fire-alarms\", \"emergency-lighting\", \"due-portfolio\", \"service-orders\", \"sales\"]);",
+          "score": 10.3,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/service-orders/OrderReceipt.jsx",
+          "lineStart": 39,
+          "lineEnd": 41,
+          "text": "    <Modal open={selectedId !== null} onClose={close} title=\"Comprovante de serviço\" eyebrow=\"ORDENS CONCLUÍDAS\"\n      description={completed.length ? \"Selecione uma ordem para conferir os dados antes de imprimir.\" : \"Não há ordens concluídas disponíveis.\"}\n      footer={<>",
+          "score": 9.607,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 103,
+          "lineEnd": 105,
+          "text": "      .then((result) => { if (active) setOrderState({ items: result || [], loading: false, error: \"\" }); })\n      .catch((error) => { if (active) setOrderState({ items: [], loading: false, error: error?.message || \"Não foi possível carregar as ordens de serviço.\" }); });\n    return () => { active = false; };",
+          "score": 9.244,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+          "lineStart": 129,
+          "lineEnd": 131,
+          "text": "      <dl className=\"family-detail-grid\">{detailFields.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value || \"Não informado\"}</dd></div>)}<div><dt>Fabricante / modelo</dt><dd>{[selectedDetails.manufacturer, selectedDetails.model].filter(Boolean).join(\" / \") || \"Não informado\"}</dd></div><div><dt>Número de série</dt><dd>{selectedDetails.serialNumber || \"Não informado\"}</dd></div></dl>\n      <p className=\"family-detail-note\">Os dados técnicos dependem do cadastro da família. Campos não recebidos pela API são mostrados como não informados; esta tela não declara conformidade automática.</p>\n    </Modal>",
+          "score": 7.247,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T2-E20AD9D7.md"
+  },
+  {
+    "id": "SESSION-T3-90386F07",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2027-01-02T10:41:08.086Z",
+    "updatedAt": "2027-01-02T10:41:20.099Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T3-90386F07.md"
+  },
+  {
+    "id": "SESSION-T13-A0A9BFFF",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T13",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T10:47:03.075Z",
+    "updatedAt": "2027-01-02T10:48:25.584Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T13-A0A9BFFF.md"
+  },
+  {
+    "id": "SESSION-T4-F6DD4C46",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T10:57:24.568Z",
+    "updatedAt": "2027-01-02T10:58:23.134Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T4-F6DD4C46.md"
+  },
+  {
+    "id": "SESSION-T6-A541B135",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T6",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:00:10.856Z",
+    "updatedAt": "2027-01-02T11:06:52.680Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T6-A541B135.md",
+    "report": {
+      "summary": "T6 implementation: simplified OS rows and added a dedicated same-screen service-order detail view. The queue keeps its filters, ordering and page state while open; vertical/horizontal table scroll is restored on return, and keyboard focus returns to the row action (or table region if that row no longer exists). Evidence panels load only when opened. Workspace reviewed; no unrelated source edits made by this Builder.",
+      "changedFiles": [
+        "frontend/src/themes/service-orders/ServiceOrders.jsx",
+        "frontend/src/themes/service-orders/service-orders.css"
+      ],
+      "contextEvidence": [
+        {
+          "claim": "The Designer selected a dedicated detail view in the same screen and preservation of filters, sorting, page and return context.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; Planner message bb409acd-b7d5-406e-bb04-397647a15a5d",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Existing workflow transitions, completion actions and evidence upload are rendered by ServiceItem and the existing modal/panel components.",
+          "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; WorkflowTransitionModal.jsx; CompleteOrderModal.jsx; ServiceOrderEvidencePanel.jsx",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "OS rows show a concise identity, schedule/technician, status and progress summary.",
+          "status": "met",
+          "evidence": "The row now contains order/customer and queue badge, schedule/technician, status, two progress measures, item count and a Ver detalhes action. Per-item workflow/actions/history/evidence were removed from the row."
+        },
+        {
+          "criterion": "A dedicated OS detail view presents items, workflows, results, history and evidence while preserving existing actions and APIs.",
+          "status": "met",
+          "evidence": "The same-screen detail view lists all order items and reuses ServiceItem, WorkflowTransitionModal, CompleteOrderModal and ServiceOrderEvidencePanel. Evidence capability/list requests are only mounted after opening the evidence disclosure."
+        },
+        {
+          "criterion": "Returning to the queue preserves its state and is accessible on desktop and mobile.",
+          "status": "met",
+          "evidence": "Queue filters, sorting and page remain in the mounted ServiceOrders component; table scrollTop/scrollLeft are saved and restored. Focus returns to the opening row action, with a table-region fallback. Buttons and details use native keyboard-operable controls."
+        },
+        {
+          "criterion": "Visual review in a live browser at desktop and mobile widths.",
+          "status": "not-applicable",
+          "evidence": "Builder did not perform this visual check; responsive layout and focus return are assigned to the independent Fixer verification."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm run build (from frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+        },
+        {
+          "command": "npm test (from frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "41 tests passed; 0 failed."
+        },
+        {
+          "command": "git diff --check (from service-order-experience worktree)",
+          "status": "passed",
+          "output": "Passed. Git printed line-ending warnings for Noventa state files modified by the coordinator; no whitespace errors were reported."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T6-A541B135-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Root imports this handoff through Noventa and launches the independent Fixer validation for T6."
+    }
+  },
+  {
+    "id": "SESSION-T5-E0685E58",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:08:17.565Z",
+    "updatedAt": "2027-01-02T11:09:46.572Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T5-E0685E58.md",
+    "report": {
+      "summary": "Independent T5 validation of T3 scroll and filter criteria after the T6 list/detail change. CSS and React control wiring preserve filter wrapping, contained table scrolling, keyboard access, and queue counts. No product code changed by this Fixer.",
+      "changedFiles": [],
+      "contextEvidence": [
+        {
+          "claim": "Service-order filter chips do not create their own horizontal scroll and wrap at narrow widths.",
+          "source": "frontend/src/themes/service-orders/service-orders.css:13-20,36-48",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "The table owns two-axis scrolling and remains a keyboard-focusable named region; queue counts and buttons remain wired to their data and filter actions.",
+          "source": "frontend/src/themes/service-orders/service-orders.css:57-58; frontend/src/themes/service-orders/ServiceOrders.jsx:81,180-191; frontend/src/shared/ui/table-viewport.css:2-52",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Filters have no horizontal overflow of their own and remain accessible at narrow widths.",
+          "status": "met",
+          "evidence": "`.service-order-queue` uses `flex-wrap: wrap` and has no overflow rule; its filter buttons allow wrapping with `white-space: normal`. At <=820px the queue reduces padding and filter targets are at least 44px high. `npm run build` passed."
+        },
+        {
+          "criterion": "The service-order table contains horizontal and vertical scrolling.",
+          "status": "met",
+          "evidence": "`.theme-service-orders .table-scroll` uses `overflow: auto`, `max-width: 100%`, `min-width: 0`, `min-height: 0`, and overscroll containment. The shared viewport makes the table flex into the available page height and keeps its scroll internal."
+        },
+        {
+          "criterion": "The table is keyboard navigable and queue filters/counts remain functional.",
+          "status": "met",
+          "evidence": "The table wrapper has `role=region`, a descriptive accessible name, and `tabIndex={0}`. Queue filters are native buttons with `aria-pressed`; counts are derived from `serviceOrderQueueCounts(data.orders, today)` and each click updates `queueGroup` plus the status filter. `npm test` passed all 41 tests."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm run build (frontend/)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+        },
+        {
+          "command": "npm test (frontend/)",
+          "status": "passed",
+          "output": "41 tests passed; 0 failed."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors. Git printed only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T5-E0685E58-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Planner records the independent T5 pass through Noventa CLI. No temporary validation artifacts or processes were created."
+    }
+  },
+  {
+    "id": "SESSION-T7-0724D090",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T7",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:08:30.442Z",
+    "updatedAt": "2027-01-02T11:10:55.335Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T7-0724D090.md",
+    "report": {
+      "summary": "Independent T7 review PASS. OS rows are compact and comparable; the same-screen detail view retains existing actions and operational information; queue controls and pagination state remain mounted while detail is open, and scroll/focus are restored on return. Responsive behavior and keyboard semantics were reviewed in source. A live browser visual inspection was not run because no app listener was available on port 8080.",
+      "changedFiles": [],
+      "contextEvidence": [
+        {
+          "claim": "The approved design is a dedicated detail view in the same screen, with queue state preserved on return; a drawer is out of scope.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; Planner message 8f72261b-ccb4-4484-ae0a-f06d6b9bbe27",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Existing workflow, completion, history, result and evidence interactions remain in the per-item detail content.",
+          "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; frontend/src/themes/service-orders/WorkflowTransitionModal.jsx; frontend/src/themes/service-orders/CompleteOrderModal.jsx; frontend/src/themes/service-orders/ServiceOrderEvidencePanel.jsx",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "No service was listening on port 8080 during this review, so live browser inspection was unavailable without starting a new application process.",
+          "source": "Get-NetTCPConnection -LocalPort 8080 -State Listen returned no listeners",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "OS rows show a concise identity, schedule/technician, status and progress summary.",
+          "status": "met",
+          "evidence": "ServiceOrders.jsx now presents order/customer and queue badge, schedule/technician, status, two progress measures, equipment count, and a native Ver detalhes button; workflow/history/evidence details no longer inflate each row."
+        },
+        {
+          "criterion": "A dedicated OS detail view presents items, workflows, results, history and evidence while preserving existing actions and APIs.",
+          "status": "met",
+          "evidence": "The selected-order branch renders item cards using the existing ServiceItem, workflow transition and completion modal flows. Result and workflow history disclosures remain available. The evidence panel mounts only after its disclosure opens, preserving lazy loading. No API contract was changed."
+        },
+        {
+          "criterion": "Returning to the queue preserves search, filters, ordering, page, scroll and keyboard context.",
+          "status": "met",
+          "evidence": "Queue query/filter/progress/group and useTableControls state stay in the mounted ServiceOrders component. Opening detail stores table scrollTop/scrollLeft; closing restores both and focuses the originating row button, with a named table-region fallback. Navigation and disclosures use native keyboard-operable buttons/details."
+        },
+        {
+          "criterion": "Responsive and focus behavior is usable on mobile and desktop.",
+          "status": "met",
+          "evidence": "CSS review confirms queue chips wrap without their own overflow, the detail summary uses auto-fit columns with a 170px minimum constrained by 100%, item cards stack at 820px, and rows become one column at 480px. Focus-visible styling is present. Live browser visual inspection was not run because no app listener was available on port 8080."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm run build (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+        },
+        {
+          "command": "npm test (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "41 tests passed; 0 failed."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors. Git emitted only LF-to-CRLF warnings for coordinator-owned Noventa JSON state files."
+        },
+        {
+          "command": "Get-NetTCPConnection -LocalPort 8080 -State Listen",
+          "status": "passed",
+          "output": "Command was run and returned no listening process; live browser visual inspection was therefore unavailable."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T7-0724D090-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Root records T7 PASS with the live-visual-inspection limitation and proceeds through the remaining authorized OS workflow."
+    }
+  },
+  {
+    "id": "SESSION-T9-98D7F60F",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T9",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:11:01.869Z",
+    "updatedAt": "2027-01-02T11:36:42.940Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T9-98D7F60F.md",
+    "report": {
+      "summary": "Implemented the service-order creation wizard in three sequential steps: customer/equipment selection, service/workflow settings with batch defaults and per-item overrides, then scheduling and a final review. The existing POST body and prefill/duplicate checks are preserved; form values remain mounted while navigating backward and API errors leave the wizard values intact.",
+      "changedFiles": [
+        "frontend/src/themes/service-orders/OrderModal.jsx",
+        "frontend/src/themes/service-orders/service-orders.css",
+        "frontend/src/themes/service-orders/orderWizardModel.js",
+        "frontend/src/themes/service-orders/orderWizardModel.test.js"
+      ],
+      "contextEvidence": [
+        {
+          "claim": "The approved flow is customer/equipment, services and workflow by item, then scheduling/review, with batch defaults and per-item exceptions.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md, T9 acceptance criteria",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Existing OS creation uses POST /api/service-orders with customerId, items, scheduledDate, technician and notes; prefill validates customer/equipment ownership and duplicate equipment.",
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx before implementation",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "The wizard has three steps and back navigation preserves selected customer, equipment, service settings and schedule values.",
+          "status": "met",
+          "evidence": "Step state changes conditionally render content without clearing form state; the Back control only changes the active step. A focused heading announces each new step. Closing/reopening still resets the form as before."
+        },
+        {
+          "criterion": "Activity and execution-mode defaults can be applied to all selected equipment and then overridden per item.",
+          "status": "met",
+          "evidence": "Step 2 provides separate batch selectors for activity and path plus per-equipment selectors. Unit coverage verifies applying one field preserves the other field and supports heterogeneous starting values."
+        },
+        {
+          "criterion": "The final review submits the existing API contract and retains prefill, duplicate, validation and error behavior.",
+          "status": "met",
+          "evidence": "The existing POST URL/body and prefill validation code remain. Step 3 reviews customer, each selected item and due context; submit validations are retained, and API failure does not clear form state or leave step 3."
+        },
+        {
+          "criterion": "The wizard remains usable on narrow screens and keyboard navigation announces step changes.",
+          "status": "met",
+          "evidence": "Wizard step labels, progress and validation feedback are accessible; transitions focus the step heading. CSS stacks item settings and final-review rows at narrow widths. Build and all frontend tests passed."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm test (from frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "45 tests passed; 0 failed, including four new order-wizard model tests."
+        },
+        {
+          "command": "npm run build (from frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors; Git printed only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+        }
+      ],
+      "updatedArtifacts": [
+        "frontend/src/themes/service-orders/orderWizardModel.test.js"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Root imports this handoff through Noventa and starts independent Fixer validation for T9."
+    }
+  },
+  {
+    "id": "SESSION-T8-5C4FD655",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T8",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:36:48.952Z",
+    "updatedAt": "2027-01-02T11:38:20.148Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T8-5C4FD655.md",
+    "report": {
+      "summary": "Independent Fixer review of the compact service-order list and dedicated same-screen detail view. The detail preserves mounted queue controls and restores table scroll/focus on return. No product code was changed by this Fixer; workspace and cleanup were checked.",
+      "changedFiles": [],
+      "contextEvidence": [
+        {
+          "claim": "The approved design is a dedicated detail view in the same screen, not a drawer, and return preserves queue state.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; Planner message d1ec48c3-4a3a-4801-b5b3-b5b4cecdc74b",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Workflow transitions, item completion, history/results and evidence remain wired through the existing components and callbacks.",
+          "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; WorkflowTransitionModal.jsx; CompleteOrderModal.jsx; ServiceOrderEvidencePanel.jsx",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "The feature changes are limited to service-order frontend files; no backend/API source changed in this diff.",
+          "source": "git diff --name-only",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "The table remains compact, filterable, sortable and paginated.",
+          "status": "met",
+          "evidence": "Rows show OS/customer, schedule/technician, status, progress, item count and a native Ver detalhes button. Search/filter state and useTableControls remain in the mounted ServiceOrders component; sortable headers and TablePagination remain in the queue branch. The table viewport remains keyboard focusable and named."
+        },
+        {
+          "criterion": "The dedicated detail preserves item actions, workflow, result/history and evidence behavior without changing the API contract.",
+          "status": "met",
+          "evidence": "The detail renders the existing ServiceItem component and its completion/transition callbacks; result and operational history disclosures remain. ServiceOrderEvidencePanel mounts only after its native details disclosure opens. The changed files are frontend service-order files; no API source changed."
+        },
+        {
+          "criterion": "Returning to the list preserves filter/sort/page, scroll position and keyboard focus; responsive controls remain usable.",
+          "status": "met",
+          "evidence": "Opening detail saves scrollTop/scrollLeft; queue state stays mounted; closing restores scroll and focuses the originating detail button, with table-region fallback. CSS uses wrapped queue chips, constrained auto-fit summary cards and stacked detail items at narrow widths. Native buttons/details retain keyboard operation. A live browser visual inspection was not run."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm test (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "45 tests passed; 0 failed."
+        },
+        {
+          "command": "npm run build (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors. Git emitted only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+        },
+        {
+          "command": "Live browser visual inspection",
+          "status": "not-run",
+          "output": "Not performed in this Fixer session; the service-order worktree was not running an app. Responsive CSS and keyboard semantics were reviewed in source."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T8-5C4FD655-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Planner imports this report and records T8 PASS. The browser visual inspection remains a documented limitation for final user validation."
+    }
+  },
+  {
+    "id": "SESSION-T10-23CC58E9",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T10",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:37:06.609Z",
+    "updatedAt": "2027-01-02T11:38:46.422Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T10-23CC58E9.md",
+    "report": {
+      "summary": "Independent T10 Fixer validation PASS for the three-step service-order wizard. Code review confirmed step boundaries, preserved state on Back, per-item overrides after batch defaults, unchanged POST payload, prefill and duplicate checks, and error-state retention. No product files were changed by this Fixer.",
+      "changedFiles": [],
+      "contextEvidence": [
+        {
+          "claim": "The intended creation flow is customer/equipment, service and execution mode, then scheduling/review.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; frontend/src/themes/service-orders/OrderModal.jsx",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Batch defaults affect only the selected field and individual controls remain available for exceptions.",
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx; frontend/src/themes/service-orders/orderWizardModel.js; frontend/src/themes/service-orders/orderWizardModel.test.js",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "The existing creation endpoint, request body, prefill guards and duplicate-equipment checks remain in place.",
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx compared with main",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "The wizard has three steps and Back preserves selected customer, equipment, service settings and schedule values.",
+          "status": "met",
+          "evidence": "Step transitions change only `step`; form state remains mounted and unchanged on Back. `validateOrderStep` checks customer/equipment before Step 2 and activity/path before Step 3. Step heading receives focus after a step change. The reset effect runs when the modal closes, preserving existing reopen behavior."
+        },
+        {
+          "criterion": "Activity and execution-mode defaults can be applied to selected equipment and then overridden per item.",
+          "status": "met",
+          "evidence": "`applyBatch` updates one requested field across current items; each item retains separate activity and execution-mode selectors. Unit tests verify field-specific defaults, preserve the other field, and allow heterogeneous values."
+        },
+        {
+          "criterion": "The final review submits the existing API contract and preserves prefill, duplicate checks, validation and entered values after errors.",
+          "status": "met",
+          "evidence": "Compared with `main`, the `POST /api/service-orders` endpoint and serialized fields are unchanged. Prefill still checks active customer, ownership, family and duplicate equipment. Submit validates item uniqueness/activity/mode. On API failure, catch reports the error without resetting `form` or changing `step`; reset occurs only on close or success."
+        },
+        {
+          "criterion": "The wizard supports narrow screens and keyboard navigation announces step changes.",
+          "status": "met",
+          "evidence": "CSS stacks equipment settings and review rows at widths below 620px. Native form controls are used, the current step is marked with `aria-current=step`, progress has an accessible label, errors use `role=alert`, and step changes focus a heading with the full step label. Live browser inspection was not available during this Fixer run."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm test (frontend/)",
+          "status": "passed",
+          "output": "45 tests passed; 0 failed, including four order-wizard model tests."
+        },
+        {
+          "command": "npm run build (frontend/)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors. Git printed only LF-to-CRLF warnings for Noventa state files changed by the coordinator."
+        },
+        {
+          "command": "Live browser inspection at narrow and desktop widths",
+          "status": "not-run",
+          "output": "Static CSS and keyboard semantics were inspected; no live browser session was available to exercise the wizard visually."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T10-23CC58E9-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Planner imports this report through Noventa and records T10 PASS. No disposable validation files or processes were created; the normal frontend build output was retained."
+    }
+  },
+  {
+    "id": "SESSION-T11-0CEE2767",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T11",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:38:52.082Z",
+    "updatedAt": "2027-01-02T11:40:40.101Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T11-0CEE2767.md",
+    "report": {
+      "summary": "Independent T11 Fixer validation PASS for the three-step service-order wizard. Code review confirmed step navigation, batch defaults and per-item overrides, existing API contract, prefill and duplicate guards, and error-state retention. No product code changed by this Fixer.",
+      "changedFiles": [],
+      "contextEvidence": [
+        {
+          "claim": "The approved flow is customer/equipment, service and execution mode, then scheduling/review.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; frontend/src/themes/service-orders/OrderModal.jsx",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Batch defaults update the selected field while per-equipment controls remain available.",
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx; frontend/src/themes/service-orders/orderWizardModel.js; frontend/src/themes/service-orders/orderWizardModel.test.js",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "The existing POST request body, prefill checks and duplicate-equipment validation remain in place.",
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx compared with main",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "The wizard has three steps and Back preserves customer, equipment, service settings and schedule values.",
+          "status": "met",
+          "evidence": "Changing the step does not reset form state; Back only decrements the step. Validation gates each forward transition. The heading receives focus when a step changes."
+        },
+        {
+          "criterion": "Activity and execution-mode defaults can be applied in batch and overridden per item.",
+          "status": "met",
+          "evidence": "`applyOrderDefault` maps only the requested field across selected items. Existing tests verify each batch field preserves the other and supports differing initial item values; OrderModal keeps per-item selectors after the batch controls."
+        },
+        {
+          "criterion": "Prefill, duplicate checks, payload, and API error behavior are preserved.",
+          "status": "met",
+          "evidence": "Prefill still verifies active customer, equipment ownership/family and duplicate IDs. Submit retains the POST `/api/service-orders` body and validates each item's activity and execution mode. Catch reports errors without resetting form state or leaving the current step; success closes and awaits `onSaved`."
+        },
+        {
+          "criterion": "The wizard remains usable on narrow screens and keyboard navigation announces step changes.",
+          "status": "met",
+          "evidence": "CSS stacks item settings and final-review rows at narrow widths. Native controls remain keyboard-operable; the current step uses `aria-current`, progress is labelled, errors use `role=alert`, and each step change focuses a labelled heading. Live visual/browser interaction was not performed in this Fixer session."
+        },
+        {
+          "criterion": "Live browser interaction at narrow and desktop widths.",
+          "status": "not-applicable",
+          "evidence": "No live browser session was available in this worktree. Responsive CSS and keyboard semantics were reviewed statically; this remains a visual verification limitation, not a product blocker."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm test (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "45 tests passed; 0 failed."
+        },
+        {
+          "command": "npm run build (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors; Git printed only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+        },
+        {
+          "command": "Live browser interaction",
+          "status": "not-run",
+          "output": "Responsive CSS and keyboard semantics were inspected in source; no live browser session was available."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T11-0CEE2767-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Planner imports this report through the Noventa CLI and records T11 PASS. No disposable validation files or processes were created."
+    }
+  },
+  {
+    "id": "SESSION-T12-4D5BC69E",
+    "executionId": "TASK-E04AF975",
+    "taskId": "T12",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T11:40:45.440Z",
+    "updatedAt": "2027-01-02T11:44:40.557Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\service-order-experience\\.agent-ai-noventa\\sessions\\SESSION-T12-4D5BC69E.md",
+    "report": {
+      "summary": "PASS — independent final review of TASK-E04AF975. Reviewed the complete service-order branch diff against the updated SDD, Designer decision, task evidence, current API contracts, and workspace changes. No product code was changed by this Fixer. No disposable validation files or processes were created.",
+      "changedFiles": [],
+      "contextEvidence": [
+        {
+          "claim": "The approved design is a dedicated same-screen detail view, not a drawer, and the submit label is deferred to the separate button-consistency execution.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/spec.md; plan.md; tasks.md",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "T3/T4/T5, T6/T7/T8, and T9/T10/T11 all have recorded passing Fixer validations before T12 review.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; .agent-ai-noventa/state/tasks.json; imported Fixer reports for T4, T5, T7, T8, T10, T11",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "T12 dependency metadata still points only to T8; Planner documented that limitation and held T12 until all implementation and validation tasks passed, without manually editing state JSON.",
+          "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; plan.md",
+          "sourceType": "direct",
+          "confidence": "high"
+        },
+        {
+          "claim": "Live browser visual inspection was unavailable; responsive and keyboard behavior were reviewed statically by the per-task Fixers.",
+          "source": "Fixer reports SESSION-T7-0724D090, SESSION-T8-5C4FD655, SESSION-T10-23CC58E9, and SESSION-T11-0CEE2767",
+          "sourceType": "direct",
+          "confidence": "high"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "The service-order filter row wraps without its own horizontal scrolling; the table keeps contained horizontal and vertical scrolling and keyboard access.",
+          "status": "met",
+          "evidence": "`.service-order-queue` uses flex-wrap and no overflow; filter controls allow wrapping. `.table-scroll` uses contained `overflow:auto` with min-size constraints. The table is a named, focusable region. T4 and T5 independently passed this after the detail change."
+        },
+        {
+          "criterion": "Rows are compact and comparable; a dedicated detail view preserves existing workflows, results, history, evidence, and API behavior while returning to the same queue state.",
+          "status": "met",
+          "evidence": "Rows show order/customer, schedule/technician, status, progress, item count, and a detail action. The dedicated view reuses the existing item/workflow/completion/history/evidence components; evidence mounts on demand. Search, filters, sorting, pagination, scroll, and focus are preserved/restored. T7 and T8 independently passed."
+        },
+        {
+          "criterion": "OS creation is a three-step wizard with preserved back-state, batch defaults and per-item overrides, unchanged POST payload, prefill/duplicate validation, and retained data on API errors.",
+          "status": "met",
+          "evidence": "T9 implements customer/equipment, service/workflow, and schedule/review steps. `POST /api/service-orders` payload and guards remain unchanged; model tests cover batch behavior and validation. T10 and T11 independently passed."
+        },
+        {
+          "criterion": "Responsive and keyboard behavior remains usable on narrow screens.",
+          "status": "met",
+          "evidence": "Static review confirms wrapped queue chips, stacked detail and wizard layouts, native controls, accessible step announcements, focus movement/return, and focus-visible styles. Live browser visual inspection was not run and remains a limitation."
+        },
+        {
+          "criterion": "The branch SDD and validation evidence accurately record the Designer decision, completed gates, submit-label deferral, and T12 metadata limitation.",
+          "status": "met",
+          "evidence": "Planner updated and registered spec.md, plan.md, and tasks.md. The stale T12 dependency is disclosed, and recorded evidence shows the Planner held final review until all preceding Builder/Fixer tasks passed."
+        }
+      ],
+      "verifications": [
+        {
+          "command": "npm test (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "45 tests passed; 0 failed."
+        },
+        {
+          "command": "npm run build (frontend/ in service-order-experience worktree)",
+          "status": "passed",
+          "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+        },
+        {
+          "command": "git diff --check (service-order-experience worktree)",
+          "status": "passed",
+          "output": "No whitespace errors; Git reported only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+        },
+        {
+          "command": "Live browser visual inspection",
+          "status": "not-run",
+          "output": "No app listener/browser session was available in the Fixer worktree; responsive and keyboard behavior were reviewed statically."
+        }
+      ],
+      "updatedArtifacts": [
+        ".agent-ai-noventa/sessions/SESSION-T12-4D5BC69E-report.json"
+      ],
+      "blockers": [],
+      "humanDecisionRequired": false,
+      "nextAction": "Planner records T12 PASS in Noventa, then opens the service-order feature PR after Builder/Fixer delivery is recorded."
+    }
   }
 ]

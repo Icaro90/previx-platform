@@ -1,0 +1,74 @@
+{
+  "summary": "Independent T7 review PASS. OS rows are compact and comparable; the same-screen detail view retains existing actions and operational information; queue controls and pagination state remain mounted while detail is open, and scroll/focus are restored on return. Responsive behavior and keyboard semantics were reviewed in source. A live browser visual inspection was not run because no app listener was available on port 8080.",
+  "changedFiles": [],
+  "contextEvidence": [
+    {
+      "claim": "The approved design is a dedicated detail view in the same screen, with queue state preserved on return; a drawer is out of scope.",
+      "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; Planner message 8f72261b-ccb4-4484-ae0a-f06d6b9bbe27",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "Existing workflow, completion, history, result and evidence interactions remain in the per-item detail content.",
+      "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; frontend/src/themes/service-orders/WorkflowTransitionModal.jsx; frontend/src/themes/service-orders/CompleteOrderModal.jsx; frontend/src/themes/service-orders/ServiceOrderEvidencePanel.jsx",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "No service was listening on port 8080 during this review, so live browser inspection was unavailable without starting a new application process.",
+      "source": "Get-NetTCPConnection -LocalPort 8080 -State Listen returned no listeners",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "OS rows show a concise identity, schedule/technician, status and progress summary.",
+      "status": "met",
+      "evidence": "ServiceOrders.jsx now presents order/customer and queue badge, schedule/technician, status, two progress measures, equipment count, and a native Ver detalhes button; workflow/history/evidence details no longer inflate each row."
+    },
+    {
+      "criterion": "A dedicated OS detail view presents items, workflows, results, history and evidence while preserving existing actions and APIs.",
+      "status": "met",
+      "evidence": "The selected-order branch renders item cards using the existing ServiceItem, workflow transition and completion modal flows. Result and workflow history disclosures remain available. The evidence panel mounts only after its disclosure opens, preserving lazy loading. No API contract was changed."
+    },
+    {
+      "criterion": "Returning to the queue preserves search, filters, ordering, page, scroll and keyboard context.",
+      "status": "met",
+      "evidence": "Queue query/filter/progress/group and useTableControls state stay in the mounted ServiceOrders component. Opening detail stores table scrollTop/scrollLeft; closing restores both and focuses the originating row button, with a named table-region fallback. Navigation and disclosures use native keyboard-operable buttons/details."
+    },
+    {
+      "criterion": "Responsive and focus behavior is usable on mobile and desktop.",
+      "status": "met",
+      "evidence": "CSS review confirms queue chips wrap without their own overflow, the detail summary uses auto-fit columns with a 170px minimum constrained by 100%, item cards stack at 820px, and rows become one column at 480px. Focus-visible styling is present. Live browser visual inspection was not run because no app listener was available on port 8080."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm run build (frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+    },
+    {
+      "command": "npm test (frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "41 tests passed; 0 failed."
+    },
+    {
+      "command": "git diff --check (service-order-experience worktree)",
+      "status": "passed",
+      "output": "No whitespace errors. Git emitted only LF-to-CRLF warnings for coordinator-owned Noventa JSON state files."
+    },
+    {
+      "command": "Get-NetTCPConnection -LocalPort 8080 -State Listen",
+      "status": "passed",
+      "output": "Command was run and returned no listening process; live browser visual inspection was therefore unavailable."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sessions/SESSION-T7-0724D090-report.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Root records T7 PASS with the live-visual-inspection limitation and proceeds through the remaining authorized OS workflow."
+}

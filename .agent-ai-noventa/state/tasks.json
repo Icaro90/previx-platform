@@ -4339,7 +4339,7 @@
     "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
     "reviewOfTaskId": "T9",
     "correctionCycle": 1,
-    "status": "pending",
+    "status": "ready",
     "dependsOn": [
       "T9"
     ],
@@ -4347,7 +4347,7 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:19:58.075Z",
-    "updatedAt": "2027-01-02T01:19:58.075Z"
+    "updatedAt": "2027-01-02T10:57:17.553Z"
   },
   {
     "id": "T11",
@@ -4971,7 +4971,7 @@
     "featureName": "Implementar ordenaÃ§Ã£o por colunas Ãºteis e paginaÃ§Ã£o em listas longasâ€¦",
     "reviewOfTaskId": "T3",
     "correctionCycle": 0,
-    "status": "pending",
+    "status": "ready",
     "dependsOn": [
       "T3"
     ],
@@ -4994,7 +4994,7 @@
     ],
     "verificationSteps": [],
     "createdAt": "2026-12-29T15:20:00.739Z",
-    "updatedAt": "2026-12-29T15:20:00.739Z"
+    "updatedAt": "2027-01-02T10:57:17.462Z"
   },
   {
     "id": "T5",
@@ -5205,7 +5205,7 @@
     "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "reviewOfTaskId": "T3",
     "correctionCycle": 0,
-    "status": "pending",
+    "status": "ready",
     "dependsOn": [
       "T3"
     ],
@@ -5228,7 +5228,7 @@
       "npm run build"
     ],
     "createdAt": "2027-01-02T01:03:31.414Z",
-    "updatedAt": "2027-01-02T01:03:31.414Z"
+    "updatedAt": "2027-01-02T10:57:17.516Z"
   },
   {
     "id": "T5",
@@ -5282,5 +5282,389 @@
     "updatedAt": "2027-01-02T01:20:28.656Z",
     "claimedBy": "SESSION-T6-6D502569",
     "result": "Commit 7c907c7 (fix(auth): clarify first access eligibility) enviado em feature/customer-first-access; PR #65 aberto para main: https://github.com/Icaro90/previx-platform/pull/65. NÃ£o houve merge."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-E04AF975",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "kind": "planning",
+    "title": "Planejar: Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T10:32:17.927Z",
+    "updatedAt": "2027-01-02T10:37:10.693Z",
+    "claimedBy": "SESSION-T1-712BEA53",
+    "result": "Spec, plano e critérios concluídos; mensagem persistida de revisão ao Designer (b9ffca98-b585-4403-8734-f118602aaaa2)."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-E04AF975",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T10:32:17.927Z",
+    "updatedAt": "2027-01-02T10:39:59.092Z",
+    "claimedBy": "SESSION-T2-E20AD9D7",
+    "result": "Designer aprovou a visão dedicada na mesma tela em vez de drawer modal; identificou risco de foco/escape e modais aninhados. Checkpoint registrado; sem decisão humana material. SDD atualizado pelo Planner. T3 liberada."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Remover scroll dos filtros de OS",
+    "description": "Remover overflow horizontal da faixa de filtros e manter scroll interno somente na tabela.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/service-orders.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Filtros não têm scroll horizontal próprio",
+      "Tabela contém scroll x e y",
+      "Filtros continuam acessíveis em 320–820px"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:28.987Z",
+    "updatedAt": "2027-01-02T10:58:23.113Z",
+    "claimedBy": "SESSION-T3-90386F07",
+    "result": "Fixer aprovou T4: Fixer independente: filtros usam flex-wrap sem overflow horizontal; .table-scroll mantém overflow:auto nos eixos x/y, min-width/min-height 0, overscroll contain e touch scrolling; região da tabela tem nome acessível, tabIndex=0 e foco. Filtros mantêm alvos de 44px em mobile. npm run build passou (Vite 7.3.8, 1632 módulos); npm test passou (41/41); git diff --check passou. Sem alterações de produto pelo Fixer."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-E04AF975",
+    "title": "Validar implementação: Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Remover scroll dos filtros de OS",
+    "description": "Testar e validar independentemente a tarefa T3 (Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Remover scroll dos filtros de OS) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-E04AF975 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/service-orders.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Filtros não têm scroll horizontal próprio",
+      "Tabela contém scroll x e y",
+      "Filtros continuam acessíveis em 320–820px"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:29.006Z",
+    "updatedAt": "2027-01-02T10:58:23.107Z",
+    "claimedBy": "SESSION-T4-F6DD4C46",
+    "result": "APROVADO: Fixer independente: filtros usam flex-wrap sem overflow horizontal; .table-scroll mantém overflow:auto nos eixos x/y, min-width/min-height 0, overscroll contain e touch scrolling; região da tabela tem nome acessível, tabIndex=0 e foco. Filtros mantêm alvos de 44px em mobile. npm run build passou (Vite 7.3.8, 1632 módulos); npm test passou (41/41); git diff --check passou. Sem alterações de produto pelo Fixer.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Validar scroll dos filtros de OS",
+    "description": "Revisar T3 contra critérios, teclado, viewports e regressões.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [],
+    "acceptanceCriteria": [
+      "Filtros sem overflow horizontal",
+      "Tabela navegável por teclado",
+      "Filtros e contagens continuam funcionando"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:30.282Z",
+    "updatedAt": "2027-01-02T11:09:46.550Z",
+    "claimedBy": "SESSION-T5-E0685E58",
+    "result": "APROVADO: Fixer independente revalidou T3 após a mudança de T6: filtros quebram sem scroll próprio, tabela contém overflow x/y e é região acessível por teclado; contagens e aria-pressed seguem conectados. Build passou; npm test 41/41; diff-check passou.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Resumir fila e criar detalhe drawer",
+    "description": "Compactar linhas de OS e mover detalhes dos itens para drawer acessível, preservando ações e API.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T4",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css",
+      "frontend/src/themes/service-orders/ServiceOrderDetailDrawer.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Linhas mostram identidade, agenda, status e progresso",
+      "Drawer contém detalhes, workflow, histórico e evidências",
+      "Ações existentes preservadas com foco e Escape"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:31.547Z",
+    "updatedAt": "2027-01-02T11:06:52.665Z",
+    "claimedBy": "SESSION-T6-A541B135",
+    "result": "Builder implementou linhas resumidas e visão de detalhe dedicada com ações/workflow/histórico/evidências sob demanda; fila mantém busca, filtros, ordenação e página, scroll/foco restaurados ao voltar. Build passou; 41 testes passaram; diff-check passou. Handoff importado; Fixer deve validar responsividade/foco em browser."
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-E04AF975",
+    "title": "Validar implementação: Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Resumir fila e criar detalhe drawer",
+    "description": "Testar e validar independentemente a tarefa T6 (Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Resumir fila e criar detalhe drawer) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-E04AF975 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T6"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css",
+      "frontend/src/themes/service-orders/ServiceOrderDetailDrawer.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Linhas mostram identidade, agenda, status e progresso",
+      "Drawer contém detalhes, workflow, histórico e evidências",
+      "Ações existentes preservadas com foco e Escape"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:31.565Z",
+    "updatedAt": "2027-01-02T11:10:55.313Z",
+    "claimedBy": "SESSION-T7-0724D090",
+    "result": "APROVADO: Fixer independente validou linhas compactas e visão dedicada, ações e históricos existentes, evidência sob demanda, retorno preservando busca/filtros/ordem/página/scroll/foco e sem mudança de API. CSS responsivo e controles nativos revisados; build passou, npm test 41/41 e diff-check passou. Inspeção visual ao vivo não realizada, limitação registrada: sem processo escutando em 8080.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Validar fila e drawer da OS",
+    "description": "Revisar a linha resumida, drawer, ações e responsividade do T5.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T5"
+    ],
+    "files": [],
+    "acceptanceCriteria": [
+      "Detalhe completo acessível por teclado",
+      "Ações e API preservadas",
+      "Lista continua filtrável, ordenável e paginada"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:32.842Z",
+    "updatedAt": "2027-01-02T11:38:20.104Z",
+    "claimedBy": "SESSION-T8-5C4FD655",
+    "result": "APROVADO: Fixer independente revisou lista compacta/detalhe dedicado, filtros, ordenação, paginação, ações/workflow/histórico/evidências e retorno com scroll/foco preservados. npm test 45/45, build e diff-check passaram; inspeção visual ao vivo não executada e registrada como limitação.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T9",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Criar OS em três etapas",
+    "description": "Separar cliente/equipamentos, serviços/caminhos por item e agendamento/revisão, mantendo contrato e prefill.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T6",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/OrderModal.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "acceptanceCriteria": [
+      "Três etapas com retorno sem perder dados",
+      "Defaults em lote permitem exceções por item",
+      "Resumo final salva contrato atual e preserva erro/prefill"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:34.108Z",
+    "updatedAt": "2027-01-02T11:36:42.924Z",
+    "claimedBy": "SESSION-T9-98D7F60F",
+    "result": "Builder entregou wizard em três etapas: cliente/equipamentos, serviços/caminhos em lote com exceções por item, agendamento/revisão. Payload POST, prefill, validação de duplicidade e estado em erro preservados. npm test 45/45, build e diff-check passaram; handoff importado."
+  },
+  {
+    "id": "T10",
+    "executionId": "TASK-E04AF975",
+    "title": "Validar implementação: Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Criar OS em três etapas",
+    "description": "Testar e validar independentemente a tarefa T9 (Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Criar OS em três etapas) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-E04AF975 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "reviewOfTaskId": "T9",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T9"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/OrderModal.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "acceptanceCriteria": [
+      "Três etapas com retorno sem perder dados",
+      "Defaults em lote permitem exceções por item",
+      "Resumo final salva contrato atual e preserva erro/prefill"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:34.126Z",
+    "updatedAt": "2027-01-02T11:38:46.378Z",
+    "claimedBy": "SESSION-T10-23CC58E9",
+    "result": "APROVADO: Fixer independente validou três etapas, retorno sem perda, defaults em lote e exceções por item, payload POST/prefill/duplicidade/erro preservados e acessibilidade responsiva por revisão estática. npm test 45/45, build e diff-check passaram; inspeção visual ao vivo não executada e registrada como limitação.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T11",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Validar formulário de criação de OS",
+    "description": "Revisar o wizard, regras por equipamento, prefill, erros e contrato de T7.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [],
+    "acceptanceCriteria": [
+      "Cria OS com item único, lote comum e exceções",
+      "Prefill e validação preservados",
+      "Erro mantém conteúdo e sucesso atualiza fila"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "npm test",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:35.369Z",
+    "updatedAt": "2027-01-02T11:40:40.054Z",
+    "claimedBy": "SESSION-T11-0CEE2767",
+    "result": "APROVADO: Fixer independente revisou três etapas, retorno, padrões em lote e exceções por item, prefill/duplicidade, payload, retenção de erro e atualização após sucesso. npm test 45/45, build e diff-check passaram; revisão visual ao vivo não disponível e registrada como limitação.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T12",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Revisar branch de experiência da OS",
+    "description": "Revisão independente final da branch contra o SDD e validações integradas.",
+    "assignedTo": "fixer",
+    "kind": "branch-review",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T8"
+    ],
+    "files": [],
+    "acceptanceCriteria": [
+      "Critérios T3–T8 cobertos",
+      "Sem regressão de acessibilidade, fluxo ou contrato",
+      "SDD e evidências atualizados"
+    ],
+    "verificationSteps": [
+      "npm test",
+      "npm run build",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:37:36.613Z",
+    "updatedAt": "2027-01-02T11:44:40.513Z",
+    "claimedBy": "SESSION-T12-4D5BC69E",
+    "result": "APROVADO: Revisão final independente: diff alinhado ao Designer/SDD; scroll, lista/detalhe e wizard preservam APIs/ações/dados; todos os Fixers prévios passaram. npm test 45/45, build e diff-check passaram. Limitação: validação visual live não executada, CSS/teclado avaliados estaticamente. Metadata T12 stale documentado e sequência humana do Planner registrada.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T13",
+    "executionId": "TASK-E04AF975",
+    "title": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re… — Validar T3: scroll dos filtros e tabela de OS",
+    "description": "Revisão independente da implementação T3 contra os critérios do SDD; verificar filtros sem overflow próprio, tabela com scroll interno x/y, responsividade 320–820px, foco e ausência de regressão. T3 permanece em review até a conclusão deste gate.",
+    "assignedTo": "fixer",
+    "kind": "branch-review",
+    "featureName": "Implementar as prioridades de UX da tela de Ordens de Serviço: (1) re…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/service-orders/service-orders.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx"
+    ],
+    "acceptanceCriteria": [
+      "Filtros sem scroll próprio",
+      "Tabela mantém scroll interno x/y",
+      "Filtros usáveis em 320–820px e teclado"
+    ],
+    "verificationSteps": [
+      "npm run build",
+      "git diff --check"
+    ],
+    "createdAt": "2027-01-02T10:46:48.934Z",
+    "updatedAt": "2027-01-02T10:48:25.540Z",
+    "claimedBy": "SESSION-T13-A0A9BFFF",
+    "result": "APROVADO: Revisão independente T3: queue/filtros fazem wrap sem overflow próprio; .data-surface é flex coluna (page-content--table-view) e .table-scroll recebe flex 1, min-height:0, overflow:auto nos eixos x/y, com overscroll contain e -webkit-overflow-scrolling touch. Em 320–820px os selects reduzem, fila mantém wrap e 44px de alvo; região da tabela é tabIndex=0 com nome acessível e foco visível global; botões da fila usam :focus-visible. npm run build passou (Vite 7.3.8, 1632 módulos); git diff --check passou. Sem achados.",
+    "reviewVerdict": "pass"
   }
 ]

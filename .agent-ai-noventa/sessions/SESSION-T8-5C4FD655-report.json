@@ -1,0 +1,69 @@
+{
+  "summary": "Independent Fixer review of the compact service-order list and dedicated same-screen detail view. The detail preserves mounted queue controls and restores table scroll/focus on return. No product code was changed by this Fixer; workspace and cleanup were checked.",
+  "changedFiles": [],
+  "contextEvidence": [
+    {
+      "claim": "The approved design is a dedicated detail view in the same screen, not a drawer, and return preserves queue state.",
+      "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; Planner message d1ec48c3-4a3a-4801-b5b3-b5b4cecdc74b",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "Workflow transitions, item completion, history/results and evidence remain wired through the existing components and callbacks.",
+      "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; WorkflowTransitionModal.jsx; CompleteOrderModal.jsx; ServiceOrderEvidencePanel.jsx",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "The feature changes are limited to service-order frontend files; no backend/API source changed in this diff.",
+      "source": "git diff --name-only",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "The table remains compact, filterable, sortable and paginated.",
+      "status": "met",
+      "evidence": "Rows show OS/customer, schedule/technician, status, progress, item count and a native Ver detalhes button. Search/filter state and useTableControls remain in the mounted ServiceOrders component; sortable headers and TablePagination remain in the queue branch. The table viewport remains keyboard focusable and named."
+    },
+    {
+      "criterion": "The dedicated detail preserves item actions, workflow, result/history and evidence behavior without changing the API contract.",
+      "status": "met",
+      "evidence": "The detail renders the existing ServiceItem component and its completion/transition callbacks; result and operational history disclosures remain. ServiceOrderEvidencePanel mounts only after its native details disclosure opens. The changed files are frontend service-order files; no API source changed."
+    },
+    {
+      "criterion": "Returning to the list preserves filter/sort/page, scroll position and keyboard focus; responsive controls remain usable.",
+      "status": "met",
+      "evidence": "Opening detail saves scrollTop/scrollLeft; queue state stays mounted; closing restores scroll and focuses the originating detail button, with table-region fallback. CSS uses wrapped queue chips, constrained auto-fit summary cards and stacked detail items at narrow widths. Native buttons/details retain keyboard operation. A live browser visual inspection was not run."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm test (frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "45 tests passed; 0 failed."
+    },
+    {
+      "command": "npm run build (frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+    },
+    {
+      "command": "git diff --check (service-order-experience worktree)",
+      "status": "passed",
+      "output": "No whitespace errors. Git emitted only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+    },
+    {
+      "command": "Live browser visual inspection",
+      "status": "not-run",
+      "output": "Not performed in this Fixer session; the service-order worktree was not running an app. Responsive CSS and keyboard semantics were reviewed in source."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sessions/SESSION-T8-5C4FD655-report.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Planner imports this report and records T8 PASS. The browser visual inspection remains a documented limitation for final user validation."
+}
