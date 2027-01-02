@@ -5374,7 +5374,7 @@
     "assignedTo": "planner",
     "kind": "planning",
     "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
-    "status": "running",
+    "status": "completed",
     "dependsOn": [
       "T11"
     ],
@@ -5393,7 +5393,8 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:23:01.357Z",
-    "updatedAt": "2027-01-02T01:23:13.336Z",
-    "claimedBy": "SESSION-T12-4A9E4CAB"
+    "updatedAt": "2027-01-02T01:25:10.037Z",
+    "claimedBy": "SESSION-T12-4A9E4CAB",
+    "result": "Commit 26fd1ba (style(ui): standardize system buttons) enviado em feature/system-button-pattern; PR #66 aberto para main: https://github.com/Icaro90/previx-platform/pull/66. Não houve merge."
   }
 ]

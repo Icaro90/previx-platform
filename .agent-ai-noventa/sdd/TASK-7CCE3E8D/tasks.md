@@ -13,7 +13,7 @@
 | T9 | builder | Corrigir overrides específicos para 40px | T8 | review — build e diff passaram |
 | T10 | fixer | Validação automática de T9 | T9 | pending — gate circular do CLI |
 | T11 | fixer | Revalidar alturas, busca, acessibilidade e build | — | completed — pass |
-| T12 | planner | Consolidar evidências, commit e abrir PR | T11 | running |
+| T12 | planner | Consolidar evidências, commit e abrir PR | T11 | completed — PR #66 aberto |
 
 ## Evidência de T11
 
@@ -21,3 +21,8 @@
 - Busca completa não encontrou seletor `.button` com `min-height` explícita abaixo de 40px; CTAs, Novo/Nova, logout quiet e estados de foco/disabled continuam coerentes.
 - `npm run build` passou (Vite 7.3.8, 1.631 módulos); `git diff --check` passou. Testes automatizados não foram executados.
 - Relatório em `t11-fixer-revalidation-report.md`.
+
+## Entrega
+
+- Commit `26fd1ba` enviado para `feature/system-button-pattern`.
+- PR [#66](https://github.com/Icaro90/previx-platform/pull/66) aberto com base `main`; nenhum merge foi feito.

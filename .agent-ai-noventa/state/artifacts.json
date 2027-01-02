@@ -2897,18 +2897,6 @@
     "checksum": "c79ed832bfa24fa8d8abecb8d6d41bb29ea6709ae64a5871b73d56706fed4a91"
   },
   {
-    "path": ".agent-ai-noventa/sdd/TASK-7CCE3E8D/tasks.md",
-    "owner": "planner",
-    "version": 5,
-    "updatedAt": "2027-01-02T01:24:21.457Z",
-    "updatedBy": "planner",
-    "dependsOn": [
-      ".agent-ai-noventa/sdd/TASK-7CCE3E8D/spec.md",
-      ".agent-ai-noventa/sdd/TASK-7CCE3E8D/plan.md"
-    ],
-    "checksum": "5cf3ae2989c162cb7140f046e53d11c9cb3ba13e4bdf6c79a72b2ea1536d2ac4"
-  },
-  {
     "path": ".agent-ai-noventa/sdd/TASK-7CCE3E8D/designer-checkpoint.md",
     "owner": "designer",
     "version": 1,
@@ -2928,5 +2916,17 @@
     "updatedBy": "planner",
     "dependsOn": [],
     "checksum": "40e31c380a8e15edb71b62a57f15f84f1d7c8138ffae6e8151b7f7caa23d7e42"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-7CCE3E8D/tasks.md",
+    "owner": "planner",
+    "version": 6,
+    "updatedAt": "2027-01-02T01:25:22.733Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-7CCE3E8D/spec.md",
+      ".agent-ai-noventa/sdd/TASK-7CCE3E8D/plan.md"
+    ],
+    "checksum": "f00687c038465ce1fad4d1b8fdd5f0e3fda03f046cdf314187bbef5ff1a65dc5"
   }
 ]
