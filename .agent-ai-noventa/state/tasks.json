@@ -5112,6 +5112,220 @@
   },
   {
     "id": "T1",
+    "executionId": "TASK-4BCC9188",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "kind": "planning",
+    "title": "Planejar: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:03:05.360Z",
+    "claimedBy": "SESSION-T1-D8D719B8",
+    "result": "Planner registrou spec/plan/tasks e encaminhou pedido ao Designer; Designer respondeu sem bloqueio ou decisão humana no log (mensagem 4f933d54-4716-46a1-ba27-1abb8d640d68)."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-4BCC9188",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:03:19.157Z",
+    "claimedBy": "SESSION-T2-9FCAC327",
+    "result": "Designer confirmou o parecer no log: rotina primeiro, sem tabs, sem duplicação de extintores próximos, links/estados/mobile preservados e nenhuma alteração de API ou decisão humana."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral",
+    "description": "Mover rotina após o cabeçalho; separar OS abertas de OS agendadas; eliminar alerta duplicado de próximos vencimentos; resumir vencimentos por família com explicação expansível; compactar listas recentes, preservar links/estados/mobile; sem alterar API.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "review",
+    "dependsOn": [
+      "T1",
+      "T2"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+    ],
+    "acceptanceCriteria": [
+      "Rotina aparece após cabeçalho e controles atuais permanecem",
+      "Página não tem abas",
+      "Rótulos distinguem OS abertas do período",
+      "Pontos não duplica próximos vencimentos",
+      "Resumo familiar compacto e detalhes acessíveis",
+      "Links e estados preservados",
+      "Mobile sem overflow"
+    ],
+    "verificationSteps": [
+      "npm run build"
+    ],
+    "createdAt": "2027-01-02T01:03:31.397Z",
+    "updatedAt": "2027-01-02T01:04:17.716Z",
+    "claimedBy": "SESSION-T3-E6B6C3CC",
+    "result": "Implementação concluída; git diff --check passou. Build frontend será validado nesta sessão."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-4BCC9188",
+    "title": "Validar implementação: Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral",
+    "description": "Testar e validar independentemente a tarefa T3 (Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-4BCC9188 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+    ],
+    "acceptanceCriteria": [
+      "Rotina aparece após cabeçalho e controles atuais permanecem",
+      "Página não tem abas",
+      "Rótulos distinguem OS abertas do período",
+      "Pontos não duplica próximos vencimentos",
+      "Resumo familiar compacto e detalhes acessíveis",
+      "Links e estados preservados",
+      "Mobile sem overflow"
+    ],
+    "verificationSteps": [
+      "npm run build"
+    ],
+    "createdAt": "2027-01-02T01:03:31.414Z",
+    "updatedAt": "2027-01-02T01:03:31.414Z"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar Visão geral",
+    "description": "Revisar independentemente os critérios da TASK-4BCC9188, checar semântica/acessibilidade/responsividade e executar npm run build; registrar evidência e aprovar ou devolver achados.",
+    "assignedTo": "fixer",
+    "kind": "repair",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "pending",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css"
+    ],
+    "acceptanceCriteria": [
+      "Critérios de aceite verificados",
+      "Build frontend observado",
+      "Nenhuma regressão crítica"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:03:41.834Z",
+    "updatedAt": "2027-01-02T01:03:41.834Z"
+  },
+  {
+    "id": "T6",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Fechar entrega e abrir PR",
+    "description": "Consolidar SDD e revisão, atualizar status, commit convencional, push e abrir PR para main; não fazer merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "pending",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:03:42.224Z",
+    "updatedAt": "2027-01-02T01:03:42.224Z"
+  },
+  {
+    "id": "T7",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar dashboard independentemente",
+    "description": "Revisar critérios de TASK-4BCC9188 T3, inspecionar Dashboard.jsx e dashboard.css, verificar build registrado e diff. T4 automática está bloqueada por um ciclo do CLI (T4 exige T3 completed, mas T3 review não pode ser retomada).",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+    ],
+    "acceptanceCriteria": [
+      "Critérios da T3 revisados",
+      "Build observado",
+      "Diff sem erros"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:08:18.837Z",
+    "updatedAt": "2027-01-02T01:08:56.217Z",
+    "claimedBy": "SESSION-T7-13C6A3E9",
+    "result": "APROVADO: Revisão independente passou: rotina logo após cabeçalho; sem abas; OS abertas diferenciadas de agendadas; alerta de próximos extintores não duplicado; resumo de até 3 famílias com nota e detalhes nativos; links/estados/mobile preservados e nenhuma API alterada. npm run build passou (Vite 7.3.8, 1631 módulos; 2,68 s) e git diff --check passou com warnings LF→CRLF somente. Não executei testes automatizados. Relatório: .agent-ai-noventa/sdd/TASK-4BCC9188/t4-fixer-report.md.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Consolidar e abrir PR",
+    "description": "Consolidar SDD e revisão independente, commit convencional, push e abrir PR com base main; não fazer merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "completed",
+    "dependsOn": [
+      "T7"
+    ],
+    "files": [
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:08:19.237Z",
+    "updatedAt": "2027-01-02T01:12:48.773Z",
+    "claimedBy": "SESSION-T8-239CC034",
+    "result": "Commit 61cafc6 (feat(dashboard): prioritize operational overview) criado e enviado em feature/dashboard-overview-improvements; PR #63 aberto para main: https://github.com/Icaro90/previx-platform/pull/63. Não houve merge."
+  },
+  {
+    "id": "T1",
     "executionId": "TASK-CCB0057E",
     "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
     "kind": "planning",
