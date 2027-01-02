@@ -1,0 +1,69 @@
+{
+  "summary": "Added viewport-contained scrolling to primary table pages, compact bounded scrolling to dashboard tables, and accessible scroll regions for the dashboard and due portfolio. Preserved equivalent mobile card layouts and made those lists vertically scrollable. Independent Fixer review remains pending.",
+  "changedFiles": [
+    "frontend/src/app/App.jsx",
+    "frontend/src/main.jsx",
+    "frontend/src/shared/ui/table-viewport.css",
+    "frontend/src/themes/dashboard/Dashboard.jsx",
+    "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+    ".agent-ai-noventa/sdd/TASK-CCB0057E/plan.md",
+    ".agent-ai-noventa/sdd/TASK-CCB0057E/tasks.md"
+  ],
+  "contextEvidence": [
+    {
+      "claim": "The Planner identified nine table areas and shared .table-scroll styles with theme overrides.",
+      "source": ".agent-ai-noventa/sdd/TASK-CCB0057E/spec.md",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "The Designer approved viewport remaining-height layout for primary lists, compact caps for dashboard tables, and preservation of equivalent mobile cards.",
+      "source": ".agent-ai-noventa/sdd/TASK-CCB0057E/architecture.md",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "Primary table pages use a viewport-bounded inner scroller on both axes while keeping toolbar and pagination visible.",
+      "status": "met",
+      "evidence": "page-content--table-view sizes the list area below the topbar; table wrappers use min-height: 0 and overflow: auto."
+    },
+    {
+      "criterion": "Dashboard tables remain compact and scroll internally when content exceeds their cap.",
+      "status": "met",
+      "evidence": "The shared table viewport stylesheet gives dashboard table wrappers a responsive 32vh/32dvh compact cap with overflow auto."
+    },
+    {
+      "criterion": "Mobile card alternatives remain available and scroll within the list area.",
+      "status": "met",
+      "evidence": "Existing theme breakpoints continue to display the equivalent extinguisher, family equipment, and hydrant card lists; shared rules make them vertically scrollable."
+    },
+    {
+      "criterion": "Scroll regions can be reached and identified with a keyboard and assistive technology.",
+      "status": "met",
+      "evidence": "Existing table wrappers retain tabIndex and labels; Dashboard and DuePortfolio wrappers now also have focusable labeled regions and visible focus styling."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm run build (frontend)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+    },
+    {
+      "command": "Frontend automated tests",
+      "status": "not-run",
+      "output": "Not run in this Builder step."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sdd/TASK-CCB0057E/plan.md",
+    ".agent-ai-noventa/sdd/TASK-CCB0057E/tasks.md"
+  ],
+  "blockers": [
+    "Independent Fixer review is still pending; T4 has not been marked passed."
+  ],
+  "humanDecisionRequired": false,
+  "nextAction": "Root starts an independent Fixer session for T4 and addresses any findings before PR."
+}

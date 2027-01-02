@@ -38,6 +38,7 @@ const navigationSections = [
 ];
 
 const pageNames = { dashboard: "Visão geral", customers: "Clientes", imports: "Importar dados", extinguishers: "Extintores", hydrants: "Hidrantes, mangueiras e válvulas", "fire-alarms": "Alarmes de incêndio", "emergency-lighting": "Iluminação de emergência", "service-orders": "Ordens de serviço", "due-portfolio": "Vencimentos", sales: "Vendas" };
+const viewportTablePages = new Set(["customers", "extinguishers", "hydrants", "fire-alarms", "emergency-lighting", "due-portfolio", "service-orders", "sales"]);
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -206,7 +207,7 @@ function Workspace({ session, onLogout }) {
         <div className="breadcrumb"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>
         <div className="topbar-right"><span>{new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date()).replaceAll(".", "")}</span><button className="logout-button" type="button" onClick={onLogout}>Sair</button><span className="profile-avatar">{String(session.username || "OP").slice(0, 2).toUpperCase()}</span></div>
       </header>
-      <div className="page-content">
+      <div className={`page-content${viewportTablePages.has(page) ? " page-content--table-view" : ""}`}>
         {page === "users" && role === "ADMIN" ? <InvitationAdmin {...actions} /> : <VisibleTheme data={data} navigate={navigate} createFamily={equipmentCreateRequest.family} createRequestKey={equipmentCreateRequest.key} isAdmin={role === "ADMIN"} {...actions} />}
       </div>
     </main>
