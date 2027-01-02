@@ -3060,5 +3060,17 @@
     "correlationId": "93c0ca63-0672-4807-94cc-b182cb3ab8a3",
     "responseTo": "f6087fba-eff2-46c6-b356-c90816178590",
     "createdAt": "2026-12-30T04:27:32.189Z"
+  },
+  {
+    "id": "a7a0721d-5aec-425b-af0e-ac6127957fea",
+    "executionId": "TASK-CCB0057E",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise a feature, o plano e as tarefas; indique ajustes, riscos e decisões humanas necessários.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "f035dc10-9688-4795-be58-9775e63265ac",
+    "createdAt": "2027-01-02T00:35:07.316Z"
   }
 ]
