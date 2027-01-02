@@ -30,12 +30,13 @@ class AccountAccessApplicationServiceTest {
     }
 
     @Test
-    void firstAccessValidatesPasswordLengthAndDoesNotRevealUnknownLogin() {
+    void firstAccessValidatesPasswordLengthAndRejectsUnknownLogin() {
         var store = new InMemoryAccountAccessStore();
         var service = service(store);
         assertThrows(InvalidAccountAccessRequestException.class, () -> service.completeFirstAccess("operator-a", "short"));
 
-        service.completeFirstAccess("missing-user", "a-long-first-password");
+        assertThrows(FirstAccessNotFoundException.class,
+                () -> service.completeFirstAccess("missing-user", "a-long-first-password"));
         assertFalse(store.firstAccessPending);
         assertEquals("initial-hash", store.passwordHash);
     }
