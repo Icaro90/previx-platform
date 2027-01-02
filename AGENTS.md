@@ -8,6 +8,14 @@ O projeto mantém backend em `backend/` (Java 21, Spring Boot 4.2.1, Gradle e ar
 
 ## Execução colaborativa com Codex
 
+### Atualização da `main` local e execução da aplicação
+
+- Antes de atualizar a `main` local, pare a aplicação Previx que estiver rodando neste workspace. Identifique o processo e confirme que pertence ao Previx antes de encerrá-lo; não finalize processos desconhecidos apenas por ocuparem uma porta.
+- Atualize a `main` com `git fetch origin main`, `git switch main` e `git pull --ff-only origin main`.
+- Depois do fast-forward, reconstrua e inicie a aplicação a partir da `main` atualizada usando o comando documentado em `.agent-ai-noventa/context/project-context.md`.
+- Verifique que o backend responde no endereço esperado e que o frontend servido corresponde ao build novo. Informe a URL e qualquer limitação encontrada.
+- Se uma porta, banco ou outro processo impedir a parada ou reinicialização, não declare a atualização concluída nem altere/remova dados para contornar o bloqueio; identifique o processo/causa e comunique o bloqueio.
+
 - **Classifique antes de iniciar agentes ou artefatos.** Pergunta, análise ou pesquisa somente de leitura não cria branch, worktree, execução Noventa ou SDD. Responda com evidências e fontes quando aplicável.
 - Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critério de pronto e validação no próprio PR/tarefa; não exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor não puder validar independentemente.
 - Para feature, mudança de fluxo, bug de escopo médio ou débito técnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). Faça checkpoint do Designer quando houver UX, arquitetura, segurança, contrato/API, migração ou risco material. Para mudança trivial, o Planner registra que o checkpoint não se aplica, sem abrir uma tarefa de Designer apenas por formalidade.
