@@ -4376,51 +4376,59 @@
   },
   {
     "id": "T7",
-    "executionId": "TASK-E8C8C71C",
-    "title": "Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦ â€” Corrigir validaÃ§Ã£o da feature",
-    "description": "Corrigir a implementaÃ§Ã£o da feature \"Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦\" com base nos achados do Fixer.\n\nTarefa Builder original: T3\nAchados/evidÃªncias: \"Dashboard error is isolated, but dashboard null makes existing metric cards render missing counts as 0; details in t4-fixer-review.md\"\n\nDepois, executar os testes relevantes e registrar as alteraÃ§Ãµes. Se a falha revelar regra de negÃ³cio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
-    "assignedTo": "builder",
-    "kind": "correction",
-    "featureName": "Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦",
-    "reviewOfTaskId": "T3",
-    "correctionCycle": 2,
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar dashboard independentemente",
+    "description": "Revisar critérios de TASK-4BCC9188 T3, inspecionar Dashboard.jsx e dashboard.css, verificar build registrado e diff. T4 automática está bloqueada por um ciclo do CLI (T4 exige T3 completed, mas T3 review não pode ser retomada).",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "status": "completed",
-    "dependsOn": [
-      "T6",
-      "T2"
-    ],
+    "dependsOn": [],
     "files": [
       "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/dashboard/dashboard.css"
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
     ],
-    "createdAt": "2026-12-29T04:18:29.687Z",
-    "updatedAt": "2026-12-29T04:20:10.572Z",
-    "claimedBy": "SESSION-T7-7DACBA65",
-    "result": "Cards mÃ©tricos agora mostram placeholder de carregamento/indisponibilidade e nÃ£o convertem campos ausentes em zero; dados vÃ¡lidos preservados. npm --prefix frontend run build e git diff --check passaram. Ver builder-implementation.md; solicita Fixer revalidar T8."
+    "acceptanceCriteria": [
+      "Critérios da T3 revisados",
+      "Build observado",
+      "Diff sem erros"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:08:18.837Z",
+    "updatedAt": "2027-01-02T01:08:56.217Z",
+    "claimedBy": "SESSION-T7-13C6A3E9",
+    "result": "APROVADO: Revisão independente passou: rotina logo após cabeçalho; sem abas; OS abertas diferenciadas de agendadas; alerta de próximos extintores não duplicado; resumo de até 3 famílias com nota e detalhes nativos; links/estados/mobile preservados e nenhuma API alterada. npm run build passou (Vite 7.3.8, 1631 módulos; 2,68 s) e git diff --check passou com warnings LF→CRLF somente. Não executei testes automatizados. Relatório: .agent-ai-noventa/sdd/TASK-4BCC9188/t4-fixer-report.md.",
+    "reviewVerdict": "pass"
   },
   {
     "id": "T8",
-    "executionId": "TASK-E8C8C71C",
-    "title": "Validar implementaÃ§Ã£o: Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦ â€” Corrigir validaÃ§Ã£o da feature",
-    "description": "Testar e validar independentemente a tarefa T7 (Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦ â€” Corrigir validaÃ§Ã£o da feature) contra os critÃ©rios de aceite. Registrar comandos e evidÃªncias. Se falhar, usar noventa task review TASK-E8C8C71C T7 fail \"<achados com evidÃªncia>\" para devolver a correÃ§Ã£o ao Builder.",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦",
-    "reviewOfTaskId": "T3",
-    "correctionCycle": 2,
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Consolidar e abrir PR",
+    "description": "Consolidar SDD e revisão independente, commit convencional, push e abrir PR com base main; não fazer merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "status": "completed",
     "dependsOn": [
       "T7"
     ],
     "files": [
       "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/dashboard/dashboard.css"
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/tasks.md"
     ],
-    "createdAt": "2026-12-29T04:18:29.698Z",
-    "updatedAt": "2026-12-29T04:20:10.572Z",
-    "claimedBy": "SESSION-T8-E1E6D035",
-    "result": "APROVADO: \"Quatro cards e bloco mostram indisponibilidade no erro dashboard; falhas de outras APIs nÃ£o definem dashboardError; atualizaÃ§Ãµes funcionais preservadas. npm build passou (1627 mÃ³dulos), git diff --check passou. EvidÃªncia em t4-fixer-review.md; cenÃ¡rio de erro inspecionado, sem teste automatizado dedicado.\"",
-    "reviewVerdict": "pass"
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:08:19.237Z",
+    "updatedAt": "2027-01-02T01:12:48.773Z",
+    "claimedBy": "SESSION-T8-239CC034",
+    "result": "Commit 61cafc6 (feat(dashboard): prioritize operational overview) criado e enviado em feature/dashboard-overview-improvements; PR #63 aberto para main: https://github.com/Icaro90/previx-platform/pull/63. Não houve merge."
   },
   {
     "id": "T12",
@@ -5112,29 +5120,29 @@
   },
   {
     "id": "T1",
-    "executionId": "TASK-291D9034",
-    "featureName": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦",
+    "executionId": "TASK-4BCC9188",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "kind": "planning",
-    "title": "Planejar: Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦",
-    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitaÃ§Ã£o persistida para avaliar ajustes, riscos e decisÃµes de arquitetura.",
+    "title": "Planejar: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
     "assignedTo": "planner",
     "status": "completed",
     "dependsOn": [],
     "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T00:39:55.049Z",
-    "updatedAt": "2027-01-02T00:43:19.999Z",
-    "claimedBy": "SESSION-T1-81BE7E07",
-    "result": "Planner criou SDD detalhado, reconciliou o estado atual e enviou checkpoint persistente ao Designer; sem nova decisÃ£o humana pendente."
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:03:05.360Z",
+    "claimedBy": "SESSION-T1-D8D719B8",
+    "result": "Planner registrou spec/plan/tasks e encaminhou pedido ao Designer; Designer respondeu sem bloqueio ou decisão humana no log (mensagem 4f933d54-4716-46a1-ba27-1abb8d640d68)."
   },
   {
     "id": "T2",
-    "executionId": "TASK-291D9034",
-    "featureName": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦",
+    "executionId": "TASK-4BCC9188",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "kind": "architecture-review",
-    "title": "Revisar arquitetura: Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦",
-    "description": "Checkpoint obrigatÃ³rio antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessÃ¡ria e decisÃ£o humana. Concluir com evidÃªncia quando nÃ£o houver bloqueio; manter bloqueado se depender de decisÃ£o do usuÃ¡rio.",
+    "title": "Revisar arquitetura: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
     "assignedTo": "designer",
     "status": "completed",
     "dependsOn": [
@@ -5143,80 +5151,81 @@
     "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T00:39:55.049Z",
-    "updatedAt": "2027-01-02T00:45:38.117Z",
-    "claimedBy": "SESSION-T2-68FC1D55",
-    "result": "Checkpoint de seguranÃ§a concluÃ­do sem nova decisÃ£o de produto. Preflight deve ser rate-limited/no-store e sem PII; conclusÃ£o revalida e retorna estado real sob lock; login normal revela desabilitaÃ§Ã£o somente apÃ³s senha vÃ¡lida."
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:03:19.157Z",
+    "claimedBy": "SESSION-T2-9FCAC327",
+    "result": "Designer confirmou o parecer no log: rotina primeiro, sem tabs, sem duplicação de extintores próximos, links/estados/mobile preservados e nenhuma alteração de API ou decisão humana."
   },
   {
     "id": "T3",
-    "executionId": "TASK-291D9034",
-    "title": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦ â€” Implementar primeiro acesso e mensagens de conta desabilitada",
-    "description": "No primeiro acesso, pedir apenas login; retornar estados elegÃ­vel/nÃ£o encontrado/desabilitado/jÃ¡ ativado e sÃ³ mostrar senha/confirmar para elegÃ­vel. Login normal deve informar cliente desabilitado apenas apÃ³s senha correta, mantendo resposta genÃ©rica para credenciais invÃ¡lidas. Rate-limit/no-store no preflight, revalidaÃ§Ã£o ao concluir, tenant e fluxo admin de troca obrigatÃ³ria preservados.",
+    "executionId": "TASK-4BCC9188",
+    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral",
+    "description": "Mover rotina após o cabeçalho; separar OS abertas de OS agendadas; eliminar alerta duplicado de próximos vencimentos; resumir vencimentos por família com explicação expansível; compactar listas recentes, preservar links/estados/mobile; sem alterar API.",
     "assignedTo": "builder",
     "kind": "implementation",
-    "featureName": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "status": "review",
     "dependsOn": [
+      "T1",
       "T2"
     ],
     "files": [
-      "frontend/src/themes/auth/Login.jsx",
-      "frontend/src/themes/auth/authFlow.js",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AccountAccessController.java",
-      "backend/src/main/java/com/previx/platform/extinguisher/application/auth/AccountAccessApplicationService.java",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/persistence/AccountAccessJpaAdapter.java",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter/out/security/ConfiguredAndPersistedUserAdapter.java",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilter.java"
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
     ],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T00:47:24.681Z",
-    "updatedAt": "2027-01-02T00:52:31.782Z",
-    "claimedBy": "SESSION-T3-7C17AEDF",
-    "result": "Builder concluÃ­do: preflight minimalista, estados do primeiro acesso, revalidaÃ§Ã£o transacional sob lock user/customer, rate limit/no-store e distinÃ§Ã£o disabled apenas apÃ³s senha correta; backend/frontend compilados. Aguardando Fixer independente."
+    "acceptanceCriteria": [
+      "Rotina aparece após cabeçalho e controles atuais permanecem",
+      "Página não tem abas",
+      "Rótulos distinguem OS abertas do período",
+      "Pontos não duplica próximos vencimentos",
+      "Resumo familiar compacto e detalhes acessíveis",
+      "Links e estados preservados",
+      "Mobile sem overflow"
+    ],
+    "verificationSteps": [
+      "npm run build"
+    ],
+    "createdAt": "2027-01-02T01:03:31.397Z",
+    "updatedAt": "2027-01-02T01:04:17.716Z",
+    "claimedBy": "SESSION-T3-E6B6C3CC",
+    "result": "Implementação concluída; git diff --check passou. Build frontend será validado nesta sessão."
   },
   {
     "id": "T4",
-    "executionId": "TASK-CCB0057E",
-    "title": "Validar implementaÃ§Ã£o: Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦ â€” Aplicar rolagem interna responsiva a todas as tabelas",
-    "description": "Testar e validar independentemente a tarefa T3 (Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦ â€” Aplicar rolagem interna responsiva a todas as tabelas) contra os critÃ©rios de aceite e passos de verificaÃ§Ã£o registrados. Se falhar, usar noventa task review TASK-CCB0057E <FIXER-TASK-ID> fail \"<achados com evidÃªncia>\" para devolver a correÃ§Ã£o ao Builder.",
+    "executionId": "TASK-4BCC9188",
+    "title": "Validar implementação: Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral",
+    "description": "Testar e validar independentemente a tarefa T3 (Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Reorganizar Visão geral) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-4BCC9188 <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
     "assignedTo": "fixer",
     "kind": "validation",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
     "reviewOfTaskId": "T3",
     "correctionCycle": 0,
-    "status": "completed",
+    "status": "pending",
     "dependsOn": [
       "T3"
     ],
     "files": [
-      "frontend/src/shared/ui/styles.css",
-      "frontend/src/themes/customers/Customers.jsx",
-      "frontend/src/themes/customers/customers.css",
       "frontend/src/themes/dashboard/Dashboard.jsx",
       "frontend/src/themes/dashboard/dashboard.css",
-      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-      "frontend/src/themes/due-portfolio/due-portfolio.css",
-      "frontend/src/themes/extinguishers/Extinguishers.jsx",
-      "frontend/src/themes/extinguishers/extinguishers.css",
-      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
-      "frontend/src/themes/fire-safety/family-equipment.css",
-      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
-      "frontend/src/themes/hydrants/hydrant-family.css",
-      "frontend/src/themes/sales/Sales.jsx",
-      "frontend/src/themes/sales/sales.css",
-      "frontend/src/themes/service-orders/ServiceOrders.jsx",
-      "frontend/src/themes/service-orders/service-orders.css"
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
+      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
     ],
-    "acceptanceCriteria": [],
-    "verificationSteps": [],
-    "createdAt": "2027-01-02T00:38:39.972Z",
-    "updatedAt": "2027-01-02T00:48:11.650Z",
-    "claimedBy": "SESSION-T4-157371FE",
-    "result": "APROVADO: RevisÃ£o independente aprovada: wrappers das 9 Ã¡reas usam rolagem contida; listas principais recebem altura viewport abaixo do topbar com min-height/min-width 0 e overflow auto; dashboard usa cap compacto; toolbar/paginaÃ§Ã£o ficam fora; foco/regiÃ£o acessÃ­vel estÃ¡ presente; cards mobile equivalentes preservados; build frontend passou (1632 mÃ³dulos). Sem testes automatizados.",
-    "reviewVerdict": "pass"
+    "acceptanceCriteria": [
+      "Rotina aparece após cabeçalho e controles atuais permanecem",
+      "Página não tem abas",
+      "Rótulos distinguem OS abertas do período",
+      "Pontos não duplica próximos vencimentos",
+      "Resumo familiar compacto e detalhes acessíveis",
+      "Links e estados preservados",
+      "Mobile sem overflow"
+    ],
+    "verificationSteps": [
+      "npm run build"
+    ],
+    "createdAt": "2027-01-02T01:03:31.414Z",
+    "updatedAt": "2027-01-02T01:03:31.414Z"
   },
   {
     "id": "T5",

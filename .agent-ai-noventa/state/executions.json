@@ -700,6 +700,25 @@
     "updatedAt": "2027-01-02T01:20:41.417Z"
   },
   {
+    "id": "TASK-4BCC9188",
+    "request": "Melhorar a hierarquia da Visão geral: manter página única sem abas; rotina da operação primeiro; reduzir duplicação de métricas e alertas; resumir vencimentos por família com detalhes acessíveis; preservar links, estados, mobile e sem alterar APIs.",
+    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ],
+    "createdAt": "2027-01-02T01:01:28.682Z",
+    "updatedAt": "2027-01-02T01:13:13.523Z"
+  },
+  {
     "id": "TASK-CCB0057E",
     "request": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner de todas as tabelas do sistema, sem a pÃ¡gina crescer por causa da tabela.",
     "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦",
