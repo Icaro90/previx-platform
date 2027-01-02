@@ -1706,6 +1706,947 @@
     "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-D185E2A7.md"
   },
   {
+    "id": "SESSION-T1-81BE7E07",
+    "executionId": "TASK-291D9034",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:40:02.313Z",
+    "updatedAt": "2027-01-02T00:43:20.016Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T1-81BE7E07.md"
+  },
+  {
+    "id": "SESSION-T2-68FC1D55",
+    "executionId": "TASK-291D9034",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:43:40.166Z",
+    "updatedAt": "2027-01-02T00:45:38.126Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T2-68FC1D55.md"
+  },
+  {
+    "id": "SESSION-T3-7C17AEDF",
+    "executionId": "TASK-291D9034",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2027-01-02T00:47:34.440Z",
+    "updatedAt": "2027-01-02T00:47:40.691Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T3-7C17AEDF.md"
+  },
+  {
+    "id": "SESSION-T5-C573CC41",
+    "executionId": "TASK-291D9034",
+    "taskId": "T5",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:16:01.373Z",
+    "updatedAt": "2027-01-02T01:16:23.266Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦ â€” Validar primeiro acesso\nRevisar independente da TASK-291D9034 T3: elegibilidade por login, estados de conta desabilitada/ativada, revalidaÃ§Ã£o e isolamento de tenant; executar compileJava e frontend build. T4 automÃ¡tica pode estar presa na dependÃªncia do Builder em review.\nPrimeiro acesso revela senha sÃ³ apÃ³s login elegÃ­vel\nConta desabilitada tem motivo claro apÃ³s senha correta\nConclusÃ£o revalida sob lock\nRate limit e no-store preservados\nTenant e respostas genÃ©ricas preservados\nBackend e frontend compilam\nbackend/gradlew.bat compileJava; frontend npm run build",
+      "retrievedAt": "2027-01-02T01:16:01.373Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "README.md",
+          "lineStart": 40,
+          "lineEnd": 42,
+          "text": "\nEm Bash/Git Bash, tambÃ©m Ã© possÃ­vel executar `bash ./run.sh`. Os scripts iniciam frontend e backend e encerram ambos com Ctrl+C. Para teste local, os padrÃµes sÃ£o usuÃ¡rio `admin` e senha `123`; vocÃª pode sobrescrevÃª-los pelas variÃ¡veis `APP_AUTH_USERNAME`, `APP_AUTH_PASSWORD`, `APP_JWT_SECRET` e `APP_JWT_EXPIRATION_SECONDS`. Os scripts prendem o backend e o frontend a `127.0.0.1`; o proxy local encaminha `/api` para o backend nesse endereÃ§o. As credenciais padrÃ£o sÃ£o somente para desenvolvimento local e nÃ£o devem ser usadas em implantaÃ§Ã£o. Em produÃ§Ã£o, configure credenciais e chave seguras e defina explicitamente a interface de rede conforme o ambiente. Acesse o frontend em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8080`. O token fica em memÃ³ria no navegador; atualizar a pÃ¡gina exige novo login.\n",
+          "score": 33.915,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 22,
+          "lineEnd": 24,
+          "text": "- Mantenha os status e resultados da execuÃ§Ã£o no Noventa usando a CLI quando houver uma execuÃ§Ã£o criada. Registre mensagens e dependÃªncias relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanÃ§as de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critÃ©rios, contrato e validaÃ§Ã£o pertinente. O Builder corrige e o Fixer revalida. NÃ£o exija sessÃ£o de Fixer para pesquisa somente de leitura ou alteraÃ§Ã£o trivial jÃ¡ coberta por revisÃ£o/CI; registre a validaÃ§Ã£o proporcional.\n- ApÃ³s o Planner fechar uma feature ou mudanÃ§a de risco, inicie Designer antes do Builder. O Designer registra questÃµes de fluxo, arquitetura, contrato, UX e riscos ou `sem revisÃ£o de design necessÃ¡ria` com justificativa. Para ajuste trivial, registre por que checkpoint nÃ£o se aplica e nÃ£o abra uma etapa pendente sem trabalho.",
+          "score": 25.661,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 77,
+          "lineEnd": 79,
+          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"UsuÃ¡rio ou senha invÃ¡lidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"NÃ£o foi possÃ­vel atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"NÃ£o foi possÃ­vel concluir o primeiro acesso. Confira e tente novamente.\" : \"NÃ£o foi possÃ­vel verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
+          "score": 24.728,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 105,
+          "lineEnd": 107,
+          "text": "    {mode !== AUTH_MODE.REQUIRED_PASSWORD_CHANGE && <div className=\"auth-mode-links\">{mode !== LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(LOGIN)}>Voltar para o login</button>}{mode === LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(FIRST_ACCESS)}>Primeiro acesso</button>}</div>}\n    <p className=\"auth-footnote\">No primeiro acesso, informe o login definido pelo administrador e escolha sua senha.</p>\n  </section><div className=\"auth-orbit orbit-one\"/><div className=\"auth-orbit orbit-two\"/></main>;",
+          "score": 24.728,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 66,
+          "lineEnd": 68,
+          "text": "- **Como provar:** medir tempo atÃ© primeiro valor, conclusÃ£o da configuraÃ§Ã£o, erros/duplicados por importaÃ§Ã£o e uso continuado apÃ³s 30/60/90 dias.\n- **DependÃªncias e questÃµes:** definir entidades/campos importÃ¡veis, regras para conflitos, validaÃ§Ã£o e desfazer importaÃ§Ã£o, limites de arquivo, proteÃ§Ã£o de dados e como o prazo de migraÃ§Ã£o aparece para empresa e suporte. DecisÃ£o confirmada: criar entidade prÃ³pria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transiÃ§Ã£o de `customerId`, contas e dados existentes para esse tenant. O catÃ¡logo de grupos, formato, prazo e tratamento de erros continuam pendentes. IntegraÃ§Ã£o com sistemas externos nÃ£o estÃ¡ assumida.\n",
+          "score": 24.046,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 91,
+          "lineEnd": 93,
+          "text": "    {result?.groups && <section className=\"surface import-result\"><h2>Resultado da importaÃ§Ã£o</h2>{Object.entries(result.groups).map(([group, rows]) => <div key={group}><h3>{groups.find((item) => item.id === group)?.label || group}</h3><p>{rows.filter((row) => row.status === \"imported\").length} importadas Â· {rows.filter((row) => row.status === \"error\").length} com erro</p>{rows.filter((row) => row.issue).map((row) => <p className=\"import-result-error\" key={`${group}-${row.line}`}>Linha {row.line}: {row.issue}</p>)}</div>)}<button className=\"import-template\" type=\"button\" onClick={async () => { try { const { blob, fileName } = await apiBlob(`/api/imports/${encodeURIComponent(result.batchId)}/report`); const url = URL.createObjectURL(blob); const anchor = document.createElement(\"a\"); anchor.href = url; anchor.download = fileName; anchor.click(); URL.revokeObjectURL(url); } catch (error) { onError(error.message || \"NÃ£o foi possÃ­vel baixar o relatÃ³rio.\"); } }}><Download size={14} /> Baixar relatÃ³rio CSV</button></section>}\n    <div className=\"import-actions\"><p>Clientes precisam existir antes de importar equipamentos, ordens ou vendas. Ordens tambÃ©m podem precisar de equipamentos jÃ¡ ca",
+          "score": 22.274,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/CustomerModal.jsx",
+          "lineStart": 71,
+          "lineEnd": 73,
+          "text": "      <Field label=\"EndereÃ§o / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, nÃºmero, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuÃ¡rio ainda nÃ£o definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatÃ³ria pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca jÃ¡ exigida\" : saving ? \"Salvandoâ€¦\" : \"Exigir troca de senha no prÃ³ximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuÃ¡rio interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
+          "score": 21.846,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 74,
+          "lineEnd": 76,
+          "text": "\nA carga Ã© idempotente e pode ser repetida a cada inicializaÃ§Ã£o. Os registros sÃ£o fictÃ­cios e identificados pelo prefixo `DEMO-T7CFF5345`. SÃ£o criados clientes, equipamentos, grupos, vendas, ordens e itens para todos os tipos, estados, etapas, modos de execuÃ§Ã£o, resultados e faixas de datas suportados. Nenhum usuÃ¡rio ou senha padrÃ£o Ã© criado. Use a conta admin configurada pelo ambiente; contas de cliente para testes de isolamento devem ser provisionadas separadamente.\n",
+          "score": 21.213,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/test/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilterTest.java",
+          "lineStart": 15,
+          "lineEnd": 17,
+          "text": "\n        assertEquals(\"/api/auth/login\", AuthenticationRateLimitFilter.requestPath(request));\n        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(request));",
+          "score": 19.653,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/test/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilterTest.java",
+          "lineStart": 52,
+          "lineEnd": 54,
+          "text": "        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(firstAccess));\n        assertTrue(AuthenticationRateLimitFilter.isLimitedRequest(login));\n        assertFalse(AuthenticationRateLimitFilter.isLimitedRequest(passwordReset));",
+          "score": 19.653,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 124,
+          "lineEnd": 126,
+          "text": "\nO objetivo final Ã© retenÃ§Ã£o. Para conectar cada iniciativa a esse resultado, estabelecer baseline e coortes antes/depois; acompanhar retenÃ§Ã£o em 30/60/90 dias, retorno semanal por empresa, tempo atÃ© primeiro valor, conclusÃ£o de tarefas e uso por papel. Esses indicadores sÃ£o sugestÃµes para validar, nÃ£o telemetria cuja existÃªncia foi confirmada.\n",
+          "score": 18.366,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/main/java/com/previx/platform/extinguisher/adapter/config/AuthenticationRateLimitFilter.java",
+          "lineStart": 18,
+          "lineEnd": 20,
+          "text": "/** Limits public login and first-access endpoints, using the peer address. */\npublic final class AuthenticationRateLimitFilter extends OncePerRequestFilter {\n    private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticationRateLimitFilter.class);",
+          "score": 16.855,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T5-C573CC41.md"
+  },
+  {
+    "id": "SESSION-T6-6D502569",
+    "executionId": "TASK-291D9034",
+    "taskId": "T6",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:18:26.928Z",
+    "updatedAt": "2027-01-02T01:20:28.673Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦ â€” Consolidar auth e abrir PR\nAtualizar SDD com a revisÃ£o do Fixer, commit Conventional, push branch feature/customer-first-access e abrir PR para main; sem merge.",
+      "retrievedAt": "2027-01-02T01:18:26.928Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 77,
+          "lineEnd": 79,
+          "text": "    } catch (failure) {\n      const fallback = mode === LOGIN ? \"UsuÃ¡rio ou senha invÃ¡lidos.\" : mode === AUTH_MODE.REQUIRED_PASSWORD_CHANGE ? \"NÃ£o foi possÃ­vel atualizar a senha. Entre novamente para repetir o processo.\" : firstAccessEligible ? \"NÃ£o foi possÃ­vel concluir o primeiro acesso. Confira e tente novamente.\" : \"NÃ£o foi possÃ­vel verificar o login. Tente novamente.\";\n      const message = failure.message || fallback;",
+          "score": 24.728,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, anÃ¡lise ou pesquisa somente de leitura nÃ£o cria branch, worktree, execuÃ§Ã£o Noventa ou SDD. Responda com evidÃªncias e fontes quando aplicÃ¡vel.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critÃ©rio de pronto e validaÃ§Ã£o no prÃ³prio PR/tarefa; nÃ£o exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor nÃ£o puder validar independentemente.\n- Para feature, mudanÃ§a de fluxo, bug de escopo mÃ©dio ou dÃ©bito tÃ©cnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). FaÃ§a checkpoint do Designer quando houver UX, arquitetura, seguranÃ§a, contrato/API, migraÃ§Ã£o ou risco material. Para mudanÃ§a trivial, o Planner registra que o checkpoint nÃ£o se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
+          "score": 20.648,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/auth/Login.jsx",
+          "lineStart": 104,
+          "lineEnd": 106,
+          "text": "    </form>\n    {mode !== AUTH_MODE.REQUIRED_PASSWORD_CHANGE && <div className=\"auth-mode-links\">{mode !== LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(LOGIN)}>Voltar para o login</button>}{mode === LOGIN && <button className=\"auth-mode-link\" type=\"button\" onClick={() => switchMode(FIRST_ACCESS)}>Primeiro acesso</button>}</div>}\n    <p className=\"auth-footnote\">No primeiro acesso, informe o login definido pelo administrador e escolha sua senha.</p>",
+          "score": 20.443,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 22,
+          "lineEnd": 24,
+          "text": "- Mantenha os status e resultados da execuÃ§Ã£o no Noventa usando a CLI quando houver uma execuÃ§Ã£o criada. Registre mensagens e dependÃªncias relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanÃ§as de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critÃ©rios, contrato e validaÃ§Ã£o pertinente. O Builder corrige e o Fixer revalida. NÃ£o exija sessÃ£o de Fixer para pesquisa somente de leitura ou alteraÃ§Ã£o trivial jÃ¡ coberta por revisÃ£o/CI; registre a validaÃ§Ã£o proporcional.\n- ApÃ³s o Planner fechar uma feature ou mudanÃ§a de risco, inicie Designer antes do Builder. O Designer registra questÃµes de fluxo, arquitetura, contrato, UX e riscos ou `sem revisÃ£o de design necessÃ¡ria` com justificativa. Para ajuste trivial, registre por que checkpoint nÃ£o se aplica e nÃ£o abra uma etapa pendente sem trabalho.",
+          "score": 14.704,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/CustomerModal.jsx",
+          "lineStart": 71,
+          "lineEnd": 73,
+          "text": "      <Field label=\"EndereÃ§o / unidade\" className=\"field-wide\"><input maxLength=\"300\" value={form.address} onChange={update(\"address\")} placeholder=\"Rua, nÃºmero, cidade\" /></Field>\n      {editing && isAdmin && <section className=\"customer-access-panel field-wide\" aria-label=\"Acesso da conta\"><div><strong>Acesso da conta</strong><p>{!accountAccess ? \"Nenhuma conta vinculada a esta empresa.\" : accountAccess.firstAccessPending ? \"Primeiro acesso pendente. O usuÃ¡rio ainda nÃ£o definiu uma senha.\" : accountAccess.mustChangePassword ? \"Troca de senha obrigatÃ³ria pendente.\" : \"Senha definida.\"}</p>{accountAccess?.username && <small>Login: {accountAccess.username}</small>}</div>{accountAccess && !accountAccess.firstAccessPending && <Button variant=\"secondary\" type=\"button\" disabled={saving || accountAccess.mustChangePassword} onClick={requirePasswordChange}>{accountAccess.mustChangePassword ? \"Troca jÃ¡ exigida\" : saving ? \"Salvandoâ€¦\" : \"Exigir troca de senha no prÃ³ximo acesso\"}</Button>}</section>}\n      {!editing && isAdmin && <><Field label=\"Login do usuÃ¡rio interno\" required className=\"field-wide\"><input autoComplete=\"username\" required maxLength=\"120\" value={form.username} onChange={upd",
+          "score": 13.969,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/main/java/com/previx/platform/extinguisher/application/auth/LoginApplicationService.java",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "\n    public LoginApplicationService(AuthenticatedUserPort credentials, AccessTokenPort accessTokens) {\n        this.credentials = credentials;",
+          "score": 12.006,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/main/java/com/previx/platform/extinguisher/adapter/in/rest/AuthExceptionHandler.java",
+          "lineStart": 50,
+          "lineEnd": 52,
+          "text": "        return ResponseEntity.status(HttpStatus.CONFLICT).header(\"Cache-Control\", \"no-store\")\n                .body(Map.of(\"message\", \"O primeiro acesso jÃ¡ foi concluÃ­do. Volte ao login e entre com sua senha.\"));\n    }",
+          "score": 11.234,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/CustomerModal.jsx",
+          "lineStart": 44,
+          "lineEnd": 46,
+          "text": "      onClose();\n      onSuccess(customer ? \"Cliente atualizado.\" : `Cliente cadastrado. O login ${response?.userAccount?.username || username} jÃ¡ pode iniciar o primeiro acesso.`);\n      await onSaved();",
+          "score": 11.234,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papÃ©is Planner, Designer, Builder e Fixer, acompanha tarefas e dependÃªncias, registra mensagens e mantÃ©m artefatos SDD. Nesta versÃ£o, ela organiza o trabalho e prepara prompts; nÃ£o executa modelos de IA.\n",
+          "score": 9.977,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 62,
+          "lineEnd": 64,
+          "text": "- **Problema:** cadastrar todo o histÃ³rico antes de comeÃ§ar pode exigir tempo e habilidade que empresas pequenas nÃ£o tÃªm.\n- **Proposta:** implantaÃ§Ã£o em etapas: entrada rÃ¡pida com dados novos, ativos e demandas prÃ³ximas; depois, importaÃ§Ã£o do histÃ³rico por planilha, com mapeamento de colunas, prÃ©via, validaÃ§Ã£o, identificaÃ§Ã£o de duplicados, progresso e prazo combinado para a migraÃ§Ã£o.\n- **HipÃ³tese de valor/retencÌ§Ã£o:** obter valor antes de concluir uma migraÃ§Ã£o completa deve aumentar a ativaÃ§Ã£o e reduzir abandono no comeÃ§o.",
+          "score": 9.754,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 14,
+          "lineEnd": 16,
+          "text": "\nToda entrega de Builder fica em revisÃ£o atÃ© um Fixer independente validar o cÃ³digo, os contratos e os comandos relevantes. Se houver correÃ§Ãµes, o Fixer revalida antes de concluir a tarefa.\n",
+          "score": 9.572,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/Customers.jsx",
+          "lineStart": 67,
+          "lineEnd": 69,
+          "text": "        const active = isActiveCustomer(item);\n        return <tr key={item.id} className={active ? \"\" : \"customer-inactive-row\"}><td><b className=\"cell-main\">{item.companyName}</b>{item.document && <small className=\"cell-sub\">{formatCnpj(item.document)}</small>}</td><td>{item.contactName || \"â€”\"}</td><td>{item.phone ? formatPhone(item.phone) : \"â€”\"}</td><td>{item.email || \"â€”\"}</td><td>{item.address || \"â€”\"}</td><td><StatusBadge status={active ? \"ACTIVE\" : \"INACTIVE\"} label={active ? \"Ativo\" : \"Inativo\"} /></td><td><div className=\"customer-row-actions\"><button className=\"row-action\" type=\"button\" onClick={() => { setEditingCustomer(item); setModalOpen(true); }} aria-label={`Editar ${item.companyName}`}><Pencil size={14} aria-hidden=\"true\" /> Editar</button><button className=\"row-action\" type=\"button\" onClick={() => changeStatus(item)} aria-label={`${active ? \"Desabilitar\" : \"Reativar\"} ${item.companyName}`}>{active ? <><UserX size={14} aria-hidden=\"true\" /> Desabilitar</> : <><UserCheck size={14} aria-hidden=\"true\" /> Reativar</>}</button></div></td></tr>;\n      })}</tbody></table>{!rows.length && <div className=\"no-results\">Nenhum cliente corresponde aos filtros.</div>}</div> : <Empt",
+          "score": 9.322,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\customer-first-access\\.agent-ai-noventa\\sessions\\SESSION-T6-6D502569.md"
+  },
+  {
+    "id": "SESSION-T1-F5DB4978",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:33:36.612Z",
+    "updatedAt": "2027-01-02T00:35:10.962Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T1-F5DB4978.md"
+  },
+  {
+    "id": "SESSION-T2-7D0A0A8B",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:35:38.590Z",
+    "updatedAt": "2027-01-02T00:36:32.397Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T2-7D0A0A8B.md"
+  },
+  {
+    "id": "SESSION-T3-4645E3F8",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:38:46.476Z",
+    "updatedAt": "2027-01-02T00:42:59.969Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T3-4645E3F8.md"
+  },
+  {
+    "id": "SESSION-T4-157371FE",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T00:43:01.136Z",
+    "updatedAt": "2027-01-02T00:48:11.672Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-157371FE.md"
+  },
+  {
+    "id": "SESSION-T4-F71A99A7",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T4",
+    "agent": "fixer",
+    "status": "prepared",
+    "createdAt": "2027-01-02T00:45:42.261Z",
+    "updatedAt": "2027-01-02T00:45:42.261Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 2,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-F71A99A7.md"
+  },
+  {
+    "id": "SESSION-T5-7FCABEE7",
+    "executionId": "TASK-CCB0057E",
+    "taskId": "T5",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:15:03.182Z",
+    "updatedAt": "2027-01-02T01:17:12.926Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦ â€” Commitir e abrir PR das tabelas\nConsolidar SDD e relatÃ³rio Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
+      "retrievedAt": "2027-01-02T01:15:03.182Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, anÃ¡lise ou pesquisa somente de leitura nÃ£o cria branch, worktree, execuÃ§Ã£o Noventa ou SDD. Responda com evidÃªncias e fontes quando aplicÃ¡vel.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critÃ©rio de pronto e validaÃ§Ã£o no prÃ³prio PR/tarefa; nÃ£o exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor nÃ£o puder validar independentemente.\n- Para feature, mudanÃ§a de fluxo, bug de escopo mÃ©dio ou dÃ©bito tÃ©cnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). FaÃ§a checkpoint do Designer quando houver UX, arquitetura, seguranÃ§a, contrato/API, migraÃ§Ã£o ou risco material. Para mudanÃ§a trivial, o Planner registra que o checkpoint nÃ£o se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
+          "score": 15.45,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 32,
+          "lineEnd": 34,
+          "text": "- Depois da implementaÃ§Ã£o e das revisÃµes necessÃ¡rias, faÃ§a commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; nÃ£o faÃ§a merge sem pedido explÃ­cito do usuÃ¡rio.\n- Ao concluir, o Planner entrega ao usuÃ¡rio um resumo do que foi feito, validaÃ§Ãµes e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se nÃ£o for possÃ­vel abrir o PR, mantenha a execuÃ§Ã£o bloqueada e informe o motivo concreto.\n",
+          "score": 14.603,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 208,
+          "lineEnd": 210,
+          "text": "        <header className=\"surface-heading\"><div><h2>PrÃ³ximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className=\"subtle-link\" onClick={() => navigate(\"extinguishers\")} type=\"button\">Ver extintores <ArrowRight size={13} /></button></header>\n        {upcoming.length ? <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Vencimentos prÃ³ximos; use rolagem para consultar a tabela\"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 8).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className=\"cell-main\">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || \"â€”\"}</td><td>{String(item.dueType || \"\").toUpperCase().includes(\"RECHARGE\") ? \"Recarga\" : \"InspeÃ§Ã£o\"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === \"overdue\" ? \"OPEN\" : dueTone(item.dueDate) === \"soon\" ? \"IN_PROGRESS\" : \"COMPLETED\"} label={dueTone(item.dueDate) === \"overdue\" ? \"Vencido\" : dueTone(item.dueDate) === \"soon\" ? \"PrÃ³ximo\" : \"No pra",
+          "score": 11.43,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papÃ©is Planner, Designer, Builder e Fixer, acompanha tarefas e dependÃªncias, registra mensagens e mantÃ©m artefatos SDD. Nesta versÃ£o, ela organiza o trabalho e prepara prompts; nÃ£o executa modelos de IA.\n",
+          "score": 9.934,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package-lock.json",
+          "lineStart": 1,
+          "lineEnd": 3,
+          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package-lock.json",
+          "lineStart": 7,
+          "lineEnd": 9,
+          "text": "    \"\": {\n      \"name\": \"brasa-extintores-frontend\",\n      \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/package.json",
+          "lineStart": 1,
+          "lineEnd": 3,
+          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
+          "score": 8.26,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 87,
+          "lineEnd": 89,
+          "text": "        {headers.length > 0 && <details className=\"import-mapping\"><summary>Mapear colunas do arquivo</summary><div className=\"import-map-grid\">{group.fields.map((field) => <label key={field}><span>{field}</span><select value={mapping[group.id]?.[field] || (headers.includes(field) ? field : \"\")} onChange={(event) => mapField(group.id, field, event.target.value)}><option value=\"\">NÃ£o mapear</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}</div><p>Ao alterar o mapeamento, gere uma nova prÃ©via para validar os campos.</p></details>}\n        <div className=\"import-row-list\">{rows.slice(0, 12).map((row) => <div className={`import-row import-row-${row.status}`} key={`${group.id}-${row.line}`}><span>Linha {row.line}</span><b>{row.status === \"valid\" ? \"Pronta\" : row.status === \"imported\" ? \"Importada\" : \"Verificar\"}</b><small>{row.issue || \"Sem erros de formato.\"}</small></div>)}{rows.length > 12 && <p className=\"import-more\">Mais {rows.length - 12} linhas no relatÃ³rio.</p>}</div>\n      </section>;",
+          "score": 7.199,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 32,
+          "lineEnd": 34,
+          "text": "  return <>\n    <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Registros de vencimento por famÃ­lia; use rolagem para consultar a tabela\">\n      <table aria-label=\"Registros de vencimento por famÃ­lia\">",
+          "score": 7.111,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+          "lineStart": 175,
+          "lineEnd": 177,
+          "text": "      /> : loading ? <div className=\"due-portfolio-loading\" role=\"status\"><span className=\"due-portfolio-spinner\" />Carregando carteiraâ€¦</div>\n        : rows.length ? <div className=\"table-scroll due-portfolio-table-wrap\" role=\"region\" tabIndex={0} aria-label=\"Tabela da carteira de vencimentos; use rolagem para consultar linhas e colunas\">\n          <table className=\"due-portfolio-table\">",
+          "score": 7.111,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 235,
+          "lineEnd": 237,
+          "text": "      if (item.completedAt || item.status === \"COMPLETED\") {\n        (history[item.equipmentId] ??= []).push({ ...item, orderId: order.id });\n      }",
+          "score": 6.823,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 205,
+          "lineEnd": 207,
+          "text": "      <header className=\"topbar\">\n        <button className=\"mobile-menu\" type=\"button\" aria-label={mobileOpen ? \"Fechar menu\" : \"Abrir menu\"} aria-expanded={mobileOpen} aria-controls=\"primary-navigation-panel\" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} aria-hidden=\"true\" /></button>\n        <div className=\"breadcrumb\"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>",
+          "score": 6.264,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-7FCABEE7.md"
+  },
+  {
+    "id": "SESSION-T1-D8D719B8",
+    "executionId": "TASK-4BCC9188",
+    "taskId": "T1",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:01:56.247Z",
+    "updatedAt": "2027-01-02T01:03:05.376Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Planejar: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…\nConsultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+      "retrievedAt": "2027-01-02T01:01:56.247Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 19,
+          "lineEnd": 21,
+          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
+          "score": 23.942,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 23,
+          "lineEnd": 25,
+          "text": "- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.\n- Todo agent deve comunicar dúvidas, requisitos ambíguos, hipóteses contestadas ou discordâncias diretamente ao responsável pela tarefa/artefato. O responsável responde ou revisa o artefato; ninguém segue em silêncio com uma suposição contestada. Se não houver acordo, escale ao Planner e, para decisões de produto, ao usuário.",
+          "score": 20.505,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
+          "score": 14.47,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 66,
+          "lineEnd": 68,
+          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
+          "score": 13.553,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 39,
+          "lineEnd": 41,
+          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
+          "score": 12.39,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 14,
+          "lineEnd": 16,
+          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
+          "score": 11.697,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 124,
+          "lineEnd": 126,
+          "text": "\nO objetivo final é retenção. Para conectar cada iniciativa a esse resultado, estabelecer baseline e coortes antes/depois; acompanhar retenção em 30/60/90 dias, retorno semanal por empresa, tempo até primeiro valor, conclusão de tarefas e uso por papel. Esses indicadores são sugestões para validar, não telemetria cuja existência foi confirmada.\n",
+          "score": 10.859,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 20,
+          "lineEnd": 22,
+          "text": "  { label: \"GESTÃO\", items: [\n    { id: \"dashboard\", label: \"Visão geral\", icon: LayoutDashboard },\n    { id: \"customers\", label: \"Clientes\", icon: Building2 },",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 197,
+          "lineEnd": 199,
+          "text": "  return <section>\n    <PageHeading eyebrow=\"ACOMPANHAMENTO DA OPERAÇÃO\" title=\"Visão geral\" description=\"Veja o que precisa de atenção e mantenha os serviços em dia.\" action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />\n    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx",
+          "lineStart": 98,
+          "lineEnd": 100,
+          "text": "      if (!form.items.length) throw new Error(\"Selecione ao menos um equipamento para a ordem de serviço.\");\n      if (new Set(form.items.map((item) => String(item.equipmentId))).size !== form.items.length) throw new Error(\"Cada equipamento pode aparecer uma única vez na ordem. Resolva vencimentos duplicados antes de continuar.\");\n      if (form.items.some((item) => !ORDER_ACTIVITIES.has(String(item.activityType || \"\").toUpperCase()))) throw new Error(\"Escolha uma atividade compatível para cada equipamento da ordem.\");",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/shared/api/client.js",
+          "lineStart": 34,
+          "lineEnd": 36,
+          "text": "    const message = payload?.message || payload?.detail || payload?.error || (typeof payload === \"string\" ? payload : null);\n    throw new Error(message || `Não foi possível concluir a solicitação (${response.status}).`);\n  }",
+          "score": 8.73,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/shared/api/client.js",
+          "lineStart": 107,
+          "lineEnd": 109,
+          "text": "  const message = payload?.message || payload?.detail || payload?.error || (typeof payload === \"string\" ? payload : null);\n  return new Error(message || `Não foi possível concluir a solicitação (${response.status}).`);\n}",
+          "score": 8.73,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T1-D8D719B8.md"
+  },
+  {
+    "id": "SESSION-T2-9FCAC327",
+    "executionId": "TASK-4BCC9188",
+    "taskId": "T2",
+    "agent": "designer",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:03:10.408Z",
+    "updatedAt": "2027-01-02T01:03:19.176Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Revisar arquitetura: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…\nCheckpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+      "retrievedAt": "2027-01-02T01:03:10.408Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 23,
+          "lineEnd": 25,
+          "text": "- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.\n- Todo agent deve comunicar dúvidas, requisitos ambíguos, hipóteses contestadas ou discordâncias diretamente ao responsável pela tarefa/artefato. O responsável responde ou revisa o artefato; ninguém segue em silêncio com uma suposição contestada. Se não houver acordo, escale ao Planner e, para decisões de produto, ao usuário.",
+          "score": 37.777,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 19,
+          "lineEnd": 21,
+          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
+          "score": 30.586,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 14,
+          "lineEnd": 16,
+          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
+          "score": 20.378,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 128,
+          "lineEnd": 130,
+          "text": "\n- [2025 Field Service Emerging Technologies Report, p. 15](https://truecontext.com/wp-content/uploads/2025/07/2025-Field-Service-Emerging-Technologies-Report.pdf#page=15) — pesquisa setorial externa sobre capacidades móveis em operações de serviço. Serve como contexto geral, não como evidência de que a mesma prioridade ou impacto se aplicará ao Previx.\n- [2023 Global Software Buying Trends Report, p. 24](https://static1.squarespace.com/static/641eae7c7e53cd6014362a73/t/64b6706b0225977950550040/2023-global-software-buying-trends-report.pdf#page=24) — contexto externo sobre relacionamento pós-compra e acompanhamento de resultados em software SMB; não prova causalidade de retenção para o Previx.",
+          "score": 16.578,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 66,
+          "lineEnd": 68,
+          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
+          "score": 16.445,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 39,
+          "lineEnd": 41,
+          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
+          "score": 12.39,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 8,
+          "lineEnd": 10,
+          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
+          "score": 10.774,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/service-orders/ServiceOrders.jsx",
+          "lineStart": 165,
+          "lineEnd": 167,
+          "text": "                {actions.nextActions.length > 0 && <small className=\"queue-next-actions\"><b>Próxima ação: </b>{actions.nextActions.map(([label, amount]) => `${label} (${amount})`).join(\" · \")}</small>}\n                {actions.blockedCount > 0 && <small className=\"queue-blocker-count\">{actions.blockedCount} {actions.blockedCount === 1 ? \"item bloqueado\" : \"itens bloqueados\"} até concluir o serviço técnico</small>}\n                {actions.unassignedCount > 0 && <small>{actions.unassignedCount} {actions.unassignedCount === 1 ? \"item sem próxima ação\" : \"itens sem próxima ação\"}</small>}",
+          "score": 9.646,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 20,
+          "lineEnd": 22,
+          "text": "  { label: \"GESTÃO\", items: [\n    { id: \"dashboard\", label: \"Visão geral\", icon: LayoutDashboard },\n    { id: \"customers\", label: \"Clientes\", icon: Building2 },",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 197,
+          "lineEnd": 199,
+          "text": "  return <section>\n    <PageHeading eyebrow=\"ACOMPANHAMENTO DA OPERAÇÃO\" title=\"Visão geral\" description=\"Veja o que precisa de atenção e mantenha os serviços em dia.\" action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />\n    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx",
+          "lineStart": 98,
+          "lineEnd": 100,
+          "text": "      if (!form.items.length) throw new Error(\"Selecione ao menos um equipamento para a ordem de serviço.\");\n      if (new Set(form.items.map((item) => String(item.equipmentId))).size !== form.items.length) throw new Error(\"Cada equipamento pode aparecer uma única vez na ordem. Resolva vencimentos duplicados antes de continuar.\");\n      if (form.items.some((item) => !ORDER_ACTIVITIES.has(String(item.activityType || \"\").toUpperCase()))) throw new Error(\"Escolha uma atividade compatível para cada equipamento da ordem.\");",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 53,
+          "lineEnd": 55,
+          "text": "        <summary>Como interpretar os números</summary>\n        <p>Cada linha considera registros de vencimento daquela família, não equipamentos únicos. A referência é {formatDate(summary.asOf)}; “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga, por isso não há total geral entre famílias.</p>\n      </details>",
+          "score": 7.204,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T2-9FCAC327.md"
+  },
+  {
+    "id": "SESSION-T3-E6B6C3CC",
+    "executionId": "TASK-4BCC9188",
+    "taskId": "T3",
+    "agent": "builder",
+    "status": "running",
+    "createdAt": "2027-01-02T01:04:12.176Z",
+    "updatedAt": "2027-01-02T01:04:17.212Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+    "attempt": 1,
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T3-E6B6C3CC.md"
+  },
+  {
+    "id": "SESSION-T7-13C6A3E9",
+    "executionId": "TASK-4BCC9188",
+    "taskId": "T7",
+    "agent": "fixer",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:08:38.891Z",
+    "updatedAt": "2027-01-02T01:08:56.245Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar dashboard independentemente\nRevisar critérios de TASK-4BCC9188 T3, inspecionar Dashboard.jsx e dashboard.css, verificar build registrado e diff. T4 automática está bloqueada por um ciclo do CLI (T4 exige T3 completed, mas T3 review não pode ser retomada).\nCritérios da T3 revisados\nBuild observado\nDiff sem erros\nnpm run build; git diff --check",
+      "retrievedAt": "2027-01-02T01:08:38.891Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "README.md",
+          "lineStart": 40,
+          "lineEnd": 42,
+          "text": "\nEm Bash/Git Bash, também é possível executar `bash ./run.sh`. Os scripts iniciam frontend e backend e encerram ambos com Ctrl+C. Para teste local, os padrões são usuário `admin` e senha `123`; você pode sobrescrevê-los pelas variáveis `APP_AUTH_USERNAME`, `APP_AUTH_PASSWORD`, `APP_JWT_SECRET` e `APP_JWT_EXPIRATION_SECONDS`. Os scripts prendem o backend e o frontend a `127.0.0.1`; o proxy local encaminha `/api` para o backend nesse endereço. As credenciais padrão são somente para desenvolvimento local e não devem ser usadas em implantação. Em produção, configure credenciais e chave seguras e defina explicitamente a interface de rede conforme o ambiente. Acesse o frontend em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8080`. O token fica em memória no navegador; atualizar a página exige novo login.\n",
+          "score": 23.35,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 22,
+          "lineEnd": 24,
+          "text": "- Mantenha os status e resultados da execução no Noventa usando a CLI quando houver uma execução criada. Registre mensagens e dependências relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.",
+          "score": 22.956,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 66,
+          "lineEnd": 68,
+          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
+          "score": 22.552,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 19,
+          "lineEnd": 21,
+          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
+          "score": 19.255,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 219,
+          "lineEnd": 221,
+          "text": "        <header className=\"surface-heading\"><div><h2>Próximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className=\"subtle-link\" onClick={() => navigate(\"extinguishers\")} type=\"button\">Ver extintores <ArrowRight size={13} /></button></header>\n        {upcoming.length ? <div className=\"table-scroll\"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 5).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className=\"cell-main\">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || \"—\"}</td><td>{String(item.dueType || \"\").toUpperCase().includes(\"RECHARGE\") ? \"Recarga\" : \"Inspeção\"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === \"overdue\" ? \"OPEN\" : dueTone(item.dueDate) === \"soon\" ? \"IN_PROGRESS\" : \"COMPLETED\"} label={dueTone(item.dueDate) === \"overdue\" ? \"Vencido\" : dueTone(item.dueDate) === \"soon\" ? \"Próximo\" : \"No prazo\"} /></td></tr>)}</tbody></table>{upcoming.length > 5 && <p className=\"dashboard-table-more\">Exi",
+          "score": 18.141,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 79,
+          "lineEnd": 81,
+          "text": "\n- **Problema:** o dono tende a ter dúvidas e pode não saber se a operação está sob controle sem revisar cada tela.\n- **Proposta:** resumo curto com itens resolvidos, atrasados e decisões que dependem do dono, destacando exceções e próximas ações.",
+          "score": 17.568,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 39,
+          "lineEnd": 41,
+          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
+          "score": 16.305,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 11,
+          "lineEnd": 13,
+          "text": "import SaleModal from \"../sales/SaleModal.jsx\";\nimport \"./dashboard.css\";\n",
+          "score": 14.805,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+          "lineStart": 191,
+          "lineEnd": 193,
+          "text": "              return <tr key={`${item.equipmentId}-${item.activityType}-${item.origin}`}>\n              <td><label className=\"due-portfolio-select-row\"><input type=\"checkbox\" checked={selected} disabled={selectionDisabled} onChange={() => toggleOrderSelection(item)} aria-label={`Selecionar ${equipmentLabelText} para ordem de serviço`} title={selectionDisabled ? (anotherCustomerSelected ? \"Uma OS em lote aceita equipamentos de um cliente por vez\" : equipmentAlreadySelected ? \"Este equipamento já está selecionado com outro vencimento\" : \"Não foi possível validar cliente e equipamento\") : \"Adicionar à ordem de serviço em lote\"} /><span>{selected ? \"Selecionado\" : \"Adicionar\"}</span></label></td>\n              <td><b className=\"cell-main\">{item.displayLabel || `EQ-${item.equipmentId}`}</b><small className=\"cell-sub\">ID {item.equipmentId}</small></td>",
+          "score": 13.788,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 91,
+          "lineEnd": 93,
+          "text": "    {result?.groups && <section className=\"surface import-result\"><h2>Resultado da importação</h2>{Object.entries(result.groups).map(([group, rows]) => <div key={group}><h3>{groups.find((item) => item.id === group)?.label || group}</h3><p>{rows.filter((row) => row.status === \"imported\").length} importadas · {rows.filter((row) => row.status === \"error\").length} com erro</p>{rows.filter((row) => row.issue).map((row) => <p className=\"import-result-error\" key={`${group}-${row.line}`}>Linha {row.line}: {row.issue}</p>)}</div>)}<button className=\"import-template\" type=\"button\" onClick={async () => { try { const { blob, fileName } = await apiBlob(`/api/imports/${encodeURIComponent(result.batchId)}/report`); const url = URL.createObjectURL(blob); const anchor = document.createElement(\"a\"); anchor.href = url; anchor.download = fileName; anchor.click(); URL.revokeObjectURL(url); } catch (error) { onError(error.message || \"Não foi possível baixar o relatório.\"); } }}><Download size={14} /> Baixar relatório CSV</button></section>}\n    <div className=\"import-actions\"><p>Clientes precisam existir antes de importar equipamentos, ordens ou vendas. Ordens também podem precisar de equipamentos já ca",
+          "score": 13.759,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/imports/ImportData.jsx",
+          "lineStart": 87,
+          "lineEnd": 89,
+          "text": "        {headers.length > 0 && <details className=\"import-mapping\"><summary>Mapear colunas do arquivo</summary><div className=\"import-map-grid\">{group.fields.map((field) => <label key={field}><span>{field}</span><select value={mapping[group.id]?.[field] || (headers.includes(field) ? field : \"\")} onChange={(event) => mapField(group.id, field, event.target.value)}><option value=\"\">Não mapear</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}</div><p>Ao alterar o mapeamento, gere uma nova prévia para validar os campos.</p></details>}\n        <div className=\"import-row-list\">{rows.slice(0, 12).map((row) => <div className={`import-row import-row-${row.status}`} key={`${group.id}-${row.line}`}><span>Linha {row.line}</span><b>{row.status === \"valid\" ? \"Pronta\" : row.status === \"imported\" ? \"Importada\" : \"Verificar\"}</b><small>{row.issue || \"Sem erros de formato.\"}</small></div>)}{rows.length > 12 && <p className=\"import-more\">Mais {rows.length - 12} linhas no relatório.</p>}</div>\n      </section>;",
+          "score": 13.226,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/customers/Customers.jsx",
+          "lineStart": 77,
+          "lineEnd": 79,
+          "text": "      title={`Desabilitar ${customerToDisable?.companyName || \"cliente\"}?`}\n      description=\"O histórico continuará disponível, mas novas vendas, extintores e ordens não poderão ser vinculados a este cliente.\"\n      footer={<><Button variant=\"quiet\" type=\"button\" onClick={closeDisableModal} disabled={statusSubmitting} autoFocus>Cancelar</Button><Button type=\"button\" onClick={() => saveStatus(customerToDisable, false)} disabled={statusSubmitting}>{statusSubmitting ? \"Desabilitando…\" : \"Desabilitar\"}</Button></>}",
+          "score": 13.16,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T7-13C6A3E9.md"
+  },
+  {
+    "id": "SESSION-T8-239CC034",
+    "executionId": "TASK-4BCC9188",
+    "taskId": "T8",
+    "agent": "planner",
+    "status": "completed",
+    "createdAt": "2027-01-02T01:10:10.402Z",
+    "updatedAt": "2027-01-02T01:12:48.791Z",
+    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+    "attempt": 1,
+    "retrievedContext": {
+      "provider": "local-lexical",
+      "query": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Consolidar e abrir PR\nConsolidar SDD e revisão independente, commit convencional, push e abrir PR com base main; não fazer merge.",
+      "retrievedAt": "2027-01-02T01:10:10.402Z",
+      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
+      "workspaceRevision": "23e7acd",
+      "workspaceDirty": true,
+      "items": [
+        {
+          "source": "AGENTS.md",
+          "lineStart": 31,
+          "lineEnd": 33,
+          "text": "- Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) em todo commit, no formato `<type>(<scope>): <description>`; o escopo é opcional. Use tipos coerentes como `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` e `style`. Marque breaking changes com `!` no cabeçalho ou com um rodapé `BREAKING CHANGE: <descrição>`.\n- Depois da implementação e das revisões necessárias, faça commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; não faça merge sem pedido explícito do usuário.\n- Ao concluir, o Planner entrega ao usuário um resumo do que foi feito, validações e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se não for possível abrir o PR, mantenha a execução bloqueada e informe o motivo concreto.",
+          "score": 19.723,
+          "sourceType": "direct"
+        },
+        {
+          "source": "AGENTS.md",
+          "lineStart": 19,
+          "lineEnd": 21,
+          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
+          "score": 18.35,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 40,
+          "lineEnd": 42,
+          "text": "| 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |\n| 4. Resumo do dono | Implementada e mesclada (PR #56) | Concluído; revisão independente aprovada |\n| 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |",
+          "score": 13.371,
+          "sourceType": "direct"
+        },
+        {
+          "source": "README.md",
+          "lineStart": 14,
+          "lineEnd": 16,
+          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
+          "score": 13.371,
+          "sourceType": "direct"
+        },
+        {
+          "source": "backend/src/test/java/com/previx/platform/extinguisher/adapter/in/rest/ApiAuthorizationMatrixTests.java",
+          "lineStart": 513,
+          "lineEnd": 515,
+          "text": "        assertEquals(1, jdbc.queryForObject(\"SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?\",\n                Integer.class, lastValid, providerId), \"a database write failure must not prevent valid rows from committing\");\n        MvcResult retry = mockMvc.perform(withToken(post(\"/api/imports/\" + batchId + \"/confirm\"), adminToken)).andReturn();",
+          "score": 13.023,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 197,
+          "lineEnd": 199,
+          "text": "  return <section>\n    <PageHeading eyebrow=\"ACOMPANHAMENTO DA OPERAÇÃO\" title=\"Visão geral\" description=\"Veja o que precisa de atenção e mantenha os serviços em dia.\" action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />\n    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />",
+          "score": 10.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "docs/product/retention-feature-backlog.md",
+          "lineStart": 2,
+          "lineEnd": 4,
+          "text": "\nEste documento acompanha oito oportunidades de produto, suas hipóteses e o estado atual de implementação. Os itens com PR aberto já têm implementação e revisão concluídas, mas ainda aguardam integração à `main`.\n",
+          "score": 10.269,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
+          "lineStart": 53,
+          "lineEnd": 55,
+          "text": "        <summary>Como interpretar os números</summary>\n        <p>Cada linha considera registros de vencimento daquela família, não equipamentos únicos. A referência é {formatDate(summary.asOf)}; “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga, por isso não há total geral entre famílias.</p>\n      </details>",
+          "score": 9.204,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 20,
+          "lineEnd": 22,
+          "text": "  { label: \"GESTÃO\", items: [\n    { id: \"dashboard\", label: \"Visão geral\", icon: LayoutDashboard },\n    { id: \"customers\", label: \"Clientes\", icon: Building2 },",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/app/App.jsx",
+          "lineStart": 39,
+          "lineEnd": 41,
+          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
+          "score": 8.953,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+          "lineStart": 161,
+          "lineEnd": 163,
+          "text": "      {selectedRows.length > 0 && <div className=\"due-portfolio-batch-bar\" aria-live=\"polite\">\n        <div><b>{selectedRows.length} {selectedRows.length === 1 ? \"equipamento selecionado\" : \"equipamentos selecionados\"}</b><span>Cliente: {selectedCustomer?.companyName || selectedCustomer?.name || `#${selectedCustomerId}`} · locais diferentes podem entrar na mesma OS e serão mostrados na revisão.</span></div>\n        <div className=\"due-portfolio-batch-actions\">",
+          "score": 8.548,
+          "sourceType": "direct"
+        },
+        {
+          "source": "frontend/src/themes/service-orders/OrderModal.jsx",
+          "lineStart": 116,
+          "lineEnd": 118,
+          "text": "      {prefillNotice && <p className=\"service-order-picker-hint\" role=\"status\">{prefillNotice}</p>}\n      {reviewedDueItems.length > 0 && <section className=\"service-order-due-review field-wide\" aria-label=\"Vencimentos selecionados para revisão\">\n        <h3>Vencimentos selecionados</h3>",
+          "score": 8.548,
+          "sourceType": "direct"
+        }
+      ],
+      "truncated": true
+    },
+    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T8-239CC034.md"
+  },
+  {
     "id": "SESSION-T1-43213A98",
     "executionId": "TASK-7CCE3E8D",
     "taskId": "T1",
@@ -2240,672 +3181,5 @@
       "truncated": true
     },
     "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\system-button-pattern\\.agent-ai-noventa\\sessions\\SESSION-T12-4A9E4CAB.md"
-  },
-  {
-    "id": "SESSION-T1-F5DB4978",
-    "executionId": "TASK-CCB0057E",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2027-01-02T00:33:36.612Z",
-    "updatedAt": "2027-01-02T00:35:10.962Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-    "attempt": 1,
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T1-F5DB4978.md"
-  },
-  {
-    "id": "SESSION-T2-7D0A0A8B",
-    "executionId": "TASK-CCB0057E",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2027-01-02T00:35:38.590Z",
-    "updatedAt": "2027-01-02T00:36:32.397Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-    "attempt": 1,
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T2-7D0A0A8B.md"
-  },
-  {
-    "id": "SESSION-T3-4645E3F8",
-    "executionId": "TASK-CCB0057E",
-    "taskId": "T3",
-    "agent": "builder",
-    "status": "completed",
-    "createdAt": "2027-01-02T00:38:46.476Z",
-    "updatedAt": "2027-01-02T00:42:59.969Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-    "attempt": 1,
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T3-4645E3F8.md"
-  },
-  {
-    "id": "SESSION-T4-157371FE",
-    "executionId": "TASK-CCB0057E",
-    "taskId": "T4",
-    "agent": "fixer",
-    "status": "completed",
-    "createdAt": "2027-01-02T00:43:01.136Z",
-    "updatedAt": "2027-01-02T00:48:11.672Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-    "attempt": 1,
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-157371FE.md"
-  },
-  {
-    "id": "SESSION-T4-F71A99A7",
-    "executionId": "TASK-CCB0057E",
-    "taskId": "T4",
-    "agent": "fixer",
-    "status": "prepared",
-    "createdAt": "2027-01-02T00:45:42.261Z",
-    "updatedAt": "2027-01-02T00:45:42.261Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-    "attempt": 2,
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T4-F71A99A7.md"
-  },
-  {
-    "id": "SESSION-T5-7FCABEE7",
-    "executionId": "TASK-CCB0057E",
-    "taskId": "T5",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2027-01-02T01:15:03.182Z",
-    "updatedAt": "2027-01-02T01:17:12.926Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-    "attempt": 1,
-    "retrievedContext": {
-      "provider": "local-lexical",
-      "query": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Commitir e abrir PR das tabelas\nConsolidar SDD e relatório Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
-      "retrievedAt": "2027-01-02T01:15:03.182Z",
-      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform",
-      "workspaceRevision": "23e7acd",
-      "workspaceDirty": true,
-      "items": [
-        {
-          "source": "AGENTS.md",
-          "lineStart": 11,
-          "lineEnd": 13,
-          "text": "- **Classifique antes de iniciar agentes ou artefatos.** Pergunta, análise ou pesquisa somente de leitura não cria branch, worktree, execução Noventa ou SDD. Responda com evidências e fontes quando aplicável.\n- Para ajuste pequeno e isolado, use branch e PR conforme o fluxo Git, mas registre contexto, critério de pronto e validação no próprio PR/tarefa; não exija pacote completo de SDD, Planner e Designer. Acione Fixer quando houver impacto comportamental relevante, risco, ou quando o autor não puder validar independentemente.\n- Para feature, mudança de fluxo, bug de escopo médio ou débito técnico com impacto, use Planner e SDD enxuto (spec/plan/tasks). Faça checkpoint do Designer quando houver UX, arquitetura, segurança, contrato/API, migração ou risco material. Para mudança trivial, o Planner registra que o checkpoint não se aplica, sem abrir uma tarefa de Designer apenas por formalidade.",
-          "score": 15.45,
-          "sourceType": "direct"
-        },
-        {
-          "source": "AGENTS.md",
-          "lineStart": 32,
-          "lineEnd": 34,
-          "text": "- Depois da implementação e das revisões necessárias, faça commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; não faça merge sem pedido explícito do usuário.\n- Ao concluir, o Planner entrega ao usuário um resumo do que foi feito, validações e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se não for possível abrir o PR, mantenha a execução bloqueada e informe o motivo concreto.\n",
-          "score": 14.603,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 208,
-          "lineEnd": 210,
-          "text": "        <header className=\"surface-heading\"><div><h2>Próximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className=\"subtle-link\" onClick={() => navigate(\"extinguishers\")} type=\"button\">Ver extintores <ArrowRight size={13} /></button></header>\n        {upcoming.length ? <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Vencimentos próximos; use rolagem para consultar a tabela\"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 8).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className=\"cell-main\">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || \"—\"}</td><td>{String(item.dueType || \"\").toUpperCase().includes(\"RECHARGE\") ? \"Recarga\" : \"Inspeção\"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === \"overdue\" ? \"OPEN\" : dueTone(item.dueDate) === \"soon\" ? \"IN_PROGRESS\" : \"COMPLETED\"} label={dueTone(item.dueDate) === \"overdue\" ? \"Vencido\" : dueTone(item.dueDate) === \"soon\" ? \"Próximo\" : \"No pra",
-          "score": 11.43,
-          "sourceType": "direct"
-        },
-        {
-          "source": "README.md",
-          "lineStart": 8,
-          "lineEnd": 10,
-          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
-          "score": 9.934,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/package-lock.json",
-          "lineStart": 1,
-          "lineEnd": 3,
-          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
-          "score": 8.26,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/package-lock.json",
-          "lineStart": 7,
-          "lineEnd": 9,
-          "text": "    \"\": {\n      \"name\": \"brasa-extintores-frontend\",\n      \"version\": \"0.1.0\",",
-          "score": 8.26,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/package.json",
-          "lineStart": 1,
-          "lineEnd": 3,
-          "text": "{\n  \"name\": \"brasa-extintores-frontend\",\n  \"version\": \"0.1.0\",",
-          "score": 8.26,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/imports/ImportData.jsx",
-          "lineStart": 87,
-          "lineEnd": 89,
-          "text": "        {headers.length > 0 && <details className=\"import-mapping\"><summary>Mapear colunas do arquivo</summary><div className=\"import-map-grid\">{group.fields.map((field) => <label key={field}><span>{field}</span><select value={mapping[group.id]?.[field] || (headers.includes(field) ? field : \"\")} onChange={(event) => mapField(group.id, field, event.target.value)}><option value=\"\">Não mapear</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}</div><p>Ao alterar o mapeamento, gere uma nova prévia para validar os campos.</p></details>}\n        <div className=\"import-row-list\">{rows.slice(0, 12).map((row) => <div className={`import-row import-row-${row.status}`} key={`${group.id}-${row.line}`}><span>Linha {row.line}</span><b>{row.status === \"valid\" ? \"Pronta\" : row.status === \"imported\" ? \"Importada\" : \"Verificar\"}</b><small>{row.issue || \"Sem erros de formato.\"}</small></div>)}{rows.length > 12 && <p className=\"import-more\">Mais {rows.length - 12} linhas no relatório.</p>}</div>\n      </section>;",
-          "score": 7.199,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 32,
-          "lineEnd": 34,
-          "text": "  return <>\n    <div className=\"table-scroll\" role=\"region\" tabIndex={0} aria-label=\"Registros de vencimento por família; use rolagem para consultar a tabela\">\n      <table aria-label=\"Registros de vencimento por família\">",
-          "score": 7.111,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-          "lineStart": 175,
-          "lineEnd": 177,
-          "text": "      /> : loading ? <div className=\"due-portfolio-loading\" role=\"status\"><span className=\"due-portfolio-spinner\" />Carregando carteira…</div>\n        : rows.length ? <div className=\"table-scroll due-portfolio-table-wrap\" role=\"region\" tabIndex={0} aria-label=\"Tabela da carteira de vencimentos; use rolagem para consultar linhas e colunas\">\n          <table className=\"due-portfolio-table\">",
-          "score": 7.111,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 235,
-          "lineEnd": 237,
-          "text": "      if (item.completedAt || item.status === \"COMPLETED\") {\n        (history[item.equipmentId] ??= []).push({ ...item, orderId: order.id });\n      }",
-          "score": 6.823,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 205,
-          "lineEnd": 207,
-          "text": "      <header className=\"topbar\">\n        <button className=\"mobile-menu\" type=\"button\" aria-label={mobileOpen ? \"Fechar menu\" : \"Abrir menu\"} aria-expanded={mobileOpen} aria-controls=\"primary-navigation-panel\" onClick={() => setMobileOpen((value) => !value)}><Menu size={20} aria-hidden=\"true\" /></button>\n        <div className=\"breadcrumb\"><span>Workspace</span><ChevronRight size={13} /><strong>{activePageNames[page]}</strong></div>",
-          "score": 6.264,
-          "sourceType": "direct"
-        }
-      ],
-      "truncated": true
-    },
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.agent-ai-noventa\\sessions\\SESSION-T5-7FCABEE7.md"
-  },
-  {
-    "id": "SESSION-T1-D8D719B8",
-    "executionId": "TASK-4BCC9188",
-    "taskId": "T1",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2027-01-02T01:01:56.247Z",
-    "updatedAt": "2027-01-02T01:03:05.376Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-    "attempt": 1,
-    "retrievedContext": {
-      "provider": "local-lexical",
-      "query": "Planejar: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…\nConsultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
-      "retrievedAt": "2027-01-02T01:01:56.247Z",
-      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-      "workspaceRevision": "23e7acd",
-      "workspaceDirty": true,
-      "items": [
-        {
-          "source": "AGENTS.md",
-          "lineStart": 19,
-          "lineEnd": 21,
-          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
-          "score": 23.942,
-          "sourceType": "direct"
-        },
-        {
-          "source": "AGENTS.md",
-          "lineStart": 23,
-          "lineEnd": 25,
-          "text": "- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.\n- Todo agent deve comunicar dúvidas, requisitos ambíguos, hipóteses contestadas ou discordâncias diretamente ao responsável pela tarefa/artefato. O responsável responde ou revisa o artefato; ninguém segue em silêncio com uma suposição contestada. Se não houver acordo, escale ao Planner e, para decisões de produto, ao usuário.",
-          "score": 20.505,
-          "sourceType": "direct"
-        },
-        {
-          "source": "README.md",
-          "lineStart": 8,
-          "lineEnd": 10,
-          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
-          "score": 14.47,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 66,
-          "lineEnd": 68,
-          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
-          "score": 13.553,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 39,
-          "lineEnd": 41,
-          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
-          "score": 12.39,
-          "sourceType": "direct"
-        },
-        {
-          "source": "README.md",
-          "lineStart": 14,
-          "lineEnd": 16,
-          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
-          "score": 11.697,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 124,
-          "lineEnd": 126,
-          "text": "\nO objetivo final é retenção. Para conectar cada iniciativa a esse resultado, estabelecer baseline e coortes antes/depois; acompanhar retenção em 30/60/90 dias, retorno semanal por empresa, tempo até primeiro valor, conclusão de tarefas e uso por papel. Esses indicadores são sugestões para validar, não telemetria cuja existência foi confirmada.\n",
-          "score": 10.859,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 20,
-          "lineEnd": 22,
-          "text": "  { label: \"GESTÃO\", items: [\n    { id: \"dashboard\", label: \"Visão geral\", icon: LayoutDashboard },\n    { id: \"customers\", label: \"Clientes\", icon: Building2 },",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 197,
-          "lineEnd": 199,
-          "text": "  return <section>\n    <PageHeading eyebrow=\"ACOMPANHAMENTO DA OPERAÇÃO\" title=\"Visão geral\" description=\"Veja o que precisa de atenção e mantenha os serviços em dia.\" action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />\n    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/service-orders/OrderModal.jsx",
-          "lineStart": 98,
-          "lineEnd": 100,
-          "text": "      if (!form.items.length) throw new Error(\"Selecione ao menos um equipamento para a ordem de serviço.\");\n      if (new Set(form.items.map((item) => String(item.equipmentId))).size !== form.items.length) throw new Error(\"Cada equipamento pode aparecer uma única vez na ordem. Resolva vencimentos duplicados antes de continuar.\");\n      if (form.items.some((item) => !ORDER_ACTIVITIES.has(String(item.activityType || \"\").toUpperCase()))) throw new Error(\"Escolha uma atividade compatível para cada equipamento da ordem.\");",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/shared/api/client.js",
-          "lineStart": 34,
-          "lineEnd": 36,
-          "text": "    const message = payload?.message || payload?.detail || payload?.error || (typeof payload === \"string\" ? payload : null);\n    throw new Error(message || `Não foi possível concluir a solicitação (${response.status}).`);\n  }",
-          "score": 8.73,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/shared/api/client.js",
-          "lineStart": 107,
-          "lineEnd": 109,
-          "text": "  const message = payload?.message || payload?.detail || payload?.error || (typeof payload === \"string\" ? payload : null);\n  return new Error(message || `Não foi possível concluir a solicitação (${response.status}).`);\n}",
-          "score": 8.73,
-          "sourceType": "direct"
-        }
-      ],
-      "truncated": true
-    },
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T1-D8D719B8.md"
-  },
-  {
-    "id": "SESSION-T2-9FCAC327",
-    "executionId": "TASK-4BCC9188",
-    "taskId": "T2",
-    "agent": "designer",
-    "status": "completed",
-    "createdAt": "2027-01-02T01:03:10.408Z",
-    "updatedAt": "2027-01-02T01:03:19.176Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-    "attempt": 1,
-    "retrievedContext": {
-      "provider": "local-lexical",
-      "query": "Revisar arquitetura: Melhorar a hierarquia da Visão geral: manter página única sem abas; r…\nCheckpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
-      "retrievedAt": "2027-01-02T01:03:10.408Z",
-      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-      "workspaceRevision": "23e7acd",
-      "workspaceDirty": true,
-      "items": [
-        {
-          "source": "AGENTS.md",
-          "lineStart": 23,
-          "lineEnd": 25,
-          "text": "- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.\n- Todo agent deve comunicar dúvidas, requisitos ambíguos, hipóteses contestadas ou discordâncias diretamente ao responsável pela tarefa/artefato. O responsável responde ou revisa o artefato; ninguém segue em silêncio com uma suposição contestada. Se não houver acordo, escale ao Planner e, para decisões de produto, ao usuário.",
-          "score": 37.777,
-          "sourceType": "direct"
-        },
-        {
-          "source": "AGENTS.md",
-          "lineStart": 19,
-          "lineEnd": 21,
-          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
-          "score": 30.586,
-          "sourceType": "direct"
-        },
-        {
-          "source": "README.md",
-          "lineStart": 14,
-          "lineEnd": 16,
-          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
-          "score": 20.378,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 128,
-          "lineEnd": 130,
-          "text": "\n- [2025 Field Service Emerging Technologies Report, p. 15](https://truecontext.com/wp-content/uploads/2025/07/2025-Field-Service-Emerging-Technologies-Report.pdf#page=15) — pesquisa setorial externa sobre capacidades móveis em operações de serviço. Serve como contexto geral, não como evidência de que a mesma prioridade ou impacto se aplicará ao Previx.\n- [2023 Global Software Buying Trends Report, p. 24](https://static1.squarespace.com/static/641eae7c7e53cd6014362a73/t/64b6706b0225977950550040/2023-global-software-buying-trends-report.pdf#page=24) — contexto externo sobre relacionamento pós-compra e acompanhamento de resultados em software SMB; não prova causalidade de retenção para o Previx.",
-          "score": 16.578,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 66,
-          "lineEnd": 68,
-          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
-          "score": 16.445,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 39,
-          "lineEnd": 41,
-          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
-          "score": 12.39,
-          "sourceType": "direct"
-        },
-        {
-          "source": "README.md",
-          "lineStart": 8,
-          "lineEnd": 10,
-          "text": "\nNoventa oferece os papéis Planner, Designer, Builder e Fixer, acompanha tarefas e dependências, registra mensagens e mantém artefatos SDD. Nesta versão, ela organiza o trabalho e prepara prompts; não executa modelos de IA.\n",
-          "score": 10.774,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/service-orders/ServiceOrders.jsx",
-          "lineStart": 165,
-          "lineEnd": 167,
-          "text": "                {actions.nextActions.length > 0 && <small className=\"queue-next-actions\"><b>Próxima ação: </b>{actions.nextActions.map(([label, amount]) => `${label} (${amount})`).join(\" · \")}</small>}\n                {actions.blockedCount > 0 && <small className=\"queue-blocker-count\">{actions.blockedCount} {actions.blockedCount === 1 ? \"item bloqueado\" : \"itens bloqueados\"} até concluir o serviço técnico</small>}\n                {actions.unassignedCount > 0 && <small>{actions.unassignedCount} {actions.unassignedCount === 1 ? \"item sem próxima ação\" : \"itens sem próxima ação\"}</small>}",
-          "score": 9.646,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 20,
-          "lineEnd": 22,
-          "text": "  { label: \"GESTÃO\", items: [\n    { id: \"dashboard\", label: \"Visão geral\", icon: LayoutDashboard },\n    { id: \"customers\", label: \"Clientes\", icon: Building2 },",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 197,
-          "lineEnd": 199,
-          "text": "  return <section>\n    <PageHeading eyebrow=\"ACOMPANHAMENTO DA OPERAÇÃO\" title=\"Visão geral\" description=\"Veja o que precisa de atenção e mantenha os serviços em dia.\" action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />\n    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/service-orders/OrderModal.jsx",
-          "lineStart": 98,
-          "lineEnd": 100,
-          "text": "      if (!form.items.length) throw new Error(\"Selecione ao menos um equipamento para a ordem de serviço.\");\n      if (new Set(form.items.map((item) => String(item.equipmentId))).size !== form.items.length) throw new Error(\"Cada equipamento pode aparecer uma única vez na ordem. Resolva vencimentos duplicados antes de continuar.\");\n      if (form.items.some((item) => !ORDER_ACTIVITIES.has(String(item.activityType || \"\").toUpperCase()))) throw new Error(\"Escolha uma atividade compatível para cada equipamento da ordem.\");",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 53,
-          "lineEnd": 55,
-          "text": "        <summary>Como interpretar os números</summary>\n        <p>Cada linha considera registros de vencimento daquela família, não equipamentos únicos. A referência é {formatDate(summary.asOf)}; “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga, por isso não há total geral entre famílias.</p>\n      </details>",
-          "score": 7.204,
-          "sourceType": "direct"
-        }
-      ],
-      "truncated": true
-    },
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T2-9FCAC327.md"
-  },
-  {
-    "id": "SESSION-T3-E6B6C3CC",
-    "executionId": "TASK-4BCC9188",
-    "taskId": "T3",
-    "agent": "builder",
-    "status": "running",
-    "createdAt": "2027-01-02T01:04:12.176Z",
-    "updatedAt": "2027-01-02T01:04:17.212Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-    "attempt": 1,
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T3-E6B6C3CC.md"
-  },
-  {
-    "id": "SESSION-T7-13C6A3E9",
-    "executionId": "TASK-4BCC9188",
-    "taskId": "T7",
-    "agent": "fixer",
-    "status": "completed",
-    "createdAt": "2027-01-02T01:08:38.891Z",
-    "updatedAt": "2027-01-02T01:08:56.245Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-    "attempt": 1,
-    "retrievedContext": {
-      "provider": "local-lexical",
-      "query": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar dashboard independentemente\nRevisar critérios de TASK-4BCC9188 T3, inspecionar Dashboard.jsx e dashboard.css, verificar build registrado e diff. T4 automática está bloqueada por um ciclo do CLI (T4 exige T3 completed, mas T3 review não pode ser retomada).\nCritérios da T3 revisados\nBuild observado\nDiff sem erros\nnpm run build; git diff --check",
-      "retrievedAt": "2027-01-02T01:08:38.891Z",
-      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-      "workspaceRevision": "23e7acd",
-      "workspaceDirty": true,
-      "items": [
-        {
-          "source": "README.md",
-          "lineStart": 40,
-          "lineEnd": 42,
-          "text": "\nEm Bash/Git Bash, também é possível executar `bash ./run.sh`. Os scripts iniciam frontend e backend e encerram ambos com Ctrl+C. Para teste local, os padrões são usuário `admin` e senha `123`; você pode sobrescrevê-los pelas variáveis `APP_AUTH_USERNAME`, `APP_AUTH_PASSWORD`, `APP_JWT_SECRET` e `APP_JWT_EXPIRATION_SECONDS`. Os scripts prendem o backend e o frontend a `127.0.0.1`; o proxy local encaminha `/api` para o backend nesse endereço. As credenciais padrão são somente para desenvolvimento local e não devem ser usadas em implantação. Em produção, configure credenciais e chave seguras e defina explicitamente a interface de rede conforme o ambiente. Acesse o frontend em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8080`. O token fica em memória no navegador; atualizar a página exige novo login.\n",
-          "score": 23.35,
-          "sourceType": "direct"
-        },
-        {
-          "source": "AGENTS.md",
-          "lineStart": 22,
-          "lineEnd": 24,
-          "text": "- Mantenha os status e resultados da execução no Noventa usando a CLI quando houver uma execução criada. Registre mensagens e dependências relevantes. O acompanhamento no chat deve refletir o trabalho real dos subagents.\n- Para Builders liberados em features, fluxos e mudanças de risco/impacto material, mantenha a tarefa em `review` e acione Fixer independente para validar critérios, contrato e validação pertinente. O Builder corrige e o Fixer revalida. Não exija sessão de Fixer para pesquisa somente de leitura ou alteração trivial já coberta por revisão/CI; registre a validação proporcional.\n- Após o Planner fechar uma feature ou mudança de risco, inicie Designer antes do Builder. O Designer registra questões de fluxo, arquitetura, contrato, UX e riscos ou `sem revisão de design necessária` com justificativa. Para ajuste trivial, registre por que checkpoint não se aplica e não abra uma etapa pendente sem trabalho.",
-          "score": 22.956,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 66,
-          "lineEnd": 68,
-          "text": "- **Como provar:** medir tempo até primeiro valor, conclusão da configuração, erros/duplicados por importação e uso continuado após 30/60/90 dias.\n- **Dependências e questões:** definir entidades/campos importáveis, regras para conflitos, validação e desfazer importação, limites de arquivo, proteção de dados e como o prazo de migração aparece para empresa e suporte. Decisão confirmada: criar entidade própria da prestadora assinante e manter Clientes como carteira atendida; antes de implementar, planejar a transição de `customerId`, contas e dados existentes para esse tenant. O catálogo de grupos, formato, prazo e tratamento de erros continuam pendentes. Integração com sistemas externos não está assumida.\n",
-          "score": 22.552,
-          "sourceType": "direct"
-        },
-        {
-          "source": "AGENTS.md",
-          "lineStart": 19,
-          "lineEnd": 21,
-          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
-          "score": 19.255,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 219,
-          "lineEnd": 221,
-          "text": "        <header className=\"surface-heading\"><div><h2>Próximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className=\"subtle-link\" onClick={() => navigate(\"extinguishers\")} type=\"button\">Ver extintores <ArrowRight size={13} /></button></header>\n        {upcoming.length ? <div className=\"table-scroll\"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 5).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className=\"cell-main\">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || \"—\"}</td><td>{String(item.dueType || \"\").toUpperCase().includes(\"RECHARGE\") ? \"Recarga\" : \"Inspeção\"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === \"overdue\" ? \"OPEN\" : dueTone(item.dueDate) === \"soon\" ? \"IN_PROGRESS\" : \"COMPLETED\"} label={dueTone(item.dueDate) === \"overdue\" ? \"Vencido\" : dueTone(item.dueDate) === \"soon\" ? \"Próximo\" : \"No prazo\"} /></td></tr>)}</tbody></table>{upcoming.length > 5 && <p className=\"dashboard-table-more\">Exi",
-          "score": 18.141,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 79,
-          "lineEnd": 81,
-          "text": "\n- **Problema:** o dono tende a ter dúvidas e pode não saber se a operação está sob controle sem revisar cada tela.\n- **Proposta:** resumo curto com itens resolvidos, atrasados e decisões que dependem do dono, destacando exceções e próximas ações.",
-          "score": 17.568,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 39,
-          "lineEnd": 41,
-          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
-          "score": 16.305,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 11,
-          "lineEnd": 13,
-          "text": "import SaleModal from \"../sales/SaleModal.jsx\";\nimport \"./dashboard.css\";\n",
-          "score": 14.805,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-          "lineStart": 191,
-          "lineEnd": 193,
-          "text": "              return <tr key={`${item.equipmentId}-${item.activityType}-${item.origin}`}>\n              <td><label className=\"due-portfolio-select-row\"><input type=\"checkbox\" checked={selected} disabled={selectionDisabled} onChange={() => toggleOrderSelection(item)} aria-label={`Selecionar ${equipmentLabelText} para ordem de serviço`} title={selectionDisabled ? (anotherCustomerSelected ? \"Uma OS em lote aceita equipamentos de um cliente por vez\" : equipmentAlreadySelected ? \"Este equipamento já está selecionado com outro vencimento\" : \"Não foi possível validar cliente e equipamento\") : \"Adicionar à ordem de serviço em lote\"} /><span>{selected ? \"Selecionado\" : \"Adicionar\"}</span></label></td>\n              <td><b className=\"cell-main\">{item.displayLabel || `EQ-${item.equipmentId}`}</b><small className=\"cell-sub\">ID {item.equipmentId}</small></td>",
-          "score": 13.788,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/imports/ImportData.jsx",
-          "lineStart": 91,
-          "lineEnd": 93,
-          "text": "    {result?.groups && <section className=\"surface import-result\"><h2>Resultado da importação</h2>{Object.entries(result.groups).map(([group, rows]) => <div key={group}><h3>{groups.find((item) => item.id === group)?.label || group}</h3><p>{rows.filter((row) => row.status === \"imported\").length} importadas · {rows.filter((row) => row.status === \"error\").length} com erro</p>{rows.filter((row) => row.issue).map((row) => <p className=\"import-result-error\" key={`${group}-${row.line}`}>Linha {row.line}: {row.issue}</p>)}</div>)}<button className=\"import-template\" type=\"button\" onClick={async () => { try { const { blob, fileName } = await apiBlob(`/api/imports/${encodeURIComponent(result.batchId)}/report`); const url = URL.createObjectURL(blob); const anchor = document.createElement(\"a\"); anchor.href = url; anchor.download = fileName; anchor.click(); URL.revokeObjectURL(url); } catch (error) { onError(error.message || \"Não foi possível baixar o relatório.\"); } }}><Download size={14} /> Baixar relatório CSV</button></section>}\n    <div className=\"import-actions\"><p>Clientes precisam existir antes de importar equipamentos, ordens ou vendas. Ordens também podem precisar de equipamentos já ca",
-          "score": 13.759,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/imports/ImportData.jsx",
-          "lineStart": 87,
-          "lineEnd": 89,
-          "text": "        {headers.length > 0 && <details className=\"import-mapping\"><summary>Mapear colunas do arquivo</summary><div className=\"import-map-grid\">{group.fields.map((field) => <label key={field}><span>{field}</span><select value={mapping[group.id]?.[field] || (headers.includes(field) ? field : \"\")} onChange={(event) => mapField(group.id, field, event.target.value)}><option value=\"\">Não mapear</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}</div><p>Ao alterar o mapeamento, gere uma nova prévia para validar os campos.</p></details>}\n        <div className=\"import-row-list\">{rows.slice(0, 12).map((row) => <div className={`import-row import-row-${row.status}`} key={`${group.id}-${row.line}`}><span>Linha {row.line}</span><b>{row.status === \"valid\" ? \"Pronta\" : row.status === \"imported\" ? \"Importada\" : \"Verificar\"}</b><small>{row.issue || \"Sem erros de formato.\"}</small></div>)}{rows.length > 12 && <p className=\"import-more\">Mais {rows.length - 12} linhas no relatório.</p>}</div>\n      </section>;",
-          "score": 13.226,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/customers/Customers.jsx",
-          "lineStart": 77,
-          "lineEnd": 79,
-          "text": "      title={`Desabilitar ${customerToDisable?.companyName || \"cliente\"}?`}\n      description=\"O histórico continuará disponível, mas novas vendas, extintores e ordens não poderão ser vinculados a este cliente.\"\n      footer={<><Button variant=\"quiet\" type=\"button\" onClick={closeDisableModal} disabled={statusSubmitting} autoFocus>Cancelar</Button><Button type=\"button\" onClick={() => saveStatus(customerToDisable, false)} disabled={statusSubmitting}>{statusSubmitting ? \"Desabilitando…\" : \"Desabilitar\"}</Button></>}",
-          "score": 13.16,
-          "sourceType": "direct"
-        }
-      ],
-      "truncated": true
-    },
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T7-13C6A3E9.md"
-  },
-  {
-    "id": "SESSION-T8-239CC034",
-    "executionId": "TASK-4BCC9188",
-    "taskId": "T8",
-    "agent": "planner",
-    "status": "completed",
-    "createdAt": "2027-01-02T01:10:10.402Z",
-    "updatedAt": "2027-01-02T01:12:48.791Z",
-    "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-    "attempt": 1,
-    "retrievedContext": {
-      "provider": "local-lexical",
-      "query": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Consolidar e abrir PR\nConsolidar SDD e revisão independente, commit convencional, push e abrir PR com base main; não fazer merge.",
-      "retrievedAt": "2027-01-02T01:10:10.402Z",
-      "workspace": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview",
-      "workspaceRevision": "23e7acd",
-      "workspaceDirty": true,
-      "items": [
-        {
-          "source": "AGENTS.md",
-          "lineStart": 31,
-          "lineEnd": 33,
-          "text": "- Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) em todo commit, no formato `<type>(<scope>): <description>`; o escopo é opcional. Use tipos coerentes como `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` e `style`. Marque breaking changes com `!` no cabeçalho ou com um rodapé `BREAKING CHANGE: <descrição>`.\n- Depois da implementação e das revisões necessárias, faça commit e push e abra um PR sempre com base em `main`. O Planner coordena esse fluxo; não faça merge sem pedido explícito do usuário.\n- Ao concluir, o Planner entrega ao usuário um resumo do que foi feito, validações e resultados, branch, commit, link do PR e bloqueios ou riscos restantes. Se não for possível abrir o PR, mantenha a execução bloqueada e informe o motivo concreto.",
-          "score": 19.723,
-          "sourceType": "direct"
-        },
-        {
-          "source": "AGENTS.md",
-          "lineStart": 19,
-          "lineEnd": 21,
-          "text": "- Mantenha uma fila explícita de etapas autorizadas que aguardam vaga. Quando uma vaga liberar, inicie automaticamente a próxima etapa dependente já aprovada (Designer, Builder ou Fixer) e atualize o status; não espere o usuário pedir novamente. Se não houver etapa pronta ou existir bloqueio/decisão humana, informe o usuário imediatamente e continue qualquer trabalho independente.\n- Para tarefas com frentes independentes, o Codex deve iniciar subagents nativos em paralelo, atribuindo a cada um uma tarefa e arquivos próprios. O Planner coordena e consolida; sempre chama o Designer para checagem antes de liberar Builders. O Designer pode concluir que revisão aprofundada não é necessária, mas registra essa avaliação.\n- Mostre ao usuário uma lista de status por agent antes e durante o trabalho, atualizando para `pending`, `running`, `blocked`, `review` ou `completed` conforme o estado real. Não apresente como iniciado um agent que ainda não foi lançado.",
-          "score": 18.35,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 40,
-          "lineEnd": 42,
-          "text": "| 3. Lembretes de demandas próximas | Pendente de implementação | Não iniciado |\n| 4. Resumo do dono | Implementada e mesclada (PR #56) | Concluído; revisão independente aprovada |\n| 5. Histórico e comprovantes por cliente/equipamento | Pendente de implementação | Não iniciado |",
-          "score": 13.371,
-          "sourceType": "direct"
-        },
-        {
-          "source": "README.md",
-          "lineStart": 14,
-          "lineEnd": 16,
-          "text": "\nToda entrega de Builder fica em revisão até um Fixer independente validar o código, os contratos e os comandos relevantes. Se houver correções, o Fixer revalida antes de concluir a tarefa.\n",
-          "score": 13.371,
-          "sourceType": "direct"
-        },
-        {
-          "source": "backend/src/test/java/com/previx/platform/extinguisher/adapter/in/rest/ApiAuthorizationMatrixTests.java",
-          "lineStart": 513,
-          "lineEnd": 515,
-          "text": "        assertEquals(1, jdbc.queryForObject(\"SELECT COUNT(*) FROM customers WHERE company_name = ? AND provider_id = ?\",\n                Integer.class, lastValid, providerId), \"a database write failure must not prevent valid rows from committing\");\n        MvcResult retry = mockMvc.perform(withToken(post(\"/api/imports/\" + batchId + \"/confirm\"), adminToken)).andReturn();",
-          "score": 13.023,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 197,
-          "lineEnd": 199,
-          "text": "  return <section>\n    <PageHeading eyebrow=\"ACOMPANHAMENTO DA OPERAÇÃO\" title=\"Visão geral\" description=\"Veja o que precisa de atenção e mantenha os serviços em dia.\" action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />\n    <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />",
-          "score": 10.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "docs/product/retention-feature-backlog.md",
-          "lineStart": 2,
-          "lineEnd": 4,
-          "text": "\nEste documento acompanha oito oportunidades de produto, suas hipóteses e o estado atual de implementação. Os itens com PR aberto já têm implementação e revisão concluídas, mas ainda aguardam integração à `main`.\n",
-          "score": 10.269,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/dashboard/Dashboard.jsx",
-          "lineStart": 53,
-          "lineEnd": 55,
-          "text": "        <summary>Como interpretar os números</summary>\n        <p>Cada linha considera registros de vencimento daquela família, não equipamentos únicos. A referência é {formatDate(summary.asOf)}; “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga, por isso não há total geral entre famílias.</p>\n      </details>",
-          "score": 9.204,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 20,
-          "lineEnd": 22,
-          "text": "  { label: \"GESTÃO\", items: [\n    { id: \"dashboard\", label: \"Visão geral\", icon: LayoutDashboard },\n    { id: \"customers\", label: \"Clientes\", icon: Building2 },",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/app/App.jsx",
-          "lineStart": 39,
-          "lineEnd": 41,
-          "text": "\nconst pageNames = { dashboard: \"Visão geral\", customers: \"Clientes\", imports: \"Importar dados\", extinguishers: \"Extintores\", hydrants: \"Hidrantes, mangueiras e válvulas\", \"fire-alarms\": \"Alarmes de incêndio\", \"emergency-lighting\": \"Iluminação de emergência\", \"service-orders\": \"Ordens de serviço\", \"due-portfolio\": \"Vencimentos\", sales: \"Vendas\" };\n",
-          "score": 8.953,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
-          "lineStart": 161,
-          "lineEnd": 163,
-          "text": "      {selectedRows.length > 0 && <div className=\"due-portfolio-batch-bar\" aria-live=\"polite\">\n        <div><b>{selectedRows.length} {selectedRows.length === 1 ? \"equipamento selecionado\" : \"equipamentos selecionados\"}</b><span>Cliente: {selectedCustomer?.companyName || selectedCustomer?.name || `#${selectedCustomerId}`} · locais diferentes podem entrar na mesma OS e serão mostrados na revisão.</span></div>\n        <div className=\"due-portfolio-batch-actions\">",
-          "score": 8.548,
-          "sourceType": "direct"
-        },
-        {
-          "source": "frontend/src/themes/service-orders/OrderModal.jsx",
-          "lineStart": 116,
-          "lineEnd": 118,
-          "text": "      {prefillNotice && <p className=\"service-order-picker-hint\" role=\"status\">{prefillNotice}</p>}\n      {reviewedDueItems.length > 0 && <section className=\"service-order-due-review field-wide\" aria-label=\"Vencimentos selecionados para revisão\">\n        <h3>Vencimentos selecionados</h3>",
-          "score": 8.548,
-          "sourceType": "direct"
-        }
-      ],
-      "truncated": true
-    },
-    "promptPath": "C:\\Users\\pilpa\\OneDrive\\Documentos\\GitHub\\previx-platform\\.worktrees\\dashboard-overview\\.agent-ai-noventa\\sessions\\SESSION-T8-239CC034.md"
   }
 ]

@@ -80,7 +80,7 @@ class AuthHttpSecurityTests {
         mockMvc.perform(post("/api/auth/first-access/complete")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"%s\",\"password\":\"second-password-123\"}".formatted(username)))
-                .andExpect(status().isNoContent());
+                .andExpect(status().isConflict());
 
         String userToken = loginToken(username, "first-password-123");
         mockMvc.perform(post("/api/customers")

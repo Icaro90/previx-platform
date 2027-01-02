@@ -21,12 +21,17 @@ public final class ConfiguredAndPersistedUserAdapter implements AuthenticatedUse
 
     @Override
     public Optional<AuthenticatedUser> authenticate(String username, String rawPassword) {
-        return users.findByUsernameNormalizedWithCustomer(username.trim().toLowerCase(java.util.Locale.ROOT))
-                .filter(user -> !user.isFirstAccessPending())
-                .filter(user -> user.getCustomer() == null || user.getCustomer().isActive())
-                .filter(user -> user.getProvider() != null)
-                .filter(user -> passwordEncoder.matches(rawPassword, user.getPasswordHash()))
-                .map(user -> new AuthenticatedUser(user.getUsername(), user.getRole(), user.getId(),
-                        user.getCredentialVersion(), user.isMustChangePassword()));
+        var result = authenticateResult(username, rawPassword);
+        return Optional.ofNullable(result.user());
+    }
+
+    @Override
+    public AuthenticationResult authenticateResult(String username, String rawPassword) {
+        var user = users.findByUsernameNormalizedWithCustomer(username.trim().toLowerCase(java.util.Locale.ROOT)).orElse(null);
+        if (user == null || user.getProvider() == null || user.isFirstAccessPending()
+                || !passwordEncoder.matches(rawPassword, user.getPasswordHash())) return AuthenticationResult.invalid();
+        if (user.getCustomer() != null && !user.getCustomer().isActive()) return AuthenticationResult.disabled();
+        return AuthenticationResult.authenticated(new AuthenticatedUser(user.getUsername(), user.getRole(), user.getId(),
+                user.getCredentialVersion(), user.isMustChangePassword()));
     }
 }

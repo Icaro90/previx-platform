@@ -43,12 +43,29 @@ public class AccountAccessJpaAdapter implements AccountAccessStore {
     }
 
     @Override
+    public FirstAccessStatus checkFirstAccess(String normalizedUsername) {
+        var user = users.findByUsernameNormalizedWithCustomer(normalizedUsername).orElse(null);
+        if (user == null || user.getProvider() == null || user.getCustomer() == null) return FirstAccessStatus.NOT_FOUND;
+        if (!user.getCustomer().isActive()) return FirstAccessStatus.DISABLED;
+        return user.isFirstAccessPending() ? FirstAccessStatus.ELIGIBLE : FirstAccessStatus.ALREADY_ACTIVATED;
+    }
+
+    @Override
     public boolean completeFirstAccess(String normalizedUsername, String passwordHash) {
+        return completeFirstAccessWithStatus(normalizedUsername, passwordHash) == FirstAccessStatus.ELIGIBLE;
+    }
+
+    @Override
+    public FirstAccessStatus completeFirstAccessWithStatus(String normalizedUsername, String passwordHash) {
         var user = users.findByUsernameNormalizedForUpdate(normalizedUsername).orElse(null);
-        if (user == null || !user.isFirstAccessPending() || user.getCustomer() == null || !user.getCustomer().isActive()) return false;
+        if (user == null || user.getProvider() == null || user.getCustomer() == null) return FirstAccessStatus.NOT_FOUND;
+        var customer = customers.findByIdForUpdate(user.getCustomer().getId()).orElse(null);
+        if (customer == null) return FirstAccessStatus.NOT_FOUND;
+        if (!customer.isActive()) return FirstAccessStatus.DISABLED;
+        if (!user.isFirstAccessPending()) return FirstAccessStatus.ALREADY_ACTIVATED;
         user.completeFirstAccess(passwordHash);
         users.save(user);
-        return true;
+        return FirstAccessStatus.ELIGIBLE;
     }
 
     @Override

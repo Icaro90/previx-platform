@@ -683,9 +683,9 @@
     "updatedAt": "2027-01-02T01:25:22.721Z"
   },
   {
-    "id": "TASK-7CCE3E8D",
-    "request": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/Nova conforme gênero, evitar rótulos específicos redundantes e ajustar botão Sair.",
-    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "id": "TASK-291D9034",
+    "request": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitada e login principal com mensagens claras para o estado real da conta.",
+    "featureName": "Auth: primeiro acesso com validaÃ§Ã£o prÃ©via do login; conta desabilitaâ€¦",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -694,16 +694,10 @@
       "T3",
       "T4",
       "T5",
-      "T6",
-      "T7",
-      "T8",
-      "T9",
-      "T10",
-      "T11",
-      "T12"
+      "T6"
     ],
-    "createdAt": "2027-01-02T00:42:19.26Z",
-    "updatedAt": "2027-01-02T01:25:22.728Z"
+    "createdAt": "2027-01-02T00:39:55.049Z",
+    "updatedAt": "2027-01-02T01:20:41.417Z"
   },
   {
     "id": "TASK-4BCC9188",
@@ -726,8 +720,8 @@
   },
   {
     "id": "TASK-CCB0057E",
-    "request": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner de todas as tabelas do sistema, sem a página crescer por causa da tabela.",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "request": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner de todas as tabelas do sistema, sem a pÃ¡gina crescer por causa da tabela.",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -737,7 +731,30 @@
       "T4",
       "T5"
     ],
-    "createdAt": "2027-01-02T00:33:19.38Z",
+    "createdAt": "2027-01-02T00:33:19.380Z",
     "updatedAt": "2027-01-02T01:17:33.146Z"
+  },
+  {
+    "id": "TASK-7CCE3E8D",
+    "request": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/Nova conforme gênero, evitar rótulos específicos redundantes e ajustar botão Sair.",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "createdAt": "2027-01-02T00:42:19.26Z",
+    "updatedAt": "2027-01-02T01:25:22.728Z"
   }
 ]

@@ -41,15 +41,15 @@ class AuthenticationRateLimitIntegrationTest {
     }
 
     @Test
-    void firstAccessUnknownUsernamesKeepGenericResponseUnderQuotaAndIgnoreForwardedFor() throws Exception {
+    void firstAccessCheckReportsUnknownUsernamesUnderQuotaAndIgnoresForwardedFor() throws Exception {
         String remoteAddress = "198.51.100.31";
-        MvcResult knownOrUnknown = firstAccessCompletion(remoteAddress, "192.0.2.10", "missing-a")
-                .andExpect(status().isNoContent()).andReturn();
-        MvcResult secondUnknown = firstAccessCompletion(remoteAddress, "192.0.2.99", "missing-b")
-                .andExpect(status().isNoContent()).andReturn();
+        MvcResult knownOrUnknown = firstAccessCheck(remoteAddress, "192.0.2.10", "missing-a")
+                .andExpect(status().isOk()).andReturn();
+        MvcResult secondUnknown = firstAccessCheck(remoteAddress, "192.0.2.99", "missing-b")
+                .andExpect(status().isOk()).andReturn();
         assertEquals(knownOrUnknown.getResponse().getContentAsString(), secondUnknown.getResponse().getContentAsString());
 
-        MvcResult limited = firstAccessCompletion(remoteAddress, "192.0.2.77", "missing-c")
+        MvcResult limited = firstAccessCheck(remoteAddress, "192.0.2.77", "missing-c")
                 .andExpect(status().isTooManyRequests()).andReturn();
         assertTrue(Pattern.matches("[1-9][0-9]*", limited.getResponse().getHeader(HttpHeaders.RETRY_AFTER)));
         assertEquals("", limited.getResponse().getContentAsString());
@@ -65,23 +65,23 @@ class AuthenticationRateLimitIntegrationTest {
     }
 
     @Test
-    void firstAccessCompletionIsRateLimitedByPeerAndNotForwardedFor() throws Exception {
+    void firstAccessCheckIsRateLimitedByPeerAndNotForwardedFor() throws Exception {
         String remoteAddress = "198.51.100.51";
-        MvcResult first = firstAccessCompletion(remoteAddress, "203.0.113.1", "invalid-first-a")
-                .andExpect(status().isNoContent()).andReturn();
-        MvcResult second = firstAccessCompletion(remoteAddress, "203.0.113.2", "invalid-first-b")
-                .andExpect(status().isNoContent()).andReturn();
+        MvcResult first = firstAccessCheck(remoteAddress, "203.0.113.1", "invalid-first-a")
+                .andExpect(status().isOk()).andReturn();
+        MvcResult second = firstAccessCheck(remoteAddress, "203.0.113.2", "invalid-first-b")
+                .andExpect(status().isOk()).andReturn();
         assertEquals(first.getResponse().getContentAsString(), second.getResponse().getContentAsString());
 
-        MvcResult limited = firstAccessCompletion(remoteAddress, "203.0.113.3", "invalid-first-c").andReturn();
+        MvcResult limited = firstAccessCheck(remoteAddress, "203.0.113.3", "invalid-first-c").andReturn();
         assertRateLimited(limited);
-        firstAccessCompletion("198.51.100.52", "203.0.113.3", "invalid-first-d")
-                .andExpect(status().isNoContent());
+        firstAccessCheck("198.51.100.52", "203.0.113.3", "invalid-first-d")
+                .andExpect(status().isOk());
 
-        // First-access completion has a separate endpoint bucket from login.
+        // First-access eligibility checks have a separate endpoint bucket from login.
         login(remoteAddress, "203.0.113.1").andExpect(status().isUnauthorized());
-        firstAccessCompletion("198.51.100.53", "203.0.113.1", "unknown-after-first-access")
-                .andExpect(status().isNoContent());
+        firstAccessCheck("198.51.100.53", "203.0.113.1", "unknown-after-first-access")
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -99,13 +99,13 @@ class AuthenticationRateLimitIntegrationTest {
                 .content("{\"username\":\"unknown\",\"password\":\"wrong\"}"));
     }
 
-    private org.springframework.test.web.servlet.ResultActions firstAccessCompletion(String remoteAddress,
+    private org.springframework.test.web.servlet.ResultActions firstAccessCheck(String remoteAddress,
             String forwardedFor, String username) throws Exception {
-        return mockMvc.perform(post("/api/auth/first-access/complete")
+        return mockMvc.perform(post("/api/auth/first-access/check")
                 .with(source(remoteAddress))
                 .header("X-Forwarded-For", forwardedFor)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"username\":\"" + username + "\",\"password\":\"valid-password-123\"}"));
+                .content("{\"username\":\"" + username + "\"}"));
     }
 
     private void assertRateLimited(MvcResult limited) throws Exception {

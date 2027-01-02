@@ -83,7 +83,8 @@ public class SecurityConfiguration {
                 .addFilterBefore(new AuthenticationRateLimitFilter(rateLimiter, rateLimitSettings),
                         UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/first-access/complete",
+                                "/api/auth/first-access/check").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/required-password-change/complete")
                         .hasAuthority("SCOPE_PASSWORD_CHANGE")
                         .requestMatchers("/api/imports/**").hasRole("ADMIN")

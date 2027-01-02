@@ -29,11 +29,28 @@ public final class AccountAccessApplicationService implements AccountAccessUseCa
     }
 
     @Override
+    public FirstAccessStatus checkFirstAccess(String username) {
+        String normalized = normalize(username);
+        if (normalized.isBlank() || normalized.length() > 120) return FirstAccessStatus.NOT_FOUND;
+        return switch (accounts.checkFirstAccess(normalized)) {
+            case ELIGIBLE -> FirstAccessStatus.ELIGIBLE;
+            case NOT_FOUND -> FirstAccessStatus.NOT_FOUND;
+            case DISABLED -> FirstAccessStatus.DISABLED;
+            case ALREADY_ACTIVATED -> FirstAccessStatus.ALREADY_ACTIVATED;
+        };
+    }
+
+    @Override
     public void completeFirstAccess(String username, String password) {
         if (password == null || password.length() < 12 || password.length() > 72) throw new InvalidAccountAccessRequestException();
         String normalized = normalize(username);
-        if (normalized.isBlank() || normalized.length() > 120) return;
-        accounts.completeFirstAccess(normalized, passwords.hash(password));
+        if (normalized.isBlank() || normalized.length() > 120) throw new FirstAccessNotFoundException();
+        switch (accounts.completeFirstAccessWithStatus(normalized, passwords.hash(password))) {
+            case ELIGIBLE -> { }
+            case NOT_FOUND -> throw new FirstAccessNotFoundException();
+            case DISABLED -> throw new FirstAccessDisabledException();
+            case ALREADY_ACTIVATED -> throw new FirstAccessAlreadyActivatedException();
+        }
     }
 
     @Override
