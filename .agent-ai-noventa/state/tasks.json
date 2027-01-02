@@ -5247,7 +5247,7 @@
     "assignedTo": "planner",
     "kind": "planning",
     "featureName": "Auth: primeiro acesso com validação prévia do login; conta desabilita…",
-    "status": "running",
+    "status": "completed",
     "dependsOn": [
       "T5"
     ],
@@ -5261,7 +5261,8 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:18:20.426Z",
-    "updatedAt": "2027-01-02T01:18:34.045Z",
-    "claimedBy": "SESSION-T6-6D502569"
+    "updatedAt": "2027-01-02T01:20:28.656Z",
+    "claimedBy": "SESSION-T6-6D502569",
+    "result": "Commit 7c907c7 (fix(auth): clarify first access eligibility) enviado em feature/customer-first-access; PR #65 aberto para main: https://github.com/Icaro90/previx-platform/pull/65. Não houve merge."
   }
 ]

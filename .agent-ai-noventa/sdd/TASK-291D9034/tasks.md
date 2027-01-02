@@ -7,13 +7,18 @@
 | T3 | Builder | Implementar lookup de primeiro acesso, respostas claras e login inativo explícito | T2 | Lookup minimalista; senha somente após elegibilidade; status revalidado ao concluir; reset admin atual preservado | review |
 | T4 | Fixer | Revisão automática gerada pelo CLI | T3 | Verificação independente | pending (gate do CLI) |
 | T5 | Fixer | Revisar elegibilidade, segurança, tenant e compilação | — | Evidência de segurança e builds | completed — pass |
-| T6 | Planner | Consolidar SDD, commit e PR | T5 | Evidências e estado Noventa atualizados; PR para `main`; sem merge | running |
+| T6 | Planner | Consolidar SDD, commit e PR | T5 | Evidências e estado Noventa atualizados; PR para `main`; sem merge | completed — PR #65 aberto |
 
 ## Evidência de T5
 
 - Revisão de estados de elegibilidade, mensagens de conta desabilitada, rate limit/no-store, revalidação com locks, tenant scoping e compatibilidade aprovada.
 - `backend\\gradlew.bat compileJava` passou no diretório `backend`; `npm run build` passou no `frontend` (Vite 7.3.8, 1.631 módulos); `git diff --check` passou.
 - Testes automatizados não foram executados. Relatório detalhado em `t5-fixer-report.md`.
+
+## Entrega
+
+- Commit `7c907c7` enviado para `feature/customer-first-access`.
+- PR [#65](https://github.com/Icaro90/previx-platform/pull/65) aberto com base `main`; nenhum merge foi feito.
 
 ## Decisões e limites
 
