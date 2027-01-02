@@ -167,7 +167,7 @@ export default function OrderModal({ open, onClose, customers, equipment, prefil
     {step > 1 && <Button variant="quiet" type="button" onClick={goBack} disabled={saving}>Voltar</Button>}
     {step < 3
       ? <Button type="button" onClick={goForward} disabled={saving}>Continuar</Button>
-      : <Button type="submit" form="order-form" disabled={saving || !itemsReady}>{saving ? "Criando…" : "Criar ordem"}</Button>}
+      : <Button type="submit" form="order-form" disabled={saving || !itemsReady}>{saving ? "Salvando…" : "Salvar"}</Button>}
   </>}>
     <ol className="order-wizard-steps" aria-label="Etapas para criar ordem de serviço">
       {steps.map((label, index) => <li key={label} aria-current={step === index + 1 ? "step" : undefined} className={step === index + 1 ? "is-current" : step > index + 1 ? "is-complete" : ""}>

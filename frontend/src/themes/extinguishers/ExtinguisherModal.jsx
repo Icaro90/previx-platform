@@ -25,7 +25,7 @@ export default function ExtinguisherModal({ open, onClose, customers, onSaved, o
     finally { setSaving(false); }
   }
 
-  return <Modal open={open} onClose={onClose} eyebrow="EQUIPAMENTOS ATENDIDOS" title="Novo extintor" description="Vincule um equipamento ao cliente atendido." footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="extinguisher-form" disabled={saving || !availableCustomers.length}>{saving ? "Salvando…" : "Salvar extintor"}</Button></>}>
+  return <Modal open={open} onClose={onClose} eyebrow="EQUIPAMENTOS ATENDIDOS" title="Novo extintor" description="Vincule um equipamento ao cliente atendido." footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="extinguisher-form" disabled={saving || !availableCustomers.length}>{saving ? "Salvando…" : "Salvar"}</Button></>}>
     <form id="extinguisher-form" className="form-grid" onSubmit={submit}>
       <Field label="Número / identificação" required><input autoFocus required maxLength="100" value={form.serialNumber} onChange={update("serialNumber")} placeholder="Ex.: EXT-001" /></Field>
       <Field label="Cliente" required><select required disabled={!availableCustomers.length} value={form.customerId} onChange={update("customerId")}><option value="">{availableCustomers.length ? "Selecione um cliente" : "Nenhum cliente ativo disponível"}</option>{availableCustomers.map((item) => <option value={item.id} key={item.id}>{item.companyName}</option>)}</select></Field>

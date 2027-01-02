@@ -1,0 +1,85 @@
+{
+  "summary": "Implemented the approved global button consistency changes in the button-consistency worktree. Updated primary create CTAs, modal submit labels, logout styling, and secondary variants while preserving existing handlers and workflow actions. Build and all frontend tests pass. Workspace Noventa state is maintained by the Planner and was not edited by this Builder.",
+  "changedFiles": [
+    "frontend/src/shared/ui/styles.css",
+    "frontend/src/themes/customers/CustomerModal.jsx",
+    "frontend/src/themes/customers/Customers.jsx",
+    "frontend/src/themes/dashboard/Dashboard.jsx",
+    "frontend/src/themes/equipment/EquipmentCreateModal.jsx",
+    "frontend/src/themes/extinguishers/ExtinguisherModal.jsx",
+    "frontend/src/themes/extinguishers/Extinguishers.jsx",
+    "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+    "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+    "frontend/src/themes/imports/ImportData.jsx",
+    "frontend/src/themes/sales/SaleModal.jsx",
+    "frontend/src/themes/sales/Sales.jsx",
+    "frontend/src/themes/service-orders/CompleteOrderModal.jsx",
+    "frontend/src/themes/service-orders/OrderModal.jsx",
+    "frontend/src/themes/service-orders/OrderReceipt.jsx",
+    "frontend/src/themes/service-orders/ServiceOrders.jsx"
+  ],
+  "contextEvidence": [
+    {
+      "claim": "Designer approved visible + Novo primary create actions, Salvar/Salvando… modal submits, orange logout, and preservation of neutral secondary and contextual workflow actions.",
+      "source": ".agent-ai-noventa/sdd/TASK-97BFCED2/designer-checkpoint.md and SESSION-T3-FC63D807.md",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "No screen-theme local overrides for the shared button variants were found during the audit; logout styling is defined in shared styles.css.",
+      "source": "rg search of frontend/src/themes and frontend/src/shared/ui/styles.css",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "Creation CTAs use the approved orange + Novo pattern with contextually useful accessible labels.",
+      "status": "met",
+      "evidence": "Updated create CTAs in dashboard, customers, extinguishers, sales, service orders, and family equipment screens."
+    },
+    {
+      "criterion": "Modal submit controls use Salvar and Salvando… loading text while preserving behavior.",
+      "status": "met",
+      "evidence": "Updated modal submit labels in customer, equipment, extinguisher, sales, service order, hydrant-family, and family-equipment forms. Existing callbacks and form behavior were not changed."
+    },
+    {
+      "criterion": "Logout is orange and secondary, filter, row, and workflow-specific actions retain their intended roles.",
+      "status": "met",
+      "evidence": "Updated .logout-button styling; import preview/confirm and receipt print actions use secondary styling; contextual workflow transition remains Confirmar etapa."
+    },
+    {
+      "criterion": "Frontend build, tests, and whitespace validation pass.",
+      "status": "met",
+      "evidence": "npm run build passed; npm test passed with 41/41 tests; git diff --check exited successfully."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm ci",
+      "status": "failed",
+      "output": "npm exited with internal error: Exit handler never called! It left a partial node_modules without Vite. The partial folder was preserved."
+    },
+    {
+      "command": "npm run build",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1,632 modules and built production assets successfully. Matching dependencies were copied from the sibling service-order worktree after npm ci failed; package-lock hashes match."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "output": "41 tests passed; 0 failed."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "output": "Exit code 0; no whitespace errors. Git printed only line-ending normalization warnings for Planner-maintained Noventa files."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa\\sessions\\SESSION-T3-FC63D807-report.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Planner records the Builder handoff and requests the independent Fixer review; the temporary dependency copy can be cleaned up by the task owner after validation if no longer needed."
+}

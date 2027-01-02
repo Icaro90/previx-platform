@@ -3339,5 +3339,79 @@
     "updatedBy": "planner",
     "dependsOn": [],
     "checksum": "199366e901755893dceb4b71591e3ea817d05108de5f3fa379a6fa59a664ab9a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/spec.md",
+    "owner": "planner",
+    "version": 2,
+    "updatedAt": "2027-01-02T10:44:10.014Z",
+    "updatedBy": "planner",
+    "dependsOn": [],
+    "checksum": "9ac5712bfb74ae96c625a68cdfeba5fe4573147484490597e0dc70c38cb4afd7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/designer-checkpoint.md",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2027-01-02T10:47:22.858Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/spec.md",
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/plan.md",
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/tasks.md"
+    ],
+    "checksum": "7026ce86be721ab136029a73efaf4addd40b07dc6fc31d7db40f69fa1ea2c8d7"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/designer-handoff.json",
+    "owner": "designer",
+    "version": 1,
+    "updatedAt": "2027-01-02T10:47:23.125Z",
+    "updatedBy": "designer",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/designer-checkpoint.md"
+    ],
+    "checksum": "74c20baafb58194b48e62e8d7c74689f1551e6da9a674c0e737309a246190cfb"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/plan.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2027-01-02T10:48:15.523Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/spec.md"
+    ],
+    "checksum": "9ae52097bc1b26deee2c23c526291f84c94bc9ff8bc58c5bf107728b47f49bda"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/tasks.md",
+    "owner": "planner",
+    "version": 3,
+    "updatedAt": "2027-01-02T10:48:19.736Z",
+    "updatedBy": "planner",
+    "dependsOn": [
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/spec.md",
+      ".agent-ai-noventa/sdd/TASK-97BFCED2/plan.md"
+    ],
+    "checksum": "fca318fd06007b0145d843b3c9580362b674a589b8c08bc88c9460dc507ebf2a"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/handoff-reports/SESSION-T3-FC63D807.json",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2027-01-02T11:48:52.501Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "c8a1f4525cc0ccc8b58f9c090b3e6c244971a2f81e9ba766a1d221152da73ed6"
+  },
+  {
+    "path": ".agent-ai-noventa/sdd/TASK-97BFCED2/handoff-reports/SESSION-T6-A67AFF07.json",
+    "owner": "builder",
+    "version": 1,
+    "updatedAt": "2027-01-02T11:54:30.461Z",
+    "updatedBy": "builder",
+    "dependsOn": [],
+    "checksum": "a07cc75ff225922fe20a4b13bc485d05e18dd8b988bf18b28403732b965d64ca"
   }
 ]

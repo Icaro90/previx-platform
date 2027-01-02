@@ -25,7 +25,7 @@ export default function SaleModal({ open, onClose, customers, onSaved, onError, 
     finally { setSaving(false); }
   }
 
-  return <Modal open={open} onClose={onClose} eyebrow="COMERCIALIZAÇÃO" title="Registrar venda" description="Registre uma venda de equipamento para um cliente." footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="sale-form" disabled={saving || !availableCustomers.length}>{saving ? "Salvando…" : "Salvar venda"}</Button></>}>
+  return <Modal open={open} onClose={onClose} eyebrow="COMERCIALIZAÇÃO" title="Registrar venda" description="Registre uma venda de equipamento para um cliente." footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="sale-form" disabled={saving || !availableCustomers.length}>{saving ? "Salvando…" : "Salvar"}</Button></>}>
     <form id="sale-form" className="form-grid" onSubmit={submit}>
       <Field label="Cliente" required className="field-wide"><select autoFocus required disabled={!availableCustomers.length} value={form.customerId} onChange={update("customerId")}><option value="">{availableCustomers.length ? "Selecione um cliente" : "Nenhum cliente ativo disponível"}</option>{availableCustomers.map((item) => <option key={item.id} value={item.id}>{item.companyName}</option>)}</select></Field>
       {!availableCustomers.length && <p className="customer-selection-empty" role="status">Cadastre um cliente ou reative um cliente inativo antes de registrar uma venda.</p>}

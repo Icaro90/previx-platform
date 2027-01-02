@@ -3228,5 +3228,45 @@
     "status": "pending",
     "correlationId": "577704fd-7057-4a73-abaf-990d171e0aae",
     "createdAt": "2027-01-02T11:36:56.737Z"
+  },
+  {
+    "id": "1b96c2fd-d30f-4d5e-854e-8714eba7d110",
+    "executionId": "TASK-97BFCED2",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise o SDD de consistência global de botões. Confirme que CTAs de cadastro + Novo, submits de formulário Salvar/Salvando… e Sair podem usar laranja sem quebrar hierarquia; Cancelar, filtros, links, ações de linha e workflow permanecem neutros/contextuais. Audite foco/hover/disabled/mobile e conflito de estilos compartilhados/locais. Não há decisão de produto bloqueante; registre riscos ou sem ajuste necessário antes de liberar Builder.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "087a1464-32ab-4e59-8054-598eb7c950fa",
+    "createdAt": "2027-01-02T10:44:22.910Z"
+  },
+  {
+    "id": "2a9fed10-9187-4182-a3e5-91b7319741df",
+    "executionId": "TASK-97BFCED2",
+    "from": "designer",
+    "to": "builder",
+    "type": "review_feedback",
+    "content": "Designer T2 aprovado; T3 liberada. Checkpoint: .agent-ai-noventa/sdd/TASK-97BFCED2/designer-checkpoint.md. Pontos concretos: .logout-button é explicitamente neutro/transparente em styles.css:187-215; FamilyEquipmentPage.jsx:98 usa variant=secondary na CTA de cadastro; labels de formulário duplicam o recurso; preservar as exceções de workflow, foco sólido e regra responsiva posterior que restaura o texto Novo. Não classificar indiscriminadamente filtros/row-actions como primários. Handoff JSON: .agent-ai-noventa/sdd/TASK-97BFCED2/designer-handoff.json.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "f78c772d-c1c0-4a82-96c8-c4fcf83c8066",
+    "createdAt": "2027-01-02T10:47:23.418Z"
+  },
+  {
+    "id": "a5c39bad-b449-4520-998f-7b77f60784fb",
+    "executionId": "TASK-97BFCED2",
+    "taskId": "T6",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T6 e solicite nova validação. Evidência: \"Fixer identificou dois achados: (1) Dashboard mantém ações rápidas Cadastrar cliente, Cadastrar extintor e Registrar venda com acentos azul/laranja/verde; padronizar para acento laranja com ícone + e rótulos curtos Novo cliente, Novo extintor e Nova venda, preservando cards e handlers, conforme spec revisada. (2) .logout-button:hover também aplica quando disabled; restringir hover ao estado habilitado e verificar disabled/aria-disabled.\"",
+    "artifactRefs": [
+      "T4",
+      "T6"
+    ],
+    "status": "pending",
+    "correlationId": "5103c150-fbe3-4a90-a8d8-82ce1413b224",
+    "createdAt": "2027-01-02T11:52:47.876Z"
   }
 ]

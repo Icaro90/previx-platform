@@ -61,7 +61,7 @@ export default function CustomerModal({ open, customer = null, isAdmin = false, 
   }
 
   const editing = Boolean(customer);
-  return <Modal open={open} onClose={onClose} eyebrow="CARTEIRA COMERCIAL" title={editing ? "Editar cliente" : "Novo cliente"} description={editing ? "Atualize os dados da empresa e do contato." : "Cadastre a empresa e um contato para sua equipe."} footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="customer-form" disabled={saving}>{saving ? "Salvando…" : editing ? "Salvar alterações" : "Salvar cliente"}</Button></> }>
+  return <Modal open={open} onClose={onClose} eyebrow="CARTEIRA COMERCIAL" title={editing ? "Editar cliente" : "Novo cliente"} description={editing ? "Atualize os dados da empresa e do contato." : "Cadastre a empresa e um contato para sua equipe."} footer={<><Button variant="quiet" type="button" onClick={onClose}>Cancelar</Button><Button type="submit" form="customer-form" disabled={saving}>{saving ? "Salvando…" : "Salvar"}</Button></> }>
     <form id="customer-form" className="form-grid" onSubmit={submit}>
       <Field label="Razão social / nome da empresa" required className="field-wide"><input autoFocus required maxLength="180" value={form.companyName} onChange={update("companyName")} placeholder="Ex.: Empresa Exemplo Ltda." /></Field>
       <Field label="CNPJ"><input maxLength="18" value={formatCnpj(form.document)} onChange={update("document", formatCnpj)} placeholder="00.000.000/0000-00" autoComplete="off" /></Field>

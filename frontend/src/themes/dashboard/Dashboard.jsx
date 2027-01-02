@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, ArrowRight, Building2, CalendarClock, Check, ClipboardList, Flame, Plus, Wrench } from "lucide-react";
+import { AlertTriangle, ArrowRight, CalendarClock, Check, ClipboardList, Plus, Wrench } from "lucide-react";
 import { api } from "../../shared/api/client.js";
 import { dueTone, formatDate, humanOrderType } from "../../shared/lib/formatters.js";
 import { Button, PageHeading, StatusBadge } from "../../shared/ui/Primitives.jsx";
@@ -195,7 +195,7 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
   const open = () => setModal("order");
 
   return <section>
-    <PageHeading eyebrow="ACOMPANHAMENTO DA OPERAÇÃO" title="Visão geral" description="Veja o que precisa de atenção e mantenha os serviços em dia." action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />
+    <PageHeading eyebrow="ACOMPANHAMENTO DA OPERAÇÃO" title="Visão geral" description="Veja o que precisa de atenção e mantenha os serviços em dia." action={<Button onClick={open} aria-label="Nova ordem de serviço"><Plus size={16} aria-hidden="true" /> Novo</Button>} />
     <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />
     <OwnerAttentionSummary dashboard={data.dashboard} loading={data.dashboardLoading} error={data.dashboardError} onRefresh={onSaved} navigate={navigate} />
 
@@ -226,7 +226,7 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
       </section>
     </div>
 
-    <div className="quick-actions">{isAdmin && <button type="button" onClick={() => setModal("customer")}><i className="quick-blue"><Building2 size={17} /></i><span><b>Cadastrar cliente</b><small>Adicione uma empresa à carteira</small></span><ArrowRight size={15} /></button>}<button type="button" onClick={() => setModal("extinguisher")}><i className="quick-orange"><Flame size={17} /></i><span><b>Cadastrar extintor</b><small>Inclua um equipamento atendido</small></span><ArrowRight size={15} /></button><button type="button" onClick={() => setModal("sale")}><i className="quick-green"><Plus size={17} /></i><span><b>Registrar venda</b><small>Registre uma venda para cliente</small></span><ArrowRight size={15} /></button></div>
+    <div className="quick-actions">{isAdmin && <button type="button" onClick={() => setModal("customer")}><i className="quick-accent"><Plus size={17} /></i><span><b>Novo cliente</b><small>Adicione uma empresa à carteira</small></span><ArrowRight size={15} /></button>}<button type="button" onClick={() => setModal("extinguisher")}><i className="quick-accent"><Plus size={17} /></i><span><b>Novo extintor</b><small>Inclua um equipamento atendido</small></span><ArrowRight size={15} /></button><button type="button" onClick={() => setModal("sale")}><i className="quick-accent"><Plus size={17} /></i><span><b>Nova venda</b><small>Registre uma venda para cliente</small></span><ArrowRight size={15} /></button></div>
 
     {isAdmin && <CustomerModal open={modal === "customer"} isAdmin={isAdmin} onClose={() => setModal("")} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />}
     <ExtinguisherModal open={modal === "extinguisher"} onClose={() => setModal("")} customers={data.customers} onSaved={onSaved} onError={onError} onSuccess={onSuccess} />
