@@ -3110,5 +3110,49 @@
     "correlationId": "f8722baa-cf61-40bc-b302-30cae2178169",
     "responseTo": "6fc6eb6b-dced-47f8-97cf-70984d6f2eac",
     "createdAt": "2027-01-02T01:02:41.815Z"
+  },
+  {
+    "id": "c3339a98-3efb-4fa8-a402-174f42905304",
+    "executionId": "TASK-7CCE3E8D",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise a feature, o plano e as tarefas; valide rótulos Novo/Nova, hierarquia semântica das variantes, logout, ações compactas e estados acessíveis.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "32057eaa-e567-42e9-80e4-94f26ba28c80",
+    "createdAt": "2027-01-02T00:43:48.281Z"
+  },
+  {
+    "id": "bf7f6ffc-f57a-4e7a-b92c-337a1c0210f8",
+    "executionId": "TASK-7CCE3E8D",
+    "taskId": "T6",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T6 e solicite nova validação. Evidência: Falha de aceite: o seletor existente .modal-actions .button { min-height: 35px; } tem especificidade maior que a nova regra .button { min-height: 2.5rem; }, portanto controles nos rodapés de modal continuam com 35px e não atendem à altura/alvo de toque mínimo de 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir estilo/contrato de altura também para modal footer, mantendo layout responsivo; revalidar.",
+    "artifactRefs": [
+      "T5",
+      "T6"
+    ],
+    "status": "pending",
+    "correlationId": "6e529bc6-1938-4e81-9df0-3f366f599a8c",
+    "createdAt": "2027-01-02T01:16:36.066Z"
+  },
+  {
+    "id": "fcbd06ff-5f4f-496c-b6b2-a4d72db45e03",
+    "executionId": "TASK-7CCE3E8D",
+    "taskId": "T9",
+    "from": "fixer",
+    "to": "builder",
+    "type": "correction_request",
+    "content": "Validação reprovada. Corrija T9 e solicite nova validação. Evidência: A correção T6 resolveu .modal-actions .button para 2.5rem, mas ainda há dois overrides: .empty-state .button { min-height: 34px; } em shared/ui/styles.css e .due-portfolio-pagination .button { min-height: 31px; } em due-portfolio.css. A especificidade maior mantém ambos abaixo do mínimo 40px, inclusive paginação mobile. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir ambos os seletores e revalidar.",
+    "artifactRefs": [
+      "T8",
+      "T9"
+    ],
+    "status": "pending",
+    "correlationId": "3630c2a3-a4fc-4f1b-8d72-5dc58950f15d",
+    "createdAt": "2027-01-02T01:19:58.089Z"
   }
 ]

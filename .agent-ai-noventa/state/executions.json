@@ -1,7 +1,7 @@
 [
   {
     "id": "TASK-5A201312",
-    "request": "MVP full-stack para empresas que comercializam, inspecionam, fazem manutenÃ§Ã£o e recarga de extintores. Inclui clientes empresariais, equipamentos, vendas bÃ¡sicas, ordens de serviÃ§o, histÃ³rico e painel de vencimentos; foco na empresa prestadora, nÃ£o nos proprietÃ¡rios. Entrega inclui API REST e interface web no Spring. HipÃ³tese: uma empresa prestadora por instalaÃ§Ã£o; nÃ£o inventar regras ABNT/INMETRO.",
+    "request": "MVP full-stack para empresas que comercializam, inspecionam, fazem manutenção e recarga de extintores. Inclui clientes empresariais, equipamentos, vendas básicas, ordens de serviço, histórico e painel de vencimentos; foco na empresa prestadora, não nos proprietários. Entrega inclui API REST e interface web no Spring. Hipótese: uma empresa prestadora por instalação; não inventar regras ABNT/INMETRO.",
     "status": "active",
     "mode": "parallel",
     "taskIds": [
@@ -12,11 +12,11 @@
       "T5"
     ],
     "createdAt": "2026-12-26T02:04:33.821Z",
-    "updatedAt": "2027-01-02T01:20:41.144Z"
+    "updatedAt": "2027-01-02T01:25:22.377Z"
   },
   {
     "id": "TASK-ED92F9B2",
-    "request": "Implementar autenticaÃ§Ã£o JWT no backend Spring e frontend React: login por usuÃ¡rio configurado, proteÃ§Ã£o das rotas /api, token bearer, logout e sessÃ£o no frontend; preservar arquitetura hexagonal e registrar decisÃµes e validaÃ§Ã£o.",
+    "request": "Implementar autenticação JWT no backend Spring e frontend React: login por usuário configurado, proteção das rotas /api, token bearer, logout e sessão no frontend; preservar arquitetura hexagonal e registrar decisões e validação.",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -26,11 +26,11 @@
       "T9"
     ],
     "createdAt": "2026-12-26T03:12:32.667Z",
-    "updatedAt": "2027-01-02T01:20:41.156Z"
+    "updatedAt": "2027-01-02T01:25:22.392Z"
   },
   {
     "id": "TASK-AC5B5A3F",
-    "request": "Adicionar cadastro de usuÃ¡rio disponÃ­vel na tela de login, permitindo criar credencial e depois entrar no app Brasa. Revisar fluxo e contrato, migrar de usuÃ¡rio Ãºnico via environment para usuÃ¡rios persistidos com autenticaÃ§Ã£o segura; manter MVP single prestadora atÃ© decisÃ£o de produto, e nÃ£o adicionar recovery/RBAC sem requisito.",
+    "request": "Adicionar cadastro de usuário disponível na tela de login, permitindo criar credencial e depois entrar no app Brasa. Revisar fluxo e contrato, migrar de usuário único via environment para usuários persistidos com autenticação segura; manter MVP single prestadora até decisão de produto, e não adicionar recovery/RBAC sem requisito.",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -41,11 +41,11 @@
       "T14"
     ],
     "createdAt": "2026-12-26T03:32:25.461Z",
-    "updatedAt": "2027-01-02T01:20:41.165Z"
+    "updatedAt": "2027-01-02T01:25:22.404Z"
   },
   {
     "id": "TASK-2FE917E4",
-    "request": "Adicionar validaÃ§Ã£o e mÃ¡scara no frontend para telefone, e-mail e CNPJ dos clientes e demais campos pertinentes. Inventariar campos existentes, definir normalizaÃ§Ã£o/armazenamento canÃ´nico versus string formatada, responsabilidades frontend/backend e cobertura de testes; nÃ£o inventar regras de produto.",
+    "request": "Adicionar validação e máscara no frontend para telefone, e-mail e CNPJ dos clientes e demais campos pertinentes. Inventariar campos existentes, definir normalização/armazenamento canônico versus string formatada, responsabilidades frontend/backend e cobertura de testes; não inventar regras de produto.",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -56,11 +56,11 @@
       "T19"
     ],
     "createdAt": "2026-12-26T04:35:57.986Z",
-    "updatedAt": "2027-01-02T01:20:41.172Z"
+    "updatedAt": "2027-01-02T01:25:22.417Z"
   },
   {
     "id": "TASK-DA2D9DAD",
-    "request": "Clientes: adicionar aÃ§Ãµes de editar e desabilitar na carteira de clientes. Editar pode usar API PUT existente. Regra de desabilitaÃ§Ã£o deve ser definida antes do Builder: efeito sobre novos vÃ­nculos e reativaÃ§Ã£o pendentes.",
+    "request": "Clientes: adicionar ações de editar e desabilitar na carteira de clientes. Editar pode usar API PUT existente. Regra de desabilitação deve ser definida antes do Builder: efeito sobre novos vínculos e reativação pendentes.",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -72,11 +72,11 @@
       "T6"
     ],
     "createdAt": "2026-12-26T04:55:49.051Z",
-    "updatedAt": "2027-01-02T01:20:41.179Z"
+    "updatedAt": "2027-01-02T01:25:22.431Z"
   },
   {
     "id": "TASK-40049C00",
-    "request": "Adicionar primeiro acesso de usuÃ¡rio com senha, redefiniÃ§Ã£o de senha e login definido ao cadastrar clientes; remover cÃ³digo de login",
+    "request": "Adicionar primeiro acesso de usuário com senha, redefinição de senha e login definido ao cadastrar clientes; remover código de login",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -90,11 +90,11 @@
       "T27"
     ],
     "createdAt": "2026-12-26T05:59:05.935Z",
-    "updatedAt": "2027-01-02T01:20:41.186Z"
+    "updatedAt": "2027-01-02T01:25:22.441Z"
   },
   {
     "id": "TASK-CBB5FE4C",
-    "request": "DÃ©bito tÃ©cnico: reorganizar estrutura de diretÃ³rios backend/ (preservar arquitetura hexagonal, dependÃªncias domÃ­nio/aplicaÃ§Ã£o/adapters) e frontend/ (mÃ³dulos por tema e compartilhados), manter comportamento/contratos. Escopo incremental e simples; Planner deve registrar spec/plan/tasks, obter Designer checkpoint antes de Builders, executar backend/frontend em paralelo em Ã¡reas prÃ³prias, Fixer independente por entrega.",
+    "request": "Débito técnico: reorganizar estrutura de diretórios backend/ (preservar arquitetura hexagonal, dependências domínio/aplicação/adapters) e frontend/ (módulos por tema e compartilhados), manter comportamento/contratos. Escopo incremental e simples; Planner deve registrar spec/plan/tasks, obter Designer checkpoint antes de Builders, executar backend/frontend em paralelo em áreas próprias, Fixer independente por entrega.",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -106,12 +106,12 @@
       "T6"
     ],
     "createdAt": "2026-12-26T06:53:46.106Z",
-    "updatedAt": "2027-01-02T01:20:41.193Z"
+    "updatedAt": "2027-01-02T01:25:22.453Z"
   },
   {
     "id": "TASK-4233C92A",
-    "request": "Analisar novas features para o sistema Brasa de gestÃ£o de extintores com pesquisa em fontes oficiais e comparaÃ§Ã£o de produtos do setor; registrar recomendaÃ§Ãµes no SDD sem implementaÃ§Ã£o.",
-    "featureName": "Analisar novas features para o sistema Brasa de gestÃ£o de extintoresâ€¦",
+    "request": "Analisar novas features para o sistema Brasa de gestão de extintores com pesquisa em fontes oficiais e comparação de produtos do setor; registrar recomendações no SDD sem implementação.",
+    "featureName": "Analisar novas features para o sistema Brasa de gestão de extintores…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -119,12 +119,12 @@
       "T2"
     ],
     "createdAt": "2026-12-26T07:21:48.543Z",
-    "updatedAt": "2027-01-02T01:20:41.198Z"
+    "updatedAt": "2027-01-02T01:25:22.465Z"
   },
   {
     "id": "TASK-7FBE3B95",
-    "request": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar controle do ciclo de vida de hidrantes, mangueiras, vÃ¡lvulas, alarmes (detectores, sensores, centrais) e iluminaÃ§Ã£o de emergÃªncia; converter recomendaÃ§Ãµes anteriores em features separadas. Entregar uma feature por vez, cada Builder revisado por Fixer, iniciar a prÃ³xima apÃ³s aprovaÃ§Ã£o.",
-    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criarâ€¦",
+    "request": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar controle do ciclo de vida de hidrantes, mangueiras, válvulas, alarmes (detectores, sensores, centrais) e iluminação de emergência; converter recomendações anteriores em features separadas. Entregar uma feature por vez, cada Builder revisado por Fixer, iniciar a próxima após aprovação.",
+    "featureName": "Roadmap sequencial Previx: renomear a marca em todas as telas; criar…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -136,12 +136,12 @@
       "T6"
     ],
     "createdAt": "2026-12-26T07:31:49.818Z",
-    "updatedAt": "2027-01-02T01:20:41.204Z"
+    "updatedAt": "2027-01-02T01:25:22.477Z"
   },
   {
     "id": "TASK-66287EFA",
-    "request": "Previx feature: gerir hidrantes, mangueiras de incÃªndio e vÃ¡lvulas para prestadoras de serviÃ§os, com cadastro individual, inventÃ¡rio/localizaÃ§Ã£o, inspeÃ§Ãµes, ensaio hidrostÃ¡tico quando aplicÃ¡vel, histÃ³rico, vencimentos e ordens de serviÃ§o; requisitos configurÃ¡veis por jurisdiÃ§Ã£o e sem checklist/regra universal presumida. NÃ£o sobrescrever registros de extintores.",
-    "featureName": "Previx feature: gerir hidrantes, mangueiras de incÃªndio e vÃ¡lvulas paâ€¦",
+    "request": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas para prestadoras de serviços, com cadastro individual, inventário/localização, inspeções, ensaio hidrostático quando aplicável, histórico, vencimentos e ordens de serviço; requisitos configuráveis por jurisdição e sem checklist/regra universal presumida. Não sobrescrever registros de extintores.",
+    "featureName": "Previx feature: gerir hidrantes, mangueiras de incêndio e válvulas pa…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -155,12 +155,12 @@
       "T8"
     ],
     "createdAt": "2026-12-26T07:35:51.608Z",
-    "updatedAt": "2027-01-02T01:20:41.211Z"
+    "updatedAt": "2027-01-02T01:25:22.489Z"
   },
   {
     "id": "TASK-23DEDB0E",
-    "request": "Alarmas de incÃªndio e iluminaÃ§Ã£o de emergÃªncia para Previx: modelar equipamentos, testes, funcionamento, baterias e manutenÃ§Ã£o, com parÃ¢metros documentados e fontes regulatÃ³rias; preservar extintores e aguardar contrato comum de equipamentos/OS antes de implementaÃ§Ã£o compartilhada.",
-    "featureName": "Alarmas de incÃªndio e iluminaÃ§Ã£o de emergÃªncia para Previx: modelar eâ€¦",
+    "request": "Alarmas de incêndio e iluminação de emergência para Previx: modelar equipamentos, testes, funcionamento, baterias e manutenção, com parâmetros documentados e fontes regulatórias; preservar extintores e aguardar contrato comum de equipamentos/OS antes de implementação compartilhada.",
+    "featureName": "Alarmas de incêndio e iluminação de emergência para Previx: modelar e…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -179,12 +179,12 @@
       "T13"
     ],
     "createdAt": "2026-12-26T07:36:16.139Z",
-    "updatedAt": "2027-01-02T01:20:41.217Z"
+    "updatedAt": "2027-01-02T01:25:22.501Z"
   },
   {
     "id": "TASK-D9E0945D",
     "request": "Previx base model: shared equipment registry and service-order contract for extinguishers, hydrants, hoses, valves, fire alarms, and emergency lighting; optional system grouping, per-item events/history, additive migration, preserve existing users and data. Design only before implementation; no jurisdiction-specific schedule defaults until chosen.",
-    "featureName": "Previx base model: shared equipment registry and service-order contraâ€¦",
+    "featureName": "Previx base model: shared equipment registry and service-order contra…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -206,12 +206,12 @@
       "T16"
     ],
     "createdAt": "2026-12-26T07:42:11.333Z",
-    "updatedAt": "2027-01-02T01:20:41.223Z"
+    "updatedAt": "2027-01-02T01:25:22.511Z"
   },
   {
     "id": "TASK-F3AA7F14",
-    "request": "DÃ©bito tÃ©cnico Previx: threat modeling e melhorias de seguranÃ§a para backend Spring Boot/Java e frontend React; revisar JWT/autorizaÃ§Ã£o/reset, CORS/CSRF, validaÃ§Ã£o, SQL/JPA, segredos, rate limiting, headers/CSP, dependÃªncias/SBOM, logging/PII, erros, migrations/backups e scripts. Discovery + priorizaÃ§Ã£o primeiro, pesquisa oficial atual, Designer antes de Builders, preserve compatibilidade login/JWT e nÃ£o assuma multi-tenant/infra externa.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Débito técnico Previx: threat modeling e melhorias de segurança para backend Spring Boot/Java e frontend React; revisar JWT/autorização/reset, CORS/CSRF, validação, SQL/JPA, segredos, rate limiting, headers/CSP, dependências/SBOM, logging/PII, erros, migrations/backups e scripts. Discovery + priorização primeiro, pesquisa oficial atual, Designer antes de Builders, preserve compatibilidade login/JWT e não assuma multi-tenant/infra externa.",
+    "featureName": "Segurança da aplicação",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -219,12 +219,12 @@
       "T2"
     ],
     "createdAt": "2026-12-26T15:21:09.531Z",
-    "updatedAt": "2027-01-02T01:20:41.230Z"
+    "updatedAt": "2027-01-02T01:25:22.524Z"
   },
   {
     "id": "TASK-BA3427C3",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P0 autorizaÃ§Ã£o por objeto e propriedade da API; mapear endpoints e roles, confirmar achados, proteger DTOs/associaÃ§Ãµes e acrescentar testes autorizados e negados para clientes, equipamentos, ordens de serviÃ§o e usuÃ¡rios. Preservar o contrato de login/JWT e a polÃ­tica single-prestadora. Builder e Fixer independentes; sem mudanÃ§a de regra de negÃ³cio nÃ£o aprovada.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P0 autorização por objeto e propriedade da API; mapear endpoints e roles, confirmar achados, proteger DTOs/associações e acrescentar testes autorizados e negados para clientes, equipamentos, ordens de serviço e usuários. Preservar o contrato de login/JWT e a política single-prestadora. Builder e Fixer independentes; sem mudança de regra de negócio não aprovada.",
+    "featureName": "Segurança da aplicação",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -236,12 +236,12 @@
       "T6"
     ],
     "createdAt": "2026-12-26T15:33:33.814Z",
-    "updatedAt": "2027-01-02T01:20:41.236Z"
+    "updatedAt": "2027-01-02T01:25:22.532Z"
   },
   {
     "id": "TASK-F0B39B26",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P1 validar o ciclo de JWT, reset e primeiro acesso sem alterar o contrato de login. Verificar assinatura, issuer, expiraÃ§Ã£o, validaÃ§Ã£o das configuraÃ§Ãµes, hashing/uso Ãºnico/expiraÃ§Ã£o dos tokens de credencial e regressÃµes. SÃ³ corrigir vulnerabilidade comprovada; nÃ£o adicionar refresh, cookie ou MFA.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P1 validar o ciclo de JWT, reset e primeiro acesso sem alterar o contrato de login. Verificar assinatura, issuer, expiração, validação das configurações, hashing/uso único/expiração dos tokens de credencial e regressões. Só corrigir vulnerabilidade comprovada; não adicionar refresh, cookie ou MFA.",
+    "featureName": "Segurança da aplicação",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -254,12 +254,12 @@
       "T7"
     ],
     "createdAt": "2026-12-26T15:53:49.055Z",
-    "updatedAt": "2027-01-02T01:20:41.242Z"
+    "updatedAt": "2027-01-02T01:25:22.541Z"
   },
   {
     "id": "TASK-1EEA81E9",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P1 limites locais por instalaÃ§Ã£o para login, pedidos de reset e operaÃ§Ãµes sensÃ­veis, com 429, proteÃ§Ã£o contra brute force/spam, memÃ³ria limitada e testes determinÃ­sticos. Sem serviÃ§o externo ou rate limit distribuÃ­do; configurar limites e janela; preservar resposta genÃ©rica de reset e contrato JWT.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P1 limites locais por instalação para login, pedidos de reset e operações sensíveis, com 429, proteção contra brute force/spam, memória limitada e testes determinísticos. Sem serviço externo ou rate limit distribuído; configurar limites e janela; preservar resposta genérica de reset e contrato JWT.",
+    "featureName": "Segurança da aplicação",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -273,12 +273,12 @@
       "T8"
     ],
     "createdAt": "2026-12-26T16:14:23.46Z",
-    "updatedAt": "2027-01-02T01:20:41.249Z"
+    "updatedAt": "2027-01-02T01:25:22.551Z"
   },
   {
     "id": "TASK-582430EA",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P1 limites locais por instalaÃ§Ã£o para login, pedidos de reset e operaÃ§Ãµes sensÃ­veis, com 429, proteÃ§Ã£o contra brute force/spam, memÃ³ria limitada e testes determinÃ­sticos. Sem serviÃ§o externo ou rate limit distribuÃ­do; configurar limites e janela; preservar resposta genÃ©rica de reset e contrato JWT.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P1 limites locais por instalação para login, pedidos de reset e operações sensíveis, com 429, proteção contra brute force/spam, memória limitada e testes determinísticos. Sem serviço externo ou rate limit distribuído; configurar limites e janela; preservar resposta genérica de reset e contrato JWT.",
+    "featureName": "Segurança da aplicação",
     "status": "planning",
     "mode": "hybrid",
     "taskIds": [
@@ -286,12 +286,12 @@
       "T2"
     ],
     "createdAt": "2026-12-26T16:14:47.336Z",
-    "updatedAt": "2027-01-02T01:20:41.256Z"
+    "updatedAt": "2027-01-02T01:25:22.561Z"
   },
   {
     "id": "TASK-3174F06E",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P1 validar todos os DTOs e limites de payload/coleÃ§Ãµes, reduzir mass assignment e garantir respostas de erro sem stack, SQL, segredo ou PII excessiva. Confirmar findings no cÃ³digo, preservar contratos vÃ¡lidos e adicionar testes negativos/positivos; evitar alteraÃ§Ãµes JWT/CORS e regras de negÃ³cio.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P1 validar todos os DTOs e limites de payload/coleções, reduzir mass assignment e garantir respostas de erro sem stack, SQL, segredo ou PII excessiva. Confirmar findings no código, preservar contratos válidos e adicionar testes negativos/positivos; evitar alterações JWT/CORS e regras de negócio.",
+    "featureName": "Segurança da aplicação",
     "status": "planning",
     "mode": "hybrid",
     "taskIds": [
@@ -299,12 +299,12 @@
       "T2"
     ],
     "createdAt": "2026-12-26T16:34:18.943Z",
-    "updatedAt": "2027-01-02T01:20:41.262Z"
+    "updatedAt": "2027-01-02T01:25:22.57Z"
   },
   {
     "id": "TASK-CF2ABB17",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P1 fortalecer validaÃ§Ã£o de entrada, limites de coleÃ§Ãµes e respostas de erro da API sem expor detalhes internos. Confirmar achados em DTOs/handlers, corrigir apenas falhas reproduzidas, preservar payloads vÃ¡lidos e contratos existentes.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P1 fortalecer validação de entrada, limites de coleções e respostas de erro da API sem expor detalhes internos. Confirmar achados em DTOs/handlers, corrigir apenas falhas reproduzidas, preservar payloads válidos e contratos existentes.",
+    "featureName": "Segurança da aplicação",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -314,12 +314,12 @@
       "T4"
     ],
     "createdAt": "2026-12-26T16:34:50.028Z",
-    "updatedAt": "2027-01-02T01:20:41.269Z"
+    "updatedAt": "2027-01-02T01:25:22.578Z"
   },
   {
     "id": "TASK-AA1FDA84",
-    "request": "SeguranÃ§a da aplicaÃ§Ã£o: P2 revisar segredos/configuraÃ§Ã£o, logging e PII e inventÃ¡rio/SBOM reproduzÃ­vel de backend e frontend. Confirmar achados antes de alterar cÃ³digo; preservar login/JWT. Excluir CORS/CSP/TLS e controles operacionais que dependem de origem/deploy, registrar esses limites. SDD + Designer checkpoint obrigatÃ³rio antes de Builder; cada Builder tem Fixer independente.",
-    "featureName": "SeguranÃ§a da aplicaÃ§Ã£o",
+    "request": "Segurança da aplicação: P2 revisar segredos/configuração, logging e PII e inventário/SBOM reproduzível de backend e frontend. Confirmar achados antes de alterar código; preservar login/JWT. Excluir CORS/CSP/TLS e controles operacionais que dependem de origem/deploy, registrar esses limites. SDD + Designer checkpoint obrigatório antes de Builder; cada Builder tem Fixer independente.",
+    "featureName": "Segurança da aplicação",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -332,12 +332,12 @@
       "T7"
     ],
     "createdAt": "2026-12-26T16:51:32.365Z",
-    "updatedAt": "2027-01-02T01:20:41.276Z"
+    "updatedAt": "2027-01-02T01:25:22.585Z"
   },
   {
     "id": "TASK-07ED49F8",
-    "request": "AtualizaÃ§Ã£o do Noventa para 00159a8 preservando histÃ³rico, contexto e regras Previx",
-    "featureName": "AtualizaÃ§Ã£o do Noventa para 00159a8 preservando histÃ³rico, contexto eâ€¦",
+    "request": "Atualização do Noventa para 00159a8 preservando histórico, contexto e regras Previx",
+    "featureName": "Atualização do Noventa para 00159a8 preservando histórico, contexto e…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -347,7 +347,7 @@
       "T4"
     ],
     "createdAt": "2026-12-26T21:11:43.758Z",
-    "updatedAt": "2027-01-02T01:20:41.282Z"
+    "updatedAt": "2027-01-02T01:25:22.592Z"
   },
   {
     "id": "TASK-22638400",
@@ -362,12 +362,12 @@
       "T4"
     ],
     "createdAt": "2026-12-26T21:24:28.932Z",
-    "updatedAt": "2027-01-02T01:20:41.288Z"
+    "updatedAt": "2027-01-02T01:25:22.599Z"
   },
   {
     "id": "TASK-80DD22C8",
-    "request": "Backend resiliÃªncia e retry",
-    "featureName": "Backend resiliÃªncia e retry",
+    "request": "Backend resiliência e retry",
+    "featureName": "Backend resiliência e retry",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -375,7 +375,7 @@
       "T2"
     ],
     "createdAt": "2026-12-27T22:48:36.186Z",
-    "updatedAt": "2027-01-02T01:20:41.295Z"
+    "updatedAt": "2027-01-02T01:25:22.606Z"
   },
   {
     "id": "TASK-DD2A5022",
@@ -389,12 +389,12 @@
       "T3"
     ],
     "createdAt": "2026-12-27T23:18:04.354Z",
-    "updatedAt": "2027-01-02T01:20:41.300Z"
+    "updatedAt": "2027-01-02T01:25:22.613Z"
   },
   {
     "id": "TASK-E41E4EBD",
-    "request": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em configuraÃ§Ã£o e defaults",
-    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em confâ€¦",
+    "request": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em configuração e defaults",
+    "featureName": "Aumentar maxParallelSessions do Agent AI Noventa de 4 para 10 em conf…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -402,7 +402,7 @@
       "T2"
     ],
     "createdAt": "2026-12-27T23:18:35.725Z",
-    "updatedAt": "2027-01-02T01:20:41.307Z"
+    "updatedAt": "2027-01-02T01:25:22.62Z"
   },
   {
     "id": "TASK-462BD8DE",
@@ -421,12 +421,12 @@
       "T8"
     ],
     "createdAt": "2026-12-27T23:18:46.547Z",
-    "updatedAt": "2027-01-02T01:20:41.313Z"
+    "updatedAt": "2027-01-02T01:25:22.627Z"
   },
   {
     "id": "TASK-FAE8487D",
-    "request": "Avaliar identidade visual e nome do sistema: o Ã­cone atual de fogo serve para vÃ¡rios equipamentos? Propor alternativas de nome para substituir GestÃ£o contra incÃªndio. Manter como planejamento/avaliaÃ§Ã£o, sem implementar. Identificar evidÃªncias e decisÃµes de produto que dependam do usuÃ¡rio.",
-    "featureName": "Avaliar identidade visual e nome do sistema: o Ã­cone atual de fogo seâ€¦",
+    "request": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo serve para vários equipamentos? Propor alternativas de nome para substituir Gestão contra incêndio. Manter como planejamento/avaliação, sem implementar. Identificar evidências e decisões de produto que dependam do usuário.",
+    "featureName": "Avaliar identidade visual e nome do sistema: o ícone atual de fogo se…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -437,12 +437,12 @@
       "T5"
     ],
     "createdAt": "2026-12-28T00:11:02.545Z",
-    "updatedAt": "2027-01-02T01:20:41.320Z"
+    "updatedAt": "2027-01-02T01:25:22.633Z"
   },
   {
     "id": "TASK-864C8BB4",
-    "request": "Planejar ajuste do botÃ£o Desabilitar para abrir modal no padrÃ£o visual e de interaÃ§Ã£o jÃ¡ usado pelo projeto. Inspecionar padrÃµes existentes e critÃ©rios de aceite. Sem implementar.",
-    "featureName": "Planejar ajuste do botÃ£o Desabilitar para abrir modal no padrÃ£o visuaâ€¦",
+    "request": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visual e de interação já usado pelo projeto. Inspecionar padrões existentes e critérios de aceite. Sem implementar.",
+    "featureName": "Planejar ajuste do botão Desabilitar para abrir modal no padrão visua…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -456,12 +456,12 @@
       "T8"
     ],
     "createdAt": "2026-12-28T00:11:03.882Z",
-    "updatedAt": "2027-01-02T01:20:41.326Z"
+    "updatedAt": "2027-01-02T01:25:22.64Z"
   },
   {
     "id": "TASK-24C8FC6E",
-    "request": "Investigar e planejar correÃ§Ã£o dos itens quebrando/estourando nas tabelas de ordens de serviÃ§o. Encontrar causa, telas e estados afetados, definir critÃ©rios de aceite e validaÃ§Ã£o. Sem implementar.",
-    "featureName": "Investigar e planejar correÃ§Ã£o dos itens quebrando/estourando nas tabâ€¦",
+    "request": "Investigar e planejar correção dos itens quebrando/estourando nas tabelas de ordens de serviço. Encontrar causa, telas e estados afetados, definir critérios de aceite e validação. Sem implementar.",
+    "featureName": "Investigar e planejar correção dos itens quebrando/estourando nas tab…",
     "status": "blocked",
     "mode": "hybrid",
     "taskIds": [
@@ -478,12 +478,12 @@
       "T12"
     ],
     "createdAt": "2026-12-28T00:11:05.136Z",
-    "updatedAt": "2027-01-02T01:20:41.333Z"
+    "updatedAt": "2027-01-02T01:25:22.647Z"
   },
   {
     "id": "TASK-4BB69002",
-    "request": "Planejar contador de vencimentos comparÃ¡vel ao contador de ordens de serviÃ§o, com quantidade de itens vencidos calculada pela data atual do sistema. Investigar fonte de datas, timezone e definiÃ§Ã£o existente; definir critÃ©rios e possÃ­veis ambiguidades de negÃ³cio. Sem implementar.",
-    "featureName": "Planejar contador de vencimentos comparÃ¡vel ao contador de ordens deâ€¦",
+    "request": "Planejar contador de vencimentos comparável ao contador de ordens de serviço, com quantidade de itens vencidos calculada pela data atual do sistema. Investigar fonte de datas, timezone e definição existente; definir critérios e possíveis ambiguidades de negócio. Sem implementar.",
+    "featureName": "Planejar contador de vencimentos comparável ao contador de ordens de…",
     "status": "cancelled",
     "mode": "hybrid",
     "taskIds": [
@@ -494,12 +494,12 @@
       "T5"
     ],
     "createdAt": "2026-12-28T00:11:50.045Z",
-    "updatedAt": "2027-01-02T01:20:41.339Z"
+    "updatedAt": "2027-01-02T01:25:22.654Z"
   },
   {
     "id": "TASK-D4ACA922",
-    "request": "Avaliar UX e arquitetura da tela Equipamentos: atualmente hÃ¡ botÃ£o para Extintores e telas por tipo. Investigar se faz sentido uma tela Ãºnica de cadastro com campos especÃ­ficos apÃ³s selecionar tipo; mapear impacto, migraÃ§Ã£o/compatibilidade e recomendar opÃ§Ãµes. Sem implementar. Escalar ao usuÃ¡rio escolhas de produto materiais.",
-    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente hÃ¡ botÃ£o paâ€¦",
+    "request": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão para Extintores e telas por tipo. Investigar se faz sentido uma tela única de cadastro com campos específicos após selecionar tipo; mapear impacto, migração/compatibilidade e recomendar opções. Sem implementar. Escalar ao usuário escolhas de produto materiais.",
+    "featureName": "Avaliar UX e arquitetura da tela Equipamentos: atualmente há botão pa…",
     "status": "blocked",
     "mode": "hybrid",
     "taskIds": [
@@ -516,12 +516,12 @@
       "T11"
     ],
     "createdAt": "2026-12-28T00:11:51.336Z",
-    "updatedAt": "2027-01-02T01:20:41.348Z"
+    "updatedAt": "2027-01-02T01:25:22.661Z"
   },
   {
     "id": "TASK-C8A948E0",
-    "request": "Avaliar mover geraÃ§Ã£o de token de acesso para dentro do cliente e simplificar o fluxo por empresa: se empresa/usuÃ¡rio jÃ¡ tiver cadastro ativo, nÃ£o gerar token novo e iniciar reset de senha no prÃ³ximo acesso. Investigar auth atual, seguranÃ§a, contrato e UX; apontar ambiguidades de produto. Sem implementar.",
-    "featureName": "Avaliar mover geraÃ§Ã£o de token de acesso para dentro do cliente e simâ€¦",
+    "request": "Avaliar mover geração de token de acesso para dentro do cliente e simplificar o fluxo por empresa: se empresa/usuário já tiver cadastro ativo, não gerar token novo e iniciar reset de senha no próximo acesso. Investigar auth atual, segurança, contrato e UX; apontar ambiguidades de produto. Sem implementar.",
+    "featureName": "Avaliar mover geração de token de acesso para dentro do cliente e sim…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -531,12 +531,12 @@
       "T4"
     ],
     "createdAt": "2026-12-28T00:11:52.604Z",
-    "updatedAt": "2027-01-02T01:20:41.355Z"
+    "updatedAt": "2027-01-02T01:25:22.668Z"
   },
   {
     "id": "TASK-B6466253",
     "request": "alinhar testes backend ao contrato atual primeiro acesso username password sem tokens e reset exige troca",
-    "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pasâ€¦",
+    "featureName": "alinhar testes backend ao contrato atual primeiro acesso username pas…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -544,12 +544,12 @@
       "T2"
     ],
     "createdAt": "2026-12-28T04:18:33.169Z",
-    "updatedAt": "2027-01-02T01:20:41.362Z"
+    "updatedAt": "2027-01-02T01:25:22.675Z"
   },
   {
     "id": "TASK-D5D5FBCF",
-    "request": "\"Registrar em documento as oito oportunidades de produto do Previx para aumentar retenÃ§Ã£o, priorizadas e preparadas para retomada futura; sem implementar funcionalidades.\"",
-    "featureName": "\"Registrar em documento as oito oportunidades de produto do Previx paâ€¦",
+    "request": "\"Registrar em documento as oito oportunidades de produto do Previx para aumentar retenção, priorizadas e preparadas para retomada futura; sem implementar funcionalidades.\"",
+    "featureName": "\"Registrar em documento as oito oportunidades de produto do Previx pa…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -557,12 +557,12 @@
       "T2"
     ],
     "createdAt": "2026-12-29T03:32:40.317Z",
-    "updatedAt": "2027-01-02T01:20:41.370Z"
+    "updatedAt": "2027-01-02T01:25:22.682Z"
   },
   {
     "id": "TASK-7855A0C6",
     "request": "Rotina operacional para pequenas e medias prestadoras; planejar uma visao de demandas hoje, semana e mes que conecte vencimentos, OS e pendencias, com foco em uso diario e retencao; sem implementar",
-    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma vâ€¦",
+    "featureName": "Rotina operacional para pequenas e medias prestadoras; planejar uma v…",
     "status": "cancelled",
     "mode": "hybrid",
     "taskIds": [
@@ -576,12 +576,12 @@
       "T8"
     ],
     "createdAt": "2026-12-29T03:39:51.761Z",
-    "updatedAt": "2027-01-02T01:20:41.376Z"
+    "updatedAt": "2027-01-02T01:25:22.688Z"
   },
   {
     "id": "TASK-E8C8C71C",
-    "request": "Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem implementar funcionalidade",
-    "featureName": "Planejar o resumo do dono para clareza operacional e retenÃ§Ã£o, sem imâ€¦",
+    "request": "Planejar o resumo do dono para clareza operacional e retenção, sem implementar funcionalidade",
+    "featureName": "Planejar o resumo do dono para clareza operacional e retenção, sem im…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -595,12 +595,12 @@
       "T8"
     ],
     "createdAt": "2026-12-29T03:40:04.921Z",
-    "updatedAt": "2027-01-02T01:20:41.383Z"
+    "updatedAt": "2027-01-02T01:25:22.695Z"
   },
   {
     "id": "TASK-1C557D36",
-    "request": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; manter apenas planejamento, sem implementar funcionalidades.",
-    "featureName": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦",
+    "request": "Planejar migração faseada com onboarding e migração incremental; manter apenas planejamento, sem implementar funcionalidades.",
+    "featureName": "Planejar migração faseada com onboarding e migração incremental; mant…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -633,12 +633,12 @@
       "T27"
     ],
     "createdAt": "2026-12-29T03:40:10.953Z",
-    "updatedAt": "2027-01-02T01:20:41.389Z"
+    "updatedAt": "2027-01-02T01:25:22.701Z"
   },
   {
     "id": "TASK-D8CF183F",
-    "request": "Corrigir o rodapÃ© de vencimentos por famÃ­lia na visÃ£o geral e registrar avaliaÃ§Ã£o de ordenaÃ§Ã£o e paginaÃ§Ã£o das tabelas.",
-    "featureName": "Corrigir o rodapÃ© de vencimentos por famÃ­lia na visÃ£o geral e registrâ€¦",
+    "request": "Corrigir o rodapé de vencimentos por família na visão geral e registrar avaliação de ordenação e paginação das tabelas.",
+    "featureName": "Corrigir o rodapé de vencimentos por família na visão geral e registr…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -648,12 +648,12 @@
       "T4"
     ],
     "createdAt": "2026-12-29T14:41:05.636Z",
-    "updatedAt": "2027-01-02T01:20:41.397Z"
+    "updatedAt": "2027-01-02T01:25:22.708Z"
   },
   {
     "id": "TASK-988D04F7",
-    "request": "Implementar ordenaÃ§Ã£o por colunas Ãºteis e paginaÃ§Ã£o em listas longas do Previx; filtros e busca antes da paginaÃ§Ã£o, tamanhos 10/25/50, manter dashboard-resumos sem paginaÃ§Ã£o e adicionar seletor de tamanho Ã  carteira de vencimentos. Excluir ajustes de layout do rodapÃ© jÃ¡ mergeados no PR #59.",
-    "featureName": "Implementar ordenaÃ§Ã£o por colunas Ãºteis e paginaÃ§Ã£o em listas longasâ€¦",
+    "request": "Implementar ordenação por colunas úteis e paginação em listas longas do Previx; filtros e busca antes da paginação, tamanhos 10/25/50, manter dashboard-resumos sem paginação e adicionar seletor de tamanho à carteira de vencimentos. Excluir ajustes de layout do rodapé já mergeados no PR #59.",
+    "featureName": "Implementar ordenação por colunas úteis e paginação em listas longas…",
     "status": "active",
     "mode": "hybrid",
     "taskIds": [
@@ -664,12 +664,12 @@
       "T5"
     ],
     "createdAt": "2026-12-29T15:18:59.778Z",
-    "updatedAt": "2027-01-02T01:20:41.403Z"
+    "updatedAt": "2027-01-02T01:25:22.715Z"
   },
   {
     "id": "TASK-3C7CE751",
-    "request": "Noventa upstream source sync: sincronizar a fonte do framework em .agent-ai-noventa/cli/src com Icaro90/agent-ai-noventa main SHA 0550bb1fc890538ebe35e264e20421255039e402, mantendo build dist coerente e preservando personalizaÃ§Ãµes Previx.",
-    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .agâ€¦",
+    "request": "Noventa upstream source sync: sincronizar a fonte do framework em .agent-ai-noventa/cli/src com Icaro90/agent-ai-noventa main SHA 0550bb1fc890538ebe35e264e20421255039e402, mantendo build dist coerente e preservando personalizações Previx.",
+    "featureName": "Noventa upstream source sync: sincronizar a fonte do framework em .ag…",
     "status": "completed",
     "mode": "hybrid",
     "taskIds": [
@@ -680,7 +680,7 @@
       "T5"
     ],
     "createdAt": "2026-12-30T04:02:34.662Z",
-    "updatedAt": "2027-01-02T01:20:41.411Z"
+    "updatedAt": "2027-01-02T01:25:22.721Z"
   },
   {
     "id": "TASK-291D9034",
@@ -733,5 +733,28 @@
     ],
     "createdAt": "2027-01-02T00:33:19.380Z",
     "updatedAt": "2027-01-02T01:17:33.146Z"
+  },
+  {
+    "id": "TASK-7CCE3E8D",
+    "request": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/Nova conforme gênero, evitar rótulos específicos redundantes e ajustar botão Sair.",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "active",
+    "mode": "hybrid",
+    "taskIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "createdAt": "2027-01-02T00:42:19.26Z",
+    "updatedAt": "2027-01-02T01:25:22.728Z"
   }
 ]

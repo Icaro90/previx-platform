@@ -95,7 +95,7 @@ export default function FamilyEquipmentPage({ family, data, navigate, onSaved, o
     : [["Solução", selectedDetails.solutionType], ["Circuito / fonte", selectedDetails.powerSource], ["Tipo de bateria", selectedDetails.batteryTechnology], ["Instalada em", selectedDetails.batteryInstalledAt && formatDate(selectedDetails.batteryInstalledAt)], ["Autonomia observada", selectedDetails.runtimeObservedMinutes != null ? `${selectedDetails.runtimeObservedMinutes} min` : null]];
 
   return <section className="theme-family-equipment">
-    <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} action={<Button type="button" variant="secondary" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate(alarm ? "fire-alarm" : "emergency-lighting") })}>Novo equipamento</Button>} />
+    <PageHeading eyebrow={alarm ? "SISTEMAS DE DETECÇÃO E ALARME" : "SISTEMAS DE ILUMINAÇÃO"} title={pageTitle} description={subtitle} action={<Button type="button" variant="secondary" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate(alarm ? "fire-alarm" : "emergency-lighting") })}>Novo</Button>} />
     <section className="surface data-surface">
       <div className="list-toolbar">
         <label className="search-control"><Search size={15} aria-hidden="true" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar identificação, série, cliente, local ou sistema" aria-label={`Buscar itens de ${pageTitle} por identificação, série, cliente, local ou sistema`} /></label>

@@ -121,7 +121,7 @@ export default function HydrantFamilyPanel({
   }
 
   return <section className="theme-hydrant-family">
-    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Consulte fichas técnicas e registre serviços por equipamento. O cadastro usa o formulário compartilhado." action={<Button type="button" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate("hydraulic", familyFilter) })}><Plus size={16} aria-hidden="true" /> Novo equipamento</Button>} />
+    <PageHeading eyebrow="HIDRANTES · MANGUEIRAS · VÁLVULAS" title="Equipamentos hidráulicos" description="Consulte fichas técnicas e registre serviços por equipamento. O cadastro usa o formulário compartilhado." action={<Button type="button" onClick={() => navigate?.("equipment", { createFamily: familyForSpecializedCreate("hydraulic", familyFilter) })}><Plus size={16} aria-hidden="true" /> Novo</Button>} />
 
     <section className="surface hydrant-family-list">
       <div className="hydrant-family-toolbar">

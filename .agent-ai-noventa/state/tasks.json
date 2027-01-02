@@ -4261,21 +4261,25 @@
   },
   {
     "id": "T9",
-    "executionId": "TASK-1C557D36",
-    "title": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦ â€” Revalidar_gate_tenant_backfill",
-    "description": "Confirmar_escopo_tenant_scoped_backfill_sem_provisionamento_self_service_e_corrigir_dependencia_orfa",
-    "assignedTo": "designer",
-    "kind": "architecture-review",
-    "featureName": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦",
-    "status": "completed",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Corrigir a implementação da feature \"Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…\" com base nos achados do Fixer.\n\nTarefa Builder original: desconhecida\nAchados/evidências: A correção T6 resolveu .modal-actions .button para 2.5rem, mas ainda há dois overrides: .empty-state .button { min-height: 34px; } em shared/ui/styles.css e .due-portfolio-pagination .button { min-height: 31px; } em due-portfolio.css. A especificidade maior mantém ambos abaixo do mínimo 40px, inclusive paginação mobile. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir ambos os seletores e revalidar.\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
+    "assignedTo": "builder",
+    "kind": "correction",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "correctionCycle": 1,
+    "status": "review",
     "dependsOn": [
-      "T4"
+      "T8",
+      "T2"
     ],
     "files": [],
-    "createdAt": "2026-12-29T04:16:22.359Z",
-    "updatedAt": "2026-12-29T04:16:29.735Z",
-    "claimedBy": "SESSION-T9-5AA69042",
-    "result": "Confirmed_tenant_backfill_scope_is_safe_and_implementable_without_self_service_provisioning; T6_stale_cancelled_T5_dependency_remains_unsuitable_for_claiming; create_fresh_builder_task_after_this_gate"
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:19:58.06Z",
+    "updatedAt": "2027-01-02T01:21:21.551Z",
+    "claimedBy": "SESSION-T9-D1A044C6",
+    "result": "Corrigidos os overrides de .empty-state .button (34px), .due-portfolio-pagination .button (31px) e .due-portfolio-batch-actions .button (34px) para 2.5rem; as regras base/page-heading 38px também alinhadas a 40px. Busca completa em frontend/src não encontrou seletor .button com min-height explícita menor que 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Pronto para revalidação independente em T10."
   },
   {
     "id": "T5",
@@ -4327,134 +4331,133 @@
   },
   {
     "id": "T10",
-    "executionId": "TASK-1C557D36",
-    "title": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦ â€” Implementar_tenant_e_backfill",
-    "description": "Isolar_ADMIN_USER_por_ProviderId_migrar_instalacao_existente_vincular_bootstrap_sem_provisionamento_self_service",
-    "assignedTo": "builder",
-    "kind": "implementation",
-    "featureName": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦",
-    "status": "completed",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Validar implementação: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T9 (Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-7CCE3E8D <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "reviewOfTaskId": "T9",
+    "correctionCycle": 1,
+    "status": "pending",
     "dependsOn": [
       "T9"
     ],
-    "files": [
-      "backend/src/main/java/com/previx/platform/extinguisher/domain",
-      "backend/src/main/java/com/previx/platform/extinguisher/application",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
-      "backend/src/main/resources/db/migration"
-    ],
-    "createdAt": "2026-12-29T04:16:43.735Z",
-    "updatedAt": "2026-12-29T04:55:22.123Z",
-    "claimedBy": "SESSION-T10-97C05D9E",
-    "result": "Implemented provider tenant scope and legacy backfill. Backend suite: 114 tests, 0 failures/errors; compileJava, compileTestJava, git diff --check passed. buildFrontend skipped: Vite/node_modules unavailable in worktree. Await independent Fixer T11."
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:19:58.075Z",
+    "updatedAt": "2027-01-02T01:19:58.075Z"
   },
   {
     "id": "T11",
-    "executionId": "TASK-1C557D36",
-    "title": "Validar implementaÃ§Ã£o: Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦ â€” Implementar_tenant_e_backfill",
-    "description": "Testar e validar independentemente a tarefa T10 (Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦ â€” Implementar_tenant_e_backfill) contra os critÃ©rios de aceite. Registrar comandos e evidÃªncias. Se falhar, usar noventa task review TASK-1C557D36 T10 fail \"<achados com evidÃªncia>\" para devolver a correÃ§Ã£o ao Builder.",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Revalidar altura dos botões",
+    "description": "Revisar a correção T9 da branch: três overrides abaixo de 40px foram ajustados e busca completa não encontrou exceções. Confirmar selectors, mobile, build, diff check e critérios da tarefa original T3. A T10 automática pode ficar presa no ciclo de dependência T9 em review.",
     "assignedTo": "fixer",
     "kind": "validation",
-    "featureName": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦",
-    "reviewOfTaskId": "T10",
-    "correctionCycle": 0,
-    "status": "completed",
-    "dependsOn": [
-      "T10"
-    ],
-    "files": [
-      "backend/src/main/java/com/previx/platform/extinguisher/domain",
-      "backend/src/main/java/com/previx/platform/extinguisher/application",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
-      "backend/src/main/resources/db/migration"
-    ],
-    "createdAt": "2026-12-29T04:16:43.748Z",
-    "updatedAt": "2026-12-29T04:45:10.148Z",
-    "claimedBy": "SESSION-T11-A5E7975B",
-    "result": "REPROVADO â€” correÃ§Ã£o 1/3 solicitada: USER_cross_provider_test_missing:ApiAuthorizationMatrixTests.java:318-358_creates_secondProviderUser_but_never_uses_token;required_by_designer-architecture.md:45_to_attempt_foreign_customer_and_resource_access_as_USER;independent_rerun:gradlew.bat_test_-x_buildFrontend_--rerun-tasks_BUILD_SUCCESSFUL",
-    "reviewVerdict": "fail"
-  },
-  {
-    "id": "T7",
-    "executionId": "TASK-4BCC9188",
-    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Validar dashboard independentemente",
-    "description": "Revisar critérios de TASK-4BCC9188 T3, inspecionar Dashboard.jsx e dashboard.css, verificar build registrado e diff. T4 automática está bloqueada por um ciclo do CLI (T4 exige T3 completed, mas T3 review não pode ser retomada).",
-    "assignedTo": "fixer",
-    "kind": "validation",
-    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
     "status": "completed",
     "dependsOn": [],
     "files": [
-      "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/dashboard/dashboard.css",
-      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
-      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md"
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/due-portfolio/due-portfolio-batch.css"
     ],
     "acceptanceCriteria": [
-      "Critérios da T3 revisados",
-      "Build observado",
-      "Diff sem erros"
+      "Overrides empty-state, paginação e batch-actions têm altura mínima de 40px",
+      "Busca não encontra botão com min-height explícita abaixo de 40px",
+      "Outros CTAs, ações de linha e saída continuam sem regressão",
+      "Frontend build passa",
+      "Diff check passa"
     ],
     "verificationSteps": [
       "npm run build; git diff --check"
     ],
-    "createdAt": "2027-01-02T01:08:18.837Z",
-    "updatedAt": "2027-01-02T01:08:56.217Z",
-    "claimedBy": "SESSION-T7-13C6A3E9",
-    "result": "APROVADO: Revisão independente passou: rotina logo após cabeçalho; sem abas; OS abertas diferenciadas de agendadas; alerta de próximos extintores não duplicado; resumo de até 3 famílias com nota e detalhes nativos; links/estados/mobile preservados e nenhuma API alterada. npm run build passou (Vite 7.3.8, 1631 módulos; 2,68 s) e git diff --check passou com warnings LF→CRLF somente. Não executei testes automatizados. Relatório: .agent-ai-noventa/sdd/TASK-4BCC9188/t4-fixer-report.md.",
+    "createdAt": "2027-01-02T01:21:38.372Z",
+    "updatedAt": "2027-01-02T01:22:37.409Z",
+    "claimedBy": "SESSION-T11-20E273FE",
+    "result": "APROVADO: T9 corrigiu os três overrides mencionados pela rodada anterior: .modal-actions .button, .empty-state .button, .due-portfolio-pagination .button; .due-portfolio-batch-actions .button também está em 2.5rem. Busca CSS completa não encontrou .button com min-height menor que 40px. Verifiquei variantes, Novo/Nova, logout quiet e estados disabled/foco. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Testes automatizados não executados. Relatório: .agent-ai-noventa/sdd/TASK-7CCE3E8D/t11-fixer-revalidation-report.md.",
     "reviewVerdict": "pass"
   },
   {
-    "id": "T8",
-    "executionId": "TASK-4BCC9188",
-    "title": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r… — Consolidar e abrir PR",
-    "description": "Consolidar SDD e revisão independente, commit convencional, push e abrir PR com base main; não fazer merge.",
-    "assignedTo": "planner",
-    "kind": "planning",
-    "featureName": "Melhorar a hierarquia da Visão geral: manter página única sem abas; r…",
-    "status": "completed",
+    "id": "T7",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Validar implementação: Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature",
+    "description": "Testar e validar independentemente a tarefa T6 (Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Corrigir validação da feature) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-7CCE3E8D <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "reviewOfTaskId": "T6",
+    "correctionCycle": 1,
+    "status": "pending",
     "dependsOn": [
-      "T7"
+      "T6"
     ],
-    "files": [
-      "frontend/src/themes/dashboard/Dashboard.jsx",
-      "frontend/src/themes/dashboard/dashboard.css",
-      ".agent-ai-noventa/sdd/TASK-4BCC9188/spec.md",
-      ".agent-ai-noventa/sdd/TASK-4BCC9188/plan.md",
-      ".agent-ai-noventa/sdd/TASK-4BCC9188/tasks.md"
-    ],
+    "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T01:08:19.237Z",
-    "updatedAt": "2027-01-02T01:12:48.773Z",
-    "claimedBy": "SESSION-T8-239CC034",
-    "result": "Commit 61cafc6 (feat(dashboard): prioritize operational overview) criado e enviado em feature/dashboard-overview-improvements; PR #63 aberto para main: https://github.com/Icaro90/previx-platform/pull/63. Não houve merge."
+    "createdAt": "2027-01-02T01:16:36.047Z",
+    "updatedAt": "2027-01-02T01:16:36.047Z"
+  },
+  {
+    "id": "T8",
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Revalidar tamanhos compartilhados de botões",
+    "description": "Revisar correção T6 e os seletores dos botões de estado vazio e paginação. T7 automática permanece bloqueada pelo status review de T6. Registrar veredito independente para solicitar nova correção se houver override abaixo de 40px.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/due-portfolio/due-portfolio.css"
+    ],
+    "acceptanceCriteria": [
+      "Todos os Button do sistema têm altura mínima de 40px, inclusive estados vazios, modais e paginação",
+      "Build passa",
+      "Diff check passa"
+    ],
+    "verificationSteps": [
+      "npm run build; git diff --check"
+    ],
+    "createdAt": "2027-01-02T01:19:24.044Z",
+    "updatedAt": "2027-01-02T01:19:58.035Z",
+    "claimedBy": "SESSION-T8-A71CB164",
+    "result": "REPROVADO — correção 1/3 solicitada: A correção T6 resolveu .modal-actions .button para 2.5rem, mas ainda há dois overrides: .empty-state .button { min-height: 34px; } em shared/ui/styles.css e .due-portfolio-pagination .button { min-height: 31px; } em due-portfolio.css. A especificidade maior mantém ambos abaixo do mínimo 40px, inclusive paginação mobile. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Corrigir ambos os seletores e revalidar.",
+    "reviewVerdict": "fail"
   },
   {
     "id": "T12",
-    "executionId": "TASK-1C557D36",
-    "title": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦ â€” Corrigir validaÃ§Ã£o da feature",
-    "description": "Corrigir a implementaÃ§Ã£o da feature \"Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦\" com base nos achados do Fixer.\n\nTarefa Builder original: T10\nAchados/evidÃªncias: USER_cross_provider_test_missing:ApiAuthorizationMatrixTests.java:318-358_creates_secondProviderUser_but_never_uses_token;required_by_designer-architecture.md:45_to_attempt_foreign_customer_and_resource_access_as_USER;independent_rerun:gradlew.bat_test_-x_buildFrontend_--rerun-tasks_BUILD_SUCCESSFUL\n\nDepois, executar os testes relevantes e registrar as alteraÃ§Ãµes. Se a falha revelar regra de negÃ³cio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.",
-    "assignedTo": "builder",
-    "kind": "correction",
-    "featureName": "Planejar migraÃ§Ã£o faseada com onboarding e migraÃ§Ã£o incremental; mantâ€¦",
-    "reviewOfTaskId": "T10",
-    "correctionCycle": 1,
+    "executionId": "TASK-7CCE3E8D",
+    "title": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N… — Consolidar botões e abrir PR",
+    "description": "Consolidar correções e relatórios de revisão, commit Conventional, push branch feature/system-button-pattern e abrir PR para main; sem merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Padronizar rótulos, design e cores dos botões do sistema; usar Novo/N…",
     "status": "completed",
     "dependsOn": [
-      "T11",
-      "T9"
+      "T11"
     ],
     "files": [
-      "backend/src/main/java/com/previx/platform/extinguisher/domain",
-      "backend/src/main/java/com/previx/platform/extinguisher/application",
-      "backend/src/main/java/com/previx/platform/extinguisher/adapter",
-      "backend/src/main/resources/db/migration"
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/due-portfolio/due-portfolio-batch.css",
+      ".agent-ai-noventa/sdd/TASK-7CCE3E8D/tasks.md"
     ],
-    "createdAt": "2026-12-29T04:45:10.167Z",
-    "updatedAt": "2026-12-29T04:55:22.123Z",
-    "claimedBy": "SESSION-T12-D4369563",
-    "result": "Added authenticated second-provider USER attempts against legacy-provider customer/equipment/OS: foreign customerId query, equipment detail/update, OS list/complete, customer status mutation. 404/absence-of-marker assertions. Focused ApiAuthorizationMatrixTests and full backend suite passed, 114 tests, 0 failures/errors. No evidence REST controller exists; no route invented."
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:23:01.357Z",
+    "updatedAt": "2027-01-02T01:25:10.037Z",
+    "claimedBy": "SESSION-T12-4A9E4CAB",
+    "result": "Commit 26fd1ba (style(ui): standardize system buttons) enviado em feature/system-button-pattern; PR #66 aberto para main: https://github.com/Icaro90/previx-platform/pull/66. Não houve merge."
   },
   {
     "id": "T13",
@@ -5230,11 +5233,11 @@
   {
     "id": "T5",
     "executionId": "TASK-CCB0057E",
-    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦ â€” Commitir e abrir PR das tabelas",
-    "description": "Consolidar SDD e relatÃ³rio Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
+    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Commitir e abrir PR das tabelas",
+    "description": "Consolidar SDD e relatório Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
     "assignedTo": "planner",
     "kind": "planning",
-    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contÃªiner dâ€¦",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
     "status": "completed",
     "dependsOn": [
       "T4"
@@ -5250,9 +5253,9 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:14:43.799Z",
-    "updatedAt": "2027-01-02T01:17:12.910Z",
+    "updatedAt": "2027-01-02T01:17:12.91Z",
     "claimedBy": "SESSION-T5-7FCABEE7",
-    "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. NÃ£o houve merge."
+    "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. Não houve merge."
   },
   {
     "id": "T6",
