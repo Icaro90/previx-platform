@@ -318,6 +318,12 @@ async function main(): Promise<void> {
       if (!session || session.executionId !== executionId || session.taskId !== taskId) throw new Error("Sessão não encontrada ou não pertence à execução e tarefa informadas.");
       const task = await dispatcher.getTask(executionId, taskId);
       if (!task || session.agent !== task.assignedTo) throw new Error("A sessão não pertence ao agente atribuído à tarefa.");
+      if (task.status === "running" && task.claimedBy === sessionId && ["prepared", "handed-off"].includes(session.status)) {
+        // Recover the second half of a claim interrupted after the task store
+        // committed but before the session store was updated.
+        await runtime.updateSessionStatus(sessionId, "running");
+        console.log(JSON.stringify({ ...task, recoveredClaim: true }, null, 2)); return;
+      }
       if (!["prepared", "handed-off"].includes(session.status)) throw new Error("Somente uma sessão preparada ou entregue pode reivindicar a tarefa.");
       const claimed = await dispatcher.claim(executionId, taskId, sessionId);
       await runtime.updateSessionStatus(sessionId, "running");

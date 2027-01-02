@@ -90,7 +90,7 @@ noventa task claim <EXECUTION-ID> T3 <SESSION-ID>
 noventa task update <EXECUTION-ID> T3 completed "Implementação entregue; testes executados pelo Builder."
 ```
 
-Each Builder task automatically receives a dependent Fixer validation task. After the Builder reports completion, the Fixer runs tests independently and records a verdict:
+Each Builder task automatically receives a dependent Fixer validation task. When the Builder hands work to review, the linked Fixer validation becomes ready and may be claimed. The Fixer runs checks independently; its verdict completes the Builder handoff and records the review:
 
 ```bash
 noventa prompt <TASK-ID> fixer T4

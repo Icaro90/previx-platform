@@ -83,6 +83,16 @@ export class AgentDispatcher {
           siblings = await this.listTasks(execution.id);
         }
       }
+      await this.tasks.update(items => ({
+        value: items.map(task => {
+          if (task.executionId !== execution.id || task.status !== "pending" || task.assignedTo !== "fixer" || task.kind !== "validation" || !task.reviewOfTaskId) return task;
+          const source = siblings.find(candidate => candidate.id === task.reviewOfTaskId);
+          return source?.assignedTo === "builder" && source.status === "review"
+            ? { ...task, status: "ready", updatedAt: new Date().toISOString() }
+            : task;
+        }),
+        result: undefined
+      }));
       const taskIds = siblings.map(task => task.id);
       await this.executions.update(items => ({
         value: items.map(item => item.id === execution.id ? { ...item, taskIds, updatedAt: new Date().toISOString(), mode: this.modeFor(taskIds, siblings) } : item), result: undefined
@@ -94,7 +104,13 @@ export class AgentDispatcher {
       const index = items.findIndex(item => item.executionId === executionId && item.id === taskId); if (index < 0) throw new Error(`Tarefa não encontrada: ${executionId}/${taskId}`);
       const task = items[index]!; const siblings = items.filter(item => item.executionId === task.executionId);
       if (task.status !== "ready" && task.status !== "pending") throw new Error(`Tarefa não pode ser reivindicada no estado ${task.status}.`);
-      const unresolved = task.dependsOn.filter(dep => siblings.find(item => item.id === dep)?.status !== "completed");
+      const unresolved = task.dependsOn.filter(dep => {
+        const dependency = siblings.find(item => item.id === dep);
+        if (dependency?.status === "completed") return false;
+        // A Builder hands work to the Fixer in review. A linked validation
+        // task may start at that point; the Fixer verdict closes the Builder task.
+        return !(task.assignedTo === "fixer" && task.kind === "validation" && task.reviewOfTaskId === dep && dependency?.status === "review");
+      });
       if (unresolved.length) throw new Error(`Dependências ainda não concluídas: ${unresolved.join(", ")}`);
       const activeTasks = siblings.filter(item => item.status === "running");
       const isWriter = task.assignedTo === "builder" || (task.assignedTo === "fixer" && task.kind !== "validation");
@@ -125,7 +141,9 @@ export class AgentDispatcher {
       const next = [...items]; next[index] = updated;
       for (let i = 0; i < next.length; i++) {
         const item = next[i]!;
-        if (item.executionId === executionId && item.status === "pending" && item.dependsOn.every(dep => next.find(candidate => candidate.executionId === executionId && candidate.id === dep)?.status === "completed")) {
+        const dependenciesCompleted = item.dependsOn.every(dep => next.find(candidate => candidate.executionId === executionId && candidate.id === dep)?.status === "completed");
+        const fixerCanReviewHandoff = status === "review" && item.assignedTo === "fixer" && item.kind === "validation" && item.reviewOfTaskId === taskId && item.dependsOn.includes(taskId);
+        if (item.executionId === executionId && item.status === "pending" && (dependenciesCompleted || fixerCanReviewHandoff)) {
           next[i] = { ...item, status: "ready", updatedAt: new Date().toISOString() };
         }
       }
@@ -154,8 +172,15 @@ export class AgentDispatcher {
       const withVerdict = await this.setReviewVerdict(executionId, review, verdict);
       return { review: withVerdict, escalated: verdict === "fail", branchReviewFailed: verdict === "fail" };
     }
+    const source = task.reviewOfTaskId
+      ? (await this.listTasks(executionId)).find(item => item.id === task.reviewOfTaskId)
+      : undefined;
+    if (!source || source.assignedTo !== "builder" || !["review", "completed"].includes(source.status)) {
+      throw new Error("A validação precisa apontar para uma tarefa Builder entregue ou em revisão.");
+    }
     if (verdict === "pass") {
       const review = await this.updateStatus(executionId, taskId, "completed", `APROVADO: ${evidence.trim()}`);
+      if (source.status === "review") await this.completeReviewedBuilder(executionId, source.id, `Fixer aprovou ${task.id}: ${evidence.trim()}`);
       const withVerdict = await this.setReviewVerdict(executionId, review, "pass");
       return { review: withVerdict, escalated: false };
     }
@@ -163,13 +188,14 @@ export class AgentDispatcher {
     const cycle = task.correctionCycle ?? 0;
     if (cycle >= this.maxCorrectionCycles) {
       const blocked = await this.updateStatus(executionId, taskId, "blocked", `LIMITE DE CORREÇÕES ATINGIDO (${this.maxCorrectionCycles}): ${evidence.trim()}`);
+      if (source.status === "review") await this.completeReviewedBuilder(executionId, source.id, `Builder entregou; Fixer bloqueou ${task.id}: ${evidence.trim()}`);
       return { review: await this.setReviewVerdict(executionId, blocked, "fail"), escalated: true };
     }
 
     const failedReview = await this.updateStatus(executionId, taskId, "completed", `REPROVADO — correção ${cycle + 1}/${this.maxCorrectionCycles} solicitada: ${evidence.trim()}`);
+    if (source.status === "review") await this.completeReviewedBuilder(executionId, source.id, `Builder entregou; Fixer solicitou correção em ${task.id}: ${evidence.trim()}`);
     const review = await this.setReviewVerdict(executionId, failedReview, "fail");
     const execution = await this.getExecution(task.executionId); if (!execution) throw new Error("Execução relacionada não encontrada.");
-    const source = (await this.listTasks(task.executionId)).find(item => item.id === task.reviewOfTaskId);
     const correction = await this.addTask(task.executionId, {
       title: `Corrigir validação da feature`,
       description: `Corrigir a implementação da feature "${execution.featureName ?? featureNameFromRequest(execution.request)}" com base nos achados do Fixer.\n\nTarefa Builder original: ${source?.id ?? task.reviewOfTaskId ?? "desconhecida"}\nAchados/evidências: ${evidence.trim()}\n\nDepois, executar os testes relevantes e registrar as alterações. Se a falha revelar regra de negócio ou arquitetura incorreta, pausar e envolver Planner ou Designer antes de continuar.`,
@@ -177,6 +203,23 @@ export class AgentDispatcher {
     });
     const revalidation = (await this.listTasks(task.executionId)).find(item => item.assignedTo === "fixer" && item.kind === "validation" && item.dependsOn.includes(correction.id));
     return { review, correction, revalidation, escalated: false };
+  }
+  private async completeReviewedBuilder(executionId: string, taskId: string, result: string): Promise<void> {
+    await this.tasks.update(items => {
+      const index = items.findIndex(item => item.executionId === executionId && item.id === taskId);
+      if (index < 0) throw new Error(`Tarefa Builder não encontrada: ${executionId}/${taskId}`);
+      const current = items[index]!;
+      if (current.assignedTo !== "builder" || current.status !== "review") throw new Error("A tarefa Builder precisa estar em revisão para ser encerrada pelo Fixer.");
+      const next = [...items];
+      next[index] = { ...current, status: "completed", result, updatedAt: new Date().toISOString() };
+      for (let i = 0; i < next.length; i++) {
+        const item = next[i]!;
+        if (item.executionId === executionId && item.status === "pending" && item.dependsOn.every(dep => next.find(candidate => candidate.executionId === executionId && candidate.id === dep)?.status === "completed")) {
+          next[i] = { ...item, status: "ready", updatedAt: new Date().toISOString() };
+        }
+      }
+      return { value: next, result: undefined };
+    });
   }
   async recordHumanDecision(executionId: string, taskId: string, decision: string): Promise<AgentTask> {
     if (!decision.trim()) throw new Error("Registre a decisão do usuário.");
