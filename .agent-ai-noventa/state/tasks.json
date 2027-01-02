@@ -5235,7 +5235,7 @@
     "assignedTo": "planner",
     "kind": "planning",
     "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
-    "status": "running",
+    "status": "completed",
     "dependsOn": [
       "T4"
     ],
@@ -5250,7 +5250,8 @@
     "acceptanceCriteria": [],
     "verificationSteps": [],
     "createdAt": "2027-01-02T01:14:43.799Z",
-    "updatedAt": "2027-01-02T01:15:10.281Z",
-    "claimedBy": "SESSION-T5-7FCABEE7"
+    "updatedAt": "2027-01-02T01:17:12.910Z",
+    "claimedBy": "SESSION-T5-7FCABEE7",
+    "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. Não houve merge."
   }
 ]
