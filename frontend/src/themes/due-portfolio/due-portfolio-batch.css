@@ -14,7 +14,7 @@
 .due-portfolio-batch-bar b { color: #354354; font-size: 12px; }
 .due-portfolio-batch-bar span { color: #657181; font-size: 10px; line-height: 1.45; }
 .due-portfolio-batch-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.due-portfolio-batch-actions .button { min-height: 34px; white-space: nowrap; }
+.due-portfolio-batch-actions .button { min-height: 2.5rem; white-space: nowrap; }
 .due-portfolio-selection-message { margin: 0 17px 12px; color: #a84e3b; font-size: 11px; line-height: 1.45; }
 .due-portfolio-select-row { display: inline-flex; align-items: center; gap: 7px; color: #526173; font-size: 10px; white-space: nowrap; cursor: pointer; }
 .due-portfolio-select-row input { width: 17px; height: 17px; margin: 0; accent-color: #d96f4e; }

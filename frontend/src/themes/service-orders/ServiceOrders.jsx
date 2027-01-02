@@ -114,7 +114,7 @@ export default function ServiceOrders({ data, onSaved, onError, onSuccess }) {
     <PageHeading eyebrow="ROTINA DE SERVIÇOS" title="Ordens de serviço" description="Organize inspeções, manutenções e recargas da sua equipe." action={
       <div className="order-heading-actions">
         <OrderReceipt orders={data.orders} />
-        <Button onClick={() => setOpen(true)}><Plus size={16} aria-hidden="true" /> Nova ordem</Button>
+        <Button onClick={() => setOpen(true)}><Plus size={16} aria-hidden="true" /> Nova</Button>
       </div>
     } />
     <section className="surface data-surface">
