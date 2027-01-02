@@ -29,11 +29,15 @@ function DueFamilySummary({ summary, error, onRefresh, navigate }) {
   if (!families.length) return <div className="empty-compact"><CalendarClock size={20} /><b>Nenhuma família retornada</b><span>Atualize para consultar os registros de vencimento.</span><Button type="button" variant="secondary" onClick={onRefresh}>Atualizar</Button></div>;
 
   const number = (value) => new Intl.NumberFormat("pt-BR").format(Number(value || 0));
+  const urgentCount = (item) => Number(item.overdue || 0) + Number(item.dueSoon || 0);
+  const visibleFamilies = [...families]
+    .sort((left, right) => urgentCount(right) - urgentCount(left) || Number(right.dueRecords || 0) - Number(left.dueRecords || 0))
+    .slice(0, 3);
   return <>
     <div className="table-scroll">
       <table aria-label="Registros de vencimento por família">
         <thead><tr><th scope="col">Família</th><th scope="col">Registros de vencimento</th><th scope="col">Vencidos</th><th scope="col">Até 30 dias</th><th scope="col">Depois de 30 dias</th></tr></thead>
-        <tbody>{families.map((item) => <tr key={item.family}>
+        <tbody>{visibleFamilies.map((item) => <tr key={item.family}>
           <th scope="row">{familyLabel(item.family)}</th>
           <td>{number(item.dueRecords)}</td>
           <td>{number(item.overdue)}</td>
@@ -42,8 +46,13 @@ function DueFamilySummary({ summary, error, onRefresh, navigate }) {
         </tr>)}</tbody>
       </table>
     </div>
+    {families.length > visibleFamilies.length && <p className="due-family-more">Exibindo as 3 famílias com mais registros vencidos ou próximos. Consulte a carteira para ver todas.</p>}
     <div className="due-family-footer">
-      <p className="due-family-note">Denominador: registros de vencimento desta família, não equipamentos únicos. Referência em {formatDate(summary.asOf)}; a janela “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga; não há total geral entre famílias.</p>
+      <p className="due-family-note">Contagem de registros, não de equipamentos. Famílias não devem ser somadas.</p>
+      <details className="due-family-details">
+        <summary>Como interpretar os números</summary>
+        <p>Cada linha considera registros de vencimento daquela família, não equipamentos únicos. A referência é {formatDate(summary.asOf)}; “Até 30 dias” inclui hoje e vai até {formatDate(summary.dueSoonThrough)}. Um extintor pode ter registros separados de inspeção e recarga, por isso não há total geral entre famílias.</p>
+      </details>
       <button className="subtle-link due-family-action" onClick={() => navigate("due-portfolio")} type="button">Abrir carteira de vencimentos <ArrowRight size={13} /></button>
     </div>
   </>;
@@ -127,7 +136,7 @@ function RoutinePanel({ refreshKey, navigate }) {
       </div>
     </header>
     <div className="routine-grid" aria-label={`${period.label} da rotina`}>
-      <RoutineList title="Ordens de serviço" count={orderState.loading ? "Carregando" : orderState.error ? "Indisponível" : `${visibleOrders.length} OS`} empty="Nenhuma ordem agendada neste período." action={<button className="subtle-link" type="button" onClick={() => navigate("service-orders")}>Abrir OS <ArrowRight size={13} /></button>}>
+      <RoutineList title="Ordens de serviço" count={orderState.loading ? "Carregando" : orderState.error ? "Indisponível" : `${visibleOrders.length} agendadas`} empty="Nenhuma ordem agendada neste período." action={<button className="subtle-link" type="button" onClick={() => navigate("service-orders")}>Abrir OS <ArrowRight size={13} /></button>}>
         {orderState.loading ? <p className="routine-empty" role="status">Carregando ordens de serviço…</p> : orderState.error ? <div className="routine-error" role="alert"><span>{orderState.error}</span><Button type="button" variant="quiet" onClick={() => setOrderRefresh((value) => value + 1)}>Tentar novamente</Button></div> : visibleOrders.length > 0 && <ul className="routine-items">{visibleOrders.slice(0, 5).map((order) => <li key={order.id}>
           <span className="routine-item-icon routine-item-icon--service"><Wrench size={15} aria-hidden="true" /></span>
           <div><b>OS-{order.id} · {humanOrderType(order.type)}</b><small>{order.customerName || "Cliente não informado"}{order.technician ? ` · ${order.technician}` : ""}</small></div>
@@ -165,12 +174,11 @@ function OwnerAttentionSummary({ dashboard, loading, error, onRefresh, navigate 
   const number = (value) => new Intl.NumberFormat("pt-BR").format(value);
   const items = [
     Number(dashboard.overdueExtinguishers) > 0 && { key: "overdue", title: `${number(dashboard.overdueExtinguishers)} extintores vencidos`, detail: "Confira os equipamentos que precisam de regularização.", destination: "extinguishers", action: "Abrir extintores", tone: "danger" },
-    Number(dashboard.dueSoonExtinguishers) > 0 && { key: "due-soon", title: `${number(dashboard.dueSoonExtinguishers)} extintores próximos do vencimento`, detail: "Os prazos considerados incluem os próximos 30 dias.", destination: "extinguishers", action: "Planejar atendimento", tone: "warning" },
     Number(dashboard.openServiceOrders) > 0 && { key: "orders", title: `${number(dashboard.openServiceOrders)} ordens abertas`, detail: "Há serviços aguardando atendimento.", destination: "service-orders", action: "Ver ordens", tone: "info" },
   ].filter(Boolean);
   return <section className="surface owner-summary" aria-labelledby="owner-summary-title">
     <header className="surface-heading"><div><h2 id="owner-summary-title">Pontos para acompanhar</h2><p>Indicadores atuais do Dashboard e atalhos para a origem</p></div></header>
-    {items.length ? <ul className="owner-summary-list">{items.map((item) => <li className={`owner-summary-item owner-summary-${item.tone}`} key={item.key}><span className="owner-summary-icon"><AlertTriangle size={16} /></span><div className="owner-summary-copy"><b>{item.title}</b><small>{item.detail}</small></div><button className="subtle-link" type="button" onClick={() => navigate(item.destination)}>{item.action}<ArrowRight size={13} /></button></li>)}</ul> : <div className="empty-compact"><Check size={20} /><b>Nenhum ponto de atenção nos indicadores disponíveis</b><span>Os dados atuais não mostram extintores vencidos, prazos próximos ou ordens abertas.</span></div>}
+    {items.length ? <ul className="owner-summary-list">{items.map((item) => <li className={`owner-summary-item owner-summary-${item.tone}`} key={item.key}><span className="owner-summary-icon"><AlertTriangle size={16} /></span><div className="owner-summary-copy"><b>{item.title}</b><small>{item.detail}</small></div><button className="subtle-link" type="button" onClick={() => navigate(item.destination)}>{item.action}<ArrowRight size={13} /></button></li>)}</ul> : <div className="empty-compact"><Check size={20} /><b>Nenhum ponto de atenção agora</b><span>Não há extintores vencidos nem ordens abertas. Os próximos vencimentos aparecem no resumo da carteira.</span></div>}
   </section>;
 }
 
@@ -188,30 +196,33 @@ export default function Dashboard({ data, navigate, isAdmin = false, onSaved, on
 
   return <section>
     <PageHeading eyebrow="ACOMPANHAMENTO DA OPERAÇÃO" title="Visão geral" description="Veja o que precisa de atenção e mantenha os serviços em dia." action={<Button onClick={open}><Plus size={16} /> Nova ordem de serviço</Button>} />
-    <div className="metric-grid">
-      <Metric label="Clientes ativos" value={summary.customerCount} note="empresas atendidas" icon={Building2} tone="blue" unavailable={!customerCountAvailable} loading={data.dashboardLoading} />
-      <Metric label="Extintores cadastrados" value={summary.extinguisherCount} note="na sua carteira" icon={Flame} tone="orange" unavailable={!extinguisherCountAvailable} loading={data.dashboardLoading} />
-      <Metric label="Ordens abertas" value={summary.openServiceOrders} note="aguardando atendimento" icon={ClipboardList} tone="violet" unavailable={!openOrdersAvailable} loading={data.dashboardLoading} />
-      <Metric label="Extintores vencidos ou próximos" value={dueCountsAvailable ? summary.overdueExtinguishers + summary.dueSoonExtinguishers : undefined} note={dueCountsAvailable ? <><b>{summary.overdueExtinguishers}</b> vencidos · <b>{summary.dueSoonExtinguishers}</b> próximos</> : "Indicador indisponível"} icon={AlertTriangle} tone="red" warning unavailable={metricsUnavailable || !dueCountsAvailable} loading={data.dashboardLoading} />
-    </div>
-
-    <OwnerAttentionSummary dashboard={data.dashboard} loading={data.dashboardLoading} error={data.dashboardError} onRefresh={onSaved} navigate={navigate} />
     <RoutinePanel orders={data.orders} refreshKey={data.dueSummary} navigate={navigate} />
+    <OwnerAttentionSummary dashboard={data.dashboard} loading={data.dashboardLoading} error={data.dashboardError} onRefresh={onSaved} navigate={navigate} />
+
+    <section className="dashboard-summary" aria-labelledby="dashboard-summary-title">
+      <header className="dashboard-summary-heading"><div><h2 id="dashboard-summary-title">Resumo da carteira</h2><p>Totais atuais; o período da rotina acima mostra somente ordens agendadas.</p></div></header>
+      <div className="metric-grid">
+        <Metric label="Clientes ativos" value={summary.customerCount} note="empresas atendidas" icon={Building2} tone="blue" unavailable={!customerCountAvailable} loading={data.dashboardLoading} />
+        <Metric label="Extintores cadastrados" value={summary.extinguisherCount} note="na sua carteira" icon={Flame} tone="orange" unavailable={!extinguisherCountAvailable} loading={data.dashboardLoading} />
+        <Metric label="Ordens abertas" value={summary.openServiceOrders} note="total aguardando atendimento" icon={ClipboardList} tone="violet" unavailable={!openOrdersAvailable} loading={data.dashboardLoading} />
+        <Metric label="Extintores vencidos ou próximos" value={dueCountsAvailable ? summary.overdueExtinguishers + summary.dueSoonExtinguishers : undefined} note={dueCountsAvailable ? <><b>{summary.overdueExtinguishers}</b> vencidos · <b>{summary.dueSoonExtinguishers}</b> próximos (30 dias)</> : "Indicador indisponível"} icon={AlertTriangle} tone="red" warning unavailable={metricsUnavailable || !dueCountsAvailable} loading={data.dashboardLoading} />
+      </div>
+    </section>
 
     <section className="surface due-surface" aria-label="Resumo de vencimentos por família">
-      <header className="surface-heading"><div><h2>Vencimentos por família</h2><p>Contagens multi-família com denominadores separados</p></div></header>
+      <header className="surface-heading"><div><h2>Vencimentos por família</h2><p>Famílias com maior quantidade de registros vencidos ou próximos</p></div></header>
       <DueFamilySummary summary={data.dueSummary} error={data.dueSummaryError} onRefresh={onSaved} navigate={navigate} />
     </section>
 
     <div className="dashboard-columns">
       <section className="surface due-surface">
         <header className="surface-heading"><div><h2>Próximos vencimentos de extintores</h2><p>Indicadores e prazos somente de extintores</p></div><button className="subtle-link" onClick={() => navigate("extinguishers")} type="button">Ver extintores <ArrowRight size={13} /></button></header>
-        {upcoming.length ? <div className="table-scroll"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 8).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className="cell-main">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || "—"}</td><td>{String(item.dueType || "").toUpperCase().includes("RECHARGE") ? "Recarga" : "Inspeção"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === "overdue" ? "OPEN" : dueTone(item.dueDate) === "soon" ? "IN_PROGRESS" : "COMPLETED"} label={dueTone(item.dueDate) === "overdue" ? "Vencido" : dueTone(item.dueDate) === "soon" ? "Próximo" : "No prazo"} /></td></tr>)}</tbody></table></div> : <div className="empty-compact"><CalendarClock size={20} /><b>Sem vencimentos próximos</b><span>Os prazos cadastrados aparecerão aqui.</span></div>}
+        {upcoming.length ? <div className="table-scroll"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Tipo de prazo</th><th>Data</th><th>Status</th></tr></thead><tbody>{upcoming.slice(0, 5).map((item) => <tr key={`${item.id}-${item.dueType}`}><td><b className="cell-main">{item.serialNumber || `EXT-${item.id}`}</b></td><td>{item.customerName || "—"}</td><td>{String(item.dueType || "").toUpperCase().includes("RECHARGE") ? "Recarga" : "Inspeção"}</td><td><span className={`due-value ${dueTone(item.dueDate)}`}>{formatDate(item.dueDate)}</span></td><td><StatusBadge status={dueTone(item.dueDate) === "overdue" ? "OPEN" : dueTone(item.dueDate) === "soon" ? "IN_PROGRESS" : "COMPLETED"} label={dueTone(item.dueDate) === "overdue" ? "Vencido" : dueTone(item.dueDate) === "soon" ? "Próximo" : "No prazo"} /></td></tr>)}</tbody></table>{upcoming.length > 5 && <p className="dashboard-table-more">Exibindo 5 de {upcoming.length} prazos. Consulte a lista completa de extintores.</p>}</div> : <div className="empty-compact"><CalendarClock size={20} /><b>Sem vencimentos próximos</b><span>Os prazos cadastrados aparecerão aqui.</span></div>}
       </section>
 
       <section className="surface recent-surface">
         <header className="surface-heading"><div><h2>Ordens recentes</h2><p>Atividade da equipe</p></div><button className="subtle-link" onClick={() => navigate("service-orders")} type="button">Ver todas <ArrowRight size={13} /></button></header>
-        {recent.length ? <div className="recent-list">{recent.slice(0, 6).map((item) => <article className="recent-item" key={item.id}><span className="recent-icon"><Wrench size={15} /></span><div><b>{humanOrderType(item.type)} · {item.extinguisherSerialNumber || `OS-${item.id}`}</b><small>{item.customerName || "Cliente"} · {formatDate(item.createdAt)}</small></div><StatusBadge status={item.status} /></article>)}</div> : <div className="empty-compact"><ClipboardList size={20} /><b>Nenhuma ordem ainda</b><span>Crie uma ordem para acompanhar os serviços.</span></div>}
+        {recent.length ? <div className="recent-list">{recent.slice(0, 5).map((item) => <article className="recent-item" key={item.id}><span className="recent-icon"><Wrench size={15} /></span><div><b>{humanOrderType(item.type)} · {item.extinguisherSerialNumber || `OS-${item.id}`}</b><small>{item.customerName || "Cliente"} · {formatDate(item.createdAt)}</small></div><StatusBadge status={item.status} /></article>)}</div> : <div className="empty-compact"><ClipboardList size={20} /><b>Nenhuma ordem ainda</b><span>Crie uma ordem para acompanhar os serviços.</span></div>}
       </section>
     </div>
 
