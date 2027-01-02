@@ -1,0 +1,96 @@
+/* Main data pages use the viewport area below the sticky app header. */
+.page-content--table-view {
+  display: flex;
+  height: calc(100vh - 65px);
+  height: calc(100dvh - 65px);
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 24px;
+}
+
+.page-content--table-view > section {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.page-content--table-view > section > .page-heading {
+  flex: 0 0 auto;
+}
+
+.page-content--table-view .list-toolbar,
+.page-content--table-view .due-portfolio-toolbar,
+.page-content--table-view .due-portfolio-summary,
+.page-content--table-view .due-portfolio-pagination,
+.page-content--table-view .table-pagination {
+  flex: 0 0 auto;
+}
+
+.page-content--table-view .data-surface,
+.page-content--table-view .due-portfolio-surface {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.page-content--table-view .table-scroll {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-content--table-view .table-scroll:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+
+.page-content--table-view .table-scroll thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+}
+
+.page-content--table-view .extinguisher-mobile-cards,
+.page-content--table-view .family-mobile-cards,
+.page-content--table-view .hydrant-mobile-cards {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-content--table-view .due-portfolio-surface .due-portfolio-table-wrap {
+  flex: 1 1 auto;
+}
+
+.theme-dashboard .table-scroll {
+  max-height: min(32vh, 20rem);
+  max-height: min(32dvh, 20rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.theme-dashboard .table-scroll thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+}
+
+@media (max-width: 620px) {
+  .page-content--table-view {
+    height: calc(100vh - 58px);
+    height: calc(100dvh - 58px);
+    padding-bottom: 18px;
+  }
+}

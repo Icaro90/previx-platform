@@ -2923,7 +2923,7 @@
     ],
     "files": [],
     "createdAt": "2026-12-28T00:11:50.045Z",
-    "updatedAt": "2026-12-28T00:26:25.570Z",
+    "updatedAt": "2026-12-28T00:26:25.57Z",
     "claimedBy": "SESSION-T2-E70FD403",
     "result": "Checkpoint Designer aprovado sem ajuste arquitetural ou decisão de produto. Review em .agent-ai-noventa/sdd/TASK-4BB69002/designer-review.md: resumo existente é fonte correta, soma de overdue conta registros, usar asOf do backend, acessibilidade e carregamento/erro não podem parecer zero. T4 é Fixer correto; T5 duplicado pendente, não executar."
   },
@@ -3088,8 +3088,8 @@
     "files": [
       "frontend/src/themes/customers/Customers.jsx"
     ],
-    "createdAt": "2026-12-28T00:12:59.990Z",
-    "updatedAt": "2026-12-28T00:12:59.990Z"
+    "createdAt": "2026-12-28T00:12:59.99Z",
+    "updatedAt": "2026-12-28T00:12:59.99Z"
   },
   {
     "id": "T3",
@@ -3197,7 +3197,7 @@
     "status": "completed",
     "dependsOn": [],
     "files": [],
-    "createdAt": "2026-12-28T00:34:22.810Z",
+    "createdAt": "2026-12-28T00:34:22.81Z",
     "updatedAt": "2026-12-28T00:38:32.344Z",
     "claimedBy": "SESSION-T3-6C42B828",
     "result": "Checkpoint de arquitetura concluído; parecer registrado em designer-review.md, review_feedback enviado ao Planner, sem decisão humana necessária para manter páginas especializadas e rotear extintores pelo contrato existente."
@@ -3280,7 +3280,7 @@
       "frontend/src/themes/service-orders/service-orders.css"
     ],
     "createdAt": "2026-12-28T00:38:27.966Z",
-    "updatedAt": "2026-12-28T00:41:34.320Z",
+    "updatedAt": "2026-12-28T00:41:34.32Z",
     "claimedBy": "SESSION-T7-833FB003",
     "result": "Reprodução visual não foi possível: worktree sem frontend/node_modules e nenhum servidor local nas portas verificadas. Nenhuma alteração de UI. Planner deve pedir captura ou viewport/largura ao usuário antes de escolher correção, conforme SDD e T6."
   },
@@ -3346,7 +3346,7 @@
       "frontend/src/app/App.jsx",
       "frontend/src/themes/equipment/Equipment.test.jsx"
     ],
-    "createdAt": "2026-12-28T00:39:05.300Z",
+    "createdAt": "2026-12-28T00:39:05.3Z",
     "updatedAt": "2026-12-28T00:42:35.294Z",
     "claimedBy": "SESSION-T4-62516112",
     "result": "Paused before implementation: Designer/Planner must resolve contract mismatch; backend has no HYDRANT, FIRE_HOSE or VALVE equipment extensions for generic POST. Missing test path also requires task/SDD reconciliation."
@@ -3464,7 +3464,7 @@
       "frontend/index.html"
     ],
     "createdAt": "2026-12-28T00:50:51.787Z",
-    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "updatedAt": "2026-12-28T00:57:08.3Z",
     "claimedBy": "SESSION-T4-D2C3E0B4",
     "result": "Implementação concluída em App.jsx, Login.jsx e index.html; build bloqueado por dependências indisponíveis após npm ci sem saída; entregar ao Fixer T5 para validação independente."
   },
@@ -3488,7 +3488,7 @@
       "frontend/index.html"
     ],
     "createdAt": "2026-12-28T00:50:51.816Z",
-    "updatedAt": "2026-12-28T00:57:08.300Z",
+    "updatedAt": "2026-12-28T00:57:08.3Z",
     "claimedBy": "SESSION-T5-8B60402B",
     "result": "APROVADO: Reviewed App.jsx, Login.jsx, index.html: Shield replaces Flame on app and login, approved subtitle appears consistently, Previx retained, title and description updated; aria-hidden set on decorative icons; no stale old tagline/Flame in these surfaces. git diff --check passed. Build not run because frontend/node_modules/.bin/vite.cmd is absent; Builder's npm ci attempt was interrupted. No disposable validation files/processes created.",
     "reviewVerdict": "pass"
@@ -3632,7 +3632,7 @@
       "backend/src/test/java/com/example/icaro/demo/test/extinguisher/application/EquipmentFamilyExtensionTest.java",
       "frontend/src/themes/equipment/equipmentCreateFlow.test.jsx"
     ],
-    "createdAt": "2026-12-28T01:01:09.520Z",
+    "createdAt": "2026-12-28T01:01:09.52Z",
     "updatedAt": "2026-12-28T01:11:20.943Z",
     "claimedBy": "SESSION-T9-795BC64C",
     "result": "REPROVADO — correção 2/3 solicitada: Revisão independente: falha por critério funcional incompleto. A página de extintores ainda abre ExtinguisherModal e POST /api/extinguishers diretamente; o CTA não navega para o cadastro central com EXTINGUISHER pré-selecionado, embora a decisão/SDD exija que as páginas especializadas direcionem ao cadastro central mantendo o contrato existente. Evidências: frontend/src/themes/extinguishers/Extinguishers.jsx (CTA setOpen) e teste equipmentCreateFlow.test.js não cobre extintores na função familyForSpecializedCreate. npm test passou 38/38, incluindo preselect de alarmes, iluminação, hidrante, mangueira e válvula. Build bloqueado porque Vite não está instalado. EquipmentFamilyPersistenceIntegrationTest não validado: gradlew.bat recebeu Access denied no lock global; chamando distribuição instalada diretamente, Gradle não inicializa native-platform.dll. Corrigir CTA de extintores e validar teste backend antes de nova revisão.",
@@ -3887,7 +3887,7 @@
     ],
     "files": [],
     "createdAt": "2026-12-29T03:39:51.761Z",
-    "updatedAt": "2026-12-29T03:43:09.430Z",
+    "updatedAt": "2026-12-29T03:43:09.43Z",
     "claimedBy": "SESSION-T2-B967FB11",
     "result": "Design_review_recorded; no UX architecture blocker for planning; keep product rules open before implementation"
   },
@@ -4057,7 +4057,7 @@
       "T3"
     ],
     "files": [],
-    "createdAt": "2026-12-29T03:58:08.740Z",
+    "createdAt": "2026-12-29T03:58:08.74Z",
     "updatedAt": "2026-12-29T04:05:37.613Z",
     "claimedBy": "SESSION-T5-F16090C1",
     "result": "Duplicate de T4, cuja revisão arquitetural foi concluída; encerra tarefa órfã do subagent interrompido."
@@ -4468,7 +4468,7 @@
       "backend/src/main/java/com/previx/platform/extinguisher/adapter",
       "backend/src/main/resources/db/migration"
     ],
-    "createdAt": "2026-12-29T04:45:10.180Z",
+    "createdAt": "2026-12-29T04:45:10.18Z",
     "updatedAt": "2026-12-29T04:50:10.508Z",
     "claimedBy": "SESSION-T13-67671E88",
     "result": "REPROVADO — correção 2/3 solicitada: T12_adds_USER_cross_customer_equipment_and_order_checks_but_misses_sales_and_evidence;Designer_architecture.md:45_requires_sales_and_evidence_cross_provider_validation;routes_missing_in_test:GET_POST_/api/sales_and_GET_/api/service-orders/{orderId}/items/{itemId}/evidences/capability,_GET_list,_POST_upload,_GET_/{evidenceId}/content;independent_ApiAuthorizationMatrixTests_rerun_BUILD_SUCCESSFUL;git_diff_check_passed",
@@ -4495,7 +4495,7 @@
       "backend/src/main/java/com/previx/platform/extinguisher/adapter",
       "backend/src/main/resources/db/migration"
     ],
-    "createdAt": "2026-12-29T04:50:10.530Z",
+    "createdAt": "2026-12-29T04:50:10.53Z",
     "updatedAt": "2026-12-29T04:55:22.123Z",
     "claimedBy": "SESSION-T14-32AADEA4",
     "result": "T14 adds USER cross-provider coverage for real legacy-provider sales and evidence. Asserts GET sales omits marker; POST sales with foreign customerId is 404 and not persisted. Creates real legacy service-order item and evidence metadata; capability/list/multipart POST/content with the foreign USER are 404 with no metadata or content exposure. Focused authorization test and full backend suite passed (114 tests, 0 failures/errors); diff check passed."
@@ -4565,7 +4565,7 @@
       ".agent-ai-noventa/sdd/TASK-1C557D36/plan.md",
       ".agent-ai-noventa/sdd/TASK-1C557D36/tasks.md"
     ],
-    "createdAt": "2026-12-29T05:03:39.630Z",
+    "createdAt": "2026-12-29T05:03:39.63Z",
     "updatedAt": "2026-12-29T05:06:25.499Z",
     "claimedBy": "SESSION-T17-24A49ED9",
     "result": "Design_approved;no_new_material_product_decision;Builder_stays_blocked_until_exact_operational_confirmation_for_three_chat_answers"
@@ -4648,7 +4648,7 @@
       "backend/src/main/java/com/previx/platform/extinguisher",
       "frontend/src/themes"
     ],
-    "createdAt": "2026-12-29T05:16:06.510Z",
+    "createdAt": "2026-12-29T05:16:06.51Z",
     "updatedAt": "2026-12-29T10:11:00.401Z",
     "claimedBy": "SESSION-T21-52A67D94",
     "result": "REPROVADO — correção 1/3 solicitada: T20_reprovada:_confirm_e_transacao_unica_nao_isola_falha_por_linha;_ImportBatchApplicationService.confirm_@Transactional_captura_RuntimeException_de_importRow,_mas_adapters_JPA_participam_da_transacao_externa_e_podem_marca-la_rollback-only._Uma_constraint_failure_pode_reverter_todas_as_linhas_e_batch_em_vez_de_salvar_relatorio_por_linha._duplicate()_nao_faz_preflight_de_chaves_repetidas_no_arquivo;_implementar_preflight_deterministico_e_isolamento_por_linha/retry_seguro_sem_overwrite._Validacoes:_backend_gradlew_test_BUILD_SUCCESSFUL;_frontend_npm_test_41/41;_npm_run_build_pass;_git_diff_check_pass_com_avisos_LF-CRLF._Security:_ADMIN_gate_em_SecurityConfiguration_e_adminScope;_batch_read_por_id+providerId+createdBy+expiry;_useCases_tenant_scoped._Falta_cobertura_de_importacao_XLSX/formulas/MIME/limits/relatorio/cross-tenant._Fixer_nao_alterou_codigo;_sem_arquivos_descartaveis_criados.",
@@ -5123,7 +5123,7 @@
     "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T00:42:19.260Z",
+    "createdAt": "2027-01-02T00:42:19.26Z",
     "updatedAt": "2027-01-02T00:43:51.907Z",
     "claimedBy": "SESSION-T1-43213A98",
     "result": "Inventário e SDD concluídos; checkpoint persistido ao Designer (message c3339a98-3efb-4fa8-a402-174f42905304). Sem decisão humana pendente."
@@ -5143,7 +5143,7 @@
     "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T00:42:19.260Z",
+    "createdAt": "2027-01-02T00:42:19.26Z",
     "updatedAt": "2027-01-02T00:45:36.225Z",
     "claimedBy": "SESSION-T2-86884D86",
     "result": "Designer liberou implementação: variantes primária/secundária/quiet/destrutiva com cores semânticas, Novo/Nova contextual, Sair quiet, ações de linha compactas e estados acessíveis."
@@ -5310,7 +5310,7 @@
     "files": [],
     "acceptanceCriteria": [],
     "verificationSteps": [],
-    "createdAt": "2027-01-02T01:19:58.060Z",
+    "createdAt": "2027-01-02T01:19:58.06Z",
     "updatedAt": "2027-01-02T01:21:21.551Z",
     "claimedBy": "SESSION-T9-D1A044C6",
     "result": "Corrigidos os overrides de .empty-state .button (34px), .due-portfolio-pagination .button (31px) e .due-portfolio-batch-actions .button (34px) para 2.5rem; as regras base/page-heading 38px também alinhadas a 40px. Busca completa em frontend/src não encontrou seletor .button com min-height explícita menor que 40px. npm run build passou (Vite 7.3.8, 1631 módulos); git diff --check passou. Pronto para revalidação independente em T10."
@@ -5396,5 +5396,149 @@
     "updatedAt": "2027-01-02T01:25:10.037Z",
     "claimedBy": "SESSION-T12-4A9E4CAB",
     "result": "Commit 26fd1ba (style(ui): standardize system buttons) enviado em feature/system-button-pattern; PR #66 aberto para main: https://github.com/Icaro90/previx-platform/pull/66. Não houve merge."
+  },
+  {
+    "id": "T1",
+    "executionId": "TASK-CCB0057E",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "kind": "planning",
+    "title": "Planejar: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "description": "Consultar contexto e SDD, esclarecer ambiguidades e decompor esta feature em tarefas nomeadas. Antes de concluir, enviar ao Designer uma solicitação persistida para avaliar ajustes, riscos e decisões de arquitetura.",
+    "assignedTo": "planner",
+    "status": "completed",
+    "dependsOn": [],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:33:19.38Z",
+    "updatedAt": "2027-01-02T00:35:10.942Z",
+    "claimedBy": "SESSION-T1-F5DB4978",
+    "result": "Inventário e SDD concluídos; checkpoint persistente enviado ao Designer (mensagem a7a0721d-5aec-425b-af0e-ac6127957fea). Sem decisão humana pendente."
+  },
+  {
+    "id": "T2",
+    "executionId": "TASK-CCB0057E",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "kind": "architecture-review",
+    "title": "Revisar arquitetura: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "description": "Checkpoint obrigatório antes do Builder: revisar requisitos, plano e tarefas; apontar ajustes, riscos, pesquisa necessária e decisão humana. Concluir com evidência quando não houver bloqueio; manter bloqueado se depender de decisão do usuário.",
+    "assignedTo": "designer",
+    "status": "completed",
+    "dependsOn": [
+      "T1"
+    ],
+    "files": [],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:33:19.38Z",
+    "updatedAt": "2027-01-02T00:36:32.39Z",
+    "claimedBy": "SESSION-T2-7D0A0A8B",
+    "result": "Designer concluiu checkpoint sem decisão humana. Listas principais usam área restante da viewport; dashboard/modais mantêm limites contextuais; preservar alternativas em cards no mobile, cabeçalho sticky e foco acessível."
+  },
+  {
+    "id": "T3",
+    "executionId": "TASK-CCB0057E",
+    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas",
+    "description": "Implementar rolagem vertical/horizontal no contêiner de cada tabela; listas principais devem preencher o espaço restante da viewport (com flex/grid min-height:0 e min-width:0), toolbar/paginação ficam visíveis; dashboard mantém altura natural/limite compacto; preservar cards móveis equivalentes, foco/role/rótulo acessível e evitar scrolls aninhados.",
+    "assignedTo": "builder",
+    "kind": "implementation",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "status": "completed",
+    "dependsOn": [
+      "T2"
+    ],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/customers/customers.css",
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/extinguishers.css",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-safety/family-equipment.css",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/hydrants/hydrant-family.css",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/sales/sales.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:38:39.963Z",
+    "updatedAt": "2027-01-02T00:42:59.954Z",
+    "claimedBy": "SESSION-T3-4645E3F8",
+    "result": "Aplicado page-content--table-view às oito rotas de lista, com altura de viewport útil, min-height/min-width 0, overflow interno nos dois eixos, cabeçalho sticky e barras de toolbar/paginação preservadas. Dashboard recebeu limite compacto e regiões focáveis; carteiras e Dashboard passaram a ter rótulos/scroll acessível; cards mobile equivalentes mantidos e roláveis. npm run build passou; testes automatizados não executados."
+  },
+  {
+    "id": "T4",
+    "executionId": "TASK-CCB0057E",
+    "title": "Validar implementação: Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas",
+    "description": "Testar e validar independentemente a tarefa T3 (Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Aplicar rolagem interna responsiva a todas as tabelas) contra os critérios de aceite e passos de verificação registrados. Se falhar, usar noventa task review TASK-CCB0057E <FIXER-TASK-ID> fail \"<achados com evidência>\" para devolver a correção ao Builder.",
+    "assignedTo": "fixer",
+    "kind": "validation",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "reviewOfTaskId": "T3",
+    "correctionCycle": 0,
+    "status": "completed",
+    "dependsOn": [
+      "T3"
+    ],
+    "files": [
+      "frontend/src/shared/ui/styles.css",
+      "frontend/src/themes/customers/Customers.jsx",
+      "frontend/src/themes/customers/customers.css",
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/dashboard/dashboard.css",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+      "frontend/src/themes/due-portfolio/due-portfolio.css",
+      "frontend/src/themes/extinguishers/Extinguishers.jsx",
+      "frontend/src/themes/extinguishers/extinguishers.css",
+      "frontend/src/themes/fire-safety/FamilyEquipmentPage.jsx",
+      "frontend/src/themes/fire-safety/family-equipment.css",
+      "frontend/src/themes/hydrants/HydrantFamilyPanel.jsx",
+      "frontend/src/themes/hydrants/hydrant-family.css",
+      "frontend/src/themes/sales/Sales.jsx",
+      "frontend/src/themes/sales/sales.css",
+      "frontend/src/themes/service-orders/ServiceOrders.jsx",
+      "frontend/src/themes/service-orders/service-orders.css"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T00:38:39.972Z",
+    "updatedAt": "2027-01-02T00:48:11.65Z",
+    "claimedBy": "SESSION-T4-157371FE",
+    "result": "APROVADO: Revisão independente aprovada: wrappers das 9 áreas usam rolagem contida; listas principais recebem altura viewport abaixo do topbar com min-height/min-width 0 e overflow auto; dashboard usa cap compacto; toolbar/paginação ficam fora; foco/região acessível está presente; cards mobile equivalentes preservados; build frontend passou (1632 módulos). Sem testes automatizados.",
+    "reviewVerdict": "pass"
+  },
+  {
+    "id": "T5",
+    "executionId": "TASK-CCB0057E",
+    "title": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d… — Commitir e abrir PR das tabelas",
+    "description": "Consolidar SDD e relatório Fixer, commit Conventional, push branch feature/table-contained-scroll e abrir PR para main; sem merge.",
+    "assignedTo": "planner",
+    "kind": "planning",
+    "featureName": "Frontend: colocar rolagem vertical e horizontal dentro do contêiner d…",
+    "status": "completed",
+    "dependsOn": [
+      "T4"
+    ],
+    "files": [
+      "frontend/src/app/App.jsx",
+      "frontend/src/main.jsx",
+      "frontend/src/shared/ui/table-viewport.css",
+      "frontend/src/themes/dashboard/Dashboard.jsx",
+      "frontend/src/themes/due-portfolio/DuePortfolio.jsx",
+      ".agent-ai-noventa/sdd/TASK-CCB0057E/tasks.md"
+    ],
+    "acceptanceCriteria": [],
+    "verificationSteps": [],
+    "createdAt": "2027-01-02T01:14:43.799Z",
+    "updatedAt": "2027-01-02T01:17:12.91Z",
+    "claimedBy": "SESSION-T5-7FCABEE7",
+    "result": "Commit 458b6d6 (feat(tables): contain horizontal and vertical scrolling) enviado em feature/table-contained-scroll; PR #64 aberto para main: https://github.com/Icaro90/previx-platform/pull/64. Não houve merge."
   }
 ]
