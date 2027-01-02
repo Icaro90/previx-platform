@@ -1,0 +1,58 @@
+{
+  "summary": "Independent T5 validation of T3 scroll and filter criteria after the T6 list/detail change. CSS and React control wiring preserve filter wrapping, contained table scrolling, keyboard access, and queue counts. No product code changed by this Fixer.",
+  "changedFiles": [],
+  "contextEvidence": [
+    {
+      "claim": "Service-order filter chips do not create their own horizontal scroll and wrap at narrow widths.",
+      "source": "frontend/src/themes/service-orders/service-orders.css:13-20,36-48",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "The table owns two-axis scrolling and remains a keyboard-focusable named region; queue counts and buttons remain wired to their data and filter actions.",
+      "source": "frontend/src/themes/service-orders/service-orders.css:57-58; frontend/src/themes/service-orders/ServiceOrders.jsx:81,180-191; frontend/src/shared/ui/table-viewport.css:2-52",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "Filters have no horizontal overflow of their own and remain accessible at narrow widths.",
+      "status": "met",
+      "evidence": "`.service-order-queue` uses `flex-wrap: wrap` and has no overflow rule; its filter buttons allow wrapping with `white-space: normal`. At <=820px the queue reduces padding and filter targets are at least 44px high. `npm run build` passed."
+    },
+    {
+      "criterion": "The service-order table contains horizontal and vertical scrolling.",
+      "status": "met",
+      "evidence": "`.theme-service-orders .table-scroll` uses `overflow: auto`, `max-width: 100%`, `min-width: 0`, `min-height: 0`, and overscroll containment. The shared viewport makes the table flex into the available page height and keeps its scroll internal."
+    },
+    {
+      "criterion": "The table is keyboard navigable and queue filters/counts remain functional.",
+      "status": "met",
+      "evidence": "The table wrapper has `role=region`, a descriptive accessible name, and `tabIndex={0}`. Queue filters are native buttons with `aria-pressed`; counts are derived from `serviceOrderQueueCounts(data.orders, today)` and each click updates `queueGroup` plus the status filter. `npm test` passed all 41 tests."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm run build (frontend/)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+    },
+    {
+      "command": "npm test (frontend/)",
+      "status": "passed",
+      "output": "41 tests passed; 0 failed."
+    },
+    {
+      "command": "git diff --check (service-order-experience worktree)",
+      "status": "passed",
+      "output": "No whitespace errors. Git printed only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sessions/SESSION-T5-E0685E58-report.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Planner records the independent T5 pass through Noventa CLI. No temporary validation artifacts or processes were created."
+}

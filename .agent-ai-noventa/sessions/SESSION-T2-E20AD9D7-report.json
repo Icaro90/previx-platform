@@ -1,0 +1,22 @@
+{
+  "summary": "Designer checkpoint aprovou a experiência de OS com visão dedicada de detalhe na mesma tela, em vez de drawer modal, por risco de dialogs aninhados e lacunas de foco no Modal atual. O escopo preserva API e regras por equipamento; sem decisão humana bloqueante. SDD atualizado pelo Planner.",
+  "changedFiles": [".agent-ai-noventa/sdd/TASK-E04AF975/designer-checkpoint.md"],
+  "contextEvidence": [
+    {"claim": "A faixa de filtros tem overflow horizontal independente do wrapper da tabela.", "source": "frontend/src/themes/service-orders/service-orders.css (.service-order-queue) e ServiceOrders.jsx (.table-scroll)", "sourceType": "direct", "confidence": "high"},
+    {"claim": "O Modal compartilhado define role=dialog e aria-modal, mas não implementa Escape, focus trap ou restauração de foco.", "source": "frontend/src/shared/ui/Primitives.jsx", "sourceType": "direct", "confidence": "high"},
+    {"claim": "As ações de conclusão/workflow reutilizam o Modal compartilhado e seriam sobrepostas a um drawer modal.", "source": "frontend/src/themes/service-orders/CompleteOrderModal.jsx e WorkflowTransitionModal.jsx", "sourceType": "direct", "confidence": "high"},
+    {"claim": "A expansão da tabela é indicada para informação suplementar; quando fica apertada, usar página ou painel dedicado.", "source": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines (acesso em 2027-01-02)", "sourceType": "direct", "confidence": "high"}
+  ],
+  "acceptanceCriteria": [
+    {"criterion": "Revisar rolagem, tabela/detalhe, formulário em três etapas, acessibilidade e compatibilidade de API.", "status": "met", "evidence": "Checkpoint registrado em designer-checkpoint.md; recomenda visão dedicada, filtro sem overflow próprio, preservação de estado e contrato POST existente."},
+    {"criterion": "Escalar decisão de produto material se não houver opção técnica razoável.", "status": "not-applicable", "evidence": "A apresentação dedicada resolve o risco sem alterar regras de negócio; nenhuma decisão humana bloqueia."}
+  ],
+  "verifications": [
+    {"command": "Revisão somente leitura de ServiceOrders.jsx, service-orders.css, OrderModal.jsx, Primitives.jsx, CompleteOrderModal.jsx, WorkflowTransitionModal.jsx e ServiceOrderEvidencePanel.jsx", "status": "passed", "output": "Evidências e riscos técnicos registrados no checkpoint."},
+    {"command": "Testes automatizados", "status": "not-run", "output": "Checkpoint de design somente; nenhum código de produto foi alterado."}
+  ],
+  "updatedArtifacts": [".agent-ai-noventa/sdd/TASK-E04AF975/designer-checkpoint.md"],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Iniciar T3 (Builder) depois de o Planner sincronizar e registrar o SDD; preservar visão dedicada em vez de drawer modal."
+}

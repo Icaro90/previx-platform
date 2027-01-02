@@ -1,0 +1,79 @@
+{
+  "summary": "Independent T11 Fixer validation PASS for the three-step service-order wizard. Code review confirmed step navigation, batch defaults and per-item overrides, existing API contract, prefill and duplicate guards, and error-state retention. No product code changed by this Fixer.",
+  "changedFiles": [],
+  "contextEvidence": [
+    {
+      "claim": "The approved flow is customer/equipment, service and execution mode, then scheduling/review.",
+      "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; frontend/src/themes/service-orders/OrderModal.jsx",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "Batch defaults update the selected field while per-equipment controls remain available.",
+      "source": "frontend/src/themes/service-orders/OrderModal.jsx; frontend/src/themes/service-orders/orderWizardModel.js; frontend/src/themes/service-orders/orderWizardModel.test.js",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "The existing POST request body, prefill checks and duplicate-equipment validation remain in place.",
+      "source": "frontend/src/themes/service-orders/OrderModal.jsx compared with main",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "The wizard has three steps and Back preserves customer, equipment, service settings and schedule values.",
+      "status": "met",
+      "evidence": "Changing the step does not reset form state; Back only decrements the step. Validation gates each forward transition. The heading receives focus when a step changes."
+    },
+    {
+      "criterion": "Activity and execution-mode defaults can be applied in batch and overridden per item.",
+      "status": "met",
+      "evidence": "`applyOrderDefault` maps only the requested field across selected items. Existing tests verify each batch field preserves the other and supports differing initial item values; OrderModal keeps per-item selectors after the batch controls."
+    },
+    {
+      "criterion": "Prefill, duplicate checks, payload, and API error behavior are preserved.",
+      "status": "met",
+      "evidence": "Prefill still verifies active customer, equipment ownership/family and duplicate IDs. Submit retains the POST `/api/service-orders` body and validates each item's activity and execution mode. Catch reports errors without resetting form state or leaving the current step; success closes and awaits `onSaved`."
+    },
+    {
+      "criterion": "The wizard remains usable on narrow screens and keyboard navigation announces step changes.",
+      "status": "met",
+      "evidence": "CSS stacks item settings and final-review rows at narrow widths. Native controls remain keyboard-operable; the current step uses `aria-current`, progress is labelled, errors use `role=alert`, and each step change focuses a labelled heading. Live visual/browser interaction was not performed in this Fixer session."
+    },
+    {
+      "criterion": "Live browser interaction at narrow and desktop widths.",
+      "status": "not-applicable",
+      "evidence": "No live browser session was available in this worktree. Responsive CSS and keyboard semantics were reviewed statically; this remains a visual verification limitation, not a product blocker."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm test (frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "45 tests passed; 0 failed."
+    },
+    {
+      "command": "npm run build (frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1633 modules and built successfully."
+    },
+    {
+      "command": "git diff --check (service-order-experience worktree)",
+      "status": "passed",
+      "output": "No whitespace errors; Git printed only LF-to-CRLF warnings for coordinator-owned Noventa state files."
+    },
+    {
+      "command": "Live browser interaction",
+      "status": "not-run",
+      "output": "Responsive CSS and keyboard semantics were inspected in source; no live browser session was available."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sessions/SESSION-T11-0CEE2767-report.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Planner imports this report through the Noventa CLI and records T11 PASS. No disposable validation files or processes were created."
+}

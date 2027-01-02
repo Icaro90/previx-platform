@@ -1,0 +1,66 @@
+{
+  "summary": "T6 implementation: simplified OS rows and added a dedicated same-screen service-order detail view. The queue keeps its filters, ordering and page state while open; vertical/horizontal table scroll is restored on return, and keyboard focus returns to the row action (or table region if that row no longer exists). Evidence panels load only when opened. Workspace reviewed; no unrelated source edits made by this Builder.",
+  "changedFiles": [
+    "frontend/src/themes/service-orders/ServiceOrders.jsx",
+    "frontend/src/themes/service-orders/service-orders.css"
+  ],
+  "contextEvidence": [
+    {
+      "claim": "The Designer selected a dedicated detail view in the same screen and preservation of filters, sorting, page and return context.",
+      "source": ".agent-ai-noventa/sdd/TASK-E04AF975/tasks.md; Planner message bb409acd-b7d5-406e-bb04-397647a15a5d",
+      "sourceType": "direct",
+      "confidence": "high"
+    },
+    {
+      "claim": "Existing workflow transitions, completion actions and evidence upload are rendered by ServiceItem and the existing modal/panel components.",
+      "source": "frontend/src/themes/service-orders/ServiceOrders.jsx; WorkflowTransitionModal.jsx; CompleteOrderModal.jsx; ServiceOrderEvidencePanel.jsx",
+      "sourceType": "direct",
+      "confidence": "high"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "criterion": "OS rows show a concise identity, schedule/technician, status and progress summary.",
+      "status": "met",
+      "evidence": "The row now contains order/customer and queue badge, schedule/technician, status, two progress measures, item count and a Ver detalhes action. Per-item workflow/actions/history/evidence were removed from the row."
+    },
+    {
+      "criterion": "A dedicated OS detail view presents items, workflows, results, history and evidence while preserving existing actions and APIs.",
+      "status": "met",
+      "evidence": "The same-screen detail view lists all order items and reuses ServiceItem, WorkflowTransitionModal, CompleteOrderModal and ServiceOrderEvidencePanel. Evidence capability/list requests are only mounted after opening the evidence disclosure."
+    },
+    {
+      "criterion": "Returning to the queue preserves its state and is accessible on desktop and mobile.",
+      "status": "met",
+      "evidence": "Queue filters, sorting and page remain in the mounted ServiceOrders component; table scrollTop/scrollLeft are saved and restored. Focus returns to the opening row action, with a table-region fallback. Buttons and details use native keyboard-operable controls."
+    },
+    {
+      "criterion": "Visual review in a live browser at desktop and mobile widths.",
+      "status": "not-applicable",
+      "evidence": "Builder did not perform this visual check; responsive layout and focus return are assigned to the independent Fixer verification."
+    }
+  ],
+  "verifications": [
+    {
+      "command": "npm run build (from frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "Vite 7.3.8 transformed 1632 modules and built successfully."
+    },
+    {
+      "command": "npm test (from frontend/ in service-order-experience worktree)",
+      "status": "passed",
+      "output": "41 tests passed; 0 failed."
+    },
+    {
+      "command": "git diff --check (from service-order-experience worktree)",
+      "status": "passed",
+      "output": "Passed. Git printed line-ending warnings for Noventa state files modified by the coordinator; no whitespace errors were reported."
+    }
+  ],
+  "updatedArtifacts": [
+    ".agent-ai-noventa/sessions/SESSION-T6-A541B135-report.json"
+  ],
+  "blockers": [],
+  "humanDecisionRequired": false,
+  "nextAction": "Root imports this handoff through Noventa and launches the independent Fixer validation for T6."
+}

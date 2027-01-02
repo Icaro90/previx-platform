@@ -3154,5 +3154,79 @@
     "status": "pending",
     "correlationId": "3630c2a3-a4fc-4f1b-8d72-5dc58950f15d",
     "createdAt": "2027-01-02T01:19:58.089Z"
+  },
+  {
+    "id": "b9ffca98-b585-4403-8734-f118602aaaa2",
+    "executionId": "TASK-E04AF975",
+    "from": "planner",
+    "to": "designer",
+    "type": "architecture_question",
+    "content": "Revise spec, plano e tarefas de Experiência de Ordens de Serviço. Valide rolagem confinada à tabela, drawer para detalhes com foco/Escape/mobile e fluxo de criação em três etapas, sem alteração de contrato/API. Indique ajustes, riscos e se alguma decisão humana material é necessária; não há Builder liberado antes desta resposta.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "556ba0f8-86aa-4f65-a52c-b29c678b576d",
+    "createdAt": "2027-01-02T10:37:06.448Z"
+  },
+  {
+    "id": "10202a92-5a01-4de5-a691-5bc411c59096",
+    "executionId": "TASK-E04AF975",
+    "from": "designer",
+    "to": "planner",
+    "type": "architecture_question",
+    "content": "T2 checkpoint: recomendo detalhe dedicado na mesma tela, não drawer modal. O Modal existente não gerencia Escape, trap/restauração de foco; abrir modais de workflow sobre drawer cria layering/foco aninhado. Preservar filtros/ordenacao/pagina na lista, voltar ao contexto, foco na acao da linha; manter ações e APIs atuais. Checkpoint registrado em designer-checkpoint.md; sem decisão humana material. Builder T3 pode iniciar após a atualização do SDD pelo Planner.",
+    "artifactRefs": [],
+    "status": "answered",
+    "correlationId": "9059bec8-31a9-4a84-860e-d98545a00364",
+    "createdAt": "2027-01-02T10:39:49.628Z",
+    "response": "Planner/root atualizou spec.md, plan.md e tasks.md para visão dedicada na mesma tela, preservando filtros, ordenação, página e retorno. O checkpoint T2 está concluído e T3 pode iniciar."
+  },
+  {
+    "id": "5ce11d29-4f68-4e57-b6ab-bbd63453a2e9",
+    "executionId": "TASK-E04AF975",
+    "from": "planner",
+    "to": "designer",
+    "type": "message_response",
+    "content": "Planner/root atualizou spec.md, plan.md e tasks.md para visão dedicada na mesma tela, preservando filtros, ordenação, página e retorno. O checkpoint T2 está concluído e T3 pode iniciar.",
+    "artifactRefs": [],
+    "status": "resolved",
+    "correlationId": "9059bec8-31a9-4a84-860e-d98545a00364",
+    "responseTo": "10202a92-5a01-4de5-a691-5bc411c59096",
+    "createdAt": "2027-01-02T10:41:16.541Z"
+  },
+  {
+    "id": "bb409acd-b7d5-406e-bb04-397647a15a5d",
+    "executionId": "TASK-E04AF975",
+    "from": "planner",
+    "to": "builder",
+    "type": "task_status",
+    "content": "T6: use the Designer-approved dedicated detail view, not a drawer. The updated Planner tasks.md/plan.md record the decision and acceptance criteria. Preserve the queue state on return. The CLI task description still contains stale drawer wording; this message and the registered SDD supersede that wording for implementation.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "1c4b3e2a-8902-4d5a-bc7e-0de37b7cf002",
+    "createdAt": "2027-01-02T11:00:16.859Z"
+  },
+  {
+    "id": "8f72261b-ccb4-4484-ae0a-f06d6b9bbe27",
+    "executionId": "TASK-E04AF975",
+    "from": "planner",
+    "to": "fixer",
+    "type": "task_status",
+    "content": "T7: validate the Designer-approved dedicated same-screen detail view, not a drawer. Use current Planner SDD; stale drawer wording in CLI task metadata is superseded. Check queue state and focus restoration, current row summary, existing actions/workflow/history and evidence-on-demand.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "80dd3635-e659-46ae-a2b6-0e46ef730cc7",
+    "createdAt": "2027-01-02T11:08:37.757Z"
+  },
+  {
+    "id": "d1ec48c3-4a3a-4801-b5b3-b5b4cecdc74b",
+    "executionId": "TASK-E04AF975",
+    "from": "planner",
+    "to": "fixer",
+    "type": "task_status",
+    "content": "T8: validate T6's compact list and Designer-approved dedicated detail view (not drawer). Use Planner SDD. Verify keyboard access, actions/API preservation, filter/sort/pagination and return state; do not infer a pass from Builder evidence.",
+    "artifactRefs": [],
+    "status": "pending",
+    "correlationId": "577704fd-7057-4a73-abaf-990d171e0aae",
+    "createdAt": "2027-01-02T11:36:56.737Z"
   }
 ]
